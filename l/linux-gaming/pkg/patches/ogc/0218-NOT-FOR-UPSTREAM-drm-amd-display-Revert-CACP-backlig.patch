@@ -1,0 +1,61 @@
+From 386218cddeb2468e0bcd11a41d0aa14e98691281 Mon Sep 17 00:00:00 2001
+From: Kyle Gospodnetich <me@kylegospodneti.ch>
+Date: Sat, 28 Nov 2026 22:12:59 -0800
+Subject: [PATCH 218/218] [NOT-FOR-UPSTREAM] drm/amd/display: Revert CACP
+ backlight enablement
+
+Partially revert 7b0cc308521696107828b0c6c72c5793fa279cbd ("drm/amd/display: Enable CACP on Linux") using the diagnostic rollback confirmed in the linked regression report.
+
+Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6111
+---
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c   |  3 +++
+ drivers/gpu/drm/amd/display/dc/dce/dmub_abm.c         | 11 +----------
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index bfcc8ad75295..71464be983be 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -491,6 +491,9 @@ STATIC_IFN_KUNIT void amdgpu_dm_update_cacp_caps(struct amdgpu_dm_connector *aco
+ 	if (link->panel_type == PANEL_TYPE_LCD)
+ 		link->panel_config.cacp.cacp_supported = false;
+ 
++	/* Keep CACP disabled while LCD panels can misreport the OLED capability. */
++	link->panel_config.cacp.cacp_supported = false;
++
+ 	drm_dbg_kms(aconnector->base.dev, "cacp_supported: %d\n",
+ 		    link->panel_config.cacp.cacp_supported);
+ }
+diff --git a/drivers/gpu/drm/amd/display/dc/dce/dmub_abm.c b/drivers/gpu/drm/amd/display/dc/dce/dmub_abm.c
+index 2df6e82b794f..64cb8d0cf0cd 100644
+--- a/drivers/gpu/drm/amd/display/dc/dce/dmub_abm.c
++++ b/drivers/gpu/drm/amd/display/dc/dce/dmub_abm.c
+@@ -56,8 +56,7 @@ static unsigned int abm_feature_support(struct abm *abm, unsigned int panel_inst
+ 	if (i < edp_num) {
+ 		if (edp_links[panel_inst]->panel_config.cacp.cacp_supported)
+ 			ret = ABM_CACP_SUPPORT;
+-		else if ((edp_links[panel_inst]->panel_type == PANEL_TYPE_LCD) ||
+-				(edp_links[panel_inst]->panel_type == PANEL_TYPE_MINILED))
++		else
+ 			ret = ABM_LCD_SUPPORT;
+ 	}
+ 
+@@ -87,15 +86,7 @@ static enum dc_panel_type abm_get_paneltype(struct abm *abm, unsigned int panel_
+ 
+ static void dmub_abm_init_ex(struct abm *abm, uint32_t backlight, uint32_t user_level)
+ {
+-	unsigned int i = 0;
+-	uint8_t panel_mask = 0;
+-
+ 	dmub_abm_init(abm, backlight, user_level);
+-	for (i = 0; i < MAX_NUM_EDP; i++)
+-		panel_mask |= (0x01 << i);
+-
+-	if (panel_mask)
+-		dmub_cacp_enable_fractional_pwm(abm, panel_mask);
+ }
+ 
+ static unsigned int dmub_abm_get_current_backlight_ex(struct abm *abm)
+-- 
+2.56.0
+

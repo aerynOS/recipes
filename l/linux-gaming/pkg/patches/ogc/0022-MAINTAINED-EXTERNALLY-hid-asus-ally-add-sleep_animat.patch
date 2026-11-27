@@ -1,4 +1,4 @@
-From 984a58c381ab06dd4032a11164865ce7edf91cc7 Mon Sep 17 00:00:00 2001
+From 44faed966eb558e83dc6d2ca518393f6382dae7b Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 11 Jun 2026 10:24:42 -0700
 Subject: [PATCH 022/218] [MAINTAINED-EXTERNALLY] hid-asus-ally: add

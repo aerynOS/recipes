@@ -1,4 +1,4 @@
-From e8cde8356c0f89eb844c4afb09ccb8415be9d817 Mon Sep 17 00:00:00 2001
+From 05b7af8764903051ea69d30879bd601f6a3bdb49 Mon Sep 17 00:00:00 2001
 From: Luke Jones <luke@ljones.dev>
 Date: Mon, 24 Mar 2025 15:41:05 +1300
 Subject: [PATCH 005/218] [FOR-UPSTREAM] hid-asus-ally: do MCY FW validation in
@@ -47,7 +47,7 @@ index db5d25609350..8c6eeedb35c0 100644
  MODULE_DESCRIPTION("HID Driver for ASUS ROG Ally gamepad configuration.");
  MODULE_LICENSE("GPL");
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index b6e3725575ca..ac2eb6e412de 100644
+index 5b66e6635b5a..cf03e7d310c5 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
 @@ -20,6 +20,10 @@
@@ -61,7 +61,7 @@ index b6e3725575ca..ac2eb6e412de 100644
  #include <linux/acpi.h>
  #include <linux/cleanup.h>
  #include <linux/dmi.h>
-@@ -896,7 +900,7 @@ static int mcu_request_version(struct hid_device *hdev)
+@@ -920,7 +924,7 @@ static int mcu_request_version(struct hid_device *hdev)
  	return ret;
  }
  
@@ -70,7 +70,7 @@ index b6e3725575ca..ac2eb6e412de 100644
  {
  	int min_version, version;
  
-@@ -924,6 +928,7 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
+@@ -948,6 +952,7 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
  		set_ally_mcu_powersave(true);
  	}
  }
@@ -78,7 +78,7 @@ index b6e3725575ca..ac2eb6e412de 100644
  
  static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
  {
-@@ -943,8 +948,6 @@ static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
+@@ -967,8 +972,6 @@ static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
  static int asus_kbd_register_leds(struct hid_device *hdev)
  {
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
@@ -87,7 +87,7 @@ index b6e3725575ca..ac2eb6e412de 100644
  	unsigned char kbd_func;
  	int ret;
  
-@@ -957,19 +960,21 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
+@@ -981,19 +984,21 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
  	if (!(kbd_func & SUPPORT_KBD_BACKLIGHT))
  		return -ENODEV;
  

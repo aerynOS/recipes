@@ -1,4 +1,4 @@
-From 084e532a76dec02e7eae3cd77b5c64a90b1a0645 Mon Sep 17 00:00:00 2001
+From 15288566bf2ca17a51015b695592d0d8f387385b Mon Sep 17 00:00:00 2001
 From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 Date: Sun, 11 Oct 2026 00:35:42 +0530
 Subject: [PATCH 002/218] [FROM-ML] platform/x86/amd/wmi: aod: Add debugfs

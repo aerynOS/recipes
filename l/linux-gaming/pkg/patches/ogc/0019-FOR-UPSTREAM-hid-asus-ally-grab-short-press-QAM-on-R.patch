@@ -1,4 +1,4 @@
-From f352f2ed13766e2e1da08984793586e026b59338 Mon Sep 17 00:00:00 2001
+From 81f5388f4c877e170af7736c6cfb226993220490 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 26 Oct 2025 22:03:22 -0700
 Subject: [PATCH 019/218] [FOR-UPSTREAM] hid-asus-ally: grab short press QAM on
