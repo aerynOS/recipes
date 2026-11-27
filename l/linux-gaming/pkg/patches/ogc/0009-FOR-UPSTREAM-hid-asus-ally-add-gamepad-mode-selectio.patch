@@ -1,4 +1,4 @@
-From 26d4d91065e557f30c82ec50740b66ec94c48726 Mon Sep 17 00:00:00 2001
+From 6d98a67eaa1611517e9af968f4edf228a0f4be52 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Fri, 25 Oct 2024 08:56:54 +0200
 Subject: [PATCH 009/218] [FOR-UPSTREAM] hid-asus-ally: add gamepad mode

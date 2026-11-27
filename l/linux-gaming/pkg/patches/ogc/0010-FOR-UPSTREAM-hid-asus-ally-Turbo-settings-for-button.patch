@@ -1,4 +1,4 @@
-From 7bf2063535d90b417ad051ec24ae272441d9db44 Mon Sep 17 00:00:00 2001
+From d620802a6947767b98b7a4ced3fab19fa8986e78 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 15:40:09 +1300
 Subject: [PATCH 010/218] [FOR-UPSTREAM] hid-asus-ally: Turbo settings for

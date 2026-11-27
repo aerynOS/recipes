@@ -1,4 +1,4 @@
-From 5b215d30d6a48c27bda8b9e6181b92342f2dc56d Mon Sep 17 00:00:00 2001
+From c713ced2ff2fe43a7b0f7e5ce4acf2326723f7e2 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Wed, 2 Oct 2024 23:51:36 +1300
 Subject: [PATCH 007/218] [FOR-UPSTREAM] hid-asus-ally: initial gamepad

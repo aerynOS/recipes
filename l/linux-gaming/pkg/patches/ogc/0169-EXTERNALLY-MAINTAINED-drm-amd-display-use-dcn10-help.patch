@@ -1,0 +1,32 @@
+From 0fd97844eb67fac839b8cbd3b73c5139bd36e3a1 Mon Sep 17 00:00:00 2001
+From: Melissa Wen <mwen@igalia.com>
+Date: Tue, 29 Jul 2025 20:44:34 -0100
+Subject: [PATCH 169/218] [EXTERNALLY-MAINTAINED] drm/amd/display: use dcn10
+ helper to translate in_shaper_lut on dcn32
+
+it's the same used by dcn20 and dcn30 for plane shaper LUT and have some
+differences. cm_helper doesn't support HLG TF, but we are not using it
+too.
+
+Signed-off-by: Melissa Wen <mwen@igalia.com>
+---
+ drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
+index e0b3ba747422..0f07ded298db 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
+@@ -509,8 +509,7 @@ bool dcn32_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
+ 	if (plane_state->cm.shaper_func.type == TF_TYPE_HWPWL)
+ 		lut_params = &plane_state->cm.shaper_func.pwl;
+ 	else if (plane_state->cm.shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
+-		// TODO: dpp replace
+-		rval = cm3_helper_translate_curve_to_hw_format(plane_state->ctx,
++		rval = cm_helper_translate_curve_to_hw_format(plane_state->ctx,
+ 			&plane_state->cm.shaper_func,
+ 			&dpp->shaper_params,
+ 			true);
+-- 
+2.56.0
+

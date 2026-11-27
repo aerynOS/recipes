@@ -1,4 +1,4 @@
-From 6646cba93dadebcba62022c5746eccffbca8de13 Mon Sep 17 00:00:00 2001
+From 10e08dda014019af4a51a74d1887b7c6deb304ed Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Wed, 2 Oct 2024 23:32:46 +1300
 Subject: [PATCH 006/218] [FOR-UPSTREAM] hid-asus-ally: initial Ally-X gamepad

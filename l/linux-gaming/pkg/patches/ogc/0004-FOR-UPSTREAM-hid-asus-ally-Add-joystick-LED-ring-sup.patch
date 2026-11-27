@@ -1,4 +1,4 @@
-From b27eb8f1bad3254ee58930b3a38e895a19c1165d Mon Sep 17 00:00:00 2001
+From ec007145735da28e2f02e6963c9efb12a9cdab31 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Mon, 26 Aug 2024 12:49:35 +1200
 Subject: [PATCH 004/218] [FOR-UPSTREAM] hid-asus-ally: Add joystick LED ring
@@ -624,7 +624,7 @@ index 000000000000..eb8617c80c2a
 +	xpad_cmd_len_adz = 0x02,
 +};
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 7dc6417fe262..b6e3725575ca 100644
+index baa8589d45ae..5b66e6635b5a 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
 @@ -32,6 +32,7 @@
@@ -635,7 +635,7 @@ index 7dc6417fe262..b6e3725575ca 100644
  
  MODULE_AUTHOR("Yusuke Fujimaki <usk.fujimaki@gmail.com>");
  MODULE_AUTHOR("Brendan McGrath <redmcg@redmandi.dyndns.org>");
-@@ -1389,6 +1390,8 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1413,6 +1414,8 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  {
  	struct hid_report_enum *rep_enum;
  	struct asus_drvdata *drvdata;
@@ -644,7 +644,7 @@ index 7dc6417fe262..b6e3725575ca 100644
  	struct hid_report *rep;
  	bool is_vendor = false;
  	int ret;
-@@ -1401,6 +1404,18 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1425,6 +1428,18 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  
  	drvdata->quirks = id->driver_data;
  

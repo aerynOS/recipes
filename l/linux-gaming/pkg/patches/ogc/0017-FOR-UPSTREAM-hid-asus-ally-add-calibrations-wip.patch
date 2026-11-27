@@ -1,4 +1,4 @@
-From 34d528235154a36f6c4e4882501c30c321c742f5 Mon Sep 17 00:00:00 2001
+From a5d0ab71fdb884c2fc2c4b262b92cc847c5a6b74 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Thu, 10 Oct 2024 11:15:36 +1300
 Subject: [PATCH 017/218] [FOR-UPSTREAM] hid-asus-ally: add calibrations (wip)
