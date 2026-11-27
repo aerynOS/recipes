@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 5392
-  rss: ~
+  rss: https://gitlab.gnome.org/GNOME/file-roller/-/releases.atom
 security:
   cpe:
   - vendor: gnome
