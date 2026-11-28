@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : delta
-version     : "0.22.0"
-release     : 8
+version     : "0.23.0"
+release     : 9
 homepage    : https://dandavison.github.io/delta/
 upstreams   :
-    - https://github.com/dandavison/delta/archive/refs/tags/0.22.0.tar.gz :
-        hash: 71fb0ba85058a8f206f11ea227d2f940f6051c9c81dcb238935e10b0dc82c09c
+    - https://github.com/dandavison/delta/archive/refs/tags/0.23.0.tar.gz :
+        hash: ee7923901d85343cd44133da35de30ec050fd5c67318c416f8173990535c54fb
 summary     : A syntax-highlighting pager for git, diff, grep, and blame output
 description : |
     A syntax-highlighting pager for git, diff, grep, and blame output.
