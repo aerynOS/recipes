@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : neovide
-version     : "0.17.4"
-release     : 8
+version     : "0.17.5"
+release     : 9
 homepage    : https://neovide.dev/
 upstreams   :
-    - https://github.com/neovide/neovide/archive/refs/tags/0.17.4.tar.gz : ac9bcfcc510da39ac861cbba468296df0f1270fdcd82846a5820c33a73d7da98
+    - https://github.com/neovide/neovide/archive/refs/tags/0.17.5.tar.gz : ea4449f4021edd7d6cdf814782ee971a615f8da51589302c989a17aac1bc5b9a
 summary     : A simple and no-nonsense graphical user interface for Neovim
 description : |
     Neovide is a simple graphical user interface for Neovim (an aggressively refactored and updated Vim editor).
