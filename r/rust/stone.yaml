@@ -3,11 +3,11 @@
 
 name        : rust
 ### IMPORTANT NOTE: Rust does not have a stable ABI. This is particularly important for the kernel where the version of Rust used to build the kernel must exactly match the version used to build extramodules. In other words you MUST do a round of kernel rebuilds whenever Rust is upgraded.
-version     : "1.100.0"
-release     : 48
+version     : "1.100.1"
+release     : 49
 homepage    : https://www.rust-lang.org/
 upstreams   :
-    - https://static.rust-lang.org/dist/rustc-1.100.0-src.tar.xz : 90dab90b8084eb57c35ae2b1d0b70c8e5138ace6023b22c60a5a400f586f63b2
+    - https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.xz : 0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad
 summary     : Rust programming language compiler + tools
 description : |
     Rust programming language compiler + tools
