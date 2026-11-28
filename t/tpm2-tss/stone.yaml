@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tpm2-tss
-version     : "4.2.2"
-release     : 9
+version     : "4.2.3"
+release     : 10
 homepage    : https://tpm2-software.github.io
 upstreams   :
-    - https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.2/tpm2-tss-4.2.2.tar.gz : bd4efc89ee01aca8ff771cae268d84333b7594c2d4afee50bb13b859f1113c3f
+    - https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.3/tpm2-tss-4.2.3.tar.gz : 8c383fca3ccc1c37c4103ecc7b10e8bfad5663bd4968237d02e9fd8367c8dae5
 summary     : OSS implementation of the TCG TPM2 Software Stack
 description : |
     %(name) is an OSS implementation of the TCG TPM2 Software Stack.

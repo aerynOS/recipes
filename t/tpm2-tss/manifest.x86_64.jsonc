@@ -221,6 +221,6 @@
 		}
 	},
 	"source-name": "tpm2-tss",
-	"source-release": "9",
-	"source-version": "4.2.2"
+	"source-release": "10",
+	"source-version": "4.2.3"
 }
