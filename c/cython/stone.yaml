@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cython
-version     : "3.3.1"
-release     : 15
+version     : "3.3.2"
+release     : 16
 homepage    : https://cython.org/
 upstreams   :
-    - https://pypi.debian.net/Cython/cython-3.3.1.tar.gz: e0e45989e821bef6aa9ae15c7d583ab5e055f7406c4b3624e49e06d24e90375a
+    - https://pypi.debian.net/Cython/cython-3.3.2.tar.gz: e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3
 summary     : C-Extensions for Python
 description : |
     C-Extensions for Python
