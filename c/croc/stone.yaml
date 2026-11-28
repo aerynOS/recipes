@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : croc
-version     : "11.6.5"
-release     : 15
+version     : "11.6.7"
+release     : 16
 homepage    : https://getcroc.com/
 upstreams   :
-    - https://github.com/schollz/croc/archive/refs/tags/v11.6.5.tar.gz : 2558b6d44f661e4fb32d5146a6c76ce0c2af9a732baeeaf42c717e17245be8b2
+    - https://github.com/schollz/croc/archive/refs/tags/v11.6.7.tar.gz : 2481acb7c027c89201979cfddf848826ff485512c36eed364e174c3b032c8748
 summary     : Securely transfer files and folders between any two computers
 description : |
     croc is a tool that allows any two computers to simply and securely
@@ -15,11 +15,11 @@ description : |
     transfers, and can relay through a proxy without requiring port forwarding
     or a local server.
 license     : MIT
+networking  : true
 checkdeps   :
     - binary(gzip)
     - binary(tar)
     - binary(unzip)
-networking  : true
 rundeps     :
     - ca-certificates
 setup       : |
@@ -37,4 +37,5 @@ install     : |
     %install_file croc.fish %(installroot)%(fishcompletionsdir)/croc.fish
     %install_file croc.service -t %(installroot)%(libdir)/systemd/system/
 check       : |
-    go test ./...
+    # Need a machine ID / a DNS resolver that rejects bogus servers; neither exists in the build container
+    go test ./... -skip 'TestPromptSenderAskForcesReceiverQuestion|TestRemoteLookupIPTimeout'
