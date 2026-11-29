@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ouch
+version     : "0.8.3"
+release     : 1
+homepage    : https://github.com/ouch-org/ouch
+upstreams   :
+    - https://github.com/ouch-org/ouch/archive/refs/tags/0.8.3.tar.gz : f695393cbbd89cf5a2095c32235e585a85432ccfb902c78d2a2e9787abbb439c
+summary     : Painless compression and decompression in the terminal
+description : |
+    It's a CLI tool for compressing and decompressing various formats.
+license     : MIT
+networking  : true
+builddeps   :
+    - pkgconfig(libzstd)
+environment : |
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+setup       : |
+    %cargo_fetch
+build       : |
+    # Drop non-free unrar to keep the package purely FOSS and avoid C++ toolchain deps
+    OUCH_ARTIFACTS_FOLDER=%(workdir)/artifacts \
+        %cargo_build --no-default-features --features use_zlib,use_zstd_thin,bzip3
+install     : |
+    %cargo_install
+    
+    cd artifacts
+    %install_file *.1           -t %(installroot)%(mandir)/man1/
+    %install_file _%(name)      -t %(installroot)%(zshcompletionsdir)/
+    %install_file %(name).bash  -t %(installroot)%(bashcompletionsdir)/
+    %install_file %(name).fish  -t %(installroot)%(fishcompletionsdir)/
+    %install_file %(name).elv   -t %(installroot)%(elvishcompletionsdir)/
+    # support for nushell (comment out when available)
+    # %install_file %(name).nu   -t %(installroot)%%(nushellcompletionsdir)
+check       : |
+    %cargo_test --no-default-features --features use_zlib,use_zstd_thin,bzip3
