@@ -532,6 +532,12 @@ class SPDXLicense(PullRequestCheck):
 
     def _validate_spdx(self, file: str) -> List[Optional[Result]]:
         license = self.load_stone_yml(file).get('license')
+
+        if isinstance(license, list) and len(license) <= 1:
+            return [Result(file=file, level=self._level,
+                          message=f'single license should be specified as dict value not list: {repr(license)}',
+                          line=self.file_line(file, r'^license\s*:'))]
+
         if isinstance(license, list):
             return [self._validate_license(file, id) for id in license]
 
