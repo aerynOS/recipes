@@ -1,17 +1,16 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : walker
 version     : "2.17.2"
-release     : 4
+release     : 5
 homepage    : https://github.com/abenz1267/walker
 upstreams   :
     - https://github.com/abenz1267/walker/archive/refs/tags/v2.17.2.tar.gz : e50c606040b24f2a6045292f5f6a08c8a05ac599878ac781b1a5fcf50d353a56
 summary     : Multi-Purpose Launcher with a lot of features. Highly Customizable and fast.
 description : |
     A fast, customizable application launcher built with GTK4 and Rust, designed for Linux desktop environments. Walker provides a clean, modern interface for launching applications, running commands, performing calculations, and more.
-license     :
-    - GPL-3.0-or-later
+license     : GPL-3.0-or-later
 networking  : true
 builddeps   :
     - pkgconfig(cairo)
@@ -20,17 +19,17 @@ builddeps   :
     - pkgconfig(poppler-glib)
     - pkgconfig(protobuf)
 rundeps     :
-    - elephant-desktopapplications
+    - elephant-providers
 setup       : |
     %cargo_fetch
 build       : |
     %cargo_build
 install     : |
     %cargo_install
+    %install_file LICENSE           -t %(installroot)%(datadir)/licenses/%(name)/
 
-    %install_dir %(installroot)%(datadir)/licenses/%(name)
-    %install_file LICENSE %(installroot)%(datadir)/licenses/%(name)/LICENSE
-
-    %install_dir %(installroot)%(vendordir)/%(name)/themes/default
-    %install_file resources/config.toml %(installroot)%(vendordir)/%(name)/config.toml
-    %install_file resources/themes/default/* %(installroot)%(vendordir)/%(name)/themes/default/.
+    cd resources
+    %install_file config.toml       -t %(installroot)%(vendordir)/%(name)/
+    %install_file themes/default/*  -t %(installroot)%(vendordir)/%(name)/themes/default/
+check       : |
+    %cargo_test

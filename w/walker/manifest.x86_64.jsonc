@@ -11,7 +11,7 @@
 				"pkgconfig(protobuf)"
 			],
 			"depends": [
-				"elephant-desktopapplications",
+				"elephant-providers",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
@@ -58,6 +58,6 @@
 		}
 	},
 	"source-name": "walker",
-	"source-release": "4",
+	"source-release": "5",
 	"source-version": "2.17.2"
 }
