@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-systemload-plugin
+version     : "1.4.0"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-systemload-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-systemload-plugin/1.4/xfce4-systemload-plugin-1.4.0.tar.xz : 6e363bcf845bb88329b52858d65a1ec6e00db5121ae9246e46eb03135d9569c6
+summary     : System load monitor for the Xfce panel
+description : |
+    System load monitor for the Xfce panel
+license     : BSD-2-Clause
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libgtop-2.0)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(upower-glib)
+setup       : |
+    %meson \
+      -Dlibgtop=enabled \
+      -Dupower-glib=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
