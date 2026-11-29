@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-weather-plugin
+version     : "0.12.0"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-weather-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-weather-plugin/0.12/xfce4-weather-plugin-0.12.0.tar.xz : 5dd90b032c06ef4b64b818023154ef9463a2c694a0290e57f3412296c7545ff6
+summary     : Weather information plugin for the Xfce panel
+description : |
+    Weather information plugin for the Xfce panel
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(json-c)
+    - pkgconfig(libsoup-3.0)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(upower-glib)
+setup       : |
+    %meson \
+      -Dupower-glib=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
