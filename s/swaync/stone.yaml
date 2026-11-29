@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : swaync
+version     : "0.12.6"
+release     : 1
+homepage    : https://github.com/ErikReider/SwayNotificationCenter
+upstreams   :
+    - https://github.com/ErikReider/SwayNotificationCenter/archive/refs/tags/v0.12.6.tar.gz : 0c844eb5c9524f924495bd4145e5db575096de36f3ec87fb37e4c1ed6eacb897
+summary     : A simple GTK based notification daemon for any Wayland compositor
+description : |
+    A simple notification daemon with a GTK gui for notifications and the control center
+license     : GPL-3.0-or-later
+builddeps   :
+    - binary(blueprint-compiler)
+    - binary(sassc)
+    - binary(valac)
+    - pkgconfig(bash-completion)
+    - pkgconfig(fish)
+    - pkgconfig(gee-0.8)
+    - pkgconfig(gtk4-layer-shell-0)
+    - pkgconfig(json-glib-1.0)
+    - pkgconfig(libadwaita-1)
+    - pkgconfig(libpulse)
+    - pkgconfig(scdoc)
+    - pkgconfig(systemd)
+    - pkgconfig(wayland-scanner)
+setup       : |
+    # granite-7 is declared in meson.build but unused in code (upstream #756)
+    sed -i '/granite-7/d' src/meson.build
+    %meson \
+        --sysconfdir=%(datadir)
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+check       : |
+    %meson_test

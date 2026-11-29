@@ -1,0 +1,71 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"swaync": {
+			"build-depends": [
+				"binary(blueprint-compiler)",
+				"binary(sassc)",
+				"binary(valac)",
+				"pkgconfig(bash-completion)",
+				"pkgconfig(fish)",
+				"pkgconfig(gee-0.8)",
+				"pkgconfig(gtk4-layer-shell-0)",
+				"pkgconfig(json-glib-1.0)",
+				"pkgconfig(libadwaita-1)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(scdoc)",
+				"pkgconfig(systemd)",
+				"pkgconfig(wayland-scanner)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libadwaita-1.so.0(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcairo.so.2(x86_64))",
+				"soname(libgdk_pixbuf-2.0.so.0(x86_64))",
+				"soname(libgee-0.8.so.2(x86_64))",
+				"soname(libgio-2.0.so.0(x86_64))",
+				"soname(libglib-2.0.so.0(x86_64))",
+				"soname(libgobject-2.0.so.0(x86_64))",
+				"soname(libgraphene-1.0.so.0(x86_64))",
+				"soname(libgtk-4.so.1(x86_64))",
+				"soname(libgtk4-layer-shell.so.0(x86_64))",
+				"soname(libjson-glib-1.0.so.0(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libpango-1.0.so.0(x86_64))",
+				"soname(libpulse-mainloop-glib.so.0(x86_64))",
+				"soname(libpulse.so.0(x86_64))",
+				"soname(libwayland-client.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/swaync",
+				"/usr/bin/swaync-client",
+				"/usr/lib/systemd/user/swaync.service",
+				"/usr/share/bash-completion/completions/swaync",
+				"/usr/share/bash-completion/completions/swaync-client",
+				"/usr/share/dbus-1/services/org.erikreider.swaync.cc.service",
+				"/usr/share/dbus-1/services/org.erikreider.swaync.service",
+				"/usr/share/fish/vendor_completions.d/swaync-client.fish",
+				"/usr/share/fish/vendor_completions.d/swaync.fish",
+				"/usr/share/glib-2.0/schemas/org.erikreider.swaync.gschema.xml",
+				"/usr/share/man/man1/swaync-client.1",
+				"/usr/share/man/man1/swaync.1",
+				"/usr/share/man/man5/swaync.5",
+				"/usr/share/xdg/swaync/config.json",
+				"/usr/share/xdg/swaync/configSchema.json",
+				"/usr/share/xdg/swaync/style.css",
+				"/usr/share/zsh/site-functions/_swaync",
+				"/usr/share/zsh/site-functions/_swaync-client"
+			],
+			"name": "swaync",
+			"provides": [
+				"binary(swaync)",
+				"binary(swaync-client)"
+			]
+		}
+	},
+	"source-name": "swaync",
+	"source-release": "1",
+	"source-version": "0.12.6"
+}
