@@ -1469,12 +1469,14 @@
 				"/usr/share/terminfo/l/linux+decid",
 				"/usr/share/terminfo/l/linux+kbs",
 				"/usr/share/terminfo/l/linux+lockeys",
+				"/usr/share/terminfo/l/linux+pce2",
 				"/usr/share/terminfo/l/linux+sfkeys",
 				"/usr/share/terminfo/l/linux-16color",
 				"/usr/share/terminfo/l/linux-alt1049",
 				"/usr/share/terminfo/l/linux-basic",
 				"/usr/share/terminfo/l/linux-c",
 				"/usr/share/terminfo/l/linux-c-nc",
+				"/usr/share/terminfo/l/linux-csi",
 				"/usr/share/terminfo/l/linux-koi8",
 				"/usr/share/terminfo/l/linux-koi8r",
 				"/usr/share/terminfo/l/linux-lat",
@@ -1489,6 +1491,8 @@
 				"/usr/share/terminfo/l/linux2.6",
 				"/usr/share/terminfo/l/linux2.6.26",
 				"/usr/share/terminfo/l/linux3.0",
+				"/usr/share/terminfo/l/linux7.1",
+				"/usr/share/terminfo/l/linux7.x",
 				"/usr/share/terminfo/l/lisa",
 				"/usr/share/terminfo/l/lisaterm",
 				"/usr/share/terminfo/l/lisaterm-w",
@@ -4187,6 +4191,6 @@
 		}
 	},
 	"source-name": "ncurses",
-	"source-release": "37",
-	"source-version": "6.6-20261121"
+	"source-release": "38",
+	"source-version": "6.6-20261128"
 }
