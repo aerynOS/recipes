@@ -14,7 +14,7 @@ This repository contains all the recipes required to build aerynOS from source.
 | [Documentation](https://aerynos.dev/) | Learn about aerynOS concepts and packaging |
 | [Packaging Policy](https://github.com/aerynOS/recipes/blob/main/PACKAGING_POLICY.md) | aerynOS Package Addition Policy |
 | [Packaging Guide](https://aerynos.dev/packaging/) | Detailed packaging documentation |
-| [Zulip Chat](https://aeryn.zulipchat.com/) | Community discussion (requires join) |
+| [Zulip Chat](https://aerynos.zulipchat.com/) | Community discussion (requires join) |
 | [Contributing Guidelines](https://github.com/aerynOS/.github/blob/main/CONTRIBUTING.md) | Full contribution process and policies |
 | [GenAI Policy](https://github.com/aerynOS/.github/blob/main/CONTRIBUTING.md#llm-contributions) | We do not accept contributions authored using genAI/LLM chatbots or agents |
 
@@ -140,7 +140,7 @@ _Example:_
 ### Where to Get Help and Ask Questions
 
 1. **[Documentation](https://aerynos.dev/)** - Start here for concepts and guides
-2. **[Zulip](https://aeryn.zulipchat.com/)** - Our community chat server:
+2. **[Zulip](https://aerynos.zulipchat.com/)** - Our community chat server:
    - **General** - Open to everyone, good starting point
    - **Onboarding (packaging etc.)** - A good place for interacting on packaging
    - **Questions** - For general questions you may have
