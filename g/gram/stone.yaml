@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gram
-version     : "3.5.2"
-release     : 13
+version     : "3.6.1"
+release     : 14
 homepage    : https://gram-editor.com/
 upstreams   :
-    - https://codeberg.org/GramEditor/gram/archive/3.5.2.tar.gz : ba51b234cc2e947c68881675028fac9649216f601d205dd3b56083388a48697d
+    - https://codeberg.org/GramEditor/gram/archive/3.6.1.tar.gz : 71c2d31e9311fd0552af57800bff92fb90fd8661d721c6874cb8dcfb8042dbe4
 summary     : A code editor for humanoid apes and grumpy toads
 description : |
     Gram is a powerful and modern source code editor.
