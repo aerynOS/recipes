@@ -5,5 +5,5 @@ releases:
   id: 372636
   rss: https://github.com/astral-sh/uv/releases.atom
 security:
-  # Last checked: 20250913
+  # Last checked: 20261130
   cpe: ~
