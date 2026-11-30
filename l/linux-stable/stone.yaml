@@ -1,19 +1,18 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-stable
-version     : "7.3.6"
-release     : 78
+version     : "7.3.7"
+release     : 79
 homepage    : https://kernel.org/
 upstreams   :
-        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.6.tar.xz : 8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723
+        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.7.tar.xz : c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
 summary     : The Linux Kernel - Stable
 description : |
     The Linux Kernel - Stable
 
     This package provides the Linux Kernel. It is built with the LLVM compiler and the LLD linker.
-license     :
-    - GPL-2.0-only
+license     : GPL-2.0-only
 builddeps   :
     - binary(bc)
     - binary(bindgen)
