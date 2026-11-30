@@ -17,6 +17,7 @@
 				"pkgconfig(glib-2.0)",
 				"pkgconfig(gmodule-no-export-2.0)",
 				"pkgconfig(gobject-2.0)",
+				"pkgconfig(imagequant)",
 				"pkgconfig(lcms2)",
 				"pkgconfig(libarchive)",
 				"pkgconfig(libexif)",
@@ -53,6 +54,7 @@
 				"soname(libgobject-2.0.so.0(x86_64))",
 				"soname(libheif.so.1(x86_64))",
 				"soname(libhwy.so.1(x86_64))",
+				"soname(libimagequant.so.0.4(x86_64))",
 				"soname(libjpeg.so.8(x86_64))",
 				"soname(libjxl.so.0.13(x86_64))",
 				"soname(libjxl_threads.so.0.13(x86_64))",
@@ -75,20 +77,20 @@
 			"files": [
 				"/usr/lib/girepository-1.0/Vips-8.0.typelib",
 				"/usr/lib/libvips-cpp.so.42",
-				"/usr/lib/libvips-cpp.so.42.20.8",
+				"/usr/lib/libvips-cpp.so.42.21.0",
 				"/usr/lib/libvips.so.42",
-				"/usr/lib/libvips.so.42.20.8",
-				"/usr/lib/vips-modules-8.18/vips-heif.so",
-				"/usr/lib/vips-modules-8.18/vips-jxl.so",
-				"/usr/share/locale/de/LC_MESSAGES/vips8.18.mo",
-				"/usr/share/locale/en_GB/LC_MESSAGES/vips8.18.mo"
+				"/usr/lib/libvips.so.42.21.0",
+				"/usr/lib/vips-modules-8.19/vips-heif.so",
+				"/usr/lib/vips-modules-8.19/vips-jxl.so",
+				"/usr/share/locale/de/LC_MESSAGES/vips8.19.mo",
+				"/usr/share/locale/en_GB/LC_MESSAGES/vips8.19.mo"
 			],
 			"name": "vips",
 			"provides": [
 				"soname(libvips-cpp.so.42(x86_64))",
 				"soname(libvips.so.42(x86_64))",
-				"soname(vips-modules-8.18/vips-heif.so(x86_64))",
-				"soname(vips-modules-8.18/vips-jxl.so(x86_64))"
+				"soname(vips-modules-8.19/vips-heif.so(x86_64))",
+				"soname(vips-modules-8.19/vips-jxl.so(x86_64))"
 			]
 		},
 		"vips-devel": {
@@ -106,6 +108,7 @@
 				"pkgconfig(glib-2.0)",
 				"pkgconfig(gmodule-no-export-2.0)",
 				"pkgconfig(gobject-2.0)",
+				"pkgconfig(imagequant)",
 				"pkgconfig(lcms2)",
 				"pkgconfig(libarchive)",
 				"pkgconfig(libexif)",
@@ -136,6 +139,7 @@
 				"pkgconfig(glib-2.0)",
 				"pkgconfig(gmodule-no-export-2.0)",
 				"pkgconfig(gobject-2.0)",
+				"pkgconfig(imagequant)",
 				"pkgconfig(lcms2)",
 				"pkgconfig(libarchive)",
 				"pkgconfig(libexif)",
@@ -160,7 +164,6 @@
 				"/usr/include/vips/VImage8.h",
 				"/usr/include/vips/VInterpolate8.h",
 				"/usr/include/vips/VRegion8.h",
-				"/usr/include/vips/almostdeprecated.h",
 				"/usr/include/vips/arithmetic.h",
 				"/usr/include/vips/basic.h",
 				"/usr/include/vips/buf.h",
@@ -171,8 +174,6 @@
 				"/usr/include/vips/create.h",
 				"/usr/include/vips/dbuf.h",
 				"/usr/include/vips/debug.h",
-				"/usr/include/vips/deprecated.h",
-				"/usr/include/vips/dispatch.h",
 				"/usr/include/vips/draw.h",
 				"/usr/include/vips/enumtypes.h",
 				"/usr/include/vips/error.h",
@@ -185,8 +186,6 @@
 				"/usr/include/vips/histogram.h",
 				"/usr/include/vips/image.h",
 				"/usr/include/vips/interpolate.h",
-				"/usr/include/vips/intl.h",
-				"/usr/include/vips/mask.h",
 				"/usr/include/vips/memory.h",
 				"/usr/include/vips/morphology.h",
 				"/usr/include/vips/mosaicing.h",
@@ -205,9 +204,7 @@
 				"/usr/include/vips/util.h",
 				"/usr/include/vips/vector.h",
 				"/usr/include/vips/version.h",
-				"/usr/include/vips/video.h",
 				"/usr/include/vips/vips.h",
-				"/usr/include/vips/vips7compat.h",
 				"/usr/include/vips/vips8",
 				"/usr/lib/libvips-cpp.so",
 				"/usr/lib/libvips.so",
@@ -236,6 +233,7 @@
 				"pkgconfig(glib-2.0)",
 				"pkgconfig(gmodule-no-export-2.0)",
 				"pkgconfig(gobject-2.0)",
+				"pkgconfig(imagequant)",
 				"pkgconfig(lcms2)",
 				"pkgconfig(libarchive)",
 				"pkgconfig(libexif)",
@@ -264,11 +262,11 @@
 				"soname(libvips.so.42(x86_64))"
 			],
 			"files": [
-				"/usr/lib/vips-modules-8.18/vips-magick.so"
+				"/usr/lib/vips-modules-8.19/vips-magick.so"
 			],
 			"name": "vips-magick",
 			"provides": [
-				"soname(vips-modules-8.18/vips-magick.so(x86_64))"
+				"soname(vips-modules-8.19/vips-magick.so(x86_64))"
 			]
 		},
 		"vips-poppler": {
@@ -286,6 +284,7 @@
 				"pkgconfig(glib-2.0)",
 				"pkgconfig(gmodule-no-export-2.0)",
 				"pkgconfig(gobject-2.0)",
+				"pkgconfig(imagequant)",
 				"pkgconfig(lcms2)",
 				"pkgconfig(libarchive)",
 				"pkgconfig(libexif)",
@@ -315,11 +314,11 @@
 				"soname(libvips.so.42(x86_64))"
 			],
 			"files": [
-				"/usr/lib/vips-modules-8.18/vips-poppler.so"
+				"/usr/lib/vips-modules-8.19/vips-poppler.so"
 			],
 			"name": "vips-poppler",
 			"provides": [
-				"soname(vips-modules-8.18/vips-poppler.so(x86_64))"
+				"soname(vips-modules-8.19/vips-poppler.so(x86_64))"
 			]
 		},
 		"vips-tools": {
@@ -337,6 +336,7 @@
 				"pkgconfig(glib-2.0)",
 				"pkgconfig(gmodule-no-export-2.0)",
 				"pkgconfig(gobject-2.0)",
+				"pkgconfig(imagequant)",
 				"pkgconfig(lcms2)",
 				"pkgconfig(libarchive)",
 				"pkgconfig(libexif)",
@@ -361,7 +361,9 @@
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libglib-2.0.so.0(x86_64))",
+				"soname(libgmodule-2.0.so.0(x86_64))",
 				"soname(libgobject-2.0.so.0(x86_64))",
+				"soname(libm.so.6(x86_64))",
 				"soname(libvips.so.42(x86_64))"
 			],
 			"files": [
@@ -384,6 +386,6 @@
 		}
 	},
 	"source-name": "vips",
-	"source-release": "5",
-	"source-version": "8.18.8"
+	"source-release": "6",
+	"source-version": "8.19.0"
 }
