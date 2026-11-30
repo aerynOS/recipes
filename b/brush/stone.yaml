@@ -1,32 +1,35 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : brush
-version     : "0.4.0"
-release     : 3
+version     : "0.5.0"
+release     : 4
 homepage    : https://brush.sh
 upstreams   :
-    - https://github.com/reubeno/brush/archive/refs/tags/brush-shell-v0.4.0.tar.gz:
-        hash: 0cce607454972c18bc4a30d2f44a2c91fccf02c458475fda7720370a3dc8a4f0
+    - https://github.com/reubeno/brush/archive/refs/tags/brush-shell-v0.5.0.tar.gz:
+        hash: c55a57d399112d5509b17518e756acb613886702bccfe9243ba2020a664fc066
         unpackdir: brush
-    
-    - https://github.com/reubeno/brush/releases/download/brush-shell-v0.4.0/brush-docs.tar.gz:
-        hash: 1070fa3a9470927c0c3d9c5417151f1b8f72317b42bed21f33e5fd4f3dad3332
+    - https://github.com/reubeno/brush/releases/download/brush-shell-v0.5.0/brush-docs.tar.gz:
+        hash: 4ee772d5842be84c99f2a2ca5aac905bc2d6a7b7229955371129f4f7e19eb677
         unpackdir: brush/provided-docs/
 summary     : bash/POSIX-compatible shell implemented in Rust
 description : |
     brush (Bo(u)rn(e) RUsty SHell) is a POSIX- and bash-compatible shell, implemented in Rust. At its core is an embeddable shell interpreter published for reuse in other Rust projects.
-license     :
-    - JSON
-    - MIT
-    - X11-distribute-modifications-variant
-    - Xnet
-rundeps:
+license     : MIT
+checkdeps   :
+    - binary(which)
+    - tzdata
+rundeps     :
     - binary(bash)
 networking  : true
 setup       : |
     # make brush load same files at startup as our stateless bash
     %patch %(pkgdir)/stateless.patch
+
+    # we build bash with -DSYSLOG_HISTORY which breaks a couple of tests
+    # https://github.com/reubeno/brush/pull/1776
+    # TODO: remove when merged
+    %patch %(pkgdir)/incompatible-os.patch
 
     %cargo_fetch
 build       : |
@@ -36,4 +39,6 @@ install     : |
 
     %install_file provided-docs/man/brush.1 -t %(installroot)%(mandir)/man1
 check       : |
-    %cargo_test || exit 0
+    # one of the tests look for /root
+    mkdir -p /root
+    %cargo_test

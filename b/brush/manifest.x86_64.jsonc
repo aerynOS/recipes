@@ -3,6 +3,10 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"brush": {
+			"build-depends": [
+				"binary(which)",
+				"tzdata"
+			],
 			"depends": [
 				"binary(bash)",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -22,6 +26,6 @@
 		}
 	},
 	"source-name": "brush",
-	"source-release": "3",
-	"source-version": "0.4.0"
+	"source-release": "4",
+	"source-version": "0.5.0"
 }
