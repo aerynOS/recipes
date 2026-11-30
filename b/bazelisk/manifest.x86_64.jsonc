@@ -3,9 +3,6 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"bazelisk": {
-			"build-depends": [
-				"binary(go)"
-			],
 			"depends": [
 				"ca-certificates",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -23,6 +20,6 @@
 		}
 	},
 	"source-name": "bazelisk",
-	"source-release": "4",
-	"source-version": "1.30.0"
+	"source-release": "5",
+	"source-version": "1.31.0"
 }
