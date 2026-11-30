@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : bear
+version     : "4.2.4"
+release     : 1
+homepage    : https://github.com/rizsotto/Bear
+upstreams   :
+    - https://github.com/rizsotto/Bear/archive/refs/tags/4.2.4.tar.gz : 1a771dba88f9687e58b6c35537336bab7a26dc196b2d37f868c7a83a310ab959
+summary     : Generate compile_commands.json for any C or C++ build
+description : |
+    Bear gives you working code navigation, autocomplete, and diagnostics on any
+    C/C++ project, whatever the build system.
+license     : GPL-3.0-or-later
+networking  : true
+checkdeps   :
+    - binary(as)
+    - binary(g++)
+    - binary(gcc)
+setup       : |
+    %cargo_fetch
+build       : |
+    %cargo_build
+install     : |
+    %(cargo_target_dir)/generate-completions %(cargo_target_dir)/completions
+    PREFIX=%(prefix) LIBEXECDIR=%(libdir) DESTDIR=%(installroot) SRCDIR=%(cargo_target_dir) ./scripts/install.sh
+check       : |
+    %cargo_test

@@ -1,0 +1,40 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"bear": {
+			"build-depends": [
+				"binary(as)",
+				"binary(g++)",
+				"binary(gcc)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/bear",
+				"/usr/lib/bear/bin/bear-driver",
+				"/usr/lib/bear/bin/bear-wrapper",
+				"/usr/lib/bear/lib/libexec.so",
+				"/usr/share/bash-completion/completions/bear",
+				"/usr/share/doc/bear/COPYING",
+				"/usr/share/doc/bear/README.md",
+				"/usr/share/elvish/lib/bear.elv",
+				"/usr/share/fish/vendor_completions.d/bear.fish",
+				"/usr/share/man/man1/bear.1",
+				"/usr/share/zsh/site-functions/_bear"
+			],
+			"name": "bear",
+			"provides": [
+				"binary(bear)",
+				"soname(bear/lib/libexec.so(x86_64))"
+			]
+		}
+	},
+	"source-name": "bear",
+	"source-release": "1",
+	"source-version": "4.2.4"
+}
