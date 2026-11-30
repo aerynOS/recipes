@@ -2,19 +2,23 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : fresh
-version     : "0.5.8"
-release     : 14
+version     : "0.5.9"
+release     : 15
 homepage    : https://getfresh.dev/
 upstreams   :
-    - https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.8.tar.gz : b048bfa38b9b50a262f19ac49d254a1479926ddb74d496367649892ac8720495
+    - https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.9.tar.gz : 87cbbf4c0dd25ad1db7f59681319f324b3e1f6b472e41f6c04bab17ebe0ffda3
 summary     : A terminal text editor built in rust
 description : |
-  A lightweight, fast terminal-based text editor with LSP support and TypeScript plugins built with Rust.
-checkdeps   :
-    - binary(python3)
+    A lightweight, fast terminal-based text editor with LSP support and TypeScript plugins built with Rust.
 license     : GPL-3.0-or-later
 networking  : true
+checkdeps   :
+    - binary(python3)
 setup       : |
+    # fix for the_real_changelog_parses test. TODO: Remove in next update
+    # https://github.com/sinelaw/fresh/commit/444fe5c562c8b83e4b1ad2cf9942188dd586ac51
+    %patch %(pkgdir)/release-notes-strip-credits-before-splitting.patch
+
     %cargo_fetch
 build       : |
     %cargo_build
