@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cargo-c
-version     : "0.10.26"
-release     : 19
+version     : "0.10.28"
+release     : 20
 homepage    : https://github.com/lu-zero/cargo-c
 upstreams   :
-    - https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.26.tar.gz : 57700786539a322a50f1848332e3465bf15efa5af2fd8b6113f36cbfce46c830
-    - https://github.com/lu-zero/cargo-c/releases/download/v0.10.26/Cargo.lock :
+    - https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.28.tar.gz : 1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9
+    - https://github.com/lu-zero/cargo-c/releases/download/v0.10.28/Cargo.lock :
         unpack: false
-        hash: d3cb865d40625de197b71fa591f1f24c0593b5a24b46b7c126eae7fecf7be315
+        hash: 7272f5fdbaa92f4e29750286b6c9f3fde299c306ab21734be879f3b82159c12e
 summary     : Generate C Libraries using Cargo
 description : |
     Generate C Libraries using Cargo
@@ -32,9 +32,6 @@ setup       : |
 build       : |
     %cargo_build
 install     : |
-    %install_bin %(cargo_target_dir)/cargo-capi
-    %install_bin %(cargo_target_dir)/cargo-cbuild
-    %install_bin %(cargo_target_dir)/cargo-ctest
-    %install_bin %(cargo_target_dir)/cargo-cinstall
+    %cargo_install cargo-capi cargo-cbuild cargo-ctest cargo-cinstall
 check       : |
     %cargo_test
