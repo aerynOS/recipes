@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vips
-version     : "8.18.8"
-release     : 5
-upstreams   :
-    - https://github.com/libvips/libvips/releases/download/v8.18.8/vips-8.18.8.tar.xz : 7871fc98498d90879d866b7de46cb52209dc859de7662dd6f596e7b0ff95014b
+version     : "8.19.0"
+release     : 6
 homepage    : https://www.libvips.org/
-license     : LGPL-2.1-or-later
+upstreams   :
+    - https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz : a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464
 summary     : C/C++ library for processing large images
 description : |
     C/C++ library for processing large images
+license     : LGPL-2.1-or-later
 builddeps   :
     - binary(g-ir-scanner)
     - binary(msgfmt)
@@ -25,6 +25,7 @@ builddeps   :
     - pkgconfig(glib-2.0)
     - pkgconfig(gmodule-no-export-2.0)
     - pkgconfig(gobject-2.0)
+    - pkgconfig(imagequant)
     - pkgconfig(lcms2)
     - pkgconfig(libarchive)
     - pkgconfig(libexif)
@@ -45,7 +46,6 @@ builddeps   :
     - pkgconfig(poppler-glib)
     - pkgconfig(zlib)
     # cfitsio
-    # imagequant
     # quantizr
     # spng
     # openslide
@@ -70,6 +70,8 @@ build       : |
     %meson_build
 install     : |
     %meson_install
+check       : |
+    %meson_test
 packages    :
     - "%(name)-tools":
         summary: Command-line tools for %(name)
