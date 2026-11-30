@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-tools
-version     : "7.3.6"
-release     : 59
-summary     : Tools included with the Linux source code
-license     : GPL-2.0-only
+version     : "7.3.7"
+release     : 60
 homepage    : https://perf.wiki.kernel.org/
+upstreams   :
+    - https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.7.tar.xz: c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
+summary     : Tools included with the Linux source code
 description : |
     Tools included with the Linux source code
-upstreams   :
-    - https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.6.tar.xz: 8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723
+license     : GPL-2.0-only
 builddeps   :
     - binary(a2x)
     - binary(bison)
