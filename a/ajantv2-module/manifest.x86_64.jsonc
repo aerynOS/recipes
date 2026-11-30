@@ -14,8 +14,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.6-55.gaming/extra/drivers/aja/ajantv2.ko.zst",
-				"/usr/lib/modules/7.3.6-55.gaming/extra/drivers/aja/ajardma.ko.zst"
+				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/aja/ajantv2.ko.zst",
+				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/aja/ajardma.ko.zst"
 			],
 			"name": "ajantv2-module-gaming"
 		},
@@ -31,8 +31,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/6.18.65-52.lts/extra/drivers/aja/ajantv2.ko.zst",
-				"/usr/lib/modules/6.18.65-52.lts/extra/drivers/aja/ajardma.ko.zst"
+				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/aja/ajantv2.ko.zst",
+				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/aja/ajardma.ko.zst"
 			],
 			"name": "ajantv2-module-lts"
 		},
@@ -48,13 +48,13 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.6-78.stable/extra/drivers/aja/ajantv2.ko.zst",
-				"/usr/lib/modules/7.3.6-78.stable/extra/drivers/aja/ajardma.ko.zst"
+				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/aja/ajantv2.ko.zst",
+				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/aja/ajardma.ko.zst"
 			],
 			"name": "ajantv2-module-stable"
 		}
 	},
 	"source-name": "ajantv2-module",
-	"source-release": "12",
+	"source-release": "13",
 	"source-version": "18.0.0"
 }
