@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : v4l2loopback-module
 version     : "0.15.4"
-release     : 59
+release     : 60
 homepage    : https://github.com/umlaeute/v4l2loopback
 upstreams   :
     - https://github.com/umlaeute/v4l2loopback/archive/refs/tags/v0.15.4.tar.gz:
