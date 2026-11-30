@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : atuin
-version     : "18.24.8"
-release     : 15
+version     : "18.25.1"
+release     : 16
 homepage    : https://atuin.sh/
 upstreams   :
-    - https://github.com/atuinsh/atuin/archive/refs/tags/v18.24.8.tar.gz : af0741ac5b7cc7207e794036b0a19db0ad5b9838f80768436664ee3c1c5a1bb2
+    - https://github.com/atuinsh/atuin/archive/refs/tags/v18.25.1.tar.gz : 44e3376136fc5786868121955adabc824ea7f2e5e0e51345a95100b3bd6d4c91
 summary     : ✨ Magical shell history
 description : |
     Atuin replaces your existing shell history with a SQLite database, and records additional context
