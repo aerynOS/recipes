@@ -1,16 +1,16 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zfs-module
 version     : "2.4.4"
-release     : 49
+release     : 50
+homepage    : https://openzfs.github.io/openzfs-docs/
 upstreams   :
     - https://github.com/openzfs/zfs/releases/download/zfs-2.4.4/zfs-2.4.4.tar.gz : 2a3c70d55a37cc71618a95a60e81ad66530201eb118d37741dc92efcf848c8b1
-homepage    : https://openzfs.github.io/openzfs-docs/
-license     : CDDL-1.0
 summary     : An advanced file system and volume manager
 description : |
     An advanced file system and volume manager
+license     : CDDL-1.0
 builddeps   :
     - binary(aclocal)
     - binary(zstd)
