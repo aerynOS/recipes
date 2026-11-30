@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : broadcom-sta-module
 version     : "6.30.223.271"
-release     : 34
+release     : 35
 homepage    : https://www.broadcom.com/support/download-search?pf=Wireless+LAN+Infrastructure
 upstreams   :
     - https://docs.broadcom.com/docs-and-downloads/docs/linux_sta/hybrid-v35_64-nodebug-pcoem-6_30_223_271.tar.gz:
