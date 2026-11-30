@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : flex
-version     : "2.7.11"
-release     : 19
+version     : "2.7.13"
+release     : 20
 homepage    : https://westes.github.io/flex/
 upstreams   :
-    - https://github.com/westes/flex/releases/download/v2.7.11/flex-2.7.11.tar.gz : 99a3ede5f61b63bef3136c5cae16d0f453e8d887c18ddc9e50bb01a4db561ace
+    - https://github.com/westes/flex/releases/download/v2.7.13/flex-2.7.13.tar.gz : f4bf0b01ab663e38051c66b84418138ed6b8b1f84262d655703f710cc0bfa549
 summary     : The Fast Lexical Analyzer
 description : |
     The Fast Lexical Analyzer
