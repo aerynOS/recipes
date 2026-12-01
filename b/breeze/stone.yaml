@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : breeze
-version     : "6.8.3"
-release     : 29
+version     : "6.8.4"
+release     : 30
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/breeze-6.8.3.tar.xz : 1d47a61f9f397f212d7a23d7ed7a7289b026757a050610304bb945dc067937e2
+    - https://download.kde.org/stable/plasma/6.8.4/breeze-6.8.4.tar.xz : ebda867fc134719273291839ae05ea1e678989b5c822d724549d59612be907c5
 summary     : Artwork, styles and assets for the Breeze visual style for the Plasma Desktop
 description : |
     Artwork, styles and assets for the Breeze visual style for the Plasma Desktop
