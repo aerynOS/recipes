@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : font-noto
-version     : "2026.11.01"
-release     : 11
+version     : "2026.12.01"
+release     : 12
 homepage    : https://notofonts.github.io/
 upstreams   :
-    - https://github.com/notofonts/notofonts.github.io/archive/refs/tags/noto-monthly-release-2026.11.01.tar.gz : 9f755e1ddf64221d122a3cf2ed68112da0399bed00556ee71417489180599edc
+    - https://github.com/notofonts/notofonts.github.io/archive/refs/tags/noto-monthly-release-2026.12.01.tar.gz : d3b489b0caf5d94c3321946c927ad116275a64a018a82809491f23a2b4c5c43f
 summary     : Noto is a collection of high-quality fonts with multiple weights and widths in sans, serif, mono, and other styles, in more than 1,000 languages and over 150 writing systems.
 description : |
     Noto is a collection of high-quality fonts with multiple weights and widths in sans, serif, mono, and other styles. The Noto fonts are perfect for harmonious, aesthetic, and typographically correct global communication, in more than 1,000 languages and over 150 writing systems.
