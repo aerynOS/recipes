@@ -1321,6 +1321,7 @@
 				"/usr/lib/node_modules_24/npm/node_modules/semver/internal/lrucache.js",
 				"/usr/lib/node_modules_24/npm/node_modules/semver/internal/parse-options.js",
 				"/usr/lib/node_modules_24/npm/node_modules/semver/internal/re.js",
+				"/usr/lib/node_modules_24/npm/node_modules/semver/internal/trim-comparator-whitespace.js",
 				"/usr/lib/node_modules_24/npm/node_modules/semver/package.json",
 				"/usr/lib/node_modules_24/npm/node_modules/semver/preload.js",
 				"/usr/lib/node_modules_24/npm/node_modules/semver/range.bnf",
@@ -1630,6 +1631,6 @@
 		}
 	},
 	"source-name": "nodejs-24",
-	"source-release": "20",
-	"source-version": "24.22.3"
+	"source-release": "21",
+	"source-version": "24.23.0"
 }
