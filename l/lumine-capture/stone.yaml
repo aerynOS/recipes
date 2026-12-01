@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lumine-capture
-version     : "0.5.0"
-release     : 5
+version     : "0.5.1"
+release     : 6
 homepage    : https://github.com/Netflate/LumineCapture
 upstreams   :
-    - https://github.com/Netflate/LumineCapture/archive/refs/tags/v0.5.0.tar.gz : 2adb47f46ab5f63dd120de8a4eb87bb2a3d2b63c3d1ceb1ee74e0b96b3628dd6
+    - https://github.com/Netflate/LumineCapture/archive/refs/tags/v0.5.1.tar.gz : b557a8dd9844e6ecb7a3d4c12ca0caf526a651226cf42c44854538cba0ef8e7e
 summary     : Fast, lightweight Wayland screenshot tool
 description : |
     Screenshot and annotation tool for Wayland with built-in OCR (OCR models are downloaded at runtime)
