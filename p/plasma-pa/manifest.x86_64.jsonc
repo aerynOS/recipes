@@ -60,7 +60,7 @@
 			],
 			"files": [
 				"/usr/lib/libplasma-volume.so.6",
-				"/usr/lib/libplasma-volume.so.6.8.3",
+				"/usr/lib/libplasma-volume.so.6.8.4",
 				"/usr/lib/qt6/plugins/kf6/kded/audioshortcutsservice.so",
 				"/usr/lib/qt6/plugins/plasma/applets/org.kde.plasma.volume.so",
 				"/usr/lib/qt6/plugins/plasma/kcms/systemsettings/kcm_pulseaudio.so",
@@ -219,6 +219,8 @@
 				"sound-theme-freedesktop"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kcontrol/plasma-pa/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kcontrol/plasma-pa/index.docbook",
 				"/usr/share/doc/HTML/ca/kcontrol/plasma-pa/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kcontrol/plasma-pa/index.docbook",
 				"/usr/share/doc/HTML/de/kcontrol/plasma-pa/index.cache.bz2",
@@ -252,6 +254,6 @@
 		}
 	},
 	"source-name": "plasma-pa",
-	"source-release": "38",
-	"source-version": "6.8.3"
+	"source-release": "39",
+	"source-version": "6.8.4"
 }
