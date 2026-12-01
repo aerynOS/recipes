@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ocean-sound-theme
-version     : "6.8.3"
-release     : 27
+version     : "6.8.4"
+release     : 28
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/ocean-sound-theme-6.8.3.tar.xz : f13f85e49cac35be429c50e95b21ce281f4a6bba02ecd006a073adcd4f299ab8
+    - https://download.kde.org/stable/plasma/6.8.4/ocean-sound-theme-6.8.4.tar.xz : a2751f8f9140de381422751d3407f812e1e7221800f227d05604337061ded63b
 summary     : Ocean Sound Theme for Plasma
 description : |
     Ocean Sound Theme for Plasma
