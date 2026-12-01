@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kde-cli-tools
-version     : "6.8.3"
-release     : 35
+version     : "6.8.4"
+release     : 36
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/kde-cli-tools-6.8.3.tar.xz : 2d702d018e895ecf879d5827d75944563a12ab27244f231bab6c5a40c7656c76
+    - https://download.kde.org/stable/plasma/6.8.4/kde-cli-tools-6.8.4.tar.xz : c69c9620ad54b96761a9d2353e1b9895bbb2bda0bc3d90e622aa24b6526b5d4b
 summary     : Tools to better interact with the system
 description : |
     Tools based on KDE Frameworks 6 to better interact with the system.
