@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : fcitx5-configtool
-version     : "5.1.17"
-release     : 6
+version     : "5.1.18"
+release     : 7
 homepage    : https://github.com/fcitx/fcitx5-configtool
 upstreams   :
-    - https://github.com/fcitx/fcitx5-configtool/archive/refs/tags/5.1.17.tar.gz : c4549e1065026274e7edb5d3cb0df9bc783bf7b0aa0de307ae58949f7282f0e3
+    - https://download.fcitx-im.org/fcitx5/fcitx5-configtool/fcitx5-configtool-5.1.18.tar.zst : 6c6eefc83b1e40a5bc7e23060f5186f7e7b7278466656b9dcb7a129659491f9a
 summary     : fcitx5-configtool is a Qt-based GUI tool that provides a user-friendly configuration interface for Fcitx 5
 description : |
     fcitx5-configtool is a Qt-based GUI tool that provides a user-friendly configuration interface for Fcitx 5. It has two different implementations: one based on QWidget, which can be accessed via fcitx5-config-qt, and the other based on KCM/Kirigami2, which can be found in Plasma systemsettings.
