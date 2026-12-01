@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kwayland
-version     : "6.8.3"
-release     : 36
+version     : "6.8.4"
+release     : 37
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/kwayland-6.8.3.tar.xz : 00090254b86f1774e296b4dc7d69d073ee08efb75419c9b5d0955eeae0378a56
+    - https://download.kde.org/stable/plasma/6.8.4/kwayland-6.8.4.tar.xz : fa2a755774a1682bfb7f3ace23fbfe277b1295518d6c02a90aca75da2382abab
 summary     : Qt-style API to interact with wayland
 description : |
     Qt-style API to interact with wayland
