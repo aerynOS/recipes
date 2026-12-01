@@ -82,7 +82,7 @@
 				"/usr/lib/kf6/org_kde_powerdevil",
 				"/usr/lib/libpowerdevilcore.so",
 				"/usr/lib/libpowerdevilcore.so.2",
-				"/usr/lib/libpowerdevilcore.so.6.8.3",
+				"/usr/lib/libpowerdevilcore.so.6.8.4",
 				"/usr/lib/qt6/plugins/kf6/krunner/krunner_powerdevil.so",
 				"/usr/lib/qt6/plugins/plasma/applets/org.kde.plasma.battery.so",
 				"/usr/lib/qt6/plugins/plasma/applets/org.kde.plasma.brightness.so",
@@ -447,21 +447,25 @@
 				"/usr/share/locale/sq/LC_MESSAGES/plasma_applet_org.kde.plasma.battery.mo",
 				"/usr/share/locale/sq/LC_MESSAGES/plasma_runner_powerdevil.mo",
 				"/usr/share/locale/sq/LC_MESSAGES/powerdevil.mo",
+				"/usr/share/locale/sr/LC_MESSAGES/kcm_mobile_power.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/kcm_powerdevilprofilesconfig.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/plasma_applet_org.kde.plasma.battery.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/plasma_applet_org.kde.plasma.brightness.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/plasma_runner_powerdevil.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/powerdevil.mo",
+				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/kcm_mobile_power.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/kcm_powerdevilprofilesconfig.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/plasma_applet_org.kde.plasma.battery.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/plasma_applet_org.kde.plasma.brightness.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/plasma_runner_powerdevil.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/powerdevil.mo",
+				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/kcm_mobile_power.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/kcm_powerdevilprofilesconfig.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/plasma_applet_org.kde.plasma.battery.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/plasma_applet_org.kde.plasma.brightness.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/plasma_runner_powerdevil.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/powerdevil.mo",
+				"/usr/share/locale/sr@latin/LC_MESSAGES/kcm_mobile_power.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/kcm_powerdevilprofilesconfig.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/plasma_applet_org.kde.plasma.battery.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/plasma_applet_org.kde.plasma.brightness.mo",
@@ -592,6 +596,8 @@
 				"pkgconfig(udev)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kcontrol/powerdevil/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kcontrol/powerdevil/index.docbook",
 				"/usr/share/doc/HTML/ca/kcontrol/powerdevil/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kcontrol/powerdevil/index.docbook",
 				"/usr/share/doc/HTML/de/kcontrol/powerdevil/index.cache.bz2",
@@ -636,6 +642,6 @@
 		}
 	},
 	"source-name": "powerdevil",
-	"source-release": "39",
-	"source-version": "6.8.3"
+	"source-release": "40",
+	"source-version": "6.8.4"
 }

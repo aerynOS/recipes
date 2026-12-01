@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : powerdevil
-version     : "6.8.3"
-release     : 39
+version     : "6.8.4"
+release     : 40
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/powerdevil-6.8.3.tar.xz : c197615be2f1b203ed715ea038e0bafd09d88f7faf3e7cdb5423a519fcfdfe6e
+    - https://download.kde.org/stable/plasma/6.8.4/powerdevil-6.8.4.tar.xz : a36bac1adc9819a93b8a5dcdb89e9b377c89af95be52012c4c4345a80addb224
 summary     : Manages the power settings of KDE Plasma
 description : |
     Manages the power settings of KDE Plasma
