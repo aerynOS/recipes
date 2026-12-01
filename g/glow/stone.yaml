@@ -2,20 +2,21 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : glow
-version     : "3.0.0"
-release     : 1
+version     : "3.1.0"
+release     : 2
 homepage    : https://github.com/charmbracelet/glow
 upstreams   :
-    - https://github.com/charmbracelet/glow/archive/refs/tags/v3.0.0.tar.gz : 18df6f3c09157021366b8c702b5badba405d37dbb42f132353eb50c1b0d3f464
+    - https://github.com/charmbracelet/glow/archive/refs/tags/v3.1.0.tar.gz : 84e681f919fdbc0d004d4b8bf04bf9ea270de849763f324220264f97ce98e4d6
 summary     : Render markdown on the CLI
 description : |
     Glow is a terminal based markdown reader designed from the ground up to bring out the beauty—and power—of the CLI.
-networking  : true
 license     : MIT
+networking  : true
 setup       : |
     %go_mod
 build       : |
-    go build -ldflags "-linkmode=external -X 'main.Version=%(version)'" -o glow .
+    export GOFLAGS+=" \"-ldflags=-linkmode=external -X=main.Version=%(version)\""
+    go build -o glow .
 
     # Shell Completions
     ./glow completion bash > glow.bash
