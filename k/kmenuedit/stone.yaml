@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kmenuedit
-version     : "6.8.3"
-release     : 27
+version     : "6.8.4"
+release     : 28
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/kmenuedit-6.8.3.tar.xz : 08a401cec5b0d0c8d918ff72b9e8f0af8f0fc1c72e71f095947f94c6bc2fc333
+    - https://download.kde.org/stable/plasma/6.8.4/kmenuedit-6.8.4.tar.xz : 8610301bdbb5701478d3ebcf5d01e76360a4848c66122729a5b7ac4e235e6599
 summary     : KDE Plasma menu editor
 description : |
     KDE Plasma menu editor

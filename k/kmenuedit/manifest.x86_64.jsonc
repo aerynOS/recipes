@@ -173,6 +173,8 @@
 				"cmake(KF6XmlGui)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kmenuedit/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kmenuedit/index.docbook",
 				"/usr/share/doc/HTML/ca/kmenuedit/done.png",
 				"/usr/share/doc/HTML/ca/kmenuedit/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kmenuedit/index.docbook",
@@ -239,6 +241,6 @@
 		}
 	},
 	"source-name": "kmenuedit",
-	"source-release": "27",
-	"source-version": "6.8.3"
+	"source-release": "28",
+	"source-version": "6.8.4"
 }
