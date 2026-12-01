@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : oxygen-sounds
-version     : "6.8.3"
-release     : 7
+version     : "6.8.4"
+release     : 8
 homepage    : https://download.kde.org/stable/plasma/6.7.3
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/oxygen-sounds-6.8.3.tar.xz : faab8fda3e37cd609f51703c9279d7e238f032e9c0df83de227c65bcf19b60d5
+    - https://download.kde.org/stable/plasma/6.8.4/oxygen-sounds-6.8.4.tar.xz : 158afc279cc4980901bbf0eeb6c6b4ef52bb942a8b34f76701d82bccf7da7d07
 summary     : Oxygen Sound Theme
 description : |
     Oxygen sound theme for KDE plasma
