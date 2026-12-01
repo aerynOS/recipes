@@ -10,12 +10,12 @@
 			"files": [
 				"/usr/bin/activate-global-python-argcomplete",
 				"/usr/bin/register-python-argcomplete",
-				"/usr/lib/python3.14/site-packages/argcomplete-3.7.2.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/argcomplete-3.7.2.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/argcomplete-3.7.2.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/argcomplete-3.7.2.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/argcomplete-3.7.2.dist-info/licenses/LICENSE.rst",
-				"/usr/lib/python3.14/site-packages/argcomplete-3.7.2.dist-info/licenses/NOTICE",
+				"/usr/lib/python3.14/site-packages/argcomplete-3.8.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/argcomplete-3.8.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/argcomplete-3.8.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/argcomplete-3.8.0.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/argcomplete-3.8.0.dist-info/licenses/LICENSE.rst",
+				"/usr/lib/python3.14/site-packages/argcomplete-3.8.0.dist-info/licenses/NOTICE",
 				"/usr/lib/python3.14/site-packages/argcomplete/__init__.py",
 				"/usr/lib/python3.14/site-packages/argcomplete/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/argcomplete/__pycache__/__init__.cpython-314.pyc",
@@ -73,6 +73,6 @@
 		}
 	},
 	"source-name": "python-argcomplete",
-	"source-release": "8",
-	"source-version": "3.7.2"
+	"source-release": "9",
+	"source-version": "3.8.0"
 }
