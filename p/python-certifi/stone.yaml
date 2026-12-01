@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-certifi
@@ -6,21 +6,21 @@ name        : python-certifi
 #  We however modify this package so it uses the system certificates instead and not the bundled certs. Thus
 #  most updates are useless, you should just compare the version tags and if the only thing that have changed
 #  are the version string and cacert.pem file then you can skip the update.
-version     : "2026.10.19"
-release     : 7
+version     : "2026.11.20"
+release     : 8
 homepage    : https://github.com/certifi/python-certifi
 upstreams   :
-    - https://github.com/certifi/python-certifi/archive/refs/tags/2026.10.19.tar.gz : 8080c57422282dcaea398e9ad36c2571410a74472f1e705b2c3366a2cfbe22f9
+    - https://github.com/certifi/python-certifi/archive/refs/tags/2026.11.20.tar.gz : dad3e34e9f6a26b7f30881556bd6d3f79ccf15fd0d88c8f9e565be4f0fb28835
 summary     : Python package for providing Mozilla's CA Bundle
 description : |
     Certifi is a carefully curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. It has been extracted from the Requests project.
 license     : LGPL-3.0-or-later
 builddeps   :
     - python(setuptools)
-rundeps     :
-    - python-libs
 checkdeps   :
     - python(pytest)
+rundeps     :
+    - python-libs
 setup       : |
     # Use system CA store. Replacing the copy in the source tree so the test
     # suite is actually run against it.
