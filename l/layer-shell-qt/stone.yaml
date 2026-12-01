@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : layer-shell-qt
-version     : "6.8.3"
-release     : 36
+version     : "6.8.4"
+release     : 37
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/layer-shell-qt-6.8.3.tar.xz : af3e56be10eb95a5993600449d6c811a08d491f7905c40a1203040b5baf98f9e
+    - https://download.kde.org/stable/plasma/6.8.4/layer-shell-qt-6.8.4.tar.xz : 56a82dfa65ac139561bc27c68768746ba4ad521eb85112b3c41308bf301c9130
 summary     : Qt component to allow applications to make use of the Wayland wl-layer-shell protocol
 description : |
     Qt component to allow applications to make use of the Wayland wl-layer-shell protocol
