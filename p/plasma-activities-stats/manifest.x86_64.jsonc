@@ -19,7 +19,7 @@
 			],
 			"files": [
 				"/usr/lib/libPlasmaActivitiesStats.so.1",
-				"/usr/lib/libPlasmaActivitiesStats.so.6.8.3",
+				"/usr/lib/libPlasmaActivitiesStats.so.6.8.4",
 				"/usr/share/qlogging-categories6/plasma-activities-stats.categories",
 				"/usr/share/qlogging-categories6/plasma-activities-stats.renamecategories"
 			],
@@ -71,6 +71,6 @@
 		}
 	},
 	"source-name": "plasma-activities-stats",
-	"source-release": "27",
-	"source-version": "6.8.3"
+	"source-release": "28",
+	"source-version": "6.8.4"
 }

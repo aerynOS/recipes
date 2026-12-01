@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : plasma-activities-stats
-version     : "6.8.3"
-release     : 27
+version     : "6.8.4"
+release     : 28
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/plasma-activities-stats-6.8.3.tar.xz : 88681ff26460d3498b966aa3d16f4b9ba60e5571408af6341b46f6da35ec141f
+    - https://download.kde.org/stable/plasma/6.8.4/plasma-activities-stats-6.8.4.tar.xz : 3b5b8f8e2812bfb8144fcb4fc00a4180b24586760e8d58b619a9daf3a4bbb594
 summary     : library for accessing the usage data collected by the activities system
 description : |
     library for accessing the usage data collected by the activities system
