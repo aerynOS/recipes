@@ -21,7 +21,7 @@
 			],
 			"files": [
 				"/usr/lib/libLayerShellQtInterface.so.6",
-				"/usr/lib/libLayerShellQtInterface.so.6.8.3",
+				"/usr/lib/libLayerShellQtInterface.so.6.8.4",
 				"/usr/lib/qt6/plugins/wayland-shell-integration/liblayer-shell.so",
 				"/usr/lib/qt6/qml/org/kde/layershell/LayerShellQtQml.qmltypes",
 				"/usr/lib/qt6/qml/org/kde/layershell/kde-qmlmodule.version",
@@ -65,6 +65,6 @@
 		}
 	},
 	"source-name": "layer-shell-qt",
-	"source-release": "36",
-	"source-version": "6.8.3"
+	"source-release": "37",
+	"source-version": "6.8.4"
 }
