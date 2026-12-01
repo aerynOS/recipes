@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : plasma-systemmonitor
-version     : "6.8.3"
-release     : 35
+version     : "6.8.4"
+release     : 36
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/plasma-systemmonitor-6.8.3.tar.xz : f368f843bd0d9d0cd261cda627a98b404268fca6a7e15bad9f69d8e050b004ed
+    - https://download.kde.org/stable/plasma/6.8.4/plasma-systemmonitor-6.8.4.tar.xz : 754807bb2b8a365b9362d1a2af1d3acba96b97be3cd78073830118da7e795541
 summary     : New version of KSysGuard built on top of the new KStats daemon and using QML for its UI
 description : |
     New version of KSysGuard built on top of the new KStats daemon and using QML for its UI
