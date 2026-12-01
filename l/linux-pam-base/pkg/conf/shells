@@ -19,6 +19,7 @@
 /usr/bin/bash
 /usr/bin/brush
 /usr/bin/dash
+/usr/bin/elvish
 /usr/bin/fish
 /usr/bin/zsh
 /usr/bin/systemd-home-fallback-shell

@@ -1,16 +1,16 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-pam-base
 version     : "20250728"
-release     : 6
-summary     : Base PAM configuration for services
-license     : MPL-2.0
+release     : 7
 homepage    : http://www.linux-pam.org/
-description : |
-    Base PAM configuration for services
 # upstreams   :
 #     - https://github.com/linux-pam/linux-pam/releases/download/v1.7.1/Linux-PAM-1.7.1.tar.xz: 21dbcec6e01dd578f14789eac9024a18941e6f2702a05cf91b28c232eeb26ab0
+summary     : Base PAM configuration for services
+description : |
+    Base PAM configuration for services
+license     : MPL-2.0
 install     : |
     %install_file %(pkgdir)/pam.d/* -t %(installroot)/%(vendordir)/pam.d
     %install_file %(pkgdir)/conf/shells -t %(installroot)/%(vendordir)/.
