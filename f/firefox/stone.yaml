@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : firefox
-version     : "161.0"
-release     : 98
+version     : "161.0.1"
+release     : 99
 homepage    : https://www.mozilla.org/
 upstreams   :
-    - https://releases.mozilla.org/pub/firefox/releases/161.0/source/firefox-161.0.source.tar.xz:
-        hash: c649de11e4dc6266bc905ce4b33eb8672a1947c2e210ec53dce285cb86296a5a
+    - https://releases.mozilla.org/pub/firefox/releases/161.0.1/source/firefox-161.0.1.source.tar.xz:
+        hash: 6b87d451c34a5d9887ba8943fd422b41178c0ec8e7fe5e06e96a9d7689947967
         unpackdir: firefox
 
     # This should _usually_ be the latest version unless it's somehow incompatible with the used LLVM toolchain
@@ -73,6 +73,9 @@ environment : |
     export PIP_NETWORK_INSTALL_RESTRICTED_VIRTUALENVS=mach
 
     export MOZ_BUILD_DATE="$(date -u${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH} +%%Y%%m%%d%%H%%M%%S)"
+tuning      :
+    - lto: false # Controlled by the build
+    - thread-exceptions: false # #  error "STL code can only be used with -fno-exceptions"
 setup       : |
     # Downstream patches
     %patch %(pkgdir)/patches/0001-Fix-Firefox-Thunderbird-envvar-conflicts.patch
@@ -181,6 +184,3 @@ install     : |
     # Use a wrapper script to configure langpacks
     rm -v %(installroot)/%(bindir)/firefox
     %install_exe %(pkgdir)/install/firefox-wrapper.sh %(installroot)/%(bindir)/firefox
-tuning      :
-    - lto: false # Controlled by the build
-    - thread-exceptions: false # #  error "STL code can only be used with -fno-exceptions"
