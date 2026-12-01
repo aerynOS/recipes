@@ -667,6 +667,7 @@
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kmimetypefinder.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kstart.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/plasma-open-settings.mo",
+				"/usr/share/man/ar/man1/kdesu.1",
 				"/usr/share/man/ca/man1/kdesu.1",
 				"/usr/share/man/de/man1/kdesu.1",
 				"/usr/share/man/es/man1/kdesu.1",
@@ -732,6 +733,10 @@
 				"cmake(Qt6Svg)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kcontrol6/filetypes/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kcontrol6/filetypes/index.docbook",
+				"/usr/share/doc/HTML/ar/kdesu/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kdesu/index.docbook",
 				"/usr/share/doc/HTML/ca/kcontrol6/filetypes/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kcontrol6/filetypes/index.docbook",
 				"/usr/share/doc/HTML/ca/kdesu/index.cache.bz2",
@@ -807,6 +812,6 @@
 		}
 	},
 	"source-name": "kde-cli-tools",
-	"source-release": "35",
-	"source-version": "6.8.3"
+	"source-release": "36",
+	"source-version": "6.8.4"
 }
