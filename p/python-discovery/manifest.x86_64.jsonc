@@ -13,11 +13,11 @@
 				"python(filelock)"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/python_discovery-1.9.6.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/python_discovery-1.9.6.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/python_discovery-1.9.6.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/python_discovery-1.9.6.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/python_discovery-1.9.6.dist-info/sboms/python-discovery.cdx.json",
+				"/usr/lib/python3.14/site-packages/python_discovery-1.9.9.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/python_discovery-1.9.9.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/python_discovery-1.9.9.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/python_discovery-1.9.9.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/python_discovery-1.9.9.dist-info/sboms/python-discovery.cdx.json",
 				"/usr/lib/python3.14/site-packages/python_discovery/__init__.py",
 				"/usr/lib/python3.14/site-packages/python_discovery/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/python_discovery/__pycache__/__init__.cpython-314.pyc",
@@ -69,6 +69,6 @@
 		}
 	},
 	"source-name": "python-discovery",
-	"source-release": "14",
-	"source-version": "1.9.6"
+	"source-release": "15",
+	"source-version": "1.9.9"
 }
