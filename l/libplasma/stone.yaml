@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libplasma
-version     : "6.8.3"
-release     : 40
+version     : "6.8.4"
+release     : 41
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/libplasma-6.8.3.tar.xz : 76f081f2d96c7dccf1f29fa0a301572d0115b0c5bec1b32ede0fea4a45c254c4
+    - https://download.kde.org/stable/plasma/6.8.4/libplasma-6.8.4.tar.xz : 2d935997e8475a825b7e47f48dfe47eee82e097c56f28e970951d46eb3e96254
 summary     : Plasma library and runtime components
 description : |
     Plasma library and runtime components
