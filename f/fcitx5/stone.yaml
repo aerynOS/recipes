@@ -2,16 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : fcitx5
-version     : "5.1.24"
-release     : 5
+version     : "5.1.25"
+release     : 6
 homepage    : https://github.com/fcitx/fcitx5
 upstreams   :
-    - https://github.com/fcitx/fcitx5/archive/refs/tags/5.1.24.tar.gz:
-        hash: 6261de0839526683d4156aa036b3353fae0adcb642393547640da1dfb34cd754
-        unpackdir: fcitx5
-    - https://github.com/react/yoga/archive/refs/tags/v3.2.1.tar.gz:
-        hash: 86b399ac31fd820d8ffa823c3fae31bb690b6fc45301b2a8a966c09b5a088b55
-        unpackdir: fcitx5/third_party/yoga
+    - https://download.fcitx-im.org/fcitx5/fcitx5/fcitx5-5.1.25_dict.tar.zst : 27d9ac434992f68bdf0deffdf0042ad0b5c9f75ea05e80715d8c99c49430f337
 summary     : Fcitx 5 is a generic input method framework released under LGPL-2.1+
 description : |
     Fcitx 5 is a generic input method framework released under LGPL-2.1+.
