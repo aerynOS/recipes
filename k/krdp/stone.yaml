@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : krdp
-version     : "6.8.3"
-release     : 36
+version     : "6.8.4"
+release     : 37
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/krdp-6.8.3.tar.xz : 8a80e5a5e0f3e7b665752a60264ac36367431d6d8865cd5797370010a819a40b
+    - https://download.kde.org/stable/plasma/6.8.4/krdp-6.8.4.tar.xz : bbfe6ed90ebb405d5a0d46e01b4cbd198af9c286dfc98b3b93c97ba2982bfd47
 summary     : Library and examples for creating an RDP server
 description : |
     Library and examples for creating an RDP server
