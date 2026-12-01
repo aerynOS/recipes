@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdeplasma-addons
-version     : "6.8.3"
-release     : 38
+version     : "6.8.4"
+release     : 39
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/kdeplasma-addons-6.8.3.tar.xz : 16c03d8e9116b2419a2d183b828cb858a80b5b5a4415b41b7389cadadbd012fa
+    - https://download.kde.org/stable/plasma/6.8.4/kdeplasma-addons-6.8.4.tar.xz : 56b541a68fac34f218453178dba08dc604da32daaa77caf978f16819f8ac86cb
 summary     : A plugin based system monitoring daemon
 description : |
     A plugin based system monitoring daemon
