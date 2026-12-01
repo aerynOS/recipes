@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : plasma-bigscreen
-version     : "6.8.3"
-release     : 12
+version     : "6.8.4"
+release     : 13
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/plasma-bigscreen-6.8.3.tar.xz : 11d1c1c2e613013af049ccce9f5e4a2c238d91052e33bef3ec613708f4cfbec7
+    - https://download.kde.org/stable/plasma/6.8.4/plasma-bigscreen-6.8.4.tar.xz : 51366458e3e7e7703b5f5b00276145841e504e27eedfa69cd00990242dd73d6e
 summary     : Plasma shell for TVs
 description : |
     Plasma shell for TVs
