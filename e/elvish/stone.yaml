@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : elvish
+version     : "0.21.0"
+release     : 1
+homepage    : https://elv.sh/
+upstreams   :
+    - https://github.com/elves/elvish/archive/refs/tags/v0.21.0.tar.gz : 3a4b93c3c99fe2f9847de35d64be24e2d4b9c12d429cd9831b4571993a66bb7a
+summary     : Powerful scripting language and versatile interactive shell
+description : |
+    Elvish is a powerful scripting language and a shell with useful interactive
+    features built-in. It comes as a single statically linked binary and is
+    suitable for both interactive use and scripting.
+license     : BSD-2-Clause
+networking  : true
+setup       : |
+    %go_mod
+build       : |
+    export GOFLAGS+=" \"-ldflags=-linkmode=external -X src.elv.sh/pkg/buildinfo.BuildVariant=aerynos\""
+    go build -v -o elvish ./cmd/elvish
+install     : |
+    %install_bin elvish
+    %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
+check       : |
+    go test ./...

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 205529
+  rss: https://github.com/elves/elvish/releases.atom
+security:
+  cpe: ~ # No known CPE. Last checked 2026-11-30
