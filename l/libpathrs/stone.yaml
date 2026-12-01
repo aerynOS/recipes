@@ -1,16 +1,16 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libpathrs
-version     : "0.2.6"
-release     : 4
-upstreams   :
-    - https://github.com/cyphar/libpathrs/releases/download/v0.2.6/libpathrs-0.2.6.tar.xz : 7b1e3a2c3cc0bd9f94187edbb6d1ba9737deb2bf7f724df1ee37653ea405b2b0
+version     : "0.2.7"
+release     : 5
 homepage    : https://github.com/cyphar/libpathrs
-license     : MPL-2.0 OR LGPL-3.0-or-later
+upstreams   :
+    - https://github.com/cyphar/libpathrs/releases/download/v0.2.7/libpathrs-0.2.7.tar.xz : a9ea171854601347b9472394ee003313a6b765e304843b37e05ddfef9ae1a595
 summary     : C-friendly API to make path resolution safer on Linux
 description : |
     C-friendly API to make path resolution safer on Linux
+license     : MPL-2.0 OR LGPL-3.0-or-later
 networking  : true
 setup       : |
     %patch %(pkgdir)/crate-type.patch
