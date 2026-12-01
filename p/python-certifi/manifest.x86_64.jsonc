@@ -11,11 +11,11 @@
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/certifi-2026.10.19.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/certifi-2026.10.19.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/certifi-2026.10.19.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/certifi-2026.10.19.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/certifi-2026.10.19.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/certifi-2026.11.20.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/certifi-2026.11.20.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/certifi-2026.11.20.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/certifi-2026.11.20.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/certifi-2026.11.20.dist-info/top_level.txt",
 				"/usr/lib/python3.14/site-packages/certifi/__init__.py",
 				"/usr/lib/python3.14/site-packages/certifi/__main__.py",
 				"/usr/lib/python3.14/site-packages/certifi/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -41,6 +41,6 @@
 		}
 	},
 	"source-name": "python-certifi",
-	"source-release": "7",
-	"source-version": "2026.10.19"
+	"source-release": "8",
+	"source-version": "2026.11.20"
 }
