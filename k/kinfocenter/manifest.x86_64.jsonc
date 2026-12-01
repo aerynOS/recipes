@@ -531,6 +531,8 @@
 				"sysbinary(ip)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kinfocenter/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kinfocenter/index.docbook",
 				"/usr/share/doc/HTML/ca/kinfocenter/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kinfocenter/index.docbook",
 				"/usr/share/doc/HTML/ca/kinfocenter/kinfocenter.png",
@@ -575,6 +577,6 @@
 		}
 	},
 	"source-name": "kinfocenter",
-	"source-release": "40",
-	"source-version": "6.8.3"
+	"source-release": "41",
+	"source-version": "6.8.4"
 }
