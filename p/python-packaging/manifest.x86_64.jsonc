@@ -11,12 +11,12 @@
 				"binary(python3)"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/packaging-26.3.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/packaging-26.3.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/packaging-26.3.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/packaging-26.3.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
-				"/usr/lib/python3.14/site-packages/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+				"/usr/lib/python3.14/site-packages/packaging-26.4.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/packaging-26.4.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/packaging-26.4.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/packaging-26.4.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+				"/usr/lib/python3.14/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD",
 				"/usr/lib/python3.14/site-packages/packaging/__init__.py",
 				"/usr/lib/python3.14/site-packages/packaging/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/packaging/__pycache__/__init__.cpython-314.pyc",
@@ -92,6 +92,6 @@
 		}
 	},
 	"source-name": "python-packaging",
-	"source-release": "12",
-	"source-version": "26.3"
+	"source-release": "13",
+	"source-version": "26.4"
 }

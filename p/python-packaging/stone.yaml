@@ -1,13 +1,13 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-packaging
-version     : "26.3"
-release     : 12
+version     : "26.4"
+release     : 13
 homepage    : https://packaging.pypa.io
 upstreams   :
-    - https://pypi.debian.net/packaging/packaging-26.3.tar.gz:
-        hash: 94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79
+    - https://pypi.debian.net/packaging/packaging-26.4.tar.gz:
+        hash: c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a
         rename: packaging.tar.gz
 
     # Comment out if not bootstrapping
