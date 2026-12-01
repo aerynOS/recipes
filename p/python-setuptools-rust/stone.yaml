@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-setuptools-rust
-version     : "1.13.0"
-release     : 7
+version     : "1.14.0"
+release     : 8
 homepage    : https://github.com/PyO3/setuptools-rust
 upstreams   :
-    - https://pypi.debian.net/setuptools-rust/setuptools_rust-1.13.0.tar.gz : f2afcf4baeee689910ce49cfa8aad4e08cce72f417449bcc32891b8664fdc726
+    - https://pypi.debian.net/setuptools-rust/setuptools_rust-1.14.0.tar.gz : 506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135
 summary     : Compile and distribute Python extensions written in rust as easily as if they were written in C
 description : |
     Compile and distribute Python extensions written in rust as easily as if they were written in C
@@ -15,15 +15,15 @@ networking  : true # tests
 builddeps   :
     - python(setuptools)
     - python(setuptools-scm)
-rundeps     :
-    - binary(rustc)
-    - python-libs
 checkdeps   :
     - binary(pytest)
     - binary(rustc)
     - pkgconfig(python3)
     - python(cffi)
     - python(semantic-version)
+rundeps     :
+    - binary(rustc)
+    - python-libs
 build       : |
     %pyproject_build
 install     : |

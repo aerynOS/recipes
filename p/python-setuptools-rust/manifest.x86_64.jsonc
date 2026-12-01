@@ -19,13 +19,13 @@
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/top_level.txt",
-				"/usr/lib/python3.14/site-packages/setuptools_rust-1.13.0.dist-info/zip-safe",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/setuptools_rust-1.14.0.dist-info/zip-safe",
 				"/usr/lib/python3.14/site-packages/setuptools_rust/__init__.py",
 				"/usr/lib/python3.14/site-packages/setuptools_rust/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/setuptools_rust/__pycache__/__init__.cpython-314.pyc",
@@ -62,6 +62,6 @@
 		}
 	},
 	"source-name": "python-setuptools-rust",
-	"source-release": "7",
-	"source-version": "1.13.0"
+	"source-release": "8",
+	"source-version": "1.14.0"
 }
