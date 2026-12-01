@@ -20,13 +20,13 @@
 			],
 			"files": [
 				"/usr/bin/python-sbom",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/licenses/src/python_sbom/_validate/schemas/LICENSE",
-				"/usr/lib/python3.14/site-packages/python_sbom-0.3.1.dist-info/sboms/python-sbom.cdx.json",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/licenses/src/python_sbom/_validate/schemas/LICENSE",
+				"/usr/lib/python3.14/site-packages/python_sbom-0.5.0.dist-info/sboms/python-sbom.cdx.json",
 				"/usr/lib/python3.14/site-packages/python_sbom/__init__.py",
 				"/usr/lib/python3.14/site-packages/python_sbom/__main__.py",
 				"/usr/lib/python3.14/site-packages/python_sbom/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -221,6 +221,6 @@
 		}
 	},
 	"source-name": "python-sbom",
-	"source-release": "1",
-	"source-version": "0.3.1"
+	"source-release": "2",
+	"source-version": "0.5.0"
 }
