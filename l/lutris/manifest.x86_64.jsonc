@@ -373,6 +373,7 @@
 				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/amazon.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/base.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/battlenet.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/dlsite.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/dolphin.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/ea_app.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/services/__pycache__/egs.cpython-314.pyc",
@@ -397,6 +398,7 @@
 				"/usr/lib/python3.14/site-packages/lutris/services/amazon.py",
 				"/usr/lib/python3.14/site-packages/lutris/services/base.py",
 				"/usr/lib/python3.14/site-packages/lutris/services/battlenet.py",
+				"/usr/lib/python3.14/site-packages/lutris/services/dlsite.py",
 				"/usr/lib/python3.14/site-packages/lutris/services/dolphin.py",
 				"/usr/lib/python3.14/site-packages/lutris/services/ea_app.py",
 				"/usr/lib/python3.14/site-packages/lutris/services/egs.py",
@@ -464,6 +466,7 @@
 				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/strings.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/system.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/test_config.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/textdomain.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/timer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/tokenization.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/lutris/util/__pycache__/urlhandler.cpython-314.pyc",
@@ -579,6 +582,7 @@
 				"/usr/lib/python3.14/site-packages/lutris/util/strings.py",
 				"/usr/lib/python3.14/site-packages/lutris/util/system.py",
 				"/usr/lib/python3.14/site-packages/lutris/util/test_config.py",
+				"/usr/lib/python3.14/site-packages/lutris/util/textdomain.py",
 				"/usr/lib/python3.14/site-packages/lutris/util/timer.py",
 				"/usr/lib/python3.14/site-packages/lutris/util/tokenization.py",
 				"/usr/lib/python3.14/site-packages/lutris/util/ubisoft/__pycache__/client.cpython-314.pyc",
@@ -717,6 +721,6 @@
 		}
 	},
 	"source-name": "lutris",
-	"source-release": "5",
-	"source-version": "0.5.22~git.d262218"
+	"source-release": "6",
+	"source-version": "0.5.23"
 }
