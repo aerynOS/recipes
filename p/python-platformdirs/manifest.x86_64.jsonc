@@ -16,12 +16,12 @@
 				"binary(python3)"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/platformdirs-4.14.8.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/platformdirs-4.14.8.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/platformdirs-4.14.8.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/platformdirs-4.14.8.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/platformdirs-4.14.8.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/platformdirs-4.14.8.dist-info/sboms/platformdirs.cdx.json",
+				"/usr/lib/python3.14/site-packages/platformdirs-4.14.9.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/platformdirs-4.14.9.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/platformdirs-4.14.9.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/platformdirs-4.14.9.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/platformdirs-4.14.9.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/platformdirs-4.14.9.dist-info/sboms/platformdirs.cdx.json",
 				"/usr/lib/python3.14/site-packages/platformdirs/__init__.py",
 				"/usr/lib/python3.14/site-packages/platformdirs/__main__.py",
 				"/usr/lib/python3.14/site-packages/platformdirs/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -76,6 +76,6 @@
 		}
 	},
 	"source-name": "python-platformdirs",
-	"source-release": "15",
-	"source-version": "4.14.8"
+	"source-release": "16",
+	"source-version": "4.14.9"
 }
