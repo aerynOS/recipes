@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nodejs-24
-version     : "24.22.3"
-release     : 20
+version     : "24.23.0"
+release     : 21
 homepage    : https://nodejs.org/
 upstreams   :
-    - https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.gz : 4690edccae352134bbe31d844b37898f2a28b2c3d67901d0112fb6c4996d556a
+    - https://nodejs.org/dist/v24.23.0/node-v24.23.0.tar.gz : 5b45260afda3f73fa69f312ad0dc832884b8ee19b4c2197a84f495db785ad71e
 summary     : A JavaScript runtime environment.
 description : |
     Node.js is an open-source, cross-platform JavaScript runtime environment.
