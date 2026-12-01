@@ -69,6 +69,8 @@
 				"/usr/share/locale/cs/LC_MESSAGES/plasma-keyboard.mo",
 				"/usr/share/locale/de/LC_MESSAGES/kcm_plasmakeyboard.mo",
 				"/usr/share/locale/de/LC_MESSAGES/plasma-keyboard.mo",
+				"/usr/share/locale/el/LC_MESSAGES/kcm_plasmakeyboard.mo",
+				"/usr/share/locale/el/LC_MESSAGES/plasma-keyboard.mo",
 				"/usr/share/locale/es/LC_MESSAGES/kcm_plasmakeyboard.mo",
 				"/usr/share/locale/es/LC_MESSAGES/plasma-keyboard.mo",
 				"/usr/share/locale/eu/LC_MESSAGES/kcm_plasmakeyboard.mo",
@@ -451,6 +453,6 @@
 		}
 	},
 	"source-name": "plasma-keyboard",
-	"source-release": "34",
-	"source-version": "6.8.3"
+	"source-release": "35",
+	"source-version": "6.8.4"
 }
