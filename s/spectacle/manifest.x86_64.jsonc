@@ -156,6 +156,7 @@
 				"/usr/share/locale/uk/LC_MESSAGES/spectacle.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/spectacle.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/spectacle.mo",
+				"/usr/share/man/ar/man1/spectacle.1",
 				"/usr/share/man/ca/man1/spectacle.1",
 				"/usr/share/man/de/man1/spectacle.1",
 				"/usr/share/man/es/man1/spectacle.1",
@@ -207,6 +208,8 @@
 				"cmake(Tesseract)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/spectacle/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/spectacle/index.docbook",
 				"/usr/share/doc/HTML/ca/spectacle/Annotate.png",
 				"/usr/share/doc/HTML/ca/spectacle/ApplicationPreferences.png",
 				"/usr/share/doc/HTML/ca/spectacle/MainWindow.png",
@@ -253,6 +256,6 @@
 		}
 	},
 	"source-name": "spectacle",
-	"source-release": "40",
-	"source-version": "6.8.3"
+	"source-release": "41",
+	"source-version": "6.8.4"
 }
