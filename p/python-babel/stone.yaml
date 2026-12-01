@@ -1,23 +1,28 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-babel
-version     : "2.18.0"
-release     : 7
-summary     : Internationalization utilities for Python
-license     : BSD-3-Clause
+version     : "2.19.0"
+release     : 8
 homepage    : https://github.com/python-babel/babel
+upstreams   :
+    - https://pypi.debian.net/babel/babel-2.19.0.tar.gz: fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27
+summary     : Internationalization utilities for Python
 description : |
     A collection of tools for internationalizing Python applications.
-upstreams   :
-    - https://pypi.debian.net/babel/babel-2.18.0.tar.gz: b80b99a14bd085fcacfa15c9165f651fbb3406e66cc603abf11c5750937c992d
+license     : BSD-3-Clause
+builddeps   :
+    - python(hatchling)
 # checkdeps   :
 #     - python-freezegun
 #     - python-pytest
 #     - python-pytz
+setup       : |
+    # Upstream pins hatchling~=1.27.0 only for Python 3.9 support
+    sed -i 's/"hatchling~=1.27.0"/"hatchling"/' pyproject.toml
 build       : |
-    %python_setup
+    %pyproject_build
 install     : |
-    %python_install
+    %pyproject_install
 # check       : |
 #     %python_check
