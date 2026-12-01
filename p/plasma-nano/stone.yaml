@@ -2,16 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : plasma-nano
-version     : "6.8.3"
-release     : 8
+version     : "6.8.4"
+release     : 9
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/plasma-nano-6.8.3.tar.xz : 26f152fc174505de8ad02dfb7e5e4775b0bd817ff8cd87a2ae265ec8526434a9
+    - https://download.kde.org/stable/plasma/6.8.4/plasma-nano-6.8.4.tar.xz : b815bdc3bed09fda8fa46076e6b23f2ec8a9b02af483204940e70c78fddc48bb
 summary     : KDE Plasma nano
 description : |
     A minimal Plasma shell package intended for embedded devices
-license     :
-    - GPL-2.0-or-later
+license     : GPL-2.0-or-later
 builddeps   :
     # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
     - cmake(ECM)
