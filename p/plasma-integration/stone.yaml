@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : plasma-integration
-version     : "6.8.3"
-release     : 36
+version     : "6.8.4"
+release     : 37
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/plasma-integration-6.8.3.tar.xz : e32e074d79159f584c3098de550a2de46142049234602dffd50596c574816e5b
+    - https://download.kde.org/stable/plasma/6.8.4/plasma-integration-6.8.4.tar.xz : 5e276ef81c74d4dc3202e6b36f9080d8a2eb44408ec5a7f8f77fc116ca6c8c67
 summary     : Integration of Qt application with KDE workspaces
 description : |
     Integration of Qt application with KDE workspaces
