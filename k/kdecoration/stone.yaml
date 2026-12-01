@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdecoration
-version     : "6.8.3"
-release     : 29
+version     : "6.8.4"
+release     : 30
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/kdecoration-6.8.3.tar.xz : 77435cc9dda43ff14e6b99cfb08498ace7730f995fc4ab4c21d6be2d1a6c73a1
+    - https://download.kde.org/stable/plasma/6.8.4/kdecoration-6.8.4.tar.xz : 1130a11becef73675e45e63896519e09c55519db724dc38134398ce0f149927a
 summary     : Plugin based library to create window decorations
 description : |
     Plugin based library to create window decorations
