@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lutris
-version     : "0.5.22~git.d262218"
-release     : 5
+version     : "0.5.23"
+release     : 6
 homepage    : https://lutris.net/
 upstreams   :
-    - git|https://github.com/lutris/lutris.git : d262218565a5a7c3628583d8ae9cd776447d52da # d262218
+    - https://github.com/lutris/lutris/archive/refs/tags/v0.5.23.tar.gz : 1021b544ed7b2bf24e611be1b6d9229d6aabf4c5e58afcb045e9b3c4092db67e
 summary     : Lutris desktop client
 description : |
     Lutris is an open source gaming platform. Lutris helps you install and play video games from all eras and from most gaming systems. By leveraging and combining existing emulators, engine re-implementations and compatibility layers, it gives you a central interface to launch all your games.
