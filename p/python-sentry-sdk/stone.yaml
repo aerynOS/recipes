@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-sentry-sdk
-version     : "2.74.0"
-release     : 17
+version     : "2.77.0"
+release     : 18
 homepage    : https://sentry.io/for/python
 upstreams   :
-    - https://pypi.debian.net/sentry-sdk/sentry_sdk-2.74.0.tar.gz : dd91d75aacaef636006b579ac3ddb2fdbc9dce35f00f4b353b6b1b110c6b256a
+    - https://pypi.debian.net/sentry-sdk/sentry_sdk-2.77.0.tar.gz : 23ae3aa73b440ad45f335a7e10218df73dce1a951d6e2743da7a03ad1f173870
 summary     : The official Python SDK for Sentry.io
 description : |
     The official Python SDK for Sentry.io
