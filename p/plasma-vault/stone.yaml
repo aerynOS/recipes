@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : plasma-vault
-version     : "6.8.3"
-release     : 8
+version     : "6.8.4"
+release     : 9
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/plasma-vault-6.8.3.tar.xz : 98552279fa15995a1329455f42b8dd1e4397df9f3b95d8ffdfbd2255ce49ebe6
+    - https://download.kde.org/stable/plasma/6.8.4/plasma-vault-6.8.4.tar.xz : 497a4193a3c800e3321f1678b573227a51b0f6a54a819a0e0fd86e600af936ad
 summary     : Plasma Vault
 description : |
     Plasma applet and services for creating encrypted vaults
