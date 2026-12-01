@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-argcomplete
-version     : "3.7.2"
-release     : 8
+version     : "3.8.0"
+release     : 9
 homepage    : https://kislyuk.github.io/argcomplete/
 upstreams   :
-    - https://pypi.debian.net/argcomplete/argcomplete-3.7.2.tar.gz : aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9
+    - https://pypi.debian.net/argcomplete/argcomplete-3.8.0.tar.gz : 0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd
 summary     : Argcomplete provides easy, extensible command line tab completion of arguments for your Python application.
 description : |
     Argcomplete provides easy, extensible command line tab completion of arguments for your Python application.
