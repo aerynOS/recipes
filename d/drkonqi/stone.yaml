@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : drkonqi
-version     : "6.8.3"
-release     : 27
+version     : "6.8.4"
+release     : 28
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/drkonqi-6.8.3.tar.xz : a2072dcfeaae0d948fab951876653ea0036984c7b13a2fe2064dcc9dad7807c6
+    - https://download.kde.org/stable/plasma/6.8.4/drkonqi-6.8.4.tar.xz : 5036cb773a80eb14076843288aa46c6f30abbc17344f0fb326e0a33d0acb6bd3
 summary     : KDE Crash Handler
 description : |
     The KDE Crash Handler.
