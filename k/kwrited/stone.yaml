@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kwrited
-version     : "6.8.3"
-release     : 26
+version     : "6.8.4"
+release     : 27
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
-    - https://download.kde.org/stable/plasma/6.8.3/kwrited-6.8.3.tar.xz : f3038d5bdee825475ba3ef6c61a63279d7e725c64e6dc00a39eb46759ff9d4ea
+    - https://download.kde.org/stable/plasma/6.8.4/kwrited-6.8.4.tar.xz : 6e5140351320135d70257474e52b3d994a22bf52148b19c686c9f4510c63fbb4
 summary     : KDE daemon listening for wall and write messages
 description : |
     KDE daemon listening for wall and write messages.
