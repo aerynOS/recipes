@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : umockdev
-version     : "0.19.9"
-release     : 3
+version     : "0.20.0"
+release     : 4
 upstreams   :
-    - https://github.com/martinpitt/umockdev/releases/download/0.19.9/umockdev-0.19.9.tar.xz : 666e050f76eb61921e6d79e309c5833cef639de3ec1f9c35c74ebce1681f7c34
+    - https://github.com/martinpitt/umockdev/releases/download/0.20.0/umockdev-0.20.0.tar.xz : c6ea246c457d29d5892c6622bf4812737aee975153497f3462c572e61b0404be
 homepage    : https://github.com/martinpitt/umockdev
 license     : LGPL-2.1-or-later
 summary     : Mock hardware devices
