@@ -3,7 +3,7 @@
 
 name        : obs-studio
 version     : "33.0.3"
-release     : 9
+release     : 10
 homepage    : https://github.com/obsproject/obs-studio
 upstreams   :
     - https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Sources.tar.gz:

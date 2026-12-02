@@ -72,7 +72,7 @@
 				"soname(libavutil.so.61(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcurl.so.4(x86_64))",
-				"soname(libdatachannel.so.0.24(x86_64))",
+				"soname(libdatachannel.so.0.25(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libfdk-aac.so.2(x86_64))",
 				"soname(libfontconfig.so.1(x86_64))",
@@ -2748,6 +2748,6 @@
 		}
 	},
 	"source-name": "obs-studio",
-	"source-release": "9",
+	"source-release": "10",
 	"source-version": "33.0.3"
 }
