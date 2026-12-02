@@ -5,4 +5,5 @@ releases:
   id: 388142
   rss: ~
 security:
+  # No CPE found, last checked 2026-11-30
   cpe: ~
