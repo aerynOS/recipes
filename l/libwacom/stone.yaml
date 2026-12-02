@@ -1,20 +1,20 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libwacom
-version     : "2.20.0"
-release     : 12
+version     : "2.20.1"
+release     : 13
 homepage    : https://linuxwacom.github.io
 upstreams   :
-    - https://github.com/linuxwacom/libwacom/releases/download/libwacom-2.20.0/libwacom-2.20.0.tar.xz : 370b45b5e05a91960df0aeb9c9481ae05846aab92ab2d4ec66945a0da4216888
+    - https://github.com/linuxwacom/libwacom/releases/download/libwacom-2.20.1/libwacom-2.20.1.tar.xz : 1749b71f2df795ed4823ff42bb1c46bc98a67d82db6450030736e5a404d75c47
 summary     : Tablet description library
 description : |
     %(name) is a library to identify graphics tablets and their model-specific features. It provides easy access to information such as "is this a built-in on-screen tablet", "what is the size of this model", etc.
 license     : MIT
 builddeps   :
-    - pkgconfig(libevdev)
     - pkgconfig(glib-2.0)
     - pkgconfig(gudev-1.0)
+    - pkgconfig(libevdev)
     - pkgconfig(libxml-2.0)
 setup       : |
     %patch %(pkgdir)/surface/0001-Add-support-for-BUS_VIRTUAL.patch

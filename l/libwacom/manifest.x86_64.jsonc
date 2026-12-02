@@ -77,6 +77,7 @@
 				"/usr/share/libwacom/elan-42ab.tablet",
 				"/usr/share/libwacom/elan-42ec.tablet",
 				"/usr/share/libwacom/elan-5515.tablet",
+				"/usr/share/libwacom/elan-9008.tablet",
 				"/usr/share/libwacom/framework-laptop12.tablet",
 				"/usr/share/libwacom/gaomon-1060pro.tablet",
 				"/usr/share/libwacom/gaomon-1061pro.tablet",
@@ -150,6 +151,7 @@
 				"/usr/share/libwacom/gaomon-wh850.tablet",
 				"/usr/share/libwacom/gaomon-wh851.tablet",
 				"/usr/share/libwacom/generic.tablet",
+				"/usr/share/libwacom/h3c-megabook-14.tablet",
 				"/usr/share/libwacom/hp-elite-chromebook-c1030.tablet",
 				"/usr/share/libwacom/hp-pro-tablet-408.tablet",
 				"/usr/share/libwacom/huion-420.tablet",
@@ -438,6 +440,8 @@
 				"/usr/share/libwacom/lenovo.stylus",
 				"/usr/share/libwacom/letsketch-wp9620.tablet",
 				"/usr/share/libwacom/n-trig-pen.tablet",
+				"/usr/share/libwacom/sambook3-360.tablet",
+				"/usr/share/libwacom/samsung-galaxy-book-12.tablet",
 				"/usr/share/libwacom/serial-wacf004.tablet",
 				"/usr/share/libwacom/starlite-mk-v.tablet",
 				"/usr/share/libwacom/surface-book.tablet",
@@ -514,6 +518,8 @@
 				"/usr/share/libwacom/wacom-dtf-720.tablet",
 				"/usr/share/libwacom/wacom-dth-1152.tablet",
 				"/usr/share/libwacom/wacom-dth-134.tablet",
+				"/usr/share/libwacom/wacom-dth-142.tablet",
+				"/usr/share/libwacom/wacom-dth-142e.tablet",
 				"/usr/share/libwacom/wacom-dth-2242.tablet",
 				"/usr/share/libwacom/wacom-dth-2452.tablet",
 				"/usr/share/libwacom/wacom-dth-246e.tablet",
@@ -947,6 +953,6 @@
 		}
 	},
 	"source-name": "libwacom",
-	"source-release": "12",
-	"source-version": "2.20.0"
+	"source-release": "13",
+	"source-version": "2.20.1"
 }
