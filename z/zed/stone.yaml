@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zed
-version     : "1.30.2"
-release     : 76
+version     : "1.31.0"
+release     : 77
 homepage    : https://zed.dev/
 upstreams   :
-    - https://github.com/zed-industries/zed/archive/refs/tags/v1.30.2.tar.gz : 4278dd5692451d7a6227439cb353edf261803f3a45716f794eec0bf36f3928c4
+    - https://github.com/zed-industries/zed/archive/refs/tags/v1.31.0.tar.gz : bfd69ae45979f0f0855a83e70e2ab2c6a6c58c7ea465e231b4d2fcd75e291432
 summary     : High performance, graphical code editor
 description : |
     Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
