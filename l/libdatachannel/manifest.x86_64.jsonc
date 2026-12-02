@@ -23,12 +23,12 @@
 				"soname(libusrsctp.so.2(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libdatachannel.so.0.24",
-				"/usr/lib/libdatachannel.so.0.24.8"
+				"/usr/lib/libdatachannel.so.0.25",
+				"/usr/lib/libdatachannel.so.0.25.0"
 			],
 			"name": "libdatachannel",
 			"provides": [
-				"soname(libdatachannel.so.0.24(x86_64))"
+				"soname(libdatachannel.so.0.25(x86_64))"
 			]
 		},
 		"libdatachannel-devel": {
@@ -44,6 +44,7 @@
 				"libdatachannel"
 			],
 			"files": [
+				"/usr/include/rtc/av1rtpdepacketizer.hpp",
 				"/usr/include/rtc/av1rtppacketizer.hpp",
 				"/usr/include/rtc/candidate.hpp",
 				"/usr/include/rtc/channel.hpp",
@@ -70,6 +71,7 @@
 				"/usr/include/rtc/rembhandler.hpp",
 				"/usr/include/rtc/rtc.h",
 				"/usr/include/rtc/rtc.hpp",
+				"/usr/include/rtc/rtcpapphandler.hpp",
 				"/usr/include/rtc/rtcpnackresponder.hpp",
 				"/usr/include/rtc/rtcpreceivingsession.hpp",
 				"/usr/include/rtc/rtcpsrreporter.hpp",
@@ -80,6 +82,11 @@
 				"/usr/include/rtc/track.hpp",
 				"/usr/include/rtc/utils.hpp",
 				"/usr/include/rtc/version.h",
+				"/usr/include/rtc/video_layers_allocation.hpp",
+				"/usr/include/rtc/vp8rtpdepacketizer.hpp",
+				"/usr/include/rtc/vp8rtppacketizer.hpp",
+				"/usr/include/rtc/vp9rtpdepacketizer.hpp",
+				"/usr/include/rtc/vp9rtppacketizer.hpp",
 				"/usr/include/rtc/websocket.hpp",
 				"/usr/include/rtc/websocketserver.hpp",
 				"/usr/lib/cmake/LibDataChannel/LibDataChannelConfig.cmake",
@@ -95,6 +102,6 @@
 		}
 	},
 	"source-name": "libdatachannel",
-	"source-release": "3",
-	"source-version": "0.24.8"
+	"source-release": "4",
+	"source-version": "0.25.0"
 }
