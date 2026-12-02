@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : drm-info
-version     : "2.10.0"
-release     : 6
+version     : "2.11.0"
+release     : 7
 homepage    : https://gitlab.freedesktop.org/emersion/drm_info
 upstreams   :
-    - https://gitlab.freedesktop.org/emersion/drm_info/-/archive/v2.10.0/drm_info-v2.10.0.tar.gz : 17bcca16920ecf22904b0af82c2d8c94545991b9840332833adfe8ae3e8f232d
+    - https://gitlab.freedesktop.org/emersion/drm_info/-/archive/v2.11.0/drm_info-v2.11.0.tar.gz : 42742c8fe311473eea5ff9d69c3887151f31c02eec5643abf3da09996f674a87
 summary     : Small utility to dump info about DRM devices
 description : |
     Small utility to dump info about DRM devices
