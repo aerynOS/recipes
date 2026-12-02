@@ -103,6 +103,6 @@
 		}
 	},
 	"source-name": "nvidia-open-gpu-kernel-modules",
-	"source-release": "149",
-	"source-version": "620.73.04"
+	"source-release": "150",
+	"source-version": "620.85.02"
 }

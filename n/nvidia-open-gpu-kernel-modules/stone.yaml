@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nvidia-open-gpu-kernel-modules
-version     : "620.73.04"
-release     : 149
+version     : "620.85.02"
+release     : 150
 homepage    : https://github.com/NVIDIA/open-gpu-kernel-modules
 upstreams   :
-    - https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.73.04.tar.xz:
-        hash: 3a107b31b22d6f5c8da34e5e22a66e38ccdb7a92ee23266d0e064d3b9635c93f
+    - https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz:
+        hash: 536c6c2d7c85c18b6c763f35a4e8070713b39b45cd5d0c911613b1985f9bd9b8
         unpack: false
         rename: nvidia.tar.xz
 summary     : NVIDIA open GPU kernel modules
@@ -52,8 +52,6 @@ setup       : |
         pushd ${_kernel}
         # This is where patches would go
         # %patch %(pkgdir)/ibt-support.patch
-        # Request by OGC: https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1512
-        [[ "${_kernel}" =~ "7.3" ]] && %patch %(pkgdir)/1512.patch
         popd
     done
 build       : |
