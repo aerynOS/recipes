@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-pam
-version     : "1.7.3"
-release     : 22
+version     : "1.7.4"
+release     : 23
 summary     : Pluggable Authentication Modules
 license     :
     - BSD-3-Clause
@@ -12,16 +12,16 @@ homepage    : http://www.linux-pam.org/
 description : |
     Pluggable Authentication Modules
 upstreams   :
-    - https://github.com/linux-pam/linux-pam/releases/download/v1.7.3/Linux-PAM-1.7.3.tar.xz: 2ce4765fd49df6693771ef2941f81e33d8ee14b94a81a5c7b369aa3b137b85a5
+    - https://github.com/linux-pam/linux-pam/releases/download/v1.7.4/Linux-PAM-1.7.4.tar.xz: c343f85891c6fbdd039599612a63144a4c6ebc1b74cad7cfd1e49315d67c0ab2
 builddeps   :
     - binary(bison)
     - binary(flex)
     - binary(gettext)
     - binary(xsltproc)
+    - pkgconfig(audit)
     - pkgconfig32(libeconf)
     - pkgconfig32(libsystemd)
     - pkgconfig32(libxcrypt)
-    - pkgconfig(audit)
     - docbook-xsl
     - docbook5-xml
 emul32      : true

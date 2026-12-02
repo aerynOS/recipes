@@ -587,6 +587,6 @@
 		}
 	},
 	"source-name": "linux-pam",
-	"source-release": "22",
-	"source-version": "1.7.3"
+	"source-release": "23",
+	"source-version": "1.7.4"
 }
