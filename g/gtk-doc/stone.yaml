@@ -1,18 +1,20 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gtk-doc
-version     : "1.37.0"
-release     : 12
+version     : "1.37.1"
+release     : 13
 homepage    : https://gitlab.gnome.org/GNOME/gtk-doc
 upstreams   :
-    - https://download.gnome.org/sources/gtk-doc/1.37/gtk-doc-1.37.0.tar.xz : 2facfb530ddcd20c03ed4758ef934e832626c393e2cacd23fc1249b7ed0e4246
+    - https://download.gnome.org/sources/gtk-doc/1.37/gtk-doc-1.37.1.tar.xz : 2dfab35ba4568b979590af2a7694714ed964bffff0ae0e22a1b64e8d73ddbae0
 summary     : Documentation generator for C code
 description : |
     GTK-Doc is used to document C code. It is typically used to document the public
     API of libraries, such as GLib-based libraries, but it can also be used to
     document application code.
-license     : FDL-1.1
+license     :
+    - GFDL-1.1-or-later
+    - GPL-2.0-or-later
 builddeps   :
     # binary(dblatex)
     # binary(fop)
