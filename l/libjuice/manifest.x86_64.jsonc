@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libjuice.so.1",
-				"/usr/lib/libjuice.so.1.7.5"
+				"/usr/lib/libjuice.so.1.7.6"
 			],
 			"name": "libjuice",
 			"provides": [
@@ -43,6 +43,6 @@
 		}
 	},
 	"source-name": "libjuice",
-	"source-release": "3",
-	"source-version": "1.7.5"
+	"source-release": "4",
+	"source-version": "1.7.6"
 }
