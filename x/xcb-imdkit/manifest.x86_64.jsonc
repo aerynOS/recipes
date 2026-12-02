@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libxcb-imdkit.so.1",
-				"/usr/lib/libxcb-imdkit.so.1.0.9"
+				"/usr/lib/libxcb-imdkit.so.1.0.11"
 			],
 			"name": "xcb-imdkit",
 			"provides": [
@@ -52,6 +52,6 @@
 		}
 	},
 	"source-name": "xcb-imdkit",
-	"source-release": "2",
-	"source-version": "1.0.9"
+	"source-release": "4",
+	"source-version": "1.0.11"
 }
