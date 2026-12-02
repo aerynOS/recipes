@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 13140
-  rss: ~
+  rss: https://gitlab.gnome.org/GNOME/gtk-doc/-/tags?format=atom
 security:
   cpe: ~ # Last checked 2025-01-06
