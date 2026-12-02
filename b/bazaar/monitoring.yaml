@@ -3,6 +3,7 @@
 
 releases:
   id: 379145
-  rss: https://github.com/kolunmi/bazaar/releases.atom
+  rss: https://gitlab.gnome.org/World/bazaar/-/tags?format=atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-02-23)
+  # No CPE found, last checked 2026-11-30
+  cpe: ~
