@@ -12,7 +12,7 @@
 			],
 			"files": [
 				"/usr/lib/libtpms.so.0",
-				"/usr/lib/libtpms.so.0.10.2"
+				"/usr/lib/libtpms.so.0.10.3"
 			],
 			"name": "libtpms",
 			"provides": [
@@ -71,6 +71,6 @@
 		}
 	},
 	"source-name": "libtpms",
-	"source-release": "4",
-	"source-version": "0.10.2"
+	"source-release": "5",
+	"source-version": "0.10.3"
 }
