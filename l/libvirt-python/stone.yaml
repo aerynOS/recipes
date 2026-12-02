@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libvirt-python
-version     : "12.9.0"
-release     : 12
+version     : "12.10.0"
+release     : 13
 homepage    : https://gitlab.com/libvirt/libvirt-python
 upstreams   :
-    - https://download.libvirt.org/python/libvirt_python-12.9.0.tar.gz : 598b85cd1f5e94b97684b725cd45a65f6ab734c6edaa61d4aec98721f30e9401
+    - https://download.libvirt.org/python/libvirt_python-12.10.0.tar.gz : a9ba640a820cc13ec76c6136375e15db624dbf9980acb45a823f05a7a9fb15f3
 summary     : Python language binding for libvirt native C API
 description : |
     This package provides a module that permits applications
