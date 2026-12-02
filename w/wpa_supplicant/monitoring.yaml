@@ -1,8 +1,11 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 5146
   rss: ~
 security:
-  cpe: ~ # No known CPE. Last checked 20260211
+  # Last checked 2026-12-02
+  cpe:
+  - vendor: w1.fi
+    product: wpa_supplicant

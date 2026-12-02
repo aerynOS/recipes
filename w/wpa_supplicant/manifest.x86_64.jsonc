@@ -64,6 +64,6 @@
 		}
 	},
 	"source-name": "wpa_supplicant",
-	"source-release": "3",
-	"source-version": "2.12"
+	"source-release": "4",
+	"source-version": "2.12.1"
 }
