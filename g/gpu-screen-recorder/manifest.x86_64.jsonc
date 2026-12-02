@@ -67,6 +67,12 @@
 				"/usr/share/gpu-screen-recorder/scripts/twitch-stream-local-copy.sh",
 				"/usr/share/gpu-screen-recorder/scripts/twitch-stream.sh",
 				"/usr/share/gpu-screen-recorder/scripts/youtube-hls-stream.sh",
+				"/usr/share/licenses/gpu-screen-recorder/LICENSE",
+				"/usr/share/licenses/gpu-screen-recorder/LICENSE-NvFBC",
+				"/usr/share/licenses/gpu-screen-recorder/LICENSE-nvEncodeAPI",
+				"/usr/share/licenses/gpu-screen-recorder/LICENSE-sj",
+				"/usr/share/licenses/gpu-screen-recorder/LICENSE-stb_image_write",
+				"/usr/share/licenses/gpu-screen-recorder/LICENSE-wayland-protocols",
 				"/usr/share/man/man1/gpu-screen-recorder.1",
 				"/usr/share/man/man1/gsr-cli.1",
 				"/usr/share/man/man1/gsr-kms-server.1"
@@ -107,6 +113,6 @@
 		}
 	},
 	"source-name": "gpu-screen-recorder",
-	"source-release": "4",
-	"source-version": "6.1.7"
+	"source-release": "5",
+	"source-version": "6.2.1"
 }
