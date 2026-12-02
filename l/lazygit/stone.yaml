@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lazygit
-version     : "0.66.3"
-release     : 19
+version     : "0.67.0"
+release     : 20
 homepage    : https://github.com/jesseduffield/lazygit
 upstreams   :
-    - https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.66.3.tar.gz : 49e80d28e03e53048105f6ebb5afefbe5caacffa8549347d8a59eab3a00dafe1
+    - https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.67.0.tar.gz : 759a1dc5163db5ce86dbeff9eb5b9bd9c38304ba65e9e6733af533f1671f07fd
 summary     : A simple terminal UI for git commands
 description : |
     A simple terminal UI for git commands
