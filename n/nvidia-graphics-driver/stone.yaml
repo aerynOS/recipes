@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nvidia-graphics-driver
-version     : "620.73.04"
-release     : 54
+version     : "620.85.02"
+release     : 55
 homepage    : https://www.nvidia.com/
 upstreams   :
-    - https://us.download.nvidia.com/XFree86/Linux-x86_64/620.73.04/NVIDIA-Linux-x86_64-620.73.04.run:
-        hash: b5f2e2d5da8435b32539304015b89bf7eb22fe0aec8cd6905b7a6e8a9f9b8f1b
+    - https://us.download.nvidia.com/XFree86/Linux-x86_64/620.85.02/NVIDIA-Linux-x86_64-620.85.02.run:
+        hash: 7e4d8a1e690ca3d4b9bd5650d19450b864ef970eb4d0a8b3a74dfcb84395e534
         unpack: false
         rename: NVIDIA.run
-    - https://download.nvidia.com/XFree86/nvidia-persistenced/nvidia-persistenced-620.73.04.tar.bz2:
-        hash: 9bb0ffcc1681cb80d0cb9c37f5f569deeacc326330fd5291a07d0d1b81628acf
+    - https://download.nvidia.com/XFree86/nvidia-persistenced/nvidia-persistenced-620.85.02.tar.bz2:
+        hash: 3fc5ac3e16ff0c287622e8f5f6b7a64dd569886eddc520d937dba15f5c96a5fa
         rename: nvidia-persistenced.tar.bz2
         extract: false
 summary     : The proprietary NVIDIA graphics driver
@@ -20,7 +20,6 @@ description : |
 license     : Proprietary
 strip       : false
 builddeps   :
-    - glibc-32bit
     - binary(bzip2)
     - binary(systemctl) # Needs to detect that we are a systemd distribution or it won't install the systemd units
     - binary(tar)
@@ -28,6 +27,7 @@ builddeps   :
     - pkgconfig32(libglvnd)
     - pkgconfig32(vulkan)
     - sysbinary(modprobe)
+    - glibc-32bit
 install     : |
     sh %(sourcedir)/NVIDIA.run --extract-only --target extracted
     %install_file extracted/firmware/*.bin -t %(installroot)%(libdir)/firmware/nvidia/%(version)
