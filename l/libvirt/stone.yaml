@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libvirt
-version     : "12.9.0"
-release     : 24
+version     : "12.10.0"
+release     : 25
 homepage    : https://gitlab.com/libvirt/libvirt
 upstreams   :
-    - https://libvirt.org/sources/libvirt-12.9.0.tar.xz : dcf579d8a949f4cbf56820529d48f200382a48ea12855ffded7c16a189353cd7
+    - https://libvirt.org/sources/libvirt-12.10.0.tar.xz : 1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588
 summary     : Libvirt native C API and daemons
 description : |
     Libvirt provides a portable, long term stable C API for managing the virtualization technologies provided by many operating systems. It includes support for QEMU, KVM, Xen, LXC, bhyve, Virtuozzo, VMware vCenter and ESX, VMware Desktop, Hyper-V, VirtualBox and the POWER Hypervisor.
@@ -58,8 +58,6 @@ rundeps     :
     - sysbinary(iptables)
     - osinfo-db
 setup       : |
-    %patch %(pkgdir)/CVE-2026-119151.patch
-
     %meson \
         -Ddriver_interface=enabled \
         -Ddriver_libvirtd=enabled \
