@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zoxide
-version     : "0.10.0"
-release     : 7
+version     : "0.11.0"
+release     : 8
 homepage    : https://github.com/ajeetdsouza/zoxide
 upstreams   :
-    - https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.10.0.tar.gz : 4fcd4272b013a10b637dbcc299c58a9924b94470a9042677ca1a204cc2e9150e
+    - https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.11.0.tar.gz : 86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508
 summary     : A smarter cd command
 description : |
     zoxide is a smarter cd command, inspired by z and autojump.
