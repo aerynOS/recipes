@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : shfmt
-version     : "3.14.1"
-release     : 3
+version     : "3.15.0"
+release     : 4
 homepage    : https://github.com/mvdan/sh
 upstreams   :
-    - https://github.com/mvdan/sh/archive/refs/tags/v3.14.1.tar.gz : ec4bdb88ab6c95686be3a4eeb4ad77d2b49d33d2ed7b0a65035cd52d2d87c443
+    - https://github.com/mvdan/sh/archive/refs/tags/v3.15.0.tar.gz : ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35
 summary     : Shell formatter
 description : Format shell programs
 license     : 
