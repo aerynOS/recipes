@@ -22,8 +22,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"poppler-data",
@@ -51,13 +51,13 @@
 				"urw-base35-fonts"
 			],
 			"files": [
-				"/usr/lib/libpoppler.so.166",
-				"/usr/lib/libpoppler.so.166.0.0",
+				"/usr/lib/libpoppler.so.167",
+				"/usr/lib/libpoppler.so.167.0.0",
 				"/usr/share/locale/ca/LC_MESSAGES/pdfsig.mo"
 			],
 			"name": "poppler",
 			"provides": [
-				"soname(libpoppler.so.166(x86_64))"
+				"soname(libpoppler.so.167(x86_64))"
 			]
 		},
 		"poppler-cpp": {
@@ -80,13 +80,13 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"soname(libc.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
-				"soname(libpoppler.so.166(x86_64))",
+				"soname(libpoppler.so.167(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -118,8 +118,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"pkgconfig(poppler)",
@@ -168,8 +168,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"pkgconfig(fontconfig)",
@@ -263,7 +263,6 @@
 				"/usr/include/poppler/fofi/FoFiTrueType.h",
 				"/usr/include/poppler/fofi/FoFiType1C.h",
 				"/usr/include/poppler/goo/GooCheckedOps.h",
-				"/usr/include/poppler/goo/GooLikely.h",
 				"/usr/include/poppler/goo/GooString.h",
 				"/usr/include/poppler/goo/GooTimer.h",
 				"/usr/include/poppler/goo/ImgWriter.h",
@@ -317,8 +316,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"soname(libc.so.6(x86_64))",
@@ -329,7 +328,7 @@
 				"soname(libglib-2.0.so.0(x86_64))",
 				"soname(libgobject-2.0.so.0(x86_64))",
 				"soname(libm.so.6(x86_64))",
-				"soname(libpoppler.so.166(x86_64))",
+				"soname(libpoppler.so.167(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -362,8 +361,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"pkgconfig(cairo)",
@@ -419,8 +418,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"soname(libQt6Core.so.6(x86_64))",
@@ -429,12 +428,12 @@
 				"soname(libfreetype.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(liblcms2.so.2(x86_64))",
-				"soname(libpoppler.so.166(x86_64))",
+				"soname(libpoppler.so.167(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
 				"/usr/lib/libpoppler-qt6.so.3",
-				"/usr/lib/libpoppler-qt6.so.3.14.0"
+				"/usr/lib/libpoppler-qt6.so.3.15.0"
 			],
 			"name": "poppler-qt6",
 			"provides": [
@@ -461,8 +460,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"pkgconfig(freetype2)",
@@ -509,8 +508,8 @@
 				"pkgconfig(libcurl)",
 				"pkgconfig(libtiff-4)",
 				"pkgconfig(nss)",
-				"pkgconfig(zlib)",
-				"poppler-data"
+				"pkgconfig(poppler-data)",
+				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -520,7 +519,7 @@
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(liblcms2.so.2(x86_64))",
 				"soname(libm.so.6(x86_64))",
-				"soname(libpoppler.so.166(x86_64))",
+				"soname(libpoppler.so.167(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -570,6 +569,6 @@
 		}
 	},
 	"source-name": "poppler",
-	"source-release": "27",
-	"source-version": "26.11.0"
+	"source-release": "28",
+	"source-version": "26.12.0"
 }
