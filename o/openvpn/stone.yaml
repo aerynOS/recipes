@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : openvpn
-version     : "2.7.9"
-release     : 16
+version     : "2.7.10"
+release     : 17
 upstreams   :
-    - https://swupdate.openvpn.net/community/releases/openvpn-2.7.9.tar.gz : c42a6ed892ddfe2d6e3317a5040f19bec5827564affb2fe3f2b3904a94daacb1
+    - https://swupdate.openvpn.net/community/releases/openvpn-2.7.10.tar.gz : 0584613ade97a5ab67bf3e7b99feaaf6a70d50f8a2600a66cc32ed2458d64d63
 homepage    : https://openvpn.net/community/
 license     :
     - GPL-2.0-only
