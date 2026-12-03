@@ -121,7 +121,14 @@ install     : |
     # Vmlinux. We place it in the modules directory and then create symlinks so things can find it
     %install_exe arch/x86/boot/bzImage %(installroot)/${modulesDir}/vmlinux
     ln -srv %(installroot)/${modulesDir}/vmlinux %(installroot)/${kernelDir}/vmlinuz
-    # Uncompressed vmlinux. Used for extramodule BTF generation
+    # Uncompressed vmlinux. BTF generation reads only its .BTF (which survives
+    # stripping); split DWARF into the -dbginfo stone exactly like the modules.
+    %install_dir %(installroot)%(libdir)/debug/.build-id
+    vmlinux_build_id=$(${READELF} -n vmlinux | awk '/Bui/ {print $3}')
+    llvm-objcopy --only-keep-debug vmlinux vmlinux.debug
+    %install_file vmlinux.debug "%(installroot)%(libdir)/debug/.build-id/${vmlinux_build_id:0:2}/${vmlinux_build_id:2}.debug"
+    rm -v vmlinux.debug
+    llvm-strip --strip-debug vmlinux
     %install_exe vmlinux %(installroot)${headersDir}/vmlinux
 
     # Used for extramodules BTF generation
