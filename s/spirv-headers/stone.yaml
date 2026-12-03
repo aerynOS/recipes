@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : spirv-headers
-version     : "1.4.363.0~git.cb42dec"
-release     : 18
+version     : "1.4.363.0~git.5c6004e"
+release     : 19
 homepage    : https://registry.khronos.org/SPIR-V/
 upstreams   :
-    - git|https://github.com/KhronosGroup/SPIRV-Headers.git : cb42dec3830d3ac67fa449ecdc0c0f73d5e74498 # post-vulkan-sdk-1.4.363.0, required by spirv-llvm-translator 23.1.3
+    - git|https://github.com/KhronosGroup/SPIRV-Headers.git : 5c6004e758e0c80185ef2cee93ae5c10fa342a5b # post-vulkan-sdk-1.4.363.0, required by spirv-llvm-translator 23.1.4 (SPV_EXT_bfloat16_arithmetic)
 summary     : Header files from the SPIR-V registry
 description : |
     Machine-readable files for the SPIR-V Registry
