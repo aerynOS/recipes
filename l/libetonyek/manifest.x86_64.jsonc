@@ -1,0 +1,122 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libetonyek": {
+			"build-depends": [
+				"binary(gperf)",
+				"cmake(Boost)",
+				"cmake(glm)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(liblangtag)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(mdds-3.0)",
+				"pkgconfig(zlib)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(liblangtag.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libxml2.so.16(x86_64))",
+				"soname(libz.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libetonyek-0.1.so.1",
+				"/usr/lib/libetonyek-0.1.so.1.0.15"
+			],
+			"name": "libetonyek",
+			"provides": [
+				"soname(libetonyek-0.1.so.1(x86_64))"
+			]
+		},
+		"libetonyek-devel": {
+			"build-depends": [
+				"binary(gperf)",
+				"cmake(Boost)",
+				"cmake(glm)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(liblangtag)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(mdds-3.0)",
+				"pkgconfig(zlib)"
+			],
+			"depends": [
+				"libetonyek",
+				"pkgconfig(liblangtag)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(zlib)"
+			],
+			"files": [
+				"/usr/include/libetonyek-0.1/libetonyek/EtonyekDocument.h",
+				"/usr/include/libetonyek-0.1/libetonyek/libetonyek.h",
+				"/usr/lib/libetonyek-0.1.so",
+				"/usr/lib/pkgconfig/libetonyek-0.1.pc"
+			],
+			"name": "libetonyek-devel",
+			"provides": [
+				"pkgconfig(libetonyek-0.1)"
+			]
+		},
+		"libetonyek-tools": {
+			"build-depends": [
+				"binary(gperf)",
+				"cmake(Boost)",
+				"cmake(glm)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(liblangtag)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(mdds-3.0)",
+				"pkgconfig(zlib)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libetonyek-0.1.so.1(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(librevenge-generators-0.0.so.0(x86_64))",
+				"soname(librevenge-stream-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/key2raw",
+				"/usr/bin/key2text",
+				"/usr/bin/key2xhtml",
+				"/usr/bin/numbers2csv",
+				"/usr/bin/numbers2raw",
+				"/usr/bin/numbers2text",
+				"/usr/bin/pages2html",
+				"/usr/bin/pages2raw",
+				"/usr/bin/pages2text"
+			],
+			"name": "libetonyek-tools",
+			"provides": [
+				"binary(key2raw)",
+				"binary(key2text)",
+				"binary(key2xhtml)",
+				"binary(numbers2csv)",
+				"binary(numbers2raw)",
+				"binary(numbers2text)",
+				"binary(pages2html)",
+				"binary(pages2raw)",
+				"binary(pages2text)"
+			]
+		}
+	},
+	"source-name": "libetonyek",
+	"source-release": "1",
+	"source-version": "0.1.15"
+}

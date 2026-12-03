@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libetonyek
+version     : "0.1.15"
+release     : 1
+upstreams   :
+    - https://dev-www.libreoffice.org/src/libetonyek/libetonyek-0.1.15.tar.xz : ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f
+homepage    : https://wiki.documentfoundation.org/DLP/Libraries/libetonyek
+license     : MPL-2.0
+summary     : Library for reading and converting Apple iWork documents
+description : |
+    libetonyek is a library and a set of tools for reading and converting
+    Apple iWork documents.
+builddeps   :
+    - binary(gperf)
+    - cmake(Boost)
+    - cmake(glm)
+    - pkgconfig(cppunit)
+    - pkgconfig(liblangtag)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-generators-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(mdds-3.0)
+    - pkgconfig(zlib)
+setup       : |
+    %configure \
+        --disable-static \
+        --with-mdds=3.0
+build       : |
+    %make
+check       : |
+    %make check
+install     : |
+    %make_install
+packages    :
+    - "%(name)-tools":
+        summary: Tools to transform Apple iWork documents into other formats
+        description: Tools to transform Apple iWork documents into other formats
+        paths:
+            - /usr/bin/
