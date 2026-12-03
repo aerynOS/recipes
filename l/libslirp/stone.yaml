@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libslirp
-version     : "4.9.7"
-release     : 8
+version     : "4.9.8"
+release     : 9
 homepage    : https://gitlab.freedesktop.org/slirp/libslirp/
 upstreams   :
-    - https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.7/libslirp-v4.9.7.tar.gz : d2567fa06a6357c7755d61c67293b2c0bf069b3f2173bde6b76cf768529a1938
+    - https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.8/libslirp-v4.9.8.tar.gz : 8e6419aba575d9b35a188ae3c1f2c4ba5140469100823561122bd890e5b94bae
 summary     : TCP-IP emulator for virtual machines
 description : |
     A general purpose TCP-IP emulator used by virtual machine hypervisors to provide virtual networking services.
