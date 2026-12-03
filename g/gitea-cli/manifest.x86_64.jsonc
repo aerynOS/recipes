@@ -321,6 +321,11 @@
 				"/usr/share/man/man1/gt-secret-list.1",
 				"/usr/share/man/man1/gt-secret-set.1",
 				"/usr/share/man/man1/gt-secret.1",
+				"/usr/share/man/man1/gt-skill-install.1",
+				"/usr/share/man/man1/gt-skill-list.1",
+				"/usr/share/man/man1/gt-skill-preview.1",
+				"/usr/share/man/man1/gt-skill-update.1",
+				"/usr/share/man/man1/gt-skill.1",
 				"/usr/share/man/man1/gt-ssh-key-create.1",
 				"/usr/share/man/man1/gt-ssh-key-delete.1",
 				"/usr/share/man/man1/gt-ssh-key-list.1",
@@ -397,6 +402,6 @@
 		}
 	},
 	"source-name": "gitea-cli",
-	"source-release": "4",
-	"source-version": "2.0.0"
+	"source-release": "5",
+	"source-version": "2.1.0"
 }
