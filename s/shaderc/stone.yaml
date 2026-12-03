@@ -1,26 +1,25 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : shaderc
-version     : "2026.3"
-release     : 13
+version     : "2026.4"
+release     : 14
 homepage    : https://github.com/google/shaderc
 upstreams   :
-    - https://github.com/google/shaderc/archive/refs/tags/v2026.3.tar.gz : ee493ccf1b3038b4ef2fe024664c5eb2dc4bcc1f6b05b33e3909de0e19c81024
+    - https://github.com/google/shaderc/archive/refs/tags/v2026.4.tar.gz : f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947
 summary     : A collection of tools, libraries, and tests for Vulkan shader compilation.
 description : |
     A collection of tools, libraries and tests for shader compilation. At the moment it includes:
     - glslc, a command line compiler for GLSL/HLSL to SPIR-V, and
     - libshaderc, a library API for accessing glslc functionality.
-license     :
-    - Apache-2.0
+license     : Apache-2.0
 builddeps   :
     - binary(asciidoctor)
     - binary(perl)
     - binary(python)
-    - cmake(glslang)
-    - cmake(SPIRV-Tools)
     - cmake(SPIRV-Headers)
+    - cmake(SPIRV-Tools)
+    - cmake(glslang)
 setup       : |
     # Stolen from Solus just to get this to build
     # TODO: clean all this up
