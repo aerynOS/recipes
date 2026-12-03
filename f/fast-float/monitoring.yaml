@@ -5,5 +5,5 @@ releases:
   id: 214353
   rss: ~
 security:
-  # No known CPE. Last checked 2026-11-02
+  # No known CPE, last checked 2026-12-02
   cpe: ~
