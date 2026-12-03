@@ -21,14 +21,14 @@
 				"/usr/bin/rst2s5",
 				"/usr/bin/rst2xetex",
 				"/usr/bin/rst2xml",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/licenses/COPYING.rst",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/licenses/licenses/BSD-0-Clause.rst",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/licenses/licenses/BSD-2-Clause.rst",
-				"/usr/lib/python3.14/site-packages/docutils-0.23.dist-info/licenses/licenses/gpl-3-0.txt",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/licenses/COPYING.rst",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/licenses/licenses/BSD-0-Clause.rst",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/licenses/licenses/BSD-2-Clause.rst",
+				"/usr/lib/python3.14/site-packages/docutils-0.23.1.dist-info/licenses/licenses/gpl-3-0.txt",
 				"/usr/lib/python3.14/site-packages/docutils/__init__.py",
 				"/usr/lib/python3.14/site-packages/docutils/__main__.py",
 				"/usr/lib/python3.14/site-packages/docutils/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -510,6 +510,6 @@
 		}
 	},
 	"source-name": "docutils",
-	"source-release": "8",
-	"source-version": "0.23"
+	"source-release": "9",
+	"source-version": "0.23.1"
 }
