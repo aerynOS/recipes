@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 1650
+  rss: ~
+security:
+  # No CPE found, last checked 2026-12-03
+  cpe: ~
