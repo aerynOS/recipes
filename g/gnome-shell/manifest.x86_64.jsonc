@@ -176,6 +176,7 @@
 				"/usr/share/locale/ar/LC_MESSAGES/gnome-shell.mo",
 				"/usr/share/locale/as/LC_MESSAGES/gnome-shell.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/gnome-shell.mo",
+				"/usr/share/locale/az/LC_MESSAGES/gnome-shell.mo",
 				"/usr/share/locale/be/LC_MESSAGES/gnome-shell.mo",
 				"/usr/share/locale/be@latin/LC_MESSAGES/gnome-shell.mo",
 				"/usr/share/locale/bg/LC_MESSAGES/gnome-shell.mo",
@@ -284,6 +285,6 @@
 		}
 	},
 	"source-name": "gnome-shell",
-	"source-release": "55",
-	"source-version": "51.1"
+	"source-release": "56",
+	"source-version": "51.2"
 }
