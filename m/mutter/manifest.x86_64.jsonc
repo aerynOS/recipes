@@ -216,6 +216,7 @@
 				"/usr/share/locale/lv/LC_MESSAGES/mutter.mo",
 				"/usr/share/locale/mai/LC_MESSAGES/mutter.mo",
 				"/usr/share/locale/mg/LC_MESSAGES/mutter.mo",
+				"/usr/share/locale/mi/LC_MESSAGES/mutter.mo",
 				"/usr/share/locale/mk/LC_MESSAGES/mutter.mo",
 				"/usr/share/locale/ml/LC_MESSAGES/mutter.mo",
 				"/usr/share/locale/mn/LC_MESSAGES/mutter.mo",
@@ -748,6 +749,6 @@
 		}
 	},
 	"source-name": "mutter",
-	"source-release": "43",
-	"source-version": "51.1"
+	"source-release": "44",
+	"source-version": "51.2"
 }
