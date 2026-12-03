@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : containerd
-version     : "2.4.2"
-release     : 26
+version     : "2.4.3"
+release     : 27
 homepage    : https://containerd.io/
 upstreams   :
-    - https://github.com/containerd/containerd/archive/refs/tags/v2.4.2.tar.gz : 02cbbecd0ef78a521d124afa791b843ba5458ef206e1f7f017999ff45c80c0b4
+    - https://github.com/containerd/containerd/archive/refs/tags/v2.4.3.tar.gz : 8358a8a09b482f86dd16398503ec76841bb8ea9bc6facc3322d83a55fbd6dac4
 summary     : An open and reliable container runtime
 description : |
     An open and reliable container runtime
@@ -19,6 +19,9 @@ builddeps   :
 rundeps     :
     - binary(runc)
     - ca-certificates
+tuning      :
+    - lto: full
+    - optimize: speed
 setup       : |
     sed -i 's|/usr/local/bin/containerd|/usr/bin/containerd|' containerd.service
 
@@ -49,6 +52,3 @@ install     : |
 # check       : |
 #     # Needs true root
 #     GOFLAGS="-trimpath" make test || true
-tune        :
-    - lto: full
-    - optimize: speed

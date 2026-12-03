@@ -1,12 +1,9 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 16460
-  ignore:
-    # Give 1.7 a few bugfix releases to stabilize first
-  - 1.7.0
-  rss: ~
+  rss: https://github.com/containerd/containerd/releases.atom
 security:
   cpe:
   - vendor: linuxfoundation
