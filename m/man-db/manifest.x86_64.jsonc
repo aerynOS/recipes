@@ -34,9 +34,9 @@
 				"/usr/bin/mandb",
 				"/usr/bin/manpath",
 				"/usr/bin/whatis",
-				"/usr/lib/man-db/libman-2.13.1.so",
+				"/usr/lib/man-db/libman-2.13.3.so",
 				"/usr/lib/man-db/libman.so",
-				"/usr/lib/man-db/libmandb-2.13.1.so",
+				"/usr/lib/man-db/libmandb-2.13.3.so",
 				"/usr/lib/man-db/libmandb.so",
 				"/usr/lib/man-db/man-db/globbing",
 				"/usr/lib/man-db/man-db/manconv",
@@ -83,6 +83,8 @@
 				"/usr/share/locale/ka/LC_MESSAGES/man-db.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/man-db-gnulib.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/man-db.mo",
+				"/usr/share/locale/lv/LC_MESSAGES/man-db-gnulib.mo",
+				"/usr/share/locale/lv/LC_MESSAGES/man-db.mo",
 				"/usr/share/locale/ms/LC_MESSAGES/man-db-gnulib.mo",
 				"/usr/share/locale/nb/LC_MESSAGES/man-db-gnulib.mo",
 				"/usr/share/locale/nl/LC_MESSAGES/man-db-gnulib.mo",
@@ -146,13 +148,13 @@
 				"binary(mandb)",
 				"binary(manpath)",
 				"binary(whatis)",
-				"soname(man-db/libman-2.13.1.so(x86_64))",
-				"soname(man-db/libmandb-2.13.1.so(x86_64))",
+				"soname(man-db/libman-2.13.3.so(x86_64))",
+				"soname(man-db/libmandb-2.13.3.so(x86_64))",
 				"sysbinary(accessdb)"
 			]
 		}
 	},
 	"source-name": "man-db",
-	"source-release": "11",
-	"source-version": "2.13.1"
+	"source-release": "12",
+	"source-version": "2.13.3"
 }

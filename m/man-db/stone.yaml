@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : man-db
-version     : "2.13.1"
-release     : 11
+version     : "2.13.3"
+release     : 12
 homepage    : https://man-db.nongnu.org/
 upstreams   :
-    - https://download.savannah.nongnu.org/releases/man-db/man-db-2.13.1.tar.xz : 8afebb6f7eb6bb8542929458841f5c7e6f240e30c86358c1fbcefbea076c87d9
+    - https://download.savannah.nongnu.org/releases/man-db/man-db-2.13.3.tar.xz : 7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb
 summary     : Application to read Linux man pages
 description : |
     man-db is an implementation of the standard Unix documentation system accessed using the man command. It uses a Berkeley DB database in place of the traditional flat-text whatis databases.
