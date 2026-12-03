@@ -46,7 +46,7 @@
 			],
 			"files": [
 				"/usr/lib/libSDL3.so.0",
-				"/usr/lib/libSDL3.so.0.4.20",
+				"/usr/lib/libSDL3.so.0.4.22",
 				"/usr/share/licenses/SDL3/LICENSE.txt"
 			],
 			"name": "sdl3",
@@ -204,6 +204,6 @@
 		}
 	},
 	"source-name": "sdl3",
-	"source-release": "21",
-	"source-version": "3.4.20"
+	"source-release": "22",
+	"source-version": "3.4.22"
 }

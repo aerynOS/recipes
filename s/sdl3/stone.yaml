@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : sdl3
-version     : "3.4.20"
-release     : 21
+version     : "3.4.22"
+release     : 22
 homepage    : https://libsdl.org
 upstreams   :
-    - https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz : f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f
+    - https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz : 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
 summary     : Simple DirectMedia Library
 description : |
     Simple DirectMedia Library

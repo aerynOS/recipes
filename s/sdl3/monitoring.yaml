@@ -5,7 +5,7 @@ releases:
   id: 375746
   rss: https://github.com/libsdl-org/SDL/tags.atom
 security:
-  # Last checked: 2026-11-03
+  # Last checked 2026-11-03
   cpe:
   - vendor: libsdl
     product: simple_directmedia_layer
