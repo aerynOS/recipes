@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mbedtls
-version     : "3.6.7"
-release     : 1
+version     : "3.6.8"
+release     : 2
 homepage    : https://www.trustedfirmware.org/projects/mbed-tls/
 upstreams   :
-    - https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2 : a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6
+    - https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.8/mbedtls-3.6.8.tar.bz2 : bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
 summary     : Mbed TLS is a C library that implements X.509 certificate manipulation and the TLS and DTLS protocols.
 description : |
     An open source, portable, easy to use, readable and flexible TLS library, and reference implementation of the PSA Cryptography API.

@@ -5,6 +5,7 @@ releases:
   id: 13824
   rss: https://github.com/Mbed-TLS/mbedtls/releases.atom
 security:
+  # Last checked 2026-12-02
   cpe:
   - vendor: mbed
     product: mbedtls

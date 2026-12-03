@@ -12,10 +12,10 @@
 			],
 			"files": [
 				"/usr/lib/libmbedcrypto.so.16",
-				"/usr/lib/libmbedcrypto.so.3.6.7",
+				"/usr/lib/libmbedcrypto.so.3.6.8",
 				"/usr/lib/libmbedtls.so.21",
-				"/usr/lib/libmbedtls.so.3.6.7",
-				"/usr/lib/libmbedx509.so.3.6.7",
+				"/usr/lib/libmbedtls.so.3.6.8",
+				"/usr/lib/libmbedx509.so.3.6.8",
 				"/usr/lib/libmbedx509.so.7"
 			],
 			"name": "mbedtls",
@@ -168,6 +168,6 @@
 		}
 	},
 	"source-name": "mbedtls",
-	"source-release": "1",
-	"source-version": "3.6.7"
+	"source-release": "2",
+	"source-version": "3.6.8"
 }
