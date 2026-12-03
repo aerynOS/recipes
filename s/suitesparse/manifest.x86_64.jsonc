@@ -34,7 +34,7 @@
 				"/usr/lib/libklu_cholmod.so.2",
 				"/usr/lib/libklu_cholmod.so.2.3.6",
 				"/usr/lib/libsuitesparseconfig.so.7",
-				"/usr/lib/libsuitesparseconfig.so.7.12.3",
+				"/usr/lib/libsuitesparseconfig.so.7.14.1",
 				"/usr/lib/libumfpack.so.6",
 				"/usr/lib/libumfpack.so.6.3.8"
 			],
@@ -172,6 +172,6 @@
 		}
 	},
 	"source-name": "suitesparse",
-	"source-release": "3",
-	"source-version": "7.12.3"
+	"source-release": "4",
+	"source-version": "7.14.1"
 }

@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : suitesparse
-version     : "7.12.3"
-release     : 3
+version     : "7.14.1"
+release     : 4
 homepage    : https://github.com/DrTimothyAldenDavis/SuiteSparse
 upstreams   :
-    - https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/refs/tags/v7.12.3.tar.gz : 158ee4ed2ce3fdcbf52c4e47e94b0d1a8ae13344b4a835991d78a3ad20f08086
+    - https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/refs/tags/v7.14.1.tar.gz : 81e560e1f74546df139edb765b3f5bc865866da23062312ffe8fd821063c8397
 summary     : A suite of sparse matrix algorithms
 description : |
     SuiteSparse is a set of sparse-matrix-related packages written or co-authored by Tim Davis
