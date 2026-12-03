@@ -16,7 +16,7 @@
 				"/usr/bin/gsl-histogram",
 				"/usr/bin/gsl-randist",
 				"/usr/lib/libgsl.so.28",
-				"/usr/lib/libgsl.so.28.0.0",
+				"/usr/lib/libgsl.so.28.1.0",
 				"/usr/lib/libgslcblas.so.0",
 				"/usr/lib/libgslcblas.so.0.0.0",
 				"/usr/share/info/gsl-ref.info",
@@ -77,6 +77,11 @@
 				"/usr/include/gsl/gsl_const_mksa.h",
 				"/usr/include/gsl/gsl_const_num.h",
 				"/usr/include/gsl/gsl_deriv.h",
+				"/usr/include/gsl/gsl_deriv_constants.h",
+				"/usr/include/gsl/gsl_deriv_jacobian.h",
+				"/usr/include/gsl/gsl_deriv_params.h",
+				"/usr/include/gsl/gsl_deriv_stencil.h",
+				"/usr/include/gsl/gsl_deriv_step.h",
 				"/usr/include/gsl/gsl_dft_complex.h",
 				"/usr/include/gsl/gsl_dft_complex_float.h",
 				"/usr/include/gsl/gsl_dht.h",
@@ -268,6 +273,7 @@
 				"/usr/include/gsl/gsl_spmatrix_long.h",
 				"/usr/include/gsl/gsl_spmatrix_long_double.h",
 				"/usr/include/gsl/gsl_spmatrix_short.h",
+				"/usr/include/gsl/gsl_spmatrix_types.h",
 				"/usr/include/gsl/gsl_spmatrix_uchar.h",
 				"/usr/include/gsl/gsl_spmatrix_uint.h",
 				"/usr/include/gsl/gsl_spmatrix_ulong.h",
@@ -307,7 +313,7 @@
 				"/usr/include/gsl/gsl_version.h",
 				"/usr/include/gsl/gsl_wavelet.h",
 				"/usr/include/gsl/gsl_wavelet2d.h",
-				"/usr/include/gsl/test_source.c",
+				"/usr/include/gsl/gsl_wrstat.h",
 				"/usr/lib/libgsl.so",
 				"/usr/lib/libgslcblas.so",
 				"/usr/lib/pkgconfig/gsl.pc",
@@ -323,6 +329,6 @@
 		}
 	},
 	"source-name": "gsl",
-	"source-release": "3",
-	"source-version": "2.8"
+	"source-release": "4",
+	"source-version": "2.9"
 }
