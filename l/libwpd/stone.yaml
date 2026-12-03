@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libwpd
+version     : "0.10.3"
+release     : 1
+upstreams   :
+    - https://downloads.sourceforge.net/sourceforge/libwpd/libwpd-0.10.3.tar.xz : 2465b0b662fdc5d4e3bebcdc9a79027713fb629ca2bff04a3c9251fdec42dd09
+homepage    : https://libwpd.sourceforge.net/
+license     : LGPL-2.1-or-later OR MPL-2.0
+summary     : Library for importing WordPerfect documents
+description : |
+    libwpd is a library for importing WordPerfect documents.
+builddeps   :
+    - cmake(Boost)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-generators-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+setup       : |
+    %configure \
+        --disable-static
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    - "%(name)-tools":
+        summary: Tools to transform WordPerfect documents into other formats
+        description: Tools to transform WordPerfect documents into other formats
+        paths:
+            - /usr/bin/

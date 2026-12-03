@@ -1,0 +1,83 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libwpd": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libwpd-0.10.so.10",
+				"/usr/lib/libwpd-0.10.so.10.0.3"
+			],
+			"name": "libwpd",
+			"provides": [
+				"soname(libwpd-0.10.so.10(x86_64))"
+			]
+		},
+		"libwpd-devel": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)"
+			],
+			"depends": [
+				"libwpd",
+				"pkgconfig(librevenge-0.0)"
+			],
+			"files": [
+				"/usr/include/libwpd-0.10/libwpd/WPDocument.h",
+				"/usr/include/libwpd-0.10/libwpd/libwpd.h",
+				"/usr/lib/libwpd-0.10.so",
+				"/usr/lib/pkgconfig/libwpd-0.10.pc"
+			],
+			"name": "libwpd-devel",
+			"provides": [
+				"pkgconfig(libwpd-0.10)"
+			]
+		},
+		"libwpd-tools": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(librevenge-generators-0.0.so.0(x86_64))",
+				"soname(librevenge-stream-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libwpd-0.10.so.10(x86_64))"
+			],
+			"files": [
+				"/usr/bin/wpd2html",
+				"/usr/bin/wpd2raw",
+				"/usr/bin/wpd2text"
+			],
+			"name": "libwpd-tools",
+			"provides": [
+				"binary(wpd2html)",
+				"binary(wpd2raw)",
+				"binary(wpd2text)"
+			]
+		}
+	},
+	"source-name": "libwpd",
+	"source-release": "1",
+	"source-version": "0.10.3"
+}
