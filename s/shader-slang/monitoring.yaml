@@ -5,4 +5,5 @@ releases:
   id: 375618
   rss: https://github.com/shader-slang/slang/releases.atom
 security:
+  # No CPE found, last checked 2026-12-02
   cpe: ~
