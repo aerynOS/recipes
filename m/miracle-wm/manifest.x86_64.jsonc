@@ -59,7 +59,7 @@
 				"/usr/bin/miracle-wm-session",
 				"/usr/bin/miraclemsg",
 				"/usr/lib/libmiracle-wm-c.so.0",
-				"/usr/lib/libmiracle-wm-c.so.0.11.2",
+				"/usr/lib/libmiracle-wm-c.so.0.12.0",
 				"/usr/lib/miracle-wm/libmiracle-wm-plugins.so",
 				"/usr/lib/miracle-wm/miracle-wm-session-setup",
 				"/usr/lib/miracle-wm/miracle-wm-wait-sni-ready",
@@ -133,6 +133,6 @@
 		}
 	},
 	"source-name": "miracle-wm",
-	"source-release": "7",
-	"source-version": "0.11.2"
+	"source-release": "8",
+	"source-version": "0.12.0"
 }
