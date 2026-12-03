@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : prism-launcher
-version     : "11.1.1"
-release     : 11
+version     : "12.0.0"
+release     : 12
 homepage    : https://github.com/PrismLauncher/PrismLauncher
 upstreams   :
-    - https://github.com/PrismLauncher/PrismLauncher/releases/download/11.1.1/PrismLauncher-11.1.1.tar.gz : 9ea53f93714cd2a59dc0f38153690a59a3f06f439934d1410ec364cc7f363eb5
+    - https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-12.0.0.tar.gz : b6fee9f716234c5b12a328ed4bf8532263124033e5485bbab1e600beb0d78f05
 summary     : A custom launcher for Minecraft
 description : |
     A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once (Fork of MultiMC)
