@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : protontricks
-version     : "1.15.1"
-release     : 8
+version     : "1.15.2"
+release     : 9
 homepage    : https://github.com/Matoking/protontricks
 upstreams   :
-    - https://pypi.debian.net/protontricks/protontricks-1.15.1.tar.gz : d49220e74a9aa0d86d2ad56bf685695b9885cf23a23fec8b699254f5e9e8f571
+    - https://pypi.debian.net/protontricks/protontricks-1.15.2.tar.gz : 76f922798dc6876b6fb825d15fa4c99d00ec120af8ccdc2afd887c77c9db8c16
 summary     : A simple wrapper that does winetricks things for Proton enabled games
 description : |
     A simple wrapper that does winetricks things for Proton enabled games
