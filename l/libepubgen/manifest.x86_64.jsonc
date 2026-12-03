@@ -1,0 +1,59 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libepubgen": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(libxml-2.0)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libepubgen-0.1.so.1",
+				"/usr/lib/libepubgen-0.1.so.1.0.2"
+			],
+			"name": "libepubgen",
+			"provides": [
+				"soname(libepubgen-0.1.so.1(x86_64))"
+			]
+		},
+		"libepubgen-devel": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(libxml-2.0)"
+			],
+			"depends": [
+				"libepubgen",
+				"pkgconfig(librevenge-0.0)"
+			],
+			"files": [
+				"/usr/include/libepubgen-0.1/libepubgen/EPUBDrawingGenerator.h",
+				"/usr/include/libepubgen-0.1/libepubgen/EPUBPackage.h",
+				"/usr/include/libepubgen-0.1/libepubgen/EPUBPresentationGenerator.h",
+				"/usr/include/libepubgen-0.1/libepubgen/EPUBTextGenerator.h",
+				"/usr/include/libepubgen-0.1/libepubgen/libepubgen-api.h",
+				"/usr/include/libepubgen-0.1/libepubgen/libepubgen-decls.h",
+				"/usr/include/libepubgen-0.1/libepubgen/libepubgen.h",
+				"/usr/lib/libepubgen-0.1.so",
+				"/usr/lib/pkgconfig/libepubgen-0.1.pc"
+			],
+			"name": "libepubgen-devel",
+			"provides": [
+				"pkgconfig(libepubgen-0.1)"
+			]
+		}
+	},
+	"source-name": "libepubgen",
+	"source-release": "1",
+	"source-version": "0.1.2"
+}

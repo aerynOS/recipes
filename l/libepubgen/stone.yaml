@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libepubgen
+version     : "0.1.2"
+release     : 1
+upstreams   :
+    - https://sourceforge.net/projects/libepubgen/files/libepubgen-0.1.2/libepubgen-0.1.2.tar.xz : 196c4bf9380463a3b40eb82c7dbf8a8b6a954987b4abbefe55467c215996eb7e
+homepage    : https://sourceforge.net/projects/libepubgen/
+license     : MPL-2.0
+summary     : A library for generating EPUB documents
+description : |
+    libepubgen is a library for generating EPUB documents.
+builddeps   :
+    - cmake(Boost)
+    - pkgconfig(cppunit)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(libxml-2.0)
+setup       : |
+    %configure \
+        --disable-static
+build       : |
+    %make
+check       : |
+    %make check
+install     : |
+    %make_install
