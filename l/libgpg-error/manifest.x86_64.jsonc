@@ -14,7 +14,7 @@
 			"files": [
 				"/usr/bin/gpg-error",
 				"/usr/lib/libgpg-error.so.0",
-				"/usr/lib/libgpg-error.so.0.42.1",
+				"/usr/lib/libgpg-error.so.0.43.0",
 				"/usr/share/libgpg-error/errorref.txt",
 				"/usr/share/locale/cs/LC_MESSAGES/libgpg-error.mo",
 				"/usr/share/locale/da/LC_MESSAGES/libgpg-error.mo",
@@ -75,6 +75,6 @@
 		}
 	},
 	"source-name": "libgpg-error",
-	"source-release": "12",
-	"source-version": "1.61"
+	"source-release": "13",
+	"source-version": "1.62"
 }
