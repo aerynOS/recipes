@@ -1,13 +1,17 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zfs
-version     : "2.4.4"
-release     : 5
+version     : "2.4.5"
+release     : 6
 upstreams   :
-    - https://github.com/openzfs/zfs/releases/download/zfs-2.4.4/zfs-2.4.4.tar.gz : 2a3c70d55a37cc71618a95a60e81ad66530201eb118d37741dc92efcf848c8b1
+    - https://github.com/openzfs/zfs/releases/download/zfs-2.4.5/zfs-2.4.5.tar.gz : d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec
 homepage    : https://openzfs.github.io/openzfs-docs/
-license     : CDDL-1.0
+license     :
+    - CDDL-1.0
+    - BSD-2-Clause
+    - MIT
+    - Apache-2.0
 summary     : An advanced file system and volume manager
 description : |
     An advanced file system and volume manager
@@ -83,5 +87,6 @@ packages    :
         license: Apache-2.0
         rundeps:
             - "%(name)-libs"
+            - python-libs
         paths:
             - /usr/lib/python3.*/site-packages/

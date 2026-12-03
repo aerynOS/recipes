@@ -27,19 +27,19 @@ Subject: [PATCH] stateless
  rename etc/default/{zfs.in => environment.in} (100%)
 
 diff --git a/Makefile.in b/Makefile.in
-index b9d3aeb..e155248 100644
+index 40f38a1..41f500d 100644
 --- a/Makefile.in
 +++ b/Makefile.in
-@@ -3788,7 +3788,7 @@ SUBDIRS = include $(am__append_87) $(am__append_96)
+@@ -3865,7 +3865,7 @@ SUBDIRS = include $(am__append_89) $(am__append_98)
  @CONFIG_USER_TRUE@	libuutil.la libzutil.la $(LTLIBINTL) \
  @CONFIG_USER_TRUE@	$(am__append_14) -lm $(LIBBLKID_LIBS) \
  @CONFIG_USER_TRUE@	$(LIBUUID_LIBS)
 -@CONFIG_USER_TRUE@zpoolexecdir = $(zfsexecdir)/zpool.d
-+@CONFIG_USER_TRUE@zpoolexecdir = $(datadir)/defaults/zpool.d
++@CONFIG_USER_TRUE@zpoolexecdir = $(datadir)/defaults/zfs/zpool.d
  @CONFIG_USER_TRUE@dist_zpoolexec_SCRIPTS = \
  @CONFIG_USER_TRUE@	cmd/zpool/zpool.d/ata_err \
  @CONFIG_USER_TRUE@	cmd/zpool/zpool.d/cmd_to \
-@@ -3978,12 +3978,12 @@ SUBDIRS = include $(am__append_87) $(am__append_96)
+@@ -4081,12 +4081,12 @@ SUBDIRS = include $(am__append_89) $(am__append_98)
  
  
  # SPDX-License-Identifier: CDDL-1.0
@@ -54,7 +54,7 @@ index b9d3aeb..e155248 100644
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@dist_zedexec_SCRIPTS = \
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@	cmd/zed/zed.d/all-debug.sh \
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@	cmd/zed/zed.d/all-syslog.sh \
-@@ -4130,19 +4130,13 @@ SUBDIRS = include $(am__append_87) $(am__append_96)
+@@ -4233,19 +4233,13 @@ SUBDIRS = include $(am__append_89) $(am__append_98)
  @CONFIG_USER_TRUE@@PAM_ZFS_ENABLED_TRUE@	$(LIBCRYPTO_LIBS)
  @CONFIG_USER_TRUE@@PAM_ZFS_ENABLED_TRUE@contrib_pam_zfs_key_pam_zfs_key_la_LDFLAGS = -version-info 1:0:0 -avoid-version -module -shared
  @CONFIG_USER_TRUE@@PAM_ZFS_ENABLED_TRUE@dist_pamconfigs_DATA = contrib/pam_zfs_key/zfs_key
@@ -76,7 +76,7 @@ index b9d3aeb..e155248 100644
  
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@@INIT_SYSV_TRUE@init_SCRIPTS = \
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@@INIT_SYSV_TRUE@	etc/init.d/zfs-import \
-@@ -4179,8 +4173,6 @@ SUBDIRS = include $(am__append_87) $(am__append_96)
+@@ -4282,8 +4276,6 @@ SUBDIRS = include $(am__append_89) $(am__append_98)
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@@INIT_SYSTEMD_TRUE@	libzfs.la
  
  @BUILD_LINUX_TRUE@@CONFIG_USER_TRUE@@INIT_SYSTEMD_TRUE@etc_systemd_system_generators_zfs_mount_generator_LDFLAGS = -pthread
@@ -85,7 +85,7 @@ index b9d3aeb..e155248 100644
  
  @CONFIG_USER_TRUE@noinst_LTLIBRARIES = libavl.la libicp.la libshare.la \
  @CONFIG_USER_TRUE@	libspl_assert.la libspl.la libtpool.la \
-@@ -14571,12 +14563,6 @@ scripts-install-data-hook: scripts/common.sh.in Makefile
+@@ -14698,12 +14690,6 @@ scripts-install-data-hook: scripts/common.sh.in Makefile
  		$< >$(DESTDIR)$(datadir)/$(PACKAGE)/common.sh
  @CONFIG_USER_TRUE@$(call SUBST,fsck.zfs,cmd/)
  @CONFIG_USER_TRUE@zpool-install-data-hook:
@@ -98,7 +98,7 @@ index b9d3aeb..e155248 100644
  @CONFIG_USER_TRUE@	set -x; printf '%s\n' $(zpoolcompatlinks) | \
  @CONFIG_USER_TRUE@	while read -r canon alias; do \
  @CONFIG_USER_TRUE@		$(LN_S) -f "$${canon}" "$(DESTDIR)$(zpoolcompatdir)/$${alias}"; \
-@@ -14584,13 +14570,6 @@ scripts-install-data-hook: scripts/common.sh.in Makefile
+@@ -14711,13 +14697,6 @@ scripts-install-data-hook: scripts/common.sh.in Makefile
  
  @CONFIG_USER_TRUE@cmd-zstream-install-exec-hook:
  @CONFIG_USER_TRUE@	cd $(DESTDIR)$(sbindir) && $(LN_S) -f zstream zstreamdump
@@ -158,7 +158,7 @@ index 3f467fc..06dc48a 100644
  /*
   * String prefix for ZED variables passed via environment variables.
 diff --git a/cmd/zpool/Makefile.am b/cmd/zpool/Makefile.am
-index c7a1161..df0afc3 100644
+index 596955f..20ad4c9 100644
 --- a/cmd/zpool/Makefile.am
 +++ b/cmd/zpool/Makefile.am
 @@ -42,7 +42,7 @@ zpool_LDADD += -lm $(LIBBLKID_LIBS) $(LIBUUID_LIBS)
@@ -166,11 +166,11 @@ index c7a1161..df0afc3 100644
  
  SHELLCHECKSCRIPTS += $(dist_zpoolexec_SCRIPTS)
 -zpoolexecdir = $(zfsexecdir)/zpool.d
-+zpoolexecdir = $(datadir)/defaults/zpool.d
++zpoolexecdir = $(datadir)/defaults/zfs/zpool.d
  dist_zpoolexec_SCRIPTS = \
  	%D%/zpool.d/ata_err \
  	%D%/zpool.d/cmd_to \
-@@ -196,12 +196,6 @@ zpoolcompatlinks = \
+@@ -222,12 +222,6 @@ zpoolcompatlinks = \
  zpoolconfdir = $(sysconfdir)/zfs/zpool.d
  INSTALL_DATA_HOOKS += zpool-install-data-hook
  zpool-install-data-hook:
@@ -217,10 +217,10 @@ index 3af23c5..fa321d9 100644
  /*
   * Basic utility functions
 diff --git a/config/zfs-build.m4 b/config/zfs-build.m4
-index 49e46df..8ddab0c 100644
+index 2d655c2..59a72fd 100644
 --- a/config/zfs-build.m4
 +++ b/config/zfs-build.m4
-@@ -663,6 +663,9 @@ AC_DEFUN([ZFS_AC_DEFAULT_PACKAGE], [
+@@ -664,6 +664,9 @@ AC_DEFUN([ZFS_AC_DEFAULT_PACKAGE], [
  		fedora|openeuler|redhat|sles|toss)
  			initconfdir=/etc/sysconfig
  			;;
@@ -230,7 +230,7 @@ index 49e46df..8ddab0c 100644
  		freebsd)
  			initconfdir=$sysconfdir/rc.conf.d
  			;;
-@@ -686,7 +689,7 @@ AC_DEFUN([ZFS_AC_DEFAULT_PACKAGE], [
+@@ -687,7 +690,7 @@ AC_DEFUN([ZFS_AC_DEFAULT_PACKAGE], [
  
  	AC_MSG_CHECKING([default bash completion directory])
  	case "$VENDOR" in
@@ -240,10 +240,10 @@ index 49e46df..8ddab0c 100644
  			;;
  		freebsd)
 diff --git a/configure b/configure
-index dd7148c..cd60c22 100755
+index fa7572f..8af5522 100755
 --- a/configure
 +++ b/configure
-@@ -123014,6 +123014,9 @@ printf %s "checking default init config directory... " >&6; }
+@@ -127637,6 +127637,9 @@ printf %s "checking default init config directory... " >&6; }
  		fedora|openeuler|redhat|sles|toss)
  			initconfdir=/etc/sysconfig
  			;;
@@ -253,8 +253,8 @@ index dd7148c..cd60c22 100755
  		freebsd)
  			initconfdir=$sysconfdir/rc.conf.d
  			;;
-@@ -123042,7 +123045,7 @@ printf "%s\n" "no" >&6; }
- 	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking default bash completion directory" >&5
+@@ -127665,7 +127668,7 @@ printf '%s\n' "no" >&6; }
+ 	{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking default bash completion directory" >&5
  printf %s "checking default bash completion directory... " >&6; }
  	case "$VENDOR" in
 -		alpine|arch|artix|debian|gentoo|ubuntu)
@@ -304,10 +304,10 @@ similarity index 100%
 rename from etc/default/zfs.in
 rename to etc/default/environment.in
 diff --git a/etc/systemd/system/zfs-import-cache.service.in b/etc/systemd/system/zfs-import-cache.service.in
-index fd82298..7d17b74 100644
+index c7aa34c..ace198f 100644
 --- a/etc/systemd/system/zfs-import-cache.service.in
 +++ b/etc/systemd/system/zfs-import-cache.service.in
-@@ -14,6 +14,7 @@ ConditionPathIsDirectory=/sys/module/zfs
+@@ -16,6 +16,7 @@ ConditionPathIsDirectory=/sys/module/zfs
  [Service]
  Type=oneshot
  RemainAfterExit=yes
@@ -316,10 +316,10 @@ index fd82298..7d17b74 100644
  ExecStart=@sbindir@/zpool import -c @sysconfdir@/zfs/zpool.cache -aN $ZPOOL_IMPORT_OPTS
  
 diff --git a/etc/systemd/system/zfs-import-scan.service.in b/etc/systemd/system/zfs-import-scan.service.in
-index c5dd45d..7fb5f73 100644
+index b834767..e88b2ac 100644
 --- a/etc/systemd/system/zfs-import-scan.service.in
 +++ b/etc/systemd/system/zfs-import-scan.service.in
-@@ -13,6 +13,7 @@ ConditionPathIsDirectory=/sys/module/zfs
+@@ -15,6 +15,7 @@ ConditionPathIsDirectory=/sys/module/zfs
  [Service]
  Type=oneshot
  RemainAfterExit=yes
@@ -328,10 +328,10 @@ index c5dd45d..7fb5f73 100644
  ExecStart=@sbindir@/zpool import -aN -o cachefile=none $ZPOOL_IMPORT_OPTS
  
 diff --git a/etc/systemd/system/zfs-mount.service.in b/etc/systemd/system/zfs-mount.service.in
-index 41c02c8..598720d 100644
+index 466db90..7b34ba8 100644
 --- a/etc/systemd/system/zfs-mount.service.in
 +++ b/etc/systemd/system/zfs-mount.service.in
-@@ -18,6 +18,7 @@ Before=umount.target
+@@ -17,6 +17,7 @@ Before=umount.target
  [Service]
  Type=oneshot
  RemainAfterExit=yes
@@ -340,10 +340,10 @@ index 41c02c8..598720d 100644
  ExecStart=@sbindir@/zfs mount -a
  
 diff --git a/etc/systemd/system/zfs-mount@.service.in b/etc/systemd/system/zfs-mount@.service.in
-index 0698fad..7dc1e9e 100644
+index 68476f1..31a244d 100644
 --- a/etc/systemd/system/zfs-mount@.service.in
 +++ b/etc/systemd/system/zfs-mount@.service.in
-@@ -19,6 +19,7 @@ Before=umount.target
+@@ -18,6 +18,7 @@ Before=umount.target
  [Service]
  Type=oneshot
  RemainAfterExit=yes
@@ -388,10 +388,10 @@ index 423fb44..b008c17 100644
  ExecStart=/bin/sh -c '\
  if @sbindir@/zpool status %i | grep -q "(trimming)"; then\
 diff --git a/etc/systemd/system/zfs-volume-wait.service.in b/etc/systemd/system/zfs-volume-wait.service.in
-index 110c0f5..d609399 100644
+index e6265f1..77e92bd 100644
 --- a/etc/systemd/system/zfs-volume-wait.service.in
 +++ b/etc/systemd/system/zfs-volume-wait.service.in
-@@ -8,6 +8,7 @@ ConditionPathIsDirectory=/sys/module/zfs
+@@ -7,6 +7,7 @@ ConditionPathIsDirectory=/sys/module/zfs
  [Service]
  Type=oneshot
  RemainAfterExit=yes
