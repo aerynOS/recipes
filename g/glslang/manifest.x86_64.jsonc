@@ -75,11 +75,11 @@
 			],
 			"files": [
 				"/usr/lib/libSPIRV.so.16",
-				"/usr/lib/libSPIRV.so.16.6.0",
+				"/usr/lib/libSPIRV.so.16.7.0",
 				"/usr/lib/libglslang-default-resource-limits.so.16",
-				"/usr/lib/libglslang-default-resource-limits.so.16.6.0",
+				"/usr/lib/libglslang-default-resource-limits.so.16.7.0",
 				"/usr/lib/libglslang.so.16",
-				"/usr/lib/libglslang.so.16.6.0"
+				"/usr/lib/libglslang.so.16.7.0"
 			],
 			"name": "glslang-libs",
 			"provides": [
@@ -90,6 +90,6 @@
 		}
 	},
 	"source-name": "glslang",
-	"source-release": "16",
-	"source-version": "16.6.0"
+	"source-release": "17",
+	"source-version": "16.7.0"
 }

@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : glslang
-version     : "16.6.0"
-release     : 16
+version     : "16.7.0"
+release     : 17
 homepage    : https://github.com/KhronosGroup/glslang
 upstreams   :
-    - https://github.com/KhronosGroup/glslang/archive/refs/tags/16.6.0.tar.gz : 9c09b901149c729df745057dafa815278aaa101b84d2b6e14f16a42de52f97f2
+    - https://github.com/KhronosGroup/glslang/archive/refs/tags/16.7.0.tar.gz : 68b6beb0d4575fdac61b0530a46a427993543124f751fd08954048b4bf6ec04e
 summary     : Khronos-reference front end for GLSL/ESSL, partial front end for HLSL, and a SPIR-V generator.
 description : |
     Khronos-reference front end for GLSL/ESSL, partial front end for HLSL, and a SPIR-V generator.
