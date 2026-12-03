@@ -22,6 +22,7 @@
 			"files": [
 				"/usr/include/mimalloc-new-delete.h",
 				"/usr/include/mimalloc-override.h",
+				"/usr/include/mimalloc-profile.h",
 				"/usr/include/mimalloc-stats.h",
 				"/usr/include/mimalloc.h",
 				"/usr/lib/cmake/mimalloc/mimalloc-config-version.cmake",
@@ -48,6 +49,6 @@
 		}
 	},
 	"source-name": "mimalloc",
-	"source-release": "24",
-	"source-version": "3.7.1"
+	"source-release": "25",
+	"source-version": "3.7.2"
 }
