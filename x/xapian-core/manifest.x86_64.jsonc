@@ -452,6 +452,7 @@
 				"/usr/share/doc/xapian-core/apidoc/html/classes.html",
 				"/usr/share/doc/xapian-core/apidoc/html/clipboard.js",
 				"/usr/share/doc/xapian-core/apidoc/html/cluster_8h.html",
+				"/usr/share/doc/xapian-core/apidoc/html/codefolding.js",
 				"/usr/share/doc/xapian-core/apidoc/html/compactor_8h.html",
 				"/usr/share/doc/xapian-core/apidoc/html/constants_8h.html",
 				"/usr/share/doc/xapian-core/apidoc/html/constinfo_8h.html",
@@ -558,7 +559,6 @@
 				"/usr/share/doc/xapian-core/apidoc/html/inherit_graph_8.png",
 				"/usr/share/doc/xapian-core/apidoc/html/inherit_graph_9.png",
 				"/usr/share/doc/xapian-core/apidoc/html/inherits.html",
-				"/usr/share/doc/xapian-core/apidoc/html/jquery.js",
 				"/usr/share/doc/xapian-core/apidoc/html/keymaker_8h.html",
 				"/usr/share/doc/xapian-core/apidoc/html/matchdecider_8h.html",
 				"/usr/share/doc/xapian-core/apidoc/html/matchspy_8h.html",
@@ -566,6 +566,7 @@
 				"/usr/share/doc/xapian-core/apidoc/html/menudata.js",
 				"/usr/share/doc/xapian-core/apidoc/html/mset_8h.html",
 				"/usr/share/doc/xapian-core/apidoc/html/namespaceXapian.html",
+				"/usr/share/doc/xapian-core/apidoc/html/namespaceXapian_1_1C.html",
 				"/usr/share/doc/xapian-core/apidoc/html/namespaceXapian_1_1Remote.html",
 				"/usr/share/doc/xapian-core/apidoc/html/namespaceXapian_1_1Unicode.html",
 				"/usr/share/doc/xapian-core/apidoc/html/namespacemembers.html",
@@ -626,7 +627,7 @@
 			],
 			"files": [
 				"/usr/lib/libxapian.so.45",
-				"/usr/lib/libxapian.so.45.1.0"
+				"/usr/lib/libxapian.so.45.2.0"
 			],
 			"name": "xapian-core-libs",
 			"provides": [
@@ -635,6 +636,6 @@
 		}
 	},
 	"source-name": "xapian-core",
-	"source-release": "6",
-	"source-version": "2.1.0"
+	"source-release": "7",
+	"source-version": "2.2.0"
 }
