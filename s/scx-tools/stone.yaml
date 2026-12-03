@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : scx-tools
-version     : "1.1.2"
-release     : 5
+version     : "1.2.0"
+release     : 6
 homepage    : https://github.com/sched-ext/scx-loader
 upstreams   :
-    - https://github.com/sched-ext/scx-loader/archive/refs/tags/v1.1.2.tar.gz : 2f6b7c893f31e5658e7f21db9d83675477f7816792228210c06c5757f1772a47
+    - https://github.com/sched-ext/scx-loader/archive/refs/tags/v1.2.0.tar.gz : 5445bdc244b40ee0f8e111a366029455df60d4fe7a24161320f635c7df904191
 summary     : sched_ext tools
 description : |
     sched_ext tools
