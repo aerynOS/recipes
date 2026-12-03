@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : faugus-launcher
-version     : "2.6.0"
-release     : 29
+version     : "2.6.1"
+release     : 30
 homepage    : https://github.com/Faugus/faugus-launcher
 upstreams   :
-    - https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.6.0.tar.gz : 3c3c33d24383bfa3dc2df26939e27537a8a1ee823307b68382244e0746634120
+    - https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.6.1.tar.gz : 623b840de8a2f65311ef4b44df05d3db89242df03952197ac655c18181c8ad53
 summary     : A simple and lightweight app for running Windows games using UMU-Launcher
 description : |
     A simple and lightweight app for running Windows games using UMU-Launcher
