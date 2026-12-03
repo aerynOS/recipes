@@ -4,7 +4,6 @@
 	"packages": {
 		"zfs-module-gaming": {
 			"build-depends": [
-				"binary(aclocal)",
 				"binary(zstd)",
 				"linux-gaming-devel",
 				"linux-lts-devel",
@@ -22,7 +21,6 @@
 		},
 		"zfs-module-lts": {
 			"build-depends": [
-				"binary(aclocal)",
 				"binary(zstd)",
 				"linux-gaming-devel",
 				"linux-lts-devel",
@@ -40,7 +38,6 @@
 		},
 		"zfs-module-stable": {
 			"build-depends": [
-				"binary(aclocal)",
 				"binary(zstd)",
 				"linux-gaming-devel",
 				"linux-lts-devel",
@@ -58,6 +55,6 @@
 		}
 	},
 	"source-name": "zfs-module",
-	"source-release": "50",
-	"source-version": "2.4.4"
+	"source-release": "51",
+	"source-version": "2.4.5"
 }

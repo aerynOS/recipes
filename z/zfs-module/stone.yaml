@@ -2,17 +2,20 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zfs-module
-version     : "2.4.4"
-release     : 50
+version     : "2.4.5"
+release     : 51
 homepage    : https://openzfs.github.io/openzfs-docs/
 upstreams   :
-    - https://github.com/openzfs/zfs/releases/download/zfs-2.4.4/zfs-2.4.4.tar.gz : 2a3c70d55a37cc71618a95a60e81ad66530201eb118d37741dc92efcf848c8b1
+    - https://github.com/openzfs/zfs/releases/download/zfs-2.4.5/zfs-2.4.5.tar.gz : d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec
 summary     : An advanced file system and volume manager
 description : |
     An advanced file system and volume manager
-license     : CDDL-1.0
+license     :
+    - CDDL-1.0
+    - GPL-2.0-or-later
+    - MIT
+    - Apache-2.0
 builddeps   :
-    - binary(aclocal)
     - binary(zstd)
     - linux-gaming-devel
     - linux-lts-devel
@@ -25,18 +28,6 @@ environment : |
         kernels+=(${dir##*/})
     done
 setup       : |
-    %patch %(pkgdir)/linux-7.3-iops-create-no-flag.patch
-    %patch %(pkgdir)/linux-7.3-bvec-iter-bi-offset.patch
-    %patch %(pkgdir)/linux-cpu-feature-enabled.patch
-    %patch %(pkgdir)/linux-7.3-kthread-init-fs.patch
-    %patch %(pkgdir)/bump-Linux-Maximum-7.3.patch
-
-    # Regenerate configure/configure.ac after patching
-    autoreconf -fi
-
-    # config.status runs `$SED` as a command; zfs' configure leaves it unset
-    sed -i -e 's|\$SED|sed|g' configure
-
     for _kernel in ${kernels[@]}; do
         mkdir ${_kernel}
 
