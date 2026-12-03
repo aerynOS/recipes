@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : swaync
-version     : "0.12.6"
-release     : 1
+version     : "0.12.7"
+release     : 2
 homepage    : https://github.com/ErikReider/SwayNotificationCenter
 upstreams   :
-    - https://github.com/ErikReider/SwayNotificationCenter/archive/refs/tags/v0.12.6.tar.gz : 0c844eb5c9524f924495bd4145e5db575096de36f3ec87fb37e4c1ed6eacb897
+    - https://github.com/ErikReider/SwayNotificationCenter/archive/refs/tags/v0.12.7.tar.gz : eb9bf1a6731815431faa4a1745242a6fb86db880bbae74c32daf58a787e22009
 summary     : A simple GTK based notification daemon for any Wayland compositor
 description : |
     A simple notification daemon with a GTK gui for notifications and the control center
@@ -26,8 +26,6 @@ builddeps   :
     - pkgconfig(systemd)
     - pkgconfig(wayland-scanner)
 setup       : |
-    # granite-7 is declared in meson.build but unused in code (upstream #756)
-    sed -i '/granite-7/d' src/meson.build
     %meson \
         --sysconfdir=%(datadir)
 build       : |
