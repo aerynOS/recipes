@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : man-pages
-version     : "6.19"
-release     : 3
+version     : "6.20"
+release     : 4
 homepage    : https://www.kernel.org/pub/linux/docs/man-pages
 upstreams   :
-    - https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.19.tar.xz : 88a7c42ad2e03d8b96dc72d95e451f2d875ff0f43103a8eb8ac8242133bdcb05
+    - https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz : 180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f
 summary     : Linux kernel and C library interfaces man-pages
 description : |
     The Linux man-pages project documents the Linux kernel and C library interfaces that are employed by user-space programs.
@@ -19,7 +19,7 @@ license     :
     - GPL-1.0-or-later
     - GPL-2.0-or-later
     - GPL-3.0-or-later
-    - LGPL-3.0-linking-exception
+    - LGPL-3.0-or-later WITH LGPL-3.0-linking-exception
     - LGPL-3.0-or-later
     - Linux-man-pages-1-para
     - Linux-man-pages-copyleft
