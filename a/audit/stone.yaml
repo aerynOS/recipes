@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : audit
-version     : "4.2.1"
-release     : 1
+version     : "4.2.2"
+release     : 2
 homepage    : https://github.com/linux-audit/audit-userspace
 upstreams   :
-    - https://github.com/linux-audit/audit-userspace/archive/refs/tags/v4.2.1.tar.gz : 42876d195ee2ded19e5f72d7664096eee314928aa36ad346719ba5b25818fc84
+    - https://github.com/linux-audit/audit-userspace/archive/refs/tags/v4.2.2.tar.gz : b9bd1f374fb9c1413a0f2e8638d7dfb1e4287963ad60edacabcd5dc084248554
 summary     : Userspace components of the audit framework
 description : |
     The Linux Audit System is designed to make Linux compliant with the requirements from Common Criteria, PCI-DSS, and other security standards by intercepting system calls and serializing audit log entries from privileged user space applications. The framework allows the configured events to be recorded to disk and distributed to plugins in realtime. Each audit event contains the date and time of event, type of event, subject identity, object acted upon, and result (success/fail) of the action if applicable.

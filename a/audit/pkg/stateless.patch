@@ -10,7 +10,7 @@ into /etc.
 
 Origin: vendor
 Forwarded: not-needed
-Last-Update: 2026-10-15
+Last-Update: 2026-12-03
 ---
  auparse/auditd-config.c | 22 +++++++++++++++-------
  configure.ac            | 15 +++++++++++++++
@@ -144,7 +144,7 @@ index b88104b..125d391 100644
 -	$(INSTALL_DATA) -D -m 640 ${srcdir}/${libconfig} ${DESTDIR}${sysconfdir}
 +	$(INSTALL_DATA) -D -m 640 ${srcdir}/${libconfig} ${DESTDIR}${libconfigdir}
  	mkdir -p ${DESTDIR}$(prefix)/lib/tmpfiles.d/
- 	$(INSTALL_DATA) -m 640 ${srcdir}/audit-tmpfiles.conf ${DESTDIR}$(prefix)/lib/tmpfiles.d/audit.conf
+ 	$(INSTALL_DATA) -m 644 ${srcdir}/audit-tmpfiles.conf ${DESTDIR}$(prefix)/lib/tmpfiles.d/audit.conf
  
 @@ -76,7 +82,7 @@ if INSTALL_LEGACY_ACTIONS
  endif
