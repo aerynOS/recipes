@@ -1,9 +1,11 @@
 [Unit]
-Description=AerynOS Resize-FS
+Description=aerynOS Resize-FS
+ConditionPathExists=!/etc/systemd/system/default.target.wants/resize-fs.done
 
 [Service]
-Type=simple
+Type=oneshot
 ExecStart=/usr/bin/resize-fs
+RemainAfterExit=yes
 
 [Install]
 WantedBy=default.target
