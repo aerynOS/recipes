@@ -5,6 +5,7 @@ releases:
   id: 5277
   rss: ~
 security:
+  # Last checked 2026-12-03
   cpe:
   - vendor: tukaani
     product: xz

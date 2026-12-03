@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : xz
-version     : "5.8.4"
-release     : 17
+version     : "5.8.5"
+release     : 18
 homepage    : https://tukaani.org/xz
 upstreams   :
-    - https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz : 0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9
+    - https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz : 7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789
 summary     : Library and command line tools for XZ and LZMA compressed files
 description : |
     Library and command line tools for XZ and LZMA compressed files
