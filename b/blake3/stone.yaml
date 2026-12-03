@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : blake3
-version     : "1.8.8"
-release     : 11
+version     : "1.8.9"
+release     : 12
 summary     : BLAKE3 hash algorithm
 license     : Apache-2.0
 homepage    : https://github.com/BLAKE3-team/BLAKE3
 upstreams   :
-    - https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.8.tar.gz : a5b927e875e16ebe76bacc1961107d2135637aab39ef227006fea27634e94cfe
+    - https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz : e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748
 description : |
     BLAKE3 hash algorithm
 builddeps   :

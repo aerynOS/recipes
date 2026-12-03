@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libblake3.so.0",
-				"/usr/lib/libblake3.so.1.8.8"
+				"/usr/lib/libblake3.so.1.8.9"
 			],
 			"name": "blake3",
 			"provides": [
@@ -45,6 +45,6 @@
 		}
 	},
 	"source-name": "blake3",
-	"source-release": "11",
-	"source-version": "1.8.8"
+	"source-release": "12",
+	"source-version": "1.8.9"
 }
