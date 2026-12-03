@@ -3,7 +3,7 @@
 
 name        : miracle-wm
 version     : "0.12.0"
-release     : 8
+release     : 9
 upstreams   :
     - https://github.com/miracle-wm-org/miracle-wm/archive/refs/tags/v0.12.0.tar.gz : f5e9ac9670dd87af099b25fbf21bfe3ceb49f75e5660a93dd54e25fa2e0e7262
 homepage    : https://miracle-wm.org/

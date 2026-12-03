@@ -40,8 +40,8 @@
 				"soname(libmiral.so.8(x86_64))",
 				"soname(libmircommon.so.14(x86_64))",
 				"soname(libmircore.so.3(x86_64))",
-				"soname(libmirplatform.so.36(x86_64))",
-				"soname(libmirserver.so.70(x86_64))",
+				"soname(libmirplatform.so.37(x86_64))",
+				"soname(libmirserver.so.71(x86_64))",
 				"soname(libmirwayland.so.7(x86_64))",
 				"soname(libpcre2-8.so.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
@@ -133,6 +133,6 @@
 		}
 	},
 	"source-name": "miracle-wm",
-	"source-release": "8",
+	"source-release": "9",
 	"source-version": "0.12.0"
 }
