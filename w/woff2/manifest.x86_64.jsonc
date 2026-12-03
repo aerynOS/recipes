@@ -14,15 +14,15 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libwoff2common.so.1.0.2",
-				"/usr/lib/libwoff2dec.so.1.0.2",
-				"/usr/lib/libwoff2enc.so.1.0.2"
+				"/usr/lib/libwoff2common.so.1.0.3",
+				"/usr/lib/libwoff2dec.so.1.0.3",
+				"/usr/lib/libwoff2enc.so.1.0.3"
 			],
 			"name": "woff2",
 			"provides": [
-				"soname(libwoff2common.so.1.0.2(x86_64))",
-				"soname(libwoff2dec.so.1.0.2(x86_64))",
-				"soname(libwoff2enc.so.1.0.2(x86_64))"
+				"soname(libwoff2common.so.1.0.3(x86_64))",
+				"soname(libwoff2dec.so.1.0.3(x86_64))",
+				"soname(libwoff2enc.so.1.0.3(x86_64))"
 			]
 		},
 		"woff2-devel": {
@@ -61,9 +61,9 @@
 				"soname(libc.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
-				"soname(libwoff2common.so.1.0.2(x86_64))",
-				"soname(libwoff2dec.so.1.0.2(x86_64))",
-				"soname(libwoff2enc.so.1.0.2(x86_64))"
+				"soname(libwoff2common.so.1.0.3(x86_64))",
+				"soname(libwoff2dec.so.1.0.3(x86_64))",
+				"soname(libwoff2enc.so.1.0.3(x86_64))"
 			],
 			"files": [
 				"/usr/bin/woff2_compress",
@@ -79,6 +79,6 @@
 		}
 	},
 	"source-name": "woff2",
-	"source-release": "3",
-	"source-version": "1.0.2"
+	"source-release": "4",
+	"source-version": "1.0.3"
 }

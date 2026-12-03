@@ -1,9 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 17587
   rss: https://github.com/google/woff2/tags.atom
 security:
-  # Last checked 20251010
-  cpe: ~
+  # Last checked 2026-12-02
+  cpe:
+  - vendor: google
+    product: woff2
