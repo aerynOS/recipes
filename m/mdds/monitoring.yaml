@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 1962
+  ignore:
+    # libetonyek only supports the mdds 3.x API; 4.0 renamed the headers
+  - '4.*'
+  rss: ~
+security:
+  # No CPE found, last checked 2026-12-03
+  cpe: ~

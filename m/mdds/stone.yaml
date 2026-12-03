@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : mdds
+version     : "3.2.1"
+release     : 1
+upstreams   :
+    - https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/3.2.1/mdds-3.2.1.tar.xz : 673f5bb94612dbba581fc92b99b5e5dd1a53e29496a5dbc936432f6b0687c112
+homepage    : https://gitlab.com/mdds/mdds
+license     : MIT
+summary     : Multi-dimensional data structures and indexing algorithms
+description : |
+    mdds is a collection of multi-dimensional data structures and indexing
+    algorithms, provided as a header-only C++ library.
+setup       : |
+    %configure
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    - "%(name)":
+        paths:
+            - /*

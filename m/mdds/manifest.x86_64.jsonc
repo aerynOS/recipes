@@ -1,0 +1,66 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"mdds": {
+			"files": [
+				"/usr/include/mdds-3.0/mdds/cref_wrapper.hpp",
+				"/usr/include/mdds-3.0/mdds/flat_segment_tree.hpp",
+				"/usr/include/mdds-3.0/mdds/flat_segment_tree_def.inl",
+				"/usr/include/mdds-3.0/mdds/flat_segment_tree_itr.hpp",
+				"/usr/include/mdds-3.0/mdds/global.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_matrix.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_matrix_def.inl",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/aos/block_util.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/aos/iterator.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/aos/main.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/aos/main_def.inl",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/block_funcs.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/collection.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/collection_def.inl",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/delayed_delete_vector.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/env.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/iterator_node.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/macro.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/soa/block_util.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/soa/iterator.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/soa/main.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/soa/main_def.inl",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/standard_element_blocks.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/types.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/types_util.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector/util.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector_itr.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector_macro.hpp",
+				"/usr/include/mdds-3.0/mdds/multi_type_vector_types.hpp",
+				"/usr/include/mdds-3.0/mdds/node.hpp",
+				"/usr/include/mdds-3.0/mdds/point_quad_tree.hpp",
+				"/usr/include/mdds-3.0/mdds/quad_node.hpp",
+				"/usr/include/mdds-3.0/mdds/ref_pair.hpp",
+				"/usr/include/mdds-3.0/mdds/rtree.hpp",
+				"/usr/include/mdds-3.0/mdds/rtree_def.inl",
+				"/usr/include/mdds-3.0/mdds/segment_tree.hpp",
+				"/usr/include/mdds-3.0/mdds/segment_tree_def.inl",
+				"/usr/include/mdds-3.0/mdds/sorted_string_map.hpp",
+				"/usr/include/mdds-3.0/mdds/sorted_string_map_def.inl",
+				"/usr/include/mdds-3.0/mdds/trie_map.hpp",
+				"/usr/include/mdds-3.0/mdds/trie_map_def.inl",
+				"/usr/include/mdds-3.0/mdds/trie_map_itr.hpp",
+				"/usr/include/mdds-3.0/mdds/version.hpp",
+				"/usr/share/doc/mdds/AUTHORS",
+				"/usr/share/doc/mdds/COPYING",
+				"/usr/share/doc/mdds/NEWS",
+				"/usr/share/doc/mdds/README.md",
+				"/usr/share/pkgconfig/mdds-3.0.pc"
+			],
+			"name": "mdds",
+			"provides": [
+				"pkgconfig(mdds-3.0)"
+			]
+		}
+	},
+	"source-name": "mdds",
+	"source-release": "1",
+	"source-version": "3.2.1"
+}
