@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mercurial
-version     : "7.2.4"
-release     : 13
+version     : "7.2.5"
+release     : 14
 homepage    : https://www.mercurial-scm.org
 upstreams   :
-    - https://www.mercurial-scm.org/release/mercurial-7.2.4.tar.gz : 85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2
+    - https://www.mercurial-scm.org/release/mercurial-7.2.5.tar.gz : 717da551ddd9feb301454cd9a24623122c15d5d1929a55b71afd8ae0c0b9e239
 summary     : Mercurial Source Code Management
 description : |
     Mercurial Source Code Management
