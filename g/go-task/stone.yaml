@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : go-task
-version     : "3.54.0"
-release     : 17
+version     : "3.55.0"
+release     : 18
 homepage    : https://taskfile.dev/
 upstreams   :
-    - https://github.com/go-task/task/archive/refs/tags/v3.54.0.tar.gz : d9e92770c2c18f135701431d04bb24fb77b5f13464699683892bdfc0b26f2eb8
+    - https://github.com/go-task/task/archive/refs/tags/v3.55.0.tar.gz : 46dd88f70bfb2bb5592a535c3dc59a8f05c7422ef26ccc17b59bef758b16633b
 summary     : A task runner / simpler Make alternative written in Go
 description : |
     A task runner / simpler Make alternative written in Go
