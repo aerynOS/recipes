@@ -8,7 +8,7 @@ name        : libreoffice
 ##@@BEGIN_VERSION
 version     : "26.8.3.1"
 ##@@END_VERSION
-release     : 10
+release     : 11
 upstreams   :
 ##@@BEGIN_SOURCE
     - https://download.documentfoundation.org/libreoffice/src/26.8.3/libreoffice-26.8.3.1.tar.xz:
@@ -540,18 +540,23 @@ builddeps   :
     - pkgconfig(libcdr-0.1)
     - pkgconfig(libcmis-0.6)
     - pkgconfig(libcurl)
+    - pkgconfig(libepubgen-0.1)
+    - pkgconfig(libetonyek-0.1)
     - pkgconfig(libfreehand-0.1)
     - pkgconfig(libjpeg)
+    - pkgconfig(liblangtag)
     - pkgconfig(libpng)
     - pkgconfig(libpq)
     - pkgconfig(librevenge-0.0)
     - pkgconfig(libstaroffice-0.0)
     - pkgconfig(libtiff-4)
     - pkgconfig(libwebp)
+    - pkgconfig(libwpd-0.10)
     - pkgconfig(libxml-2.0)
     - pkgconfig(libxslt)
     - pkgconfig(libzstd)
     - pkgconfig(md4c)
+    - pkgconfig(mdds-3.0)
     - pkgconfig(mythes)
     - pkgconfig(nspr)
     - pkgconfig(nss)
@@ -579,20 +584,16 @@ builddeps   :
     # xmlsec
     # libeot
     # libodfgen
-    # libepubgen
-    # libwpd
     # libwpg
     # libwps
     # libvisio
     # libmspub
     # libmwaw
-    # libetonyek
     # libebook
     # libpagemaker
     # libqxp
     # libzmf
     # hsqldb
-    # mdds
     # libfixmath
     # orcus
     # redland
@@ -640,11 +641,8 @@ setup       : |
         --without-system-jfreereport \
         --without-system-libebook \
         --without-system-libeot \
-        --without-system-libepubgen \
-        --without-system-libetonyek \
         --without-system-libexttextcat \
         --without-system-libfixmath \
-        --without-system-liblangtag \
         --without-system-libmspub \
         --without-system-libmwaw \
         --without-system-libnumbertext \ \
@@ -653,12 +651,10 @@ setup       : |
         --without-system-libqxp \
         --without-system-libtommath \
         --without-system-libvisio \
-        --without-system-libwpd \
         --without-system-libwpg \
         --without-system-libwps \
         --without-system-libzmf \
         --without-system-lpsolve \
-        --without-system-mdds \
         --without-system-orcus \
         --without-system-redland \
         --without-system-rhino \
