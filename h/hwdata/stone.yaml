@@ -2,16 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : hwdata
-version     : "0.413"
-release     : 29
+version     : "0.414"
+release     : 30
 homepage    : https://github.com/vcrhonek/hwdata
 upstreams   :
-    - https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.413.tar.gz : 5a71ab7a48c668ef912fcfdbec046949087019f8dd7fb967445d36fbeb778350
+    - https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.414.tar.gz : 553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159
 summary     : Hardware identification + configuration data
 description : |
     hwdata contains various hardware identification and configuration data, such as the pci.ids and usb.ids databases.
-license     :
-    - GPL-2.0-or-later
+license     : GPL-2.0-or-later
 setup       : |
     %configure
 build       : |
