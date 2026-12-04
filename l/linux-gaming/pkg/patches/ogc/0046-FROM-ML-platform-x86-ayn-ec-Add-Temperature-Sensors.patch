@@ -1,7 +1,7 @@
 From fa530f4f2d6759a769a9a56fcce7841358f07d9d Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:39 -0700
-Subject: [PATCH 046/218] [FROM-ML] platform/x86: (ayn-ec) Add Temperature
+Subject: [PATCH 046/198] [FROM-ML] platform/x86: (ayn-ec) Add Temperature
  Sensors
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -149,5 +149,5 @@ index 8bd3ed1c69eb..466cc33adcb0 100644
  };
  
 -- 
-2.56.0
+2.56.1
 

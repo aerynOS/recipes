@@ -1,7 +1,7 @@
 From f2db5aef0e29dbd6d62f0771a9e31cbce9d30225 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Thu, 5 Nov 2026 19:51:02 +0200
-Subject: [PATCH 091/218] [FROM-ML] xhci: keep port link_inactive and connected
+Subject: [PATCH 091/198] [FROM-ML] xhci: keep port link_inactive and connected
  flags in sync when polled
 
 Update port 'link_inactive' and 'connected' flags even if xHC isn't
@@ -49,5 +49,5 @@ index 470bafe1802b..55430b673f1e 100644
  	if (hcd->speed >= HCD_USB3)
  		xhci_get_usb3_port_status(port, &status, portsc);
 -- 
-2.56.0
+2.56.1
 

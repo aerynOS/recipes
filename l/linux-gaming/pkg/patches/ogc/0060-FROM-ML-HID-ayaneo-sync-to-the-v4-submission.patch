@@ -1,7 +1,7 @@
 From 3dbf92cabccb1d14fec425d4587a421d70077971 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Mat=C3=ADas=20Mart=C3=ADnez?= <hello@matias.me>
 Date: Fri, 25 Sep 2026 03:23:27 -0300
-Subject: [PATCH 060/218] [FROM-ML] HID: ayaneo: sync to the v4 submission
+Subject: [PATCH 060/198] [FROM-ML] HID: ayaneo: sync to the v4 submission
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -951,5 +951,5 @@ index 3a7af5918ee1..6bbfcc54af93 100644
  module_hid_driver(ayaneo_driver);
  
 -- 
-2.56.0
+2.56.1
 

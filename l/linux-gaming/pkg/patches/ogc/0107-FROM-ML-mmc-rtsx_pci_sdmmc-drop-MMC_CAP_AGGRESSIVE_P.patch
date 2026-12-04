@@ -1,7 +1,7 @@
 From 84b5fb5c3681d6182507fa723ef8ac0aba328f3d Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sat, 20 Dec 2025 19:57:41 -0800
-Subject: [PATCH 107/218] [FROM-ML] mmc: rtsx_pci_sdmmc: drop
+Subject: [PATCH 107/198] [FROM-ML] mmc: rtsx_pci_sdmmc: drop
  MMC_CAP_AGGRESSIVE_PM for RTS525A
 
 Using MMC_CAP_AGGRESSIVE_PM on RTS525A card readers causes game
@@ -31,5 +31,5 @@ index d25d4cb59bc9..5a6491269158 100644
  	mmc->caps2 = MMC_CAP2_NO_PRESCAN_POWERUP | MMC_CAP2_FULL_PWR_CYCLE |
  		MMC_CAP2_NO_SDIO;
 -- 
-2.56.0
+2.56.1
 

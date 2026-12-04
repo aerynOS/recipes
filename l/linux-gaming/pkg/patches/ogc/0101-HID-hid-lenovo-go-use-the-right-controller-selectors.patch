@@ -1,7 +1,7 @@
 From 3998d4f0ab44d68e26684b278405679fadb5a7d9 Mon Sep 17 00:00:00 2001
 From: Aditya Dash <mradityadash@gmail.com>
 Date: Tue, 1 Sep 2026 12:06:03 +0530
-Subject: [PATCH 101/218] HID: hid-lenovo-go: use the right controller
+Subject: [PATCH 101/198] HID: hid-lenovo-go: use the right controller
  selectors
 
 The right imu_enabled attribute selects FEATURE_IMU_BYPASS, and the right
@@ -41,5 +41,5 @@ index b8248bf8965c..b937d11dd6f6 100644
  static struct go_cfg_attr rumble_mode_right = { RUMBLE_MODE };
  LEGO_DEVICE_ATTR_RW(rumble_mode_right, "rumble_mode", RIGHT_CONTROLLER, index,
 -- 
-2.56.0
+2.56.1
 

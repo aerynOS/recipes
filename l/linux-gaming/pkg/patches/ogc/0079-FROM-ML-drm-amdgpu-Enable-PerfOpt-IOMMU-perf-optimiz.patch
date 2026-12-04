@@ -1,7 +1,7 @@
 From c5a5c4465688061a98347da843915d4d7e5b82e6 Mon Sep 17 00:00:00 2001
 From: Mario Limonciello <mario.limonciello@amd.com>
 Date: Mon, 7 Sep 2026 23:12:07 -0500
-Subject: [PATCH 079/218] [FROM-ML] drm/amdgpu: Enable PerfOpt IOMMU perf
+Subject: [PATCH 079/198] [FROM-ML] drm/amdgpu: Enable PerfOpt IOMMU perf
  optimization when GPU in identity domain
 
 Enable PerfOpt via amd_iommu_enable_perfopt() when the GPU's
@@ -178,5 +178,5 @@ index 69278026c935..94a733f0cbfc 100644
   * DOC: runpm (int)
   * Override for runtime power management control for dGPUs. The amdgpu driver can dynamically power down
 -- 
-2.56.0
+2.56.1
 

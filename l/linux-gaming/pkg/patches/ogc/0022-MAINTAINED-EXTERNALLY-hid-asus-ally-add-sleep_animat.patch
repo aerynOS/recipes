@@ -1,7 +1,7 @@
 From 44faed966eb558e83dc6d2ca518393f6382dae7b Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 11 Jun 2026 10:24:42 -0700
-Subject: [PATCH 022/218] [MAINTAINED-EXTERNALLY] hid-asus-ally: add
+Subject: [PATCH 022/198] [MAINTAINED-EXTERNALLY] hid-asus-ally: add
  sleep_animation attr for ring LEDs
 
 The MCU keeps a persistent mask of power states in which it animates
@@ -167,5 +167,5 @@ index c83817589082..c73e11619661 100644
  	xpad_cmd_len_response_curve = 0x09,
  	xpad_cmd_len_adz = 0x02,
 -- 
-2.56.0
+2.56.1
 

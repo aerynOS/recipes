@@ -1,7 +1,7 @@
 From 6610633d438538d8c5dc6a9d84d7518e62717a25 Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:54:42 +0900
-Subject: [PATCH 056/218] [NOT-FOR-UPSTREAM] aw87xxx: add compat shim for
+Subject: [PATCH 056/198] [NOT-FOR-UPSTREAM] aw87xxx: add compat shim for
  snd_soc_unregister_component
 
 Newer kernels (6.16+) changed snd_soc_unregister_component()'s
@@ -54,5 +54,5 @@ index 4a613e4a8f12..9638819cdc7e 100644
  #define AW_KERNEL_VER_OVER_4_19_1
  #endif
 -- 
-2.56.0
+2.56.1
 

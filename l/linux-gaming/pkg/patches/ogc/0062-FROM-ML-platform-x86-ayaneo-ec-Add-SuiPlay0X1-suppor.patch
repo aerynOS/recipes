@@ -1,7 +1,7 @@
 From 09ee2e4f5553f2b9e7da64c1f755352b54899f4d Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Mon, 2 Nov 2026 18:32:39 +0100
-Subject: [PATCH 062/218] [FROM-ML] platform/x86: ayaneo-ec: Add SuiPlay0X1
+Subject: [PATCH 062/198] [FROM-ML] platform/x86: ayaneo-ec: Add SuiPlay0X1
  support
 
 The SuiPlay0X1 is an Ayaneo 2S rebrand but with a different BIOS. Match its
@@ -34,5 +34,5 @@ index 81dac81262e7..08e679347e9b 100644
  };
  
 -- 
-2.56.0
+2.56.1
 

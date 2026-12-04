@@ -1,7 +1,7 @@
 From 08734ea36d97c169ede689f0dc5af96177401837 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 21:32:41 +1300
-Subject: [PATCH 012/218] [FOR-UPSTREAM] hid-asus-ally: add JS deadzones
+Subject: [PATCH 012/198] [FOR-UPSTREAM] hid-asus-ally: add JS deadzones
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>
 ---
@@ -204,5 +204,5 @@ index 6ac79ad3c5f2..3dc14a5226f3 100644
  	static struct attribute *_fname##_attrs[] = {                     \
  		&dev_attr_##_fname.attr,                                  \
 -- 
-2.56.0
+2.56.1
 

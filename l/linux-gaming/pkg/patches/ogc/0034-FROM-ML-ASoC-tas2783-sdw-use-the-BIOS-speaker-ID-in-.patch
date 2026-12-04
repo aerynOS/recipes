@@ -1,7 +1,7 @@
 From 7bbf6ac2f9568a345a1252e61e91db7ea624ebdf Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 17:11:00 -0700
-Subject: [PATCH 034/218] [FROM-ML] ASoC: tas2783-sdw: use the BIOS speaker ID
+Subject: [PATCH 034/198] [FROM-ML] ASoC: tas2783-sdw: use the BIOS speaker ID
  in the firmware name
 
 Some boards have TAS2783 firmware in linux-firmware named
@@ -95,5 +95,5 @@ index 4a7751908e0f..e4898121d4f6 100644
  			break;
  		}
 -- 
-2.56.0
+2.56.1
 

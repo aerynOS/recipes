@@ -1,7 +1,7 @@
 From f8398ee0274a6d9fcf0765928dbe806d9417672e Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sat, 20 Dec 2025 19:59:53 -0800
-Subject: [PATCH 108/218] [FROM-ML] misc: rtsx_pcr: prevent pm_schedule_suspend
+Subject: [PATCH 108/198] [FROM-ML] misc: rtsx_pcr: prevent pm_schedule_suspend
  for RTS525A
 
 The chip's pm_schedule_suspend sequence can sometimes cause SD card
@@ -29,5 +29,5 @@ index c6e602523538..583807225757 100644
  
  	return -EBUSY;
 -- 
-2.56.0
+2.56.1
 

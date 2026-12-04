@@ -1,7 +1,7 @@
 From 40ad344bc72dcc005bc221627b8fe11a4178d3ed Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:48:23 +0900
-Subject: [PATCH 055/218] [NOT-FOR-UPSTREAM] aw87xxx: drop unused
+Subject: [PATCH 055/198] [NOT-FOR-UPSTREAM] aw87xxx: drop unused
  linux/of_gpio.h include
 
 linux/of_gpio.h has been removed from the tree. None of these
@@ -67,5 +67,5 @@ index f580506b2786..61adba6b6169 100644
  #include <linux/irq.h>
  #include <linux/firmware.h>
 -- 
-2.56.0
+2.56.1
 

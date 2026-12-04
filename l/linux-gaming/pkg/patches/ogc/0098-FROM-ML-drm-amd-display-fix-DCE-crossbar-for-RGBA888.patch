@@ -1,7 +1,7 @@
 From f68bc3118f059fd5fb7970055301dcdd7b3be0d5 Mon Sep 17 00:00:00 2001
 From: Harry Wentland <harry.wentland@amd.com>
 Date: Thu, 27 Aug 2026 17:20:45 -0400
-Subject: [PATCH 098/218] [FROM-ML] drm/amd/display: fix DCE crossbar for
+Subject: [PATCH 098/198] [FROM-ML] drm/amd/display: fix DCE crossbar for
  RGBA8888/BGRA8888
 
 DCE has no native "alpha in LSB" 32bpp encoding. For 8888 formats
@@ -122,5 +122,5 @@ index e34e445a4013..a593842ee879 100644
  	type GRPH_PRESCALE_R_SIGN; \
  	type GRPH_PRESCALE_G_SIGN; \
 -- 
-2.56.0
+2.56.1
 

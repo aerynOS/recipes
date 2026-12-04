@@ -1,0 +1,51 @@
+From b6ba2a1aeae2645ff63071a123d8c7eacdbc9c19 Mon Sep 17 00:00:00 2001
+From: Aaron Torres <tcboox@gmail.com>
+Date: Thu, 12 Nov 2026 15:52:19 -0600
+Subject: [PATCH 196/198] [FOR-UPSTREAM] HID: hid-asus-ally: fix NULL
+ dereference when the Ally X gamepad interface is re-probed
+
+The Ally X gamepad interface's probe unregisters the config interface's
+input device, since its inputs are sent through the Ally X gamepad, but
+leaves drvdata.gamepad_cfg->input pointing at it. drvdata is static and
+outlives an unbind of that interface, so the next probe unregisters the
+same device again:
+
+  WARNING: drivers/input/input.c:2428 at input_unregister_device+0x5e/0x70
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  Call Trace:
+   sysfs_unmerge_group+0x22/0x80
+   dpm_sysfs_remove+0x27/0x60
+   device_del+0xb3/0x410
+   ally_hid_probe.cold+0x4f3/0x6e6 [hid_asus_ally]
+   hid_device_probe+0x1bc/0x290 [hid]
+   ...
+   bind_store+0x76/0xc0
+
+Clear the pointer once the device is unregistered.
+
+Reproduced on a ROG Xbox Ally X by unbinding and rebinding the gamepad
+interface (0003:0B05:1B4C.0006) from asus_rog_ally. Afterwards the next
+s2idle suspend did not resume. With this change, the rebind is clean and
+the controller works after it.
+
+Assisted-by: LLM
+Signed-off-by: Aaron Torres <tcboox@gmail.com>
+---
+ drivers/hid/hid-asus-ally.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/hid/hid-asus-ally.c b/drivers/hid/hid-asus-ally.c
+index 2e25bab1e3b0..2f740900bc78 100644
+--- a/drivers/hid/hid-asus-ally.c
++++ b/drivers/hid/hid-asus-ally.c
+@@ -2221,6 +2221,7 @@ static int ally_hid_probe(struct hid_device *hdev, const struct hid_device_id *_
+ 		// Not required since we send this inputs ep through the gamepad input dev
+ 		if (drvdata.gamepad_cfg && drvdata.gamepad_cfg->input) {
+ 			input_unregister_device(drvdata.gamepad_cfg->input);
++			drvdata.gamepad_cfg->input = NULL;
+ 			hid_info(hdev, "Ally X removed unrequired input dev.\n");
+ 		}
+ 	}
+-- 
+2.56.1
+

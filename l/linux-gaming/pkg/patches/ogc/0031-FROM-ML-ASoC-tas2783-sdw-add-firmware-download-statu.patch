@@ -1,7 +1,7 @@
 From 5e44fb8816034cb581f5d99d4712a42f6322eca1 Mon Sep 17 00:00:00 2001
 From: Baojun Xu <baojun.xu@ti.com>
 Date: Mon, 21 Sep 2026 19:19:30 +0800
-Subject: [PATCH 031/218] [FROM-ML] ASoC: tas2783-sdw: add firmware download
+Subject: [PATCH 031/198] [FROM-ML] ASoC: tas2783-sdw: add firmware download
  status check
 
 Currently, firmware download during system resume from suspend introduces
@@ -203,5 +203,5 @@ index d5996c73526c..2f034617e356 100644
  #define TAS2783_CAL_R0		TASDEV_REG_SDW(0, 0x16, 0x4C)
  #define TAS2783_CAL_INVR0	TASDEV_REG_SDW(0, 0x16, 0x5C)
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From 0a8d71c699e48bbcc7d13f94b8e09f48dd0aae2a Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:38 -0700
-Subject: [PATCH 045/218] [FROM-ML] platform/x86: (ayn-ec) Add PWM Fan HWMON
+Subject: [PATCH 045/198] [FROM-ML] platform/x86: (ayn-ec) Add PWM Fan HWMON
  Interface
 
 Adds platform driver for AYN Loki and Tectoy Zeenix lines of handheld
@@ -611,5 +611,5 @@ index 000000000000..8bd3ed1c69eb
 +MODULE_DESCRIPTION("Platform driver that handles EC sensors of AYN x86 devices");
 +MODULE_LICENSE("GPL");
 -- 
-2.56.0
+2.56.1
 

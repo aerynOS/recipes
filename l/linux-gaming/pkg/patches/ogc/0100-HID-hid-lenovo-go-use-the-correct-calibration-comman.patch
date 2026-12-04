@@ -1,7 +1,7 @@
 From 42bdf76af847c4927dc26d12c116cf1cf13c05ef Mon Sep 17 00:00:00 2001
 From: Aditya Dash <mradityadash@gmail.com>
 Date: Tue, 1 Sep 2026 12:06:02 +0530
-Subject: [PATCH 100/218] HID: hid-lenovo-go: use the correct calibration
+Subject: [PATCH 100/198] HID: hid-lenovo-go: use the correct calibration
  commands
 
 The calibration attributes pass the calibration operation as the command
@@ -85,5 +85,5 @@ index 318b1152ff8b..b8248bf8965c 100644
  static DEVICE_ATTR_RO_NAMED(cal_gyro_right_index, "calibrate_gyro_index");
  
 -- 
-2.56.0
+2.56.1
 

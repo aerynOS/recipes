@@ -1,7 +1,7 @@
 From eb12ab293c1a643c1c47eabc8f13260f3264af71 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 00:50:16 -0700
-Subject: [PATCH 039/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: remap QAM and
+Subject: [PATCH 039/198] [EXTERNALLY-MAINTAINED] hid-asus-ally: remap QAM and
  AC buttons on ROG Xbox Ally X20
 
 The ROG Xbox Ally X20 (RC74XA) uses the same 0b05:1b4c controller as the
@@ -90,5 +90,5 @@ index 1cbc86328aec..50e01ef3234f 100644
  	max_output_report_size = sizeof(struct ally_x_input_report);
  	report = devm_kzalloc(&hdev->dev, sizeof(*report), GFP_KERNEL);
 -- 
-2.56.0
+2.56.1
 

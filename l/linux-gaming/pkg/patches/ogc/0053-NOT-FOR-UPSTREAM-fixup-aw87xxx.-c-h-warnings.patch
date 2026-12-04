@@ -1,7 +1,7 @@
 From c0b8ddae720625f14b06ae7d9eb3be9213dae926 Mon Sep 17 00:00:00 2001
 From: Bouke Sybren Haarsma <boukehaarsma23@gmail.com>
 Date: Sat, 27 Jul 2024 08:22:20 +0200
-Subject: [PATCH 053/218] [NOT-FOR-UPSTREAM] fixup aw87xxx.{c,h} warnings
+Subject: [PATCH 053/198] [NOT-FOR-UPSTREAM] fixup aw87xxx.{c,h} warnings
 
 This is deliberately an OGC-carried patch and must not be sent upstream.
 
@@ -39,5 +39,5 @@ index ed052226a003..4a613e4a8f12 100644
 +int aw87xxx_awrw_write(struct aw87xxx *aw87xxx, const char *buf, size_t count);
  #endif
 -- 
-2.56.0
+2.56.1
 

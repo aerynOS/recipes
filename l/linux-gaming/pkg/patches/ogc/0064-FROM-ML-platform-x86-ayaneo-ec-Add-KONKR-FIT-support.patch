@@ -1,7 +1,7 @@
 From 3c05eedb16b4b2e56d4470cd682472bd2e5950b6 Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Mon, 2 Nov 2026 18:32:41 +0100
-Subject: [PATCH 064/218] [FROM-ML] platform/x86: ayaneo-ec: Add KONKR FIT
+Subject: [PATCH 064/198] [FROM-ML] platform/x86: ayaneo-ec: Add KONKR FIT
  support
 
 Add a DMI match for KONKR FIT, an Ayaneo sub-brand. The board is similar
@@ -33,5 +33,5 @@ index b1c064fd93f9..c31d954babc3 100644
  		.matches = {
  			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Mysten Labs, Inc."),
 -- 
-2.56.0
+2.56.1
 

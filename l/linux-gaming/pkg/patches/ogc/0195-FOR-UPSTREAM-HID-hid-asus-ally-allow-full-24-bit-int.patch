@@ -1,0 +1,46 @@
+From 1c89b271f37deba4c658f7f0c76b3c473cc2afd1 Mon Sep 17 00:00:00 2001
+From: Aaron Torres <tcboox@gmail.com>
+Date: Thu, 12 Nov 2026 15:52:19 -0600
+Subject: [PATCH 195/198] [FOR-UPSTREAM] HID: hid-asus-ally: allow full 24-bit
+ intensity on the joystick rings
+
+Each joystick ring zone's intensity is a packed 0xRRGGBB value, but
+ally_rgb_register() leaves the subleds' max_intensity unset. The
+multicolor class then falls back to max_brightness (255) and clamps
+every written intensity to it, so only the blue channel can be set:
+multi_max_intensity reads "255 255 255 255", and writing 0x8000FF
+(purple) to multi_intensity gives blue.
+
+Set max_intensity to 0xFFFFFF for each zone.
+
+Tested on a ROG Xbox Ally X (RC73XA, BIOS 317): multi_max_intensity
+reads 16777215 for each zone, and purple is shown.
+
+Assisted-by: LLM
+Signed-off-by: Aaron Torres <tcboox@gmail.com>
+---
+ drivers/hid/hid-asus-ally.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/hid/hid-asus-ally.c b/drivers/hid/hid-asus-ally.c
+index 93ea8163f94c..2e25bab1e3b0 100644
+--- a/drivers/hid/hid-asus-ally.c
++++ b/drivers/hid/hid-asus-ally.c
+@@ -1984,6 +1984,14 @@ static int ally_rgb_register(struct hid_device *hdev, struct ally_rgb_dev *led_r
+ 	mc_led_info[2].color_index = LED_COLOR_ID_RGB;
+ 	mc_led_info[3].color_index = LED_COLOR_ID_RGB;
+ 
++	/*
++	 * Each zone's intensity is a packed 0xRRGGBB value. Without max_intensity,
++	 * the multicolor class falls back to max_brightness (255) and clamps the
++	 * written intensity to it, leaving only the blue channel reachable.
++	 */
++	for (int i = 0; i < 4; i++)
++		mc_led_info[i].max_intensity = 0xFFFFFF;
++
+ 	led_rgb->led_rgb_dev.subled_info = mc_led_info;
+ 	led_rgb->led_rgb_dev.num_colors = 4;
+ 
+-- 
+2.56.1
+

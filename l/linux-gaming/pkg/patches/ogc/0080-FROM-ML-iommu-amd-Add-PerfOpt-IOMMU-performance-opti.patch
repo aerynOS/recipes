@@ -1,7 +1,7 @@
 From 8a207e27f3452f7927d88fdc7fab0da82545671c Mon Sep 17 00:00:00 2001
 From: Mario Limonciello <mario.limonciello@amd.com>
 Date: Mon, 7 Sep 2026 23:12:06 -0500
-Subject: [PATCH 080/218] [FROM-ML] iommu/amd: Add PerfOpt IOMMU performance
+Subject: [PATCH 080/198] [FROM-ML] iommu/amd: Add PerfOpt IOMMU performance
  optimization support
 
 Add support for the AMD IOMMU Performance Optimization (PerfOpt)
@@ -493,5 +493,5 @@ index edcee9f5335a..104817e8d897 100644
 +
  #endif /* _ASM_X86_AMD_IOMMU_H */
 -- 
-2.56.0
+2.56.1
 

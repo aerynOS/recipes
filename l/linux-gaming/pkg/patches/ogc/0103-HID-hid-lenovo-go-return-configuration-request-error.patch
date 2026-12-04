@@ -1,7 +1,7 @@
 From 651162fe92076594f5d6f3deea137018e7752bc6 Mon Sep 17 00:00:00 2001
 From: Aditya Dash <mradityadash@gmail.com>
 Date: Tue, 1 Sep 2026 12:06:05 +0530
-Subject: [PATCH 103/218] HID: hid-lenovo-go: return configuration request
+Subject: [PATCH 103/198] HID: hid-lenovo-go: return configuration request
  errors
 
 Any decoded configuration reply completes the shared completion. The driver
@@ -216,5 +216,5 @@ index 51e3112780e1..deed7acd2dc4 100644
  	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
  	if (ret) {
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From 5e18cffdf0f81f812e645e50953d22f7fd77b6c3 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 18:00:33 -0700
-Subject: [PATCH 040/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: scale Ally X
+Subject: [PATCH 040/198] [EXTERNALLY-MAINTAINED] hid-asus-ally: scale Ally X
  rumble to the MCU range
 
 ally_x_play_effect() divides the 16-bit rumble magnitude by 512, giving
@@ -43,5 +43,5 @@ index 50e01ef3234f..bef616b6142c 100644
  	spin_unlock_irqrestore(&ally_x->lock, flags);
  
 -- 
-2.56.0
+2.56.1
 

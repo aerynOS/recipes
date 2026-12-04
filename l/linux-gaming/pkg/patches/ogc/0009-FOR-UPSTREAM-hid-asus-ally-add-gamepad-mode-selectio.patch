@@ -1,7 +1,7 @@
 From 6d98a67eaa1611517e9af968f4edf228a0f4be52 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Fri, 25 Oct 2024 08:56:54 +0200
-Subject: [PATCH 009/218] [FOR-UPSTREAM] hid-asus-ally: add gamepad mode
+Subject: [PATCH 009/198] [FOR-UPSTREAM] hid-asus-ally: add gamepad mode
  selection
 
 ---
@@ -117,5 +117,5 @@ index f985cbd698c3..f7e21be50d8e 100644
  	xpad_cmd_len_leds = 0x0C,
  };
 -- 
-2.56.0
+2.56.1
 

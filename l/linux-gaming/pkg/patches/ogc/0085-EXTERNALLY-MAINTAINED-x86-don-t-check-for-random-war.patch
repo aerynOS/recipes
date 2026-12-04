@@ -1,7 +1,7 @@
 From 6eaed884d0358941724428cb7018416a8a70b8d9 Mon Sep 17 00:00:00 2001
 From: Steven Noonan <steven@uplinklabs.net>
 Date: Wed, 17 Nov 2021 19:42:32 -0800
-Subject: [PATCH 085/218] [EXTERNALLY-MAINTAINED] x86: don't check for random
+Subject: [PATCH 085/198] [EXTERNALLY-MAINTAINED] x86: don't check for random
  warps if using direct sync
 
 There's some overhead in writing/reading MSR_IA32_TSC. We try to account
@@ -29,5 +29,5 @@ index 91d816e074ad..ec518e4310a2 100644
  		atomic_set(&test_runs, 0);
  
 -- 
-2.56.0
+2.56.1
 

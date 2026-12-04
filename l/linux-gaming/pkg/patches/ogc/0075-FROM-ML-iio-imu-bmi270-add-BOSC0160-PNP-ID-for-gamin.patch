@@ -1,7 +1,7 @@
 From 0613a584e8388ce604663851e9faab0496f1ca37 Mon Sep 17 00:00:00 2001
 From: Philip Mueller <philm@manjaro.org>
 Date: Fri, 31 Jul 2026 21:53:24 +0200
-Subject: [PATCH 075/218] [FROM-ML] iio: imu: bmi270: add BOSC0160 PNP ID for
+Subject: [PATCH 075/198] [FROM-ML] iio: imu: bmi270: add BOSC0160 PNP ID for
  gaming handhelds
 
 Adding BOSC0160 as PNP ID will enable more gaming
@@ -27,5 +27,5 @@ index d7faebcbd2fa..839e71b65f05 100644
  	{ "BMI0260",  (kernel_ulong_t)&bmi260_chip_info },
  	/* OrangePi Neo 2026 (since BIOS BCPH01_V1.20), etc. */
 -- 
-2.56.0
+2.56.1
 

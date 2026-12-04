@@ -1,7 +1,7 @@
 From a5d0ab71fdb884c2fc2c4b262b92cc847c5a6b74 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Thu, 10 Oct 2024 11:15:36 +1300
-Subject: [PATCH 017/218] [FOR-UPSTREAM] hid-asus-ally: add calibrations (wip)
+Subject: [PATCH 017/198] [FOR-UPSTREAM] hid-asus-ally: add calibrations (wip)
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>
 ---
@@ -143,5 +143,5 @@ index 5ca93f8342b1..e6ff4ba08a5c 100644
  	ally_cfg->vibration_intensity[0] = 0x64;
  	ally_cfg->vibration_intensity[1] = 0x64;
 -- 
-2.56.0
+2.56.1
 

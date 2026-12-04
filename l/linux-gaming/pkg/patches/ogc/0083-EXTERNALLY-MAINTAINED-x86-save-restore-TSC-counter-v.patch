@@ -1,7 +1,7 @@
 From ff802269a708c2861046e515c699ff14d319923f Mon Sep 17 00:00:00 2001
 From: Steven Noonan <steven@uplinklabs.net>
 Date: Wed, 17 Nov 2021 00:26:20 -0800
-Subject: [PATCH 083/218] [EXTERNALLY-MAINTAINED] x86: save/restore TSC counter
+Subject: [PATCH 083/198] [EXTERNALLY-MAINTAINED] x86: save/restore TSC counter
  value during sleep/wake
 
 Signed-off-by: Steven Noonan <steven@uplinklabs.net>
@@ -79,5 +79,5 @@ index 02d0ba16ae33..0154ef895960 100644
  
  #ifndef CONFIG_64BIT
 -- 
-2.56.0
+2.56.1
 

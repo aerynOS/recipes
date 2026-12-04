@@ -1,7 +1,7 @@
 From 43c5c9d378e3bb34438001ec1a789877895c191b Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:14 +0100
-Subject: [PATCH 067/218] [FROM-ML] drm/edid: MSO should only be used for
+Subject: [PATCH 067/198] [FROM-ML] drm/edid: MSO should only be used for
  non-eDP displays
 
 As per DisplayID v2.1a spec:
@@ -90,5 +90,5 @@ index 9b094cd4f332..06f4a3619a48 100644
  
  	if (info->mso_stream_count) {
 -- 
-2.56.0
+2.56.1
 

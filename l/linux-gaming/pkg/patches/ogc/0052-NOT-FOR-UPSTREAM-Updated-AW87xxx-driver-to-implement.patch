@@ -1,7 +1,7 @@
 From 8df609b95197f4bd1e13610568e8ae741d37a909 Mon Sep 17 00:00:00 2001
 From: CVMagic <546352+CVMagic@users.noreply.github.com>
 Date: Wed, 22 May 2024 02:42:40 +0000
-Subject: [PATCH 052/218] [NOT-FOR-UPSTREAM] Updated AW87xxx driver to
+Subject: [PATCH 052/198] [NOT-FOR-UPSTREAM] Updated AW87xxx driver to
  implement Suspend and Resume.
 
 This is deliberately an OGC-carried patch and must not be sent upstream.
@@ -70,5 +70,5 @@ index 17aa58d4fc06..688eae846e85 100644
  	.probe = aw87xxx_i2c_probe,
  	.remove = aw87xxx_i2c_remove,
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From e6a05c34183a795251bbd54a85b66c1107a7e93c Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sun, 18 Oct 2026 09:06:03 -0700
-Subject: [PATCH 037/218] [FROM-ML] platform/x86: asus-armoury: Add XBOX ROG
+Subject: [PATCH 037/198] [FROM-ML] platform/x86: asus-armoury: Add XBOX ROG
  Ally X 20 Tunables
 
 Adds Tunable table for XBOX ROG Ally X 20.
@@ -49,5 +49,5 @@ index ca0a25ada052..20f13bcadfad 100644
  };
  
 -- 
-2.56.0
+2.56.1
 

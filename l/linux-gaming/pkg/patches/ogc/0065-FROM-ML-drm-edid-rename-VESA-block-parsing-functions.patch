@@ -1,7 +1,7 @@
 From aed2168e037c933cdfa0214c2c3f9c755b918224 Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:12 +0100
-Subject: [PATCH 065/218] [FROM-ML] drm/edid: rename VESA block parsing
+Subject: [PATCH 065/198] [FROM-ML] drm/edid: rename VESA block parsing
  functions to more generic name
 
 Those functions would also parse DSC Bits Per Pixel value in the future
@@ -58,5 +58,5 @@ index 07970e5b5f65..90dc633fa683 100644
  out:
  	if (drm_edid_has_internal_quirk(connector, EDID_QUIRK_NON_DESKTOP)) {
 -- 
-2.56.0
+2.56.1
 

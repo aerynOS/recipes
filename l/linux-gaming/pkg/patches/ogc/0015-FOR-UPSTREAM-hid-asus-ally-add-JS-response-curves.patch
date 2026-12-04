@@ -1,7 +1,7 @@
 From c01b910ac26dccba090dcf1a2ee5a3ebb273c222 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sun, 6 Oct 2024 21:22:40 +1300
-Subject: [PATCH 015/218] [FOR-UPSTREAM] hid-asus-ally: add JS response curves
+Subject: [PATCH 015/198] [FOR-UPSTREAM] hid-asus-ally: add JS response curves
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>
 ---
@@ -237,5 +237,5 @@ index 69f59592dd50..c83817589082 100644
  	static struct attribute *_fname##_attrs[] = {                     \
  		&dev_attr_##_fname.attr,                                  \
 -- 
-2.56.0
+2.56.1
 

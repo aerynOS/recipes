@@ -1,7 +1,7 @@
 From 947651473b0ab2424a65e84f20aa01458bda74a6 Mon Sep 17 00:00:00 2001
 From: Aditya Dash <mradityadash@gmail.com>
 Date: Tue, 1 Sep 2026 12:06:04 +0530
-Subject: [PATCH 102/218] HID: hid-lenovo-go: initialize command completion
+Subject: [PATCH 102/198] HID: hid-lenovo-go: initialize command completion
  before hardware
 
 The configuration interface initializes its command completion in
@@ -53,5 +53,5 @@ index b937d11dd6f6..51e3112780e1 100644
  		dev_dbg(&hdev->dev, "Started interface %x as generic HID device\n", ep);
  		return 0;
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From 79eac9dd4332c9a8befa252b7cf366442302449d Mon Sep 17 00:00:00 2001
 From: Marco Scardovi <scardracs@disroot.org>
 Date: Fri, 18 Sep 2026 11:15:00 +0200
-Subject: [PATCH 089/218] [FROM-ML] platform/x86: asus-wmi: Remove redundant
+Subject: [PATCH 089/198] [FROM-ML] platform/x86: asus-wmi: Remove redundant
  per-device wmi_lock and duplicate rfkill ops
 
 With all WMI method evaluations serialized globally by asus_wmi_eval_lock
@@ -100,5 +100,5 @@ index 53d694bffc61..640669aeff3d 100644
  	result = asus_new_rfkill(asus, &asus->wlan, "asus-wlan",
  				 RFKILL_TYPE_WLAN, ASUS_WMI_DEVID_WLAN);
 -- 
-2.56.0
+2.56.1
 

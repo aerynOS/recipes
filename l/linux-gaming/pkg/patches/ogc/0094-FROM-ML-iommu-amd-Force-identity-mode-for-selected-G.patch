@@ -1,7 +1,7 @@
 From bb3642ff4bd855b2cac173c8f04d268fd9281110 Mon Sep 17 00:00:00 2001
 From: Vasant Hegde <vasant.hegde@amd.com>
 Date: Mon, 24 Aug 2026 08:58:21 +0000
-Subject: [PATCH 094/218] [FROM-ML] iommu/amd: Force identity mode for selected
+Subject: [PATCH 094/198] [FROM-ML] iommu/amd: Force identity mode for selected
  GPUs only
 
 Certain AMD GPUs must always operate in IOMMU identity mode. This was
@@ -105,5 +105,5 @@ index aa5ebeb92965..e9a01343f5bd 100644
  	}
  
 -- 
-2.56.0
+2.56.1
 

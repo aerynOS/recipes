@@ -1,7 +1,7 @@
 From f1be84bf5284ae154ccbf60cb7c3321426ee4c58 Mon Sep 17 00:00:00 2001
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
 Date: Thu, 5 Nov 2026 16:32:15 +0000
-Subject: [PATCH 096/218] [FROM-ML] iommu/amd: Enable PerfOpt automatically for
+Subject: [PATCH 096/198] [FROM-ML] iommu/amd: Enable PerfOpt automatically for
  integrated GPUs
 
 PerfOpt is usable by integrated GPUs in identity mode. Enable it from
@@ -732,5 +732,5 @@ index 104817e8d897..5c9dcf720f84 100644
 -
  #endif /* _ASM_X86_AMD_IOMMU_H */
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From 816d21c8b558eb67b45218d06cb8f290e160896b Mon Sep 17 00:00:00 2001
 From: fewtarius <fewtarius@steamfork.org>
 Date: Tue, 1 Sep 2026 22:49:18 +0900
-Subject: [PATCH 058/218] [NOT-FOR-UPSTREAM] ALSA: hda/realtek: Add Ayaneo Air
+Subject: [PATCH 058/198] [NOT-FOR-UPSTREAM] ALSA: hda/realtek: Add Ayaneo Air
  1S audio quirk
 
 The ALC269VB codec's internal speaker pin isn't configured
@@ -63,5 +63,5 @@ index 350003d406e7..b121950cf32d 100644
  	{.id = ALC283_FIXUP_INT_MIC, .name = "alc283-int-mic"},
  	{.id = ALC290_FIXUP_MONO_SPEAKERS_HSJACK, .name = "mono-speakers"},
 -- 
-2.56.0
+2.56.1
 
