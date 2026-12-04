@@ -638,6 +638,6 @@
 		}
 	},
 	"source-name": "gtk-vnc",
-	"source-release": "3",
-	"source-version": "1.6.0"
+	"source-release": "4",
+	"source-version": "1.6.1"
 }
