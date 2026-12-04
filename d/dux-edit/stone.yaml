@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : dux-edit
+version     : "0.2.2"
+release     : 1
+homepage    : https://github.com/duxlabs-dev/dux-edit
+upstreams   :
+    - https://github.com/duxlabs-dev/dux-edit/releases/download/v0.2.2/dux-edit-0.2.2.tar.gz : f965a886ae7f0b9ff553d77ef6782e07e32db352b527619ad1a0350a93862348
+summary     : Text and document editor for Wayland from Dux Labs
+description : |
+    Dux Edit opens any text file without a project around it: notes, config files, scripts, Markdown.
+    It sits between a scratchpad and an IDE, and takes over from the DMS notepad.
+license     : MIT
+builddeps   :
+    - binary(go)
+    - binary(tar)
+rundeps     :
+    - binary(pkexec)
+    - soname(libdux-qt-base.so.0(x86_64))
+build       : |
+    %make VERSION=v%(version) COMMIT=aerynOS
+install     : |
+    %make_install PREFIX=%(prefix)
+check       : |
+    %make -C %(workdir)/core test
+tuning      :
+    # modflags adds -mod=readonly which skips vendor/ and grabs the network,
+    # ldflags adds -linkmode=external which requires cgo and conflicts since
+    # upstream passes CGO_ENABLED=0. disable both tuning flags
+    - golang-modflags: false
+    - golang-ldflags: false
