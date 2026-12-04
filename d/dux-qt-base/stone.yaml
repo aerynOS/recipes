@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : dux-qt-base
+version     : "0.4.75"
+release     : 1
+homepage    : https://github.com/duxlabs-dev/dux-qt-base
+upstreams   :
+    - https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v0.4.75.tar.gz : 47463d892ccf058ba72757132dd2b8b3bed10fe42059868cbc0c46b3b84858bf
+summary     : Quickshell QML runtime as a shared library with a C entry point
+description : |
+    Quickshell QML runtime, built as libdux-qt-base.so. Exposes the quickshell
+    command line as dqb_main() so Go and C programs can embed it. QML modules are
+    compiled into the library.
+license     :
+    - GPL-3.0-or-later
+    - LGPL-3.0-or-later
+    - GPL-3.0-only
+    - LGPL-3.0-only
+builddeps   :
+    - cmake(Qt6Qml)
+    - cmake(Qt6ShaderTools)
+    - cmake(Qt6Svg)
+    - cmake(Qt6WaylandClientPrivate)
+    - pkgconfig(CLI11)
+    - pkgconfig(gbm)
+    - pkgconfig(libdrm)
+    - pkgconfig(libpipewire-0.3)
+    - pkgconfig(pam)
+    - pkgconfig(polkit-agent-1)
+    - pkgconfig(wayland-protocols)
+setup       : |
+    %cmake \
+        -DCRASH_HANDLER=OFF \
+        -DDISTRIBUTOR="aerynOS" \
+        -DGIT_REVISION="v%(version)" \
+        -DNO_PCH=ON \
+        -DX11=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
