@@ -1,0 +1,36 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"dux-edit": {
+			"build-depends": [
+				"binary(go)",
+				"binary(tar)"
+			],
+			"depends": [
+				"binary(pkexec)",
+				"interpreter(/lib64/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libdl.so.2(x86_64))",
+				"soname(libdux-qt-base.so.0(x86_64))",
+				"soname(libpthread.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/dedit",
+				"/usr/bin/dux-edit",
+				"/usr/share/applications/dev.duxlabs.edit.desktop",
+				"/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg",
+				"/usr/share/metainfo/dev.duxlabs.edit.metainfo.xml",
+				"/usr/share/polkit-1/actions/dev.duxlabs.edit.policy"
+			],
+			"name": "dux-edit",
+			"provides": [
+				"binary(dedit)",
+				"binary(dux-edit)"
+			]
+		}
+	},
+	"source-name": "dux-edit",
+	"source-release": "1",
+	"source-version": "0.2.2"
+}
