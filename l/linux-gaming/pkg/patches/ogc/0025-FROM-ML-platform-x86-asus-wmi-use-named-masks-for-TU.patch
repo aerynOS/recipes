@@ -1,7 +1,7 @@
 From 136420984dee23acce2f2ae5017134a21610e64a Mon Sep 17 00:00:00 2001
 From: Idotoho Reimon Simanjuntak <idotohors@gmail.com>
 Date: Thu, 3 Sep 2026 00:47:16 +0700
-Subject: [PATCH 025/218] [FROM-ML] platform/x86: asus-wmi: use named masks for
+Subject: [PATCH 025/198] [FROM-ML] platform/x86: asus-wmi: use named masks for
  TUF RGB commands
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -129,5 +129,5 @@ index 53d694bffc61..a4e47141149e 100644
  		return err;
  
 -- 
-2.56.0
+2.56.1
 

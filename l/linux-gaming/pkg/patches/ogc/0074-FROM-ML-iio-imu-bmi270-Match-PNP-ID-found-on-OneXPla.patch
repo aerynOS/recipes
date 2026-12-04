@@ -1,7 +1,7 @@
 From 10a1ae5faabba024977b71b3fe81766249ceb97d Mon Sep 17 00:00:00 2001
 From: Philip Mueller <philm@manjaro.org>
 Date: Fri, 31 Jul 2026 21:53:23 +0200
-Subject: [PATCH 074/218] [FROM-ML] iio: imu: bmi270: Match PNP ID found on
+Subject: [PATCH 074/198] [FROM-ML] iio: imu: bmi270: Match PNP ID found on
  OneXPlayer X1 Pro (AMD)
 
 The OneXPlayer X1 Pro (AMD) uses 10EC5280 rather than BMI0260 or BOSC0260 as PNP ID.
@@ -28,5 +28,5 @@ index 036c6f0f7cd4..d7faebcbd2fa 100644
  };
  MODULE_DEVICE_TABLE(acpi, bmi270_acpi_match);
 -- 
-2.56.0
+2.56.1
 

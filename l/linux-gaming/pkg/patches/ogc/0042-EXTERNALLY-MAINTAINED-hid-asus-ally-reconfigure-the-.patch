@@ -1,7 +1,7 @@
 From 7e74897ddda4397207c923c516bcfb78e7a4f12b Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 18 Oct 2026 17:09:44 -0700
-Subject: [PATCH 042/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: reconfigure
+Subject: [PATCH 042/198] [EXTERNALLY-MAINTAINED] hid-asus-ally: reconfigure
  the MCU only once on resume
 
 ally_hid_resume() runs for every HID interface the driver binds, and the
@@ -34,5 +34,5 @@ index 5b40e76ef69a..657ad2cb831a 100644
  
  	err = _gamepad_apply_all(hdev, ally_cfg);
 -- 
-2.56.0
+2.56.1
 

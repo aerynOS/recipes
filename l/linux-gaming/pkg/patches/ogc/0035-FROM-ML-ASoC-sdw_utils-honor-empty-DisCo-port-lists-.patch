@@ -1,7 +1,7 @@
 From c3342244ef5203284dac18dd9d92f4cacb3a10d9 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 19:39:15 -0700
-Subject: [PATCH 035/218] [FROM-ML] ASoC: sdw_utils: honor empty DisCo port
+Subject: [PATCH 035/198] [FROM-ML] ASoC: sdw_utils: honor empty DisCo port
  lists when creating DAI links
 
 The codec_info tables give each DAI a fixed direction, so a TAS2783
@@ -144,5 +144,5 @@ index eda7c567f71e..92e2a868f249 100644
  						soc_dai->num_devs[stream]++;
  						soc_dai->link_mask[stream] |= adr_link->mask;
 -- 
-2.56.0
+2.56.1
 

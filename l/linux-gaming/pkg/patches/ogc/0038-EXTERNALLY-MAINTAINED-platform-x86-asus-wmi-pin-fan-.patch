@@ -1,7 +1,7 @@
 From d497bb9f86e8865d9e801df4dafb30ba73677c24 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Wed, 23 Sep 2026 18:56:15 -0700
-Subject: [PATCH 038/218] [EXTERNALLY-MAINTAINED] platform/x86: asus-wmi: pin
+Subject: [PATCH 038/198] [EXTERNALLY-MAINTAINED] platform/x86: asus-wmi: pin
  fan curves across suspend on ROG XBOX Ally X
 
 The ASUS ROG XBOX Ally X (RC73XA) EC carries its automatic fan duty
@@ -162,5 +162,5 @@ index f34093347f0e..261cb3bd9f2f 100644
  	.prepare = asus_hotk_prepare,
  };
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From 2cd6a1ab6b1384eef69b062651bc5f3783840eb3 Mon Sep 17 00:00:00 2001
 From: Oder Chiou <oder_chiou@realtek.com>
 Date: Fri, 11 Sep 2026 16:45:46 +0800
-Subject: [PATCH 030/218] [FROM-ML] ASoC: rt721: Use the function_status check
+Subject: [PATCH 030/198] [FROM-ML] ASoC: rt721: Use the function_status check
  to avoid duplicate presets
 
 This patch adds the function_status check to avoid duplicate presets. The
@@ -433,5 +433,5 @@ index 24ce188562ba..b8873b18a648 100644
  	RT721_AIF1, /* For headset mic and headphone */
  	RT721_AIF2, /* For speaker */
 -- 
-2.56.0
+2.56.1
 

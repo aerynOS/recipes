@@ -1,7 +1,7 @@
 From 1f88e237b722a83298ab069816e0729367e03331 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Wed, 4 Nov 2026 11:35:21 -0800
-Subject: [PATCH 110/218] [FROM-ML] mmc: sdhci-pci-gli: GL9767: Wait for UHS-II
+Subject: [PATCH 110/198] [FROM-ML] mmc: sdhci-pci-gli: GL9767: Wait for UHS-II
  wakeup before LPM
 
 sdhci_gl9767_set_clock() re-enables low power negotiation right after
@@ -85,5 +85,5 @@ index b55618566d65..263bb091374b 100644
  	gl9767_set_low_power_negotiation(pdev, true);
  }
 -- 
-2.56.0
+2.56.1
 

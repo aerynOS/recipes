@@ -1,7 +1,7 @@
 From ddee6536de6a8be95aec29e7fdbbb82499086437 Mon Sep 17 00:00:00 2001
 From: Aritra Das <aritra.rohit2003@gmail.com>
 Date: Thu, 3 Sep 2026 10:03:22 -0700
-Subject: [PATCH 092/218] [FROM-ML] Bluetooth: btusb: Add USB ID 13d3:3556 for
+Subject: [PATCH 092/198] [FROM-ML] Bluetooth: btusb: Add USB ID 13d3:3556 for
  RTL8821CE
 
 The onboard Realtek RTL8821CE combo card on the ASUS PRIME B550-PLUS
@@ -65,5 +65,5 @@ index 8fe9d0f60b80..66ed2cd9ea94 100644
  	/* Realtek 8822CE Bluetooth devices */
  	{ USB_DEVICE(0x0bda, 0xb00c), .driver_info = BTUSB_REALTEK |
 -- 
-2.56.0
+2.56.1
 

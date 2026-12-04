@@ -1,7 +1,7 @@
 From dae175343b3f2354b3b8b870f7c0f57ce3ca1cef Mon Sep 17 00:00:00 2001
 From: demrich <demrich@me.com>
 Date: Wed, 30 Sep 2026 11:29:12 -0700
-Subject: [PATCH 088/218] [NOT-FOR-UPSTREAM] Bluetooth: btusb: QCA: don't
+Subject: [PATCH 088/198] [NOT-FOR-UPSTREAM] Bluetooth: btusb: QCA: don't
  reflash a warm controller
 
 OGC #120 reloads the QCA rampatch and NVM on every probe. On a controller
@@ -126,5 +126,5 @@ index cc0e42863478..8fe9d0f60b80 100644
  	/* Mark HCI_OP_ENHANCED_SETUP_SYNC_CONN as broken as it doesn't seem to
  	 * work with the likes of HSP/HFP mSBC.
 -- 
-2.56.0
+2.56.1
 

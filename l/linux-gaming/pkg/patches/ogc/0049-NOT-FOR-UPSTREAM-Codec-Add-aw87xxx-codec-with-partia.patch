@@ -1,7 +1,7 @@
 From 58680664154f13e1aaf818a90f7770f2ec85888c Mon Sep 17 00:00:00 2001
 From: Matthew Anderson <ruinairas1992@gmail.com>
 Date: Thu, 25 Apr 2024 09:39:40 -0500
-Subject: [PATCH 049/218] [NOT-FOR-UPSTREAM] Codec: Add aw87xxx codec with
+Subject: [PATCH 049/198] [NOT-FOR-UPSTREAM] Codec: Add aw87xxx codec with
  partial acpi implementation Contribution by CVMagic
  (https://github.com/CVMagic)
 
@@ -20262,5 +20262,5 @@ index 000000000000..27baeb96ce7c
 +
 +#endif
 -- 
-2.56.0
+2.56.1
 

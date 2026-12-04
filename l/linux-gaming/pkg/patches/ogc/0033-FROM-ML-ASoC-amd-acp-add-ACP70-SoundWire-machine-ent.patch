@@ -1,7 +1,7 @@
 From 696587325561b9898d4e3dfe39dd705f1ff05f67 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 17:10:59 -0700
-Subject: [PATCH 033/218] [FROM-ML] ASoC: amd: acp: add ACP70 SoundWire machine
+Subject: [PATCH 033/198] [FROM-ML] ASoC: amd: acp: add ACP70 SoundWire machine
  entry for ASUS RC74XA
 
 The ROG Xbox Ally X20 (RC74XA) has two TAS2783 amps on link 0 with
@@ -80,5 +80,5 @@ index c2f0479301eb..0c1a7a70ce14 100644
  		.link_mask = BIT(1),
  		.links = acp70_rt721_only,
 -- 
-2.56.0
+2.56.1
 

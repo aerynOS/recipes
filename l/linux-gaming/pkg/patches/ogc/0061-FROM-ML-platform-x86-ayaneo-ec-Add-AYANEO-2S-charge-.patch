@@ -1,7 +1,7 @@
 From 8875353d458068fe4611b615f7058ddbd9a6f624 Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 20 Sep 2026 20:57:59 +0200
-Subject: [PATCH 061/218] [FROM-ML] platform/x86: ayaneo-ec: Add AYANEO 2S
+Subject: [PATCH 061/198] [FROM-ML] platform/x86: ayaneo-ec: Add AYANEO 2S
  charge control
 
 The AYANEO 2S uses the same EC fan interface as the AYANEO 2 and
@@ -33,5 +33,5 @@ index 41a24e091248..81dac81262e7 100644
  		.matches = {
  			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
 -- 
-2.56.0
+2.56.1
 

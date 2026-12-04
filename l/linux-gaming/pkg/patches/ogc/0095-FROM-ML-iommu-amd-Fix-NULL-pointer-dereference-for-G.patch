@@ -1,7 +1,7 @@
 From f4fc2c8fbd82aa776499b0c4f667eb48fa446df6 Mon Sep 17 00:00:00 2001
 From: Jean-Christophe Guillain <jean-christophe@guillain.net>
 Date: Thu, 5 Nov 2026 16:32:19 +0000
-Subject: [PATCH 095/218] [FROM-ML] iommu/amd: Fix NULL pointer dereference for
+Subject: [PATCH 095/198] [FROM-ML] iommu/amd: Fix NULL pointer dereference for
  GPUs without upstream bridge
 
 pci_upstream_bridge() can return NULL for devices without an upstream
@@ -44,5 +44,5 @@ index e9a01343f5bd..3293f8a0791d 100644
  
  	/* It is the GPU in an APU, force identity domain */
 -- 
-2.56.0
+2.56.1
 

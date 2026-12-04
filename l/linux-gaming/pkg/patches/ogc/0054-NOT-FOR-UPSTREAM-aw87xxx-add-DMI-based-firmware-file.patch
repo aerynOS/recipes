@@ -1,7 +1,7 @@
 From 2f1c98c3787ff128d9abfc98651989e224d47d7c Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:48:15 +0900
-Subject: [PATCH 054/218] [NOT-FOR-UPSTREAM] aw87xxx: add DMI-based firmware
+Subject: [PATCH 054/198] [NOT-FOR-UPSTREAM] aw87xxx: add DMI-based firmware
  filename selection
 
 Multiple AyaNeo/Ayn/Orange Pi devices ship the aw87xxx amplifier with
@@ -96,5 +96,5 @@ index 960c0e780a60..ee717d74eecf 100644
  
  	INIT_DELAYED_WORK(&aw87xxx->fw_load_work, aw87xxx_fw_load_work_routine);
 -- 
-2.56.0
+2.56.1
 

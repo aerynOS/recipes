@@ -1,7 +1,7 @@
 From 5e65fb8dde3e7a9362ec208cac0c3106df57ee03 Mon Sep 17 00:00:00 2001
 From: Philip Mueller <philm@manjaro.org>
 Date: Fri, 31 Jul 2026 21:53:25 +0200
-Subject: [PATCH 076/218] [FROM-ML] iio: imu: bmi270: fix typo found in dc757dc
+Subject: [PATCH 076/198] [FROM-ML] iio: imu: bmi270: fix typo found in dc757dc
 
 Fixes a typo found in dc757dc.
 
@@ -26,5 +26,5 @@ index 839e71b65f05..9bdd4d7a821f 100644
  	/* OrangePi Neo 2026 (since BIOS BCPH01_V1.20), etc. */
  	{ "BOSC0260", (kernel_ulong_t)&bmi260_chip_info },
 -- 
-2.56.0
+2.56.1
 

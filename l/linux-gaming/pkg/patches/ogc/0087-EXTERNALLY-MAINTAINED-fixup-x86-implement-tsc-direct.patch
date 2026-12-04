@@ -1,7 +1,7 @@
 From 96588b4f0fb8a0fb7c002df55546154bd603444d Mon Sep 17 00:00:00 2001
 From: Eric Naim <dnaim@cachyos.org>
 Date: Thu, 16 Jul 2026 09:13:05 +0700
-Subject: [PATCH 087/218] [EXTERNALLY-MAINTAINED] fixup! x86: implement
+Subject: [PATCH 087/198] [EXTERNALLY-MAINTAINED] fixup! x86: implement
  tsc=directsync for systems without IA32_TSC_ADJUST
 
 {rd,wr}msrl were removed, switch to msrq variants which is what msrl
@@ -31,5 +31,5 @@ index 47c9c9b448d9..1ca8b601a92b 100644
  	/*
  	 * Estimated clock cycle overhead for wrmsr + rdmsr
 -- 
-2.56.0
+2.56.1
 

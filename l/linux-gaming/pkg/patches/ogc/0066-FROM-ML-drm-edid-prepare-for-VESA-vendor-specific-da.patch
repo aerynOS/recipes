@@ -1,7 +1,7 @@
 From 62ef9b1af29af7352231164f9b617509282b1b1e Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:13 +0100
-Subject: [PATCH 066/218] [FROM-ML] drm/edid: prepare for VESA vendor-specific
+Subject: [PATCH 066/198] [FROM-ML] drm/edid: prepare for VESA vendor-specific
  data block extension
 
 Current VESA vendor-specific block parsing expects real block size to be
@@ -66,5 +66,5 @@ index 90dc633fa683..9b094cd4f332 100644
  
  static void drm_update_vesa_specific_block(struct drm_connector *connector,
 -- 
-2.56.0
+2.56.1
 

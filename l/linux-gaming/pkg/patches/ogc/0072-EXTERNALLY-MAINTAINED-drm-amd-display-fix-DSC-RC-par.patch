@@ -1,7 +1,7 @@
 From 0585a3deaad578c424a647498e4886d6d4546c7a Mon Sep 17 00:00:00 2001
 From: xino <xinomarix@protom.me>
 Date: Mon, 23 Feb 2026 15:44:40 +0900
-Subject: [PATCH 072/218] [EXTERNALLY-MAINTAINED] drm/amd/display: fix DSC RC
+Subject: [PATCH 072/198] [EXTERNALLY-MAINTAINED] drm/amd/display: fix DSC RC
  parameter tables per VESA DSC 1.1 Table E-5
 
 Correct DSC RC parameter tables to match VESA DSC 1.1 Table E-5
@@ -50,5 +50,5 @@ index 657173d8081c..e94be85603b7 100644
  		*p++ = -12;
  		*p++ = -12;
 -- 
-2.56.0
+2.56.1
 

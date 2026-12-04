@@ -1,7 +1,7 @@
 From e0853d8cc224df9a1eeb709d100d77d4aa079f2c Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 17:44:37 -0700
-Subject: [PATCH 032/218] [FROM-ML] ASoC: amd: acp-config: force SoundWire
+Subject: [PATCH 032/198] [FROM-ML] ASoC: amd: acp-config: force SoundWire
  probe on ASUS RC74XA
 
 The ROG Xbox Ally X20 (RC74XA) BIOS reports acp-audio-config-flag 0x10
@@ -35,5 +35,5 @@ index f190d3cdc81e..04b7c75b10e6 100644
  };
  
 -- 
-2.56.0
+2.56.1
 

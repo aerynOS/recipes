@@ -1,7 +1,7 @@
 From 2cdc4bd930efba08fe5fbfd740d086ae9cc00cb6 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:41 -0700
-Subject: [PATCH 048/218] [FROM-ML] platform/x86: (ayn-ec) Add AYN EC Platform
+Subject: [PATCH 048/198] [FROM-ML] platform/x86: (ayn-ec) Add AYN EC Platform
  Documentation
 
 Adds ABI documentation for the ayn-ec platform driver
@@ -91,5 +91,5 @@ index f5118eef26d0..f19f5846f659 100644
  
  AYANEO PLATFORM EC DRIVER
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From f0ecd9eed24e01f4a286797d36ecbf7387c8362e Mon Sep 17 00:00:00 2001
 From: Vishal Badole <Vishal.Badole@amd.com>
 Date: Wed, 26 Aug 2026 22:45:37 +0530
-Subject: [PATCH 077/218] [FROM-ML] lib/group_cpus: Snapshot cluster masks to
+Subject: [PATCH 077/198] [FROM-ML] lib/group_cpus: Snapshot cluster masks to
  keep grouping hotplug invariant
 
 group_cpus_evenly() builds the managed-IRQ affinity spread used by
@@ -185,5 +185,5 @@ index e6e18d7a49bb..3c2229feb9c3 100644
  		clusters[n] = cluster_mask;
  		cluster_groups[n].id = n;
 -- 
-2.56.0
+2.56.1
 

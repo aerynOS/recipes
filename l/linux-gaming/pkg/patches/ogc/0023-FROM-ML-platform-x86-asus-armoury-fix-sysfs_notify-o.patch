@@ -1,7 +1,7 @@
 From a581d7f45fbb92c7f7ca3ba106cd40bb1196ce2b Mon Sep 17 00:00:00 2001
 From: Ahmed Yaseen <yaseen@ghoul.dev>
 Date: Fri, 28 Aug 2026 11:12:49 +0000
-Subject: [PATCH 023/218] [FROM-ML] platform/x86: asus-armoury: fix
+Subject: [PATCH 023/198] [FROM-ML] platform/x86: asus-armoury: fix
  sysfs_notify() of grouped attributes
 
 The store handlers call sysfs_notify(kobj, NULL, attr->attr.name), but
@@ -166,5 +166,5 @@ index 0e301d663d0c..ca0a25ada052 100644
  	__ROG_TUNABLE_SHOW(min_value, _attrname, _attrname##_min);	\
  	__ROG_TUNABLE_SHOW(max_value, _attrname, _attrname##_max);	\
 -- 
-2.56.0
+2.56.1
 

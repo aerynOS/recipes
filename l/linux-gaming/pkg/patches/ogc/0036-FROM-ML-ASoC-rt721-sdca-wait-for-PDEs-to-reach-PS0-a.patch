@@ -1,7 +1,7 @@
 From 1ca610982ae36d14657a0fe6dc35f92255e852a7 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 23:25:33 -0700
-Subject: [PATCH 036/218] [FROM-ML] ASoC: rt721-sdca: wait for PDEs to reach
+Subject: [PATCH 036/198] [FROM-ML] ASoC: rt721-sdca: wait for PDEs to reach
  PS0 after powering them up
 
 The PDE event handlers write REQUESTED_PS and return, so DAPM unmutes
@@ -168,5 +168,5 @@ index b8873b18a648..61a737d20deb 100644
  /* RT721 SDCA channel */
  #define CH_L	0x01
 -- 
-2.56.0
+2.56.1
 

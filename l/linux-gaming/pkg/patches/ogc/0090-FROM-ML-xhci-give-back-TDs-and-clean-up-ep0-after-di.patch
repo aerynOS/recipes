@@ -1,7 +1,7 @@
 From 4c4df7a8bbced6620ad68314586e31bc64a7e5e1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 29 Oct 2026 22:43:24 +0200
-Subject: [PATCH 090/218] [FROM-ML] xhci: give back TDs and clean up ep0 after
+Subject: [PATCH 090/198] [FROM-ML] xhci: give back TDs and clean up ep0 after
  disconnect
 
 Fix a regression in v7.3 introduced by the commits in the Fixes tags.
@@ -210,5 +210,5 @@ index 28bfe5fd0b6f..81dd7919c0c1 100644
  		xhci_warn(xhci, "WARN: Can't enqueue URB, ep in streams transition state %x\n",
  			  *ep_state);
 -- 
-2.56.0
+2.56.1
 

@@ -1,7 +1,7 @@
 From 1a0bab95795bef1ec1112a3be7649c3896cd8383 Mon Sep 17 00:00:00 2001
 From: Kyle Gospodnetich <me@kylegospodneti.ch>
 Date: Tue, 24 Nov 2026 19:05:15 -0800
-Subject: [PATCH 099/218] Revert "[FROM-ML] iommu/amd: Force identity mode for
+Subject: [PATCH 099/198] Revert "[FROM-ML] iommu/amd: Force identity mode for
  selected GPUs only"
 
 This reverts commit 47edca03125df220ee87901e262e8b040c749acb.
@@ -81,5 +81,5 @@ index 589d415598a0..951f35aa9456 100644
  	}
  
 -- 
-2.56.0
+2.56.1
 

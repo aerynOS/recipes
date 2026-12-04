@@ -1,7 +1,7 @@
 From ac4769af155b1b9076148c79746104f16fb75f29 Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:18 +0100
-Subject: [PATCH 071/218] [FROM-ML] drm/amd: use fixed dsc bits-per-pixel from
+Subject: [PATCH 071/198] [FROM-ML] drm/amd: use fixed dsc bits-per-pixel from
  edid
 
 VESA vendor header from DisplayID spec may contain fixed bit per pixel
@@ -56,5 +56,5 @@ index bfcc8ad75295..84904e4409f6 100644
  		drm_mode_set_crtcinfo(&saved_mode, 0);
  
 -- 
-2.56.0
+2.56.1
 

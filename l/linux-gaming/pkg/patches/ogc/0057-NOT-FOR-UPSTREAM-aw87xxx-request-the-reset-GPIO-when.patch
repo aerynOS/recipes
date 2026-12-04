@@ -1,7 +1,7 @@
 From 6d94fcd9770b35fbc990c84d6295e47230e6943d Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:59:35 +0900
-Subject: [PATCH 057/218] [NOT-FOR-UPSTREAM] aw87xxx: request the reset GPIO
+Subject: [PATCH 057/198] [NOT-FOR-UPSTREAM] aw87xxx: request the reset GPIO
  when valid
 
 The valid-GPIO branch fell through without ever requesting the
@@ -35,5 +35,5 @@ index 6793e8103aaf..0699ec1c9f32 100644
  	        	AW_DEV_LOGI(aw87xxx->dev, "no reset gpio provided, hardware reset unavailable");
  	        	aw87xxx->aw_dev.rst_gpio = AW_NO_RESET_GPIO;
 -- 
-2.56.0
+2.56.1
 

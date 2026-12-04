@@ -1,7 +1,7 @@
 From 37e42e315dd53c7eae9cc9c6376d12cd68465372 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 20:46:00 +1300
-Subject: [PATCH 011/218] [FOR-UPSTREAM] hid-asus-ally: add vibration intensity
+Subject: [PATCH 011/198] [FOR-UPSTREAM] hid-asus-ally: add vibration intensity
  settings
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>
@@ -167,5 +167,5 @@ index 63a3b5caa71c..6ac79ad3c5f2 100644
  #define ALLY_BTN_SHOW(_fname, _btn_name, _secondary)                           \
  	static ssize_t _fname##_show(struct device *dev,                       \
 -- 
-2.56.0
+2.56.1
 

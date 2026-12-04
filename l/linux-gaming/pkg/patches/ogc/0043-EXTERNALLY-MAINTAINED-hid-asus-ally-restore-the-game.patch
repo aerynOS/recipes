@@ -1,7 +1,7 @@
 From cbf705f45fd0caabb8cc5606561fbe625e7876b6 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 18 Oct 2026 17:10:18 -0700
-Subject: [PATCH 043/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: restore the
+Subject: [PATCH 043/198] [EXTERNALLY-MAINTAINED] hid-asus-ally: restore the
  gamepad mode on resume
 
 On the ROG Xbox Ally X20 (RC74XA, MCU firmware RC74XA.322), the MCU
@@ -50,5 +50,5 @@ index 657ad2cb831a..0dbf6d28caf4 100644
  		return err;
  
 -- 
-2.56.0
+2.56.1
 

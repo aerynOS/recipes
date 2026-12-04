@@ -1,7 +1,7 @@
 From b4816883481eb9ee1929eb082ee97b61de3f9025 Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:15 +0100
-Subject: [PATCH 068/218] [FROM-ML] drm/edid: parse DSC DPP passthru support
+Subject: [PATCH 068/198] [FROM-ML] drm/edid: parse DSC DPP passthru support
  flag for mode VII timings
 
 For timings v7 block revision >=1, revision field also contains a bit
@@ -107,5 +107,5 @@ index 6e3eccc3c349..9d06c6a3872b 100644
  
  /**
 -- 
-2.56.0
+2.56.1
 

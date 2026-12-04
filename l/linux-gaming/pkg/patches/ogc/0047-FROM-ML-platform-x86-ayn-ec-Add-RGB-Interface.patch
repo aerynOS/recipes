@@ -1,7 +1,7 @@
 From 657e5d18b9c52b294d6c5262c1e99d737a9fc142 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:40 -0700
-Subject: [PATCH 047/218] [FROM-ML] platform/x86: (ayn-ec) Add RGB Interface
+Subject: [PATCH 047/198] [FROM-ML] platform/x86: (ayn-ec) Add RGB Interface
 
 Adds an EC controlled LED Multicolor Class Device for controlling the
 RGB rings around the joysticks.
@@ -379,5 +379,5 @@ index 466cc33adcb0..25f748d7db18 100644
  
  static struct platform_device *ayn_ec_device;
 -- 
-2.56.0
+2.56.1
 
