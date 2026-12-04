@@ -1,4 +1,4 @@
-From f16b2b5e5219990093375126db4609894e7c4a22 Mon Sep 17 00:00:00 2001
+From 7f11de53baed7db52bbbd82510b2cbf8c681254b Mon Sep 17 00:00:00 2001
 From: Steven Noonan <steven@uplinklabs.net>
 Date: Wed, 17 Nov 2021 00:25:26 -0800
 Subject: [PATCH 081/218] [EXTERNALLY-MAINTAINED] x86: implement tsc=directsync

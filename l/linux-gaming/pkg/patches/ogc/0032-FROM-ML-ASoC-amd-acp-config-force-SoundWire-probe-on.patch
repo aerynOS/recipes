@@ -1,4 +1,4 @@
-From e0853d8cc224df9a1eeb709d100d77d4aa079f2c Mon Sep 17 00:00:00 2001
+From c33c8389df44b6a74cd73e156148fd8b8fcbcee4 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 17:44:37 -0700
 Subject: [PATCH 032/218] [FROM-ML] ASoC: amd: acp-config: force SoundWire

@@ -1,4 +1,4 @@
-From 5e65fb8dde3e7a9362ec208cac0c3106df57ee03 Mon Sep 17 00:00:00 2001
+From 63c8f07a63e330ff222637cac3a3543f1d9b3877 Mon Sep 17 00:00:00 2001
 From: Philip Mueller <philm@manjaro.org>
 Date: Fri, 31 Jul 2026 21:53:25 +0200
 Subject: [PATCH 076/218] [FROM-ML] iio: imu: bmi270: fix typo found in dc757dc

@@ -1,4 +1,4 @@
-From b4816883481eb9ee1929eb082ee97b61de3f9025 Mon Sep 17 00:00:00 2001
+From 2dbba944a15ba76753ede3cf9438339c45340c64 Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:15 +0100
 Subject: [PATCH 068/218] [FROM-ML] drm/edid: parse DSC DPP passthru support

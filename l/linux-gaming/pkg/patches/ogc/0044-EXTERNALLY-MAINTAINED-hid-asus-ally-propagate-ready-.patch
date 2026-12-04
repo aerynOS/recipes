@@ -1,4 +1,4 @@
-From 1e7fb70e342f24202340896d094c9aecf49d6567 Mon Sep 17 00:00:00 2001
+From 226a18eca32313b077b3cccfe52c9f1ae83d5a19 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 18 Oct 2026 17:17:21 -0700
 Subject: [PATCH 044/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: propagate

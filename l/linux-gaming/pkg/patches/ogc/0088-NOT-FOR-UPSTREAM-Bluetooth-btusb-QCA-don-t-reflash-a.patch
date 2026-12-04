@@ -1,4 +1,4 @@
-From dae175343b3f2354b3b8b870f7c0f57ce3ca1cef Mon Sep 17 00:00:00 2001
+From 6dd76a5799f5e4c3db1cc0281b9ef252efda0f97 Mon Sep 17 00:00:00 2001
 From: demrich <demrich@me.com>
 Date: Wed, 30 Sep 2026 11:29:12 -0700
 Subject: [PATCH 088/218] [NOT-FOR-UPSTREAM] Bluetooth: btusb: QCA: don't
@@ -17,10 +17,10 @@ Link: https://github.com/ublue-os/bazzite/issues/5919
  1 file changed, 39 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index cc0e42863478..8fe9d0f60b80 100644
+index d4cbab368a5c..3adfad48c6ff 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
-@@ -3628,7 +3628,8 @@ static int btusb_setup_qca_download_fw(struct hci_dev *hdev,
+@@ -3630,7 +3630,8 @@ static int btusb_setup_qca_download_fw(struct hci_dev *hdev,
  
  static int btusb_setup_qca_load_rampatch(struct hci_dev *hdev,
  					 struct qca_version *ver,
@@ -30,7 +30,7 @@ index cc0e42863478..8fe9d0f60b80 100644
  {
  	struct qca_rampatch_version *rver;
  	const struct firmware *fw;
-@@ -3673,19 +3674,27 @@ static int btusb_setup_qca_load_rampatch(struct hci_dev *hdev,
+@@ -3675,19 +3676,27 @@ static int btusb_setup_qca_load_rampatch(struct hci_dev *hdev,
  		    "firmware rome 0x%x build 0x%x",
  		    rver_rom, rver_patch, ver_rom, ver_patch);
  
@@ -64,7 +64,7 @@ index cc0e42863478..8fe9d0f60b80 100644
  
  done:
  	release_firmware(fw);
-@@ -3772,6 +3781,8 @@ static int btusb_setup_qca(struct hci_dev *hdev)
+@@ -3774,6 +3783,8 @@ static int btusb_setup_qca(struct hci_dev *hdev)
  	const struct qca_device_info *info = NULL;
  	struct qca_version ver;
  	u32 ver_rom;
@@ -73,7 +73,7 @@ index cc0e42863478..8fe9d0f60b80 100644
  	int i, err;
  
  	err = btusb_qca_send_vendor_req(udev, QCA_GET_TARGET_VERSION, &ver,
-@@ -3808,13 +3819,19 @@ static int btusb_setup_qca(struct hci_dev *hdev)
+@@ -3810,13 +3821,19 @@ static int btusb_setup_qca(struct hci_dev *hdev)
  	 * AVDTP transport setup (Acquire returns Failed; A2DP audio
  	 * cannot stream).
  	 *
@@ -97,7 +97,7 @@ index cc0e42863478..8fe9d0f60b80 100644
  
  	err = btusb_qca_send_vendor_req(udev, QCA_GET_TARGET_VERSION, &ver,
  					sizeof(ver));
-@@ -3828,16 +3845,18 @@ static int btusb_setup_qca(struct hci_dev *hdev)
+@@ -3830,16 +3847,18 @@ static int btusb_setup_qca(struct hci_dev *hdev)
  		btqca_data->qca_dump.controller_id = le32_to_cpu(ver.rom_version);
  	}
  

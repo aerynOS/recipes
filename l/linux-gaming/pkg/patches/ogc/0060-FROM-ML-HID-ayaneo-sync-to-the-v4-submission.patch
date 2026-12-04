@@ -1,4 +1,4 @@
-From 3dbf92cabccb1d14fec425d4587a421d70077971 Mon Sep 17 00:00:00 2001
+From ed1ea3cfa2b467fda7e600b6137923e0fa3c1f1e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Mat=C3=ADas=20Mart=C3=ADnez?= <hello@matias.me>
 Date: Fri, 25 Sep 2026 03:23:27 -0300
 Subject: [PATCH 060/218] [FROM-ML] HID: ayaneo: sync to the v4 submission
@@ -129,10 +129,10 @@ index 807c4fc9d768..525b08277f75 100644
 +		Read-only. Space-separated list of the supported effect
 +		values: "monocolor breathe rainbow".
 diff --git a/MAINTAINERS b/MAINTAINERS
-index afca48255bfe..85fe763ac2b6 100644
+index df3014418c1b..898bf2602fba 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -4519,7 +4519,6 @@ AYANEO 3 CONTROLLER HID DRIVER
+@@ -4527,7 +4527,6 @@ AYANEO 3 CONTROLLER HID DRIVER
  M:	Matías Martínez <hello@matias.me>
  L:	linux-input@vger.kernel.org
  S:	Maintained
@@ -141,10 +141,10 @@ index afca48255bfe..85fe763ac2b6 100644
  F:	drivers/hid/hid-ayaneo.c
  
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 2290d9832ac0..cd25e434bbf3 100644
+index d5672148d101..cf60fbe7ea46 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -219,6 +219,9 @@ config HID_AYANEO
+@@ -228,6 +228,9 @@ config HID_AYANEO
  
  	  Say Y or M here if you have an AYANEO 3.
  

@@ -1,4 +1,4 @@
-From 6dac5797571ebc1b908999dca84c886d467cd663 Mon Sep 17 00:00:00 2001
+From 701575994e9fc62d0c340a719a4959d7e8b22fd0 Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:16 +0100
 Subject: [PATCH 069/218] [FROM-ML] drm/edid: for consistency, use mask

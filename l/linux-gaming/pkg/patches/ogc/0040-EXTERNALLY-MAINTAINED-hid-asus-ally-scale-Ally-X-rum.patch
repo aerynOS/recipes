@@ -1,4 +1,4 @@
-From 5e18cffdf0f81f812e645e50953d22f7fd77b6c3 Mon Sep 17 00:00:00 2001
+From b0b62c0b7e6ee55415c0aa06e7178e79818ca48a Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 18:00:33 -0700
 Subject: [PATCH 040/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: scale Ally X

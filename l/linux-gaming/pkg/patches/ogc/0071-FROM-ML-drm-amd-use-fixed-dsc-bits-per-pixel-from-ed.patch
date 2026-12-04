@@ -1,4 +1,4 @@
-From ac4769af155b1b9076148c79746104f16fb75f29 Mon Sep 17 00:00:00 2001
+From a30a6eac29a6884f5f50755ccb7fe4a273f1b07a Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:18 +0100
 Subject: [PATCH 071/218] [FROM-ML] drm/amd: use fixed dsc bits-per-pixel from
@@ -15,12 +15,12 @@ Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
  1 file changed, 16 insertions(+)
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index bfcc8ad75295..84904e4409f6 100644
+index e50c1bc0cad1..b9830061f886 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -983,6 +983,11 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
- 
- 	stream->output_color_space = amdgpu_dm_get_output_color_space(timing_out, connector_state);
+@@ -988,6 +988,11 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
+ 	stream->output_color_space = amdgpu_dm_get_output_color_space(timing_out, connector_state,
+ 								      stream->signal);
  	stream->content_type = get_output_content_type(connector_state);
 +
 +	/* DisplayID Type VII pass-through timings. */
@@ -30,7 +30,7 @@ index bfcc8ad75295..84904e4409f6 100644
  }
  EXPORT_IF_KUNIT(fill_stream_properties_from_drm_display_mode);
  
-@@ -1463,6 +1468,7 @@ create_stream_for_sink(struct drm_connector *connector,
+@@ -1468,6 +1473,7 @@ create_stream_for_sink(struct drm_connector *connector,
  	struct drm_display_mode mode;
  	struct drm_display_mode saved_mode;
  	struct drm_display_mode *freesync_mode = NULL;
@@ -38,7 +38,7 @@ index bfcc8ad75295..84904e4409f6 100644
  	bool native_mode_found = false;
  	bool recalculate_timing = false;
  	bool scale = dm_state->scaling != RMX_OFF;
-@@ -1554,6 +1560,16 @@ create_stream_for_sink(struct drm_connector *connector,
+@@ -1559,6 +1565,16 @@ create_stream_for_sink(struct drm_connector *connector,
  		}
  	}
  

@@ -1,4 +1,4 @@
-From 2cd6a1ab6b1384eef69b062651bc5f3783840eb3 Mon Sep 17 00:00:00 2001
+From 9ce8209af3fb8daa028355ee12ac126835e35c3e Mon Sep 17 00:00:00 2001
 From: Oder Chiou <oder_chiou@realtek.com>
 Date: Fri, 11 Sep 2026 16:45:46 +0800
 Subject: [PATCH 030/218] [FROM-ML] ASoC: rt721: Use the function_status check

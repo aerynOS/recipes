@@ -1,4 +1,4 @@
-From 136420984dee23acce2f2ae5017134a21610e64a Mon Sep 17 00:00:00 2001
+From e15159650b04cc912d8b7e48c3c9b4eda78ddeca Mon Sep 17 00:00:00 2001
 From: Idotoho Reimon Simanjuntak <idotohors@gmail.com>
 Date: Thu, 3 Sep 2026 00:47:16 +0700
 Subject: [PATCH 025/218] [FROM-ML] platform/x86: asus-wmi: use named masks for

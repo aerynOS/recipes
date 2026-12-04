@@ -1,4 +1,4 @@
-From ec007145735da28e2f02e6963c9efb12a9cdab31 Mon Sep 17 00:00:00 2001
+From f65effe988acc18e7bbb5bcda6c92853cafa08fa Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Mon, 26 Aug 2024 12:49:35 +1200
 Subject: [PATCH 004/218] [FOR-UPSTREAM] hid-asus-ally: Add joystick LED ring

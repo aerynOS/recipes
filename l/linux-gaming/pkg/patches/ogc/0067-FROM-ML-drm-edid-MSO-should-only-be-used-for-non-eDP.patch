@@ -1,4 +1,4 @@
-From 43c5c9d378e3bb34438001ec1a789877895c191b Mon Sep 17 00:00:00 2001
+From 30b404e0e136189e7d0473d4bbce3cc0fbcf437c Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:14 +0100
 Subject: [PATCH 067/218] [FROM-ML] drm/edid: MSO should only be used for

@@ -1,4 +1,4 @@
-From 58680664154f13e1aaf818a90f7770f2ec85888c Mon Sep 17 00:00:00 2001
+From ee1fd6da17030769351b96738c1c10cd8496f52e Mon Sep 17 00:00:00 2001
 From: Matthew Anderson <ruinairas1992@gmail.com>
 Date: Thu, 25 Apr 2024 09:39:40 -0500
 Subject: [PATCH 049/218] [NOT-FOR-UPSTREAM] Codec: Add aw87xxx codec with
@@ -65,10 +65,10 @@ Signed-off-by: Hijae Song <hijae@naver.com>
  create mode 100644 sound/soc/codecs/aw87xxx/aw87xxx_pid_9b_reg.h
 
 diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index 8e251e1d84b4..b3a729d32df1 100644
+index e82ef6fd7914..57244b243c62 100644
 --- a/sound/soc/codecs/Kconfig
 +++ b/sound/soc/codecs/Kconfig
-@@ -2949,4 +2949,6 @@ config SND_SOC_LPASS_TX_MACRO
+@@ -2950,4 +2950,6 @@ config SND_SOC_LPASS_TX_MACRO
  	select SND_SOC_LPASS_MACRO_COMMON
  	tristate "Qualcomm TX Macro in LPASS(Low Power Audio SubSystem)"
  

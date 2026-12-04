@@ -1,4 +1,4 @@
-From c5a5c4465688061a98347da843915d4d7e5b82e6 Mon Sep 17 00:00:00 2001
+From de88116aacb24fcee9967a33a8991a8ba7d495f9 Mon Sep 17 00:00:00 2001
 From: Mario Limonciello <mario.limonciello@amd.com>
 Date: Mon, 7 Sep 2026 23:12:07 -0500
 Subject: [PATCH 079/218] [FROM-ML] drm/amdgpu: Enable PerfOpt IOMMU perf
@@ -148,7 +148,7 @@ index 948886fffb4a..bbdbc666d64c 100644
  		amdgpu_dpm_gfx_state_change(adev, sGpuChangeState_D0Entry);
  
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 69278026c935..94a733f0cbfc 100644
+index a5b9451ecaec..54dfcc62a69e 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
 @@ -185,6 +185,7 @@ char *amdgpu_disable_cu;
