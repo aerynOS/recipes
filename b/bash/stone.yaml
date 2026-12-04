@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bash
 version     : "5.3.20"
-release     : 35
+release     : 36
 homepage    : http://www.gnu.org/software/bash/bash.html
 upstreams   :
     # Use a mirror because the GNU http server is flaky AF
@@ -48,6 +48,7 @@ setup       : |
     %patch %(pkgdir)/bash53-020 -p0
 
     %patch %(pkgdir)/stateless.patch
+    %patch %(pkgdir)/fix-strvec-aliasing.patch
 
     export CFLAGS+=" -DNON_INTERACTIVE_LOGIN_SHELLS -DRECYCLES_PIDS -DSYSLOG_HISTORY -DSYSLOG_SHOPT=0 -DDEFAULT_PATH_VALUE='\"/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin\"'"
 
@@ -91,9 +92,7 @@ workload    : |
     %make -C examples/loadables all others
     %make check
 tuning      :
-    # Full seems to cause tests/run-assoc and tests/run-type to hang. This is possibly a Clang 20 bug and should be retested in the future
-    # 2026-09-14: Still broken on Clang 23
-    - lto : thin
+    - lto : full
 packages    :
     - "%(name)-devel":
         paths:

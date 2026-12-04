@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Fri, 4 Dec 2026 00:00:00 -0600
+Subject: [PATCH] Fix strict-aliasing violations in pointer-array length calls
+
+sort_aliases(), sort_variables() and make_env_array_from_var_list()
+cast non-char pointer arrays to char ** before calling strvec_len().
+With Clang 20's pointer TBAA the char * loads are considered
+non-aliasing with the stores that populate the arrays, so GVN can
+forward undef and break the shell.  Count the arrays directly instead.
+
+These casts are still present upstream.  Drop the patch once
+strvec_len() callers no longer pun the element type.
+
+Origin: vendor
+Forwarded: no
+Bug: https://github.com/llvm/llvm-project/issues/122537
+Bug: https://github.com/llvm/llvm-project/pull/200392
+Last-Update: 2026-12-04
+---
+ alias.c     |    6 +++++-
+ variables.c |   11 +++++++++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+
+--- a/alias.c
++++ b/alias.c
+@@ -254,7 +254,11 @@
+ static void
+ sort_aliases (alias_t **array)
+ {
+-  qsort (array, strvec_len ((char **)array), sizeof (alias_t *), (QSFUNC *)qsort_alias_compare);
++  size_t i;
++
++  for (i = 0; array[i]; i++)
++    ;
++  qsort (array, i, sizeof (alias_t *), (QSFUNC *)qsort_alias_compare);
+ }
+ 
+ /* Return a sorted list of all defined aliases */
+--- a/variables.c
++++ b/variables.c
+@@ -4249,7 +4249,11 @@
+ void
+ sort_variables (SHELL_VAR **array)
+ {
+-  qsort (array, strvec_len ((char **)array), sizeof (SHELL_VAR *), (QSFUNC *)qsort_var_comp);
++  size_t i;
++
++  for (i = 0; array[i]; i++)
++    ;
++  qsort (array, i, sizeof (SHELL_VAR *), (QSFUNC *)qsort_var_comp);
+ }
+ 
+ static int
+@@ -4852,8 +4856,11 @@
+   register int i, list_index;
+   register SHELL_VAR *var;
+   char **list, *value;
++  size_t len;
+ 
+-  list = strvec_create ((1 + strvec_len ((char **)vars)));
++  for (len = 0; vars[len]; len++)
++    ;
++  list = strvec_create (1 + len);
+ 
+   for (i = 0, list_index = 0; var = vars[i]; i++)
+     {
