@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : jujutsu
-version     : "0.47.1"
-release     : 19
+version     : "0.48.0"
+release     : 20
 homepage    : https://jj-vcs.github.io/jj/
 upstreams   :
-    - https://github.com/jj-vcs/jj/archive/refs/tags/v0.47.1.tar.gz : 838fb5ddbf474ccee6639ce68835cedf88c8285b5c812599c56688286fb0b7a6
+    - https://github.com/jj-vcs/jj/archive/refs/tags/v0.48.0.tar.gz : 2d93a81fdec6ea90e40dc50f781bbdab0b91cfbf47724b37ffdfec23f8b71a52
 summary     : Git-compatible VCS that is both simple and powerful
 description : |
     Git-compatible VCS that is both simple and powerful
