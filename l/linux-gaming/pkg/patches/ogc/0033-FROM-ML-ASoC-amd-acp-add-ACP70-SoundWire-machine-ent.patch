@@ -1,4 +1,4 @@
-From 696587325561b9898d4e3dfe39dd705f1ff05f67 Mon Sep 17 00:00:00 2001
+From 81cf6f09fa5146f92789d232f3058e6fc773e51c Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 17:10:59 -0700
 Subject: [PATCH 033/218] [FROM-ML] ASoC: amd: acp: add ACP70 SoundWire machine

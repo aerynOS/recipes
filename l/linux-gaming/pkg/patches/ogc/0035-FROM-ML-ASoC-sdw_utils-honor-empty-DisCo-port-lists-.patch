@@ -1,4 +1,4 @@
-From c3342244ef5203284dac18dd9d92f4cacb3a10d9 Mon Sep 17 00:00:00 2001
+From 3e21af7d4411f1dd76fdedb037eac4bfb75d0b99 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 19:39:15 -0700
 Subject: [PATCH 035/218] [FROM-ML] ASoC: sdw_utils: honor empty DisCo port

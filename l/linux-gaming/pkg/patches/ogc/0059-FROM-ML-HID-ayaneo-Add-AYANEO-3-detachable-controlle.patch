@@ -1,4 +1,4 @@
-From 807720687983de0c729a291bead4a284c5e61226 Mon Sep 17 00:00:00 2001
+From 4a5caf8ff83eccc3236cde8db3836c31ad48c0cd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Mat=C3=ADas=20Mart=C3=ADnez?= <hello@matias.me>
 Date: Thu, 17 Sep 2026 13:10:28 -0300
 Subject: [PATCH 059/218] [FROM-ML] HID: ayaneo: Add AYANEO 3 detachable
@@ -111,10 +111,10 @@ index 000000000000..807c4fc9d768
 +		Write-only. Writing "1" asks the controller firmware to
 +		perform a quick reset of the controller configuration.
 diff --git a/MAINTAINERS b/MAINTAINERS
-index f19f5846f659..afca48255bfe 100644
+index 878ee4f9b9a0..df3014418c1b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -4515,6 +4515,14 @@ S:	Maintained
+@@ -4523,6 +4523,14 @@ S:	Maintained
  F:	Documentation/ABI/testing/sysfs-platform-ayn-ec
  F:	drivers/platform/x86/ayn-ec.c
  
@@ -130,10 +130,10 @@ index f19f5846f659..afca48255bfe 100644
  M:	Antheas Kapenekakis <lkml@antheas.dev>
  L:	platform-driver-x86@vger.kernel.org
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index c43e824428f0..2290d9832ac0 100644
+index 745db066565f..d5672148d101 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -205,6 +205,20 @@ config HID_AUREAL
+@@ -214,6 +214,20 @@ config HID_AUREAL
  	help
  	Support for Aureal Cy se W-01RN Remote Controller and other Aureal derived remotes.
  
@@ -155,12 +155,12 @@ index c43e824428f0..2290d9832ac0 100644
  	tristate "Belkin Flip KVM and Wireless keyboard"
  	help
 diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index 48a863b245ee..60add9348a8b 100644
+index 72627f9439c9..876af7230d1a 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_HID_APPLETB_KBD)	+= hid-appletb-kbd.o
- obj-$(CONFIG_HID_CREATIVE_SB0540)	+= hid-creative-sb0540.o
+@@ -36,6 +36,7 @@ obj-$(CONFIG_HID_CREATIVE_SB0540)	+= hid-creative-sb0540.o
  obj-$(CONFIG_HID_ASUS)		+= hid-asus.o
+ obj-$(CONFIG_HID_ASUS_ALLY)	+= hid-asus-ally.o
  obj-$(CONFIG_HID_AUREAL)	+= hid-aureal.o
 +obj-$(CONFIG_HID_AYANEO)	+= hid-ayaneo.o
  obj-$(CONFIG_HID_BELKIN)	+= hid-belkin.o

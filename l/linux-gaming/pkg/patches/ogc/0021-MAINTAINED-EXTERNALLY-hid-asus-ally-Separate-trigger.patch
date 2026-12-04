@@ -1,4 +1,4 @@
-From e8ccc188e08446f26cf94730af5d71d55347a584 Mon Sep 17 00:00:00 2001
+From 1320336cc9a42e0492dc9a929296196390460654 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 27 Mar 2026 11:49:02 -0700
 Subject: [PATCH 021/218] [MAINTAINED-EXTERNALLY] hid-asus-ally: Separate

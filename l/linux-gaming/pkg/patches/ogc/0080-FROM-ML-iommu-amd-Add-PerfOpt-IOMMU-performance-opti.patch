@@ -1,4 +1,4 @@
-From 8a207e27f3452f7927d88fdc7fab0da82545671c Mon Sep 17 00:00:00 2001
+From f6607d1716b1842a19826f276eb803610f21365a Mon Sep 17 00:00:00 2001
 From: Mario Limonciello <mario.limonciello@amd.com>
 Date: Mon, 7 Sep 2026 23:12:06 -0500
 Subject: [PATCH 080/218] [FROM-ML] iommu/amd: Add PerfOpt IOMMU performance
@@ -113,7 +113,7 @@ index 4a15b16bd2ca..0e79c43be001 100644
  	struct ratelimit_state rs;        /* Ratelimit IOPF messages */
  };
 diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index cfc061a4247a..af96c4c72d33 100644
+index 8b924d084ab7..0f251a5c8dc6 100644
 --- a/drivers/iommu/amd/init.c
 +++ b/drivers/iommu/amd/init.c
 @@ -1986,6 +1986,9 @@ static int __init init_iommu_one(struct amd_iommu *iommu, struct ivhd_header *h,

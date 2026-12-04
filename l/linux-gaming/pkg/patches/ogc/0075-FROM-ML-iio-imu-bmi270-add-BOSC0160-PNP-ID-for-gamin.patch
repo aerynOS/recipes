@@ -1,4 +1,4 @@
-From 0613a584e8388ce604663851e9faab0496f1ca37 Mon Sep 17 00:00:00 2001
+From cac156dd4afaf99348c91e38efff116c3892098b Mon Sep 17 00:00:00 2001
 From: Philip Mueller <philm@manjaro.org>
 Date: Fri, 31 Jul 2026 21:53:24 +0200
 Subject: [PATCH 075/218] [FROM-ML] iio: imu: bmi270: add BOSC0160 PNP ID for

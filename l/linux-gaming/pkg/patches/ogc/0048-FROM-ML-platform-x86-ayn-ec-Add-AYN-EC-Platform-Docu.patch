@@ -1,4 +1,4 @@
-From 2cdc4bd930efba08fe5fbfd740d086ae9cc00cb6 Mon Sep 17 00:00:00 2001
+From e486cee181b4eafc174c3d1542707c07d7ee85fc Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:41 -0700
 Subject: [PATCH 048/218] [FROM-ML] platform/x86: (ayn-ec) Add AYN EC Platform
@@ -79,10 +79,10 @@ index 000000000000..32cb6f7ca2fc
 +
 +    Applies to AYN Loki and Tectoy Zeenix lines of handheld devices.
 diff --git a/MAINTAINERS b/MAINTAINERS
-index f5118eef26d0..f19f5846f659 100644
+index f02f34e1987f..878ee4f9b9a0 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -4512,6 +4512,7 @@ AYN PLATFORM EC DRIVER
+@@ -4520,6 +4520,7 @@ AYN PLATFORM EC DRIVER
  M:	Derek J. Clark <derekjohn.clark@gmail.com>
  L:	platform-driver-x86@vger.kernel.org
  S:	Maintained

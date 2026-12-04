@@ -1,4 +1,4 @@
-From 709f0c2109080db9c9aa66942c8895503e6a3f8e Mon Sep 17 00:00:00 2001
+From 9523ddf63b03e74c753700c0dc32946a5864cb84 Mon Sep 17 00:00:00 2001
 From: Andrey Golovko <andrey.golovko@gmail.com>
 Date: Sat, 15 Aug 2026 14:40:00 +0300
 Subject: [PATCH 028/218] [FROM-ML] ASoC: tas2783-sdw: make multi-byte MBQ

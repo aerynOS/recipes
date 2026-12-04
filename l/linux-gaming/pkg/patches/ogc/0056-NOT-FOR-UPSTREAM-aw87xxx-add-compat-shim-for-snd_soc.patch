@@ -1,4 +1,4 @@
-From 6610633d438538d8c5dc6a9d84d7518e62717a25 Mon Sep 17 00:00:00 2001
+From 3df599ffc5dbb20fdcfd84c6a375f605d8e6fe90 Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:54:42 +0900
 Subject: [PATCH 056/218] [NOT-FOR-UPSTREAM] aw87xxx: add compat shim for

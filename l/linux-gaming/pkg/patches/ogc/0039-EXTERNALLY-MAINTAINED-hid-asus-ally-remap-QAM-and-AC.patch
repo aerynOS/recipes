@@ -1,4 +1,4 @@
-From eb12ab293c1a643c1c47eabc8f13260f3264af71 Mon Sep 17 00:00:00 2001
+From fca0fab99ca5eb6ada8b0c2d53a1cb837491d55e Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 00:50:16 -0700
 Subject: [PATCH 039/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: remap QAM and

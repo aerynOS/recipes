@@ -1,4 +1,4 @@
-From 0a8d71c699e48bbcc7d13f94b8e09f48dd0aae2a Mon Sep 17 00:00:00 2001
+From ba007334e6e1cedde7cc3f287d8c6ac2b8f7dc31 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:38 -0700
 Subject: [PATCH 045/218] [FROM-ML] platform/x86: (ayn-ec) Add PWM Fan HWMON
@@ -31,10 +31,10 @@ Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
  create mode 100644 drivers/platform/x86/ayn-ec.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 782389bd5cd3..f5118eef26d0 100644
+index fed7e4fde6f5..f02f34e1987f 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -4508,6 +4508,12 @@ F:	Documentation/devicetree/bindings/spi/axiado,ax3000-spi.yaml
+@@ -4516,6 +4516,12 @@ F:	Documentation/devicetree/bindings/spi/axiado,ax3000-spi.yaml
  F:	drivers/spi/spi-axiado.c
  F:	drivers/spi/spi-axiado.h
  

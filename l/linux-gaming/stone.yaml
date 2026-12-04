@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-gaming
-version     : "7.3.7"
-release     : 56
+version     : "7.3.8"
+release     : 57
 homepage    : https://kernel.org/
 upstreams   :
-        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.7.tar.xz : c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
+        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz : 92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec
 summary     : The Linux Kernel for handheld systems
 description : |
     The Linux Kernel for gaming systems
@@ -109,7 +109,14 @@ install     : |
     # Vmlinux. We place it in the modules directory and then create symlinks so things can find it
     %install_exe arch/x86/boot/bzImage %(installroot)/${modulesDir}/vmlinux
     ln -srv %(installroot)/${modulesDir}/vmlinux %(installroot)/${kernelDir}/vmlinuz
-    # Uncompressed vmlinux. Used for extramodule BTF generation
+    # Uncompressed vmlinux. BTF generation reads only its .BTF (which survives
+    # stripping); split DWARF into the -dbginfo stone exactly like the modules.
+    %install_dir %(installroot)%(libdir)/debug/.build-id
+    vmlinux_build_id=$(${READELF} -n vmlinux | awk '/Bui/ {print $3}')
+    llvm-objcopy --only-keep-debug vmlinux vmlinux.debug
+    %install_file vmlinux.debug "%(installroot)%(libdir)/debug/.build-id/${vmlinux_build_id:0:2}/${vmlinux_build_id:2}.debug"
+    rm -v vmlinux.debug
+    llvm-strip --strip-debug vmlinux
     %install_exe vmlinux %(installroot)${headersDir}/vmlinux
 
     # Used for extramodules BTF generation

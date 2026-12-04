@@ -1,4 +1,4 @@
-From 0156ca28e28b98f77fc60c9c2183151fc9c16105 Mon Sep 17 00:00:00 2001
+From e9b1c2fa835a2a4bfbdd496356fb4f84505e4068 Mon Sep 17 00:00:00 2001
 From: CVMagic <546352+CVMagic@users.noreply.github.com>
 Date: Thu, 16 May 2024 04:57:32 +0000
 Subject: [PATCH 050/218] [NOT-FOR-UPSTREAM] Updated AW87xxx driver to be more

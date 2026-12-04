@@ -1,4 +1,4 @@
-From 40ad344bc72dcc005bc221627b8fe11a4178d3ed Mon Sep 17 00:00:00 2001
+From 1adf7f6ca7e27125c889d984af8d9a31c3ce858e Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:48:23 +0900
 Subject: [PATCH 055/218] [NOT-FOR-UPSTREAM] aw87xxx: drop unused

@@ -1,4 +1,4 @@
-From 13846b4a1b10520c3a16cb0ffebd3c228b650c7a Mon Sep 17 00:00:00 2001
+From b6c5ba16df227430328113b3a885763cb6751d2e Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 18:15:16 -0700
 Subject: [PATCH 041/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: accept

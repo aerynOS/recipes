@@ -1,4 +1,4 @@
-From 0585a3deaad578c424a647498e4886d6d4546c7a Mon Sep 17 00:00:00 2001
+From ff1ced98aecb40a708e4b1fc97f7cddf8585e8d2 Mon Sep 17 00:00:00 2001
 From: xino <xinomarix@protom.me>
 Date: Mon, 23 Feb 2026 15:44:40 +0900
 Subject: [PATCH 072/218] [EXTERNALLY-MAINTAINED] drm/amd/display: fix DSC RC

@@ -1,4 +1,4 @@
-From 1ca610982ae36d14657a0fe6dc35f92255e852a7 Mon Sep 17 00:00:00 2001
+From e9fa1c82aa68ed5c6c3e1f6936ae86f0739590c8 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 23:25:33 -0700
 Subject: [PATCH 036/218] [FROM-ML] ASoC: rt721-sdca: wait for PDEs to reach

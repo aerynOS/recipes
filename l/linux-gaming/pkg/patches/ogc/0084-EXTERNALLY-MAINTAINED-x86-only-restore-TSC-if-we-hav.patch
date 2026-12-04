@@ -1,4 +1,4 @@
-From 828bf4a33cd8af0bfe4e3f1d4c9a3f9b602a3ade Mon Sep 17 00:00:00 2001
+From 67eba200be66f74f88701db6d06154fb37106857 Mon Sep 17 00:00:00 2001
 From: Steven Noonan <steven@uplinklabs.net>
 Date: Wed, 17 Nov 2021 11:58:46 -0800
 Subject: [PATCH 084/218] [EXTERNALLY-MAINTAINED] x86: only restore TSC if we
