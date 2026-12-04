@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kirigami-addons
-version     : "1.16.1"
-release     : 24
+version     : "1.16.2"
+release     : 25
 homepage    : https://invent.kde.org/libraries/kirigami-addons
 upstreams   :
-    - https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.1.tar.xz : 124b01267acf603c3afd9fb9599a33fee7a28d65756890163e9593a3932084dd
+    - https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.2.tar.xz : 71e5c4dcadfb73547450bae0f8bfe3688832045aa7a84e5b9027fe9d810a9673
 summary     : Convergent visual components ("widgets") for Kirigami-based applications
 description : |
     Convergent visual components ("widgets") for Kirigami-based applications
