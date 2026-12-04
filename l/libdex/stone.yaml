@@ -1,23 +1,23 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libdex
-version     : "1.2.0"
-release     : 7
-upstreams   :
-    - https://download.gnome.org/sources/libdex/1.2/libdex-1.2.0.tar.xz : 69f5b244c21f6402831c3ab8af85a01772f72fb118677388436f12f32bfb06d9
+version     : "1.2.1"
+release     : 8
 homepage    : https://gitlab.gnome.org/GNOME/libdex
-license     : LGPL-2.1-or-later
+upstreams   :
+    - https://download.gnome.org/sources/libdex/1.2/libdex-1.2.1.tar.xz : 04097471d43fa726de39174f550a4a05470c5b063403a84a6fb43238986cba6f
 summary     : A library supporting Deferred Execution
 description : |
     Dex provides Future-based programming for GLib-based applications. It both integrates with and brings new features for application and library authors who want to structure concurrent code in an easy to manage way. Dex also provides Fibers which allow writing synchronous looking code in C that uses asynchronous and future-based APIs.
+license     : LGPL-2.1-or-later
 builddeps   :
+    - binary(vapigen)
     - pkgconfig(gio-2.0)
     - pkgconfig(gobject-introspection-1.0)
     - pkgconfig(libsoup-3.0)
     - pkgconfig(liburing)
     - pkgconfig(sysprof-capture-4)
-    - binary(vapigen)
 setup       : |
     %meson
 build       : |
