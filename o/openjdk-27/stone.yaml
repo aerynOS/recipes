@@ -1,0 +1,147 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : openjdk-27
+version     : "27.0.1.1"
+release     : 1
+homepage    : https://openjdk.java.net/
+upstreams   :
+    - https://github.com/openjdk/jdk27u/archive/refs/tags/jdk-27.0.1.1-ga.tar.gz:
+        hash: 024dd1810fd02991a02e9ca1f5f74f69b3e9c5f1d35e926bddea033704397bb0
+        unpackdir: "jdk"
+    # BOOTSTRAPPIN
+    - https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz:
+        hash: 005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107
+        unpackdir: "jdk/bootstrap-jdk"
+summary     : Open implementation of Oracle's Java Development Kit, major version 27
+description : |
+    Open implementation of Oracle's Java Development Kit, major version 27. This package includes the JDK, the JRE is not separately provided.
+license     : GPL-2.0-only WITH Classpath-exception-2.0
+networking  : true
+builddeps   :
+    - binary(awk)
+    - binary(c++filt)
+    - binary(dot)
+    - binary(git)
+    - binary(make)
+    - binary(pandoc)
+    - binary(sed)
+    - binary(tar)
+    - binary(unzip)
+    - binary(zip)
+    - cmake(GTest)
+    - pkgconfig(alsa)
+    - pkgconfig(cups)
+    - pkgconfig(fontconfig)
+    - pkgconfig(freetype2)
+    - pkgconfig(harfbuzz)
+    - pkgconfig(ice)
+    - pkgconfig(lcms2)
+    - pkgconfig(libjpeg)
+    - pkgconfig(libpng)
+    - pkgconfig(xext)
+    - pkgconfig(xrandr)
+    - pkgconfig(xrender)
+    - pkgconfig(xt)
+    - pkgconfig(xtst)
+    - pkgconfig(zlib)
+    - giflib-devel
+    # - openjdk-27
+rundeps     :
+    - ca-certificates
+rundeps-exclude:
+    - 'soname\(libjvm\.so\(.*\)\)'
+tuning      :
+    - lto: false # Enabled by argument instead
+    - thread-exceptions: false # Breaks build
+setup       : |
+    # Set to 1 to bootstrap
+    _bootstrap=1
+
+    # TODO package jtreg so we can run tests (post bootstrapping)
+    # TODO at some point when we have conflicts it should be feasible to package the JRE
+
+    # ccache needs to be enabled via conf option, not by setting the path
+    if [[ " ${PATH[*]} " =~ "ccache" ]]; then
+        export PATH="${PATH//\/usr\/lib\/ccache\/bin:/}"
+        extra_conf_opts="--enable-ccache"
+    fi
+
+    if [[ ${_bootstrap} == "1" ]]; then
+        extra_conf_opts+=" --with-boot-jdk='%(workdir)/bootstrap-jdk'"
+    else
+        extra_conf_opts+=" --with-boot-jdk='%(libdir)/openjdk-27'"
+    fi
+
+    # Git commit that corresponds to version
+    GITCOMMIT=$(git ls-remote https://github.com/openjdk/jdk27u.git refs/tags/jdk-%(version)-ga^{} | awk '{print $1}')
+    # Basically this finds the git tag with the same commit as the `version-ga` format and then
+    # parses it with regex to extract the -build part (so `27.0.1.1-ga` to match `27.0.1.1-4` and the output is `4`)
+    _version_build=$(git ls-remote https://github.com/openjdk/jdk27u.git | \
+                            grep ${GITCOMMIT} | \
+                            sed '/-ga^{}/d' | \
+                            awk '{print $2}' | \
+                            sed -nr "s/.*%(version)\+(.*)\^.*/\1/p")
+    echo "Version build detected as ${_version_build}"
+
+    chmod +x configure
+    %configure \
+        --prefix="%(installroot)%(prefix)" \
+        --disable-warnings-as-errors \
+        --disable-absolute-paths-in-output \
+        --with-jvm-features=link-time-opt \
+        --with-native-debug-symbols=internal \
+        --with-stdc++lib=dynamic \
+        --with-toolchain-type=clang \
+        --with-version-build="${_version_build}" \
+        --with-version-pre="" \
+        --with-version-opt="aeryn" \
+        --with-vendor-name=aerynOS \
+        --with-vendor-url=https://aerynOS.com/ \
+        --with-vendor-bug-url=https://github.com/aerynOS/recipes/issues \
+        --with-vendor-vm-bug-url=https://github.com/aerynOS/recipes/issues \
+        --with-freetype=system \
+        --with-giflib=system \
+        --with-harfbuzz=system \
+        --with-lcms=system \
+        --with-libjpeg=system \
+        --with-libpng=system \
+        --with-zlib=system \
+        --with-extra-cflags="${CFLAGS}" \
+        --with-extra-cxxflags="${CXXFLAGS}" \
+        --with-extra-ldflags="${LDFLAGS}" \
+        --with-jobs=%(jobs) \
+        $extra_conf_opts
+build       : |
+    %ccache_zero
+
+    make images test-image
+
+    %ccache_stats
+install     : |
+    jvm_dir="%(libdir)/%(name)"
+    %install_dir %(installroot){${jvm_dir},%(includedir),%(datadir),%(libdir)/jvm,%(bindir)}
+    cp -ra build/linux-x86_64-server-release/images/jdk/* %(installroot)${jvm_dir}
+
+    # Use the system trust store instead of the bundled CA list
+    rm -f %(installroot)${jvm_dir}/lib/security/cacerts
+    ln -srv %(installroot)/etc/ssl/certs/java/cacerts %(installroot)${jvm_dir}/lib/security/cacerts
+
+    # Remove license files and demo files
+    rm -rfv %(installroot)${jvm_dir}/{legal,demo}/
+
+    # System headers
+    mv %(installroot)${jvm_dir}/include %(installroot)%(includedir)/%(name)
+    ln -srv %(installroot)%(includedir)/%(name) %(installroot)${jvm_dir}/include
+
+    # Man pages
+    mv %(installroot)${jvm_dir}/man %(installroot)%(datadir)
+    find %(installroot)%(mandir) -type f -print -exec rename -- ".1" "-27.1" {} \;
+
+    # System JVM symlinks for applications that check for this path
+    ln -srv %(installroot)${jvm_dir} %(installroot)%(libdir)/jvm/%(name)
+
+    # Fix binary symlinks
+    for bin in %(installroot)${jvm_dir}/bin/*; do
+        ln -srv "${bin}" %(installroot)%(bindir)/"$(basename "${bin}")"-27
+    done
