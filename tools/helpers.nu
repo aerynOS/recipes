@@ -104,9 +104,6 @@ export def cpesearch [
 # Go to the root directory of the AerynOS recipes
 export def --env gotoaosrepo []: nothing -> nothing {cd $AOS_REPO_PATH}
 
-# Deprecated! Use `gotoaosrepo`
-export alias gotoserpentrepo = gotoaosrepo
-
 # Go to the root of current git repository
 export def --env goroot []: nothing -> nothing {
   try {
