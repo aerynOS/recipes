@@ -70,12 +70,16 @@
 				"/usr/share/faugus-launcher/gamecontrollerdb.txt",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-add-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-close-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-epic-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-kill-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-linux-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-play-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-reboot-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-settings-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-shutdown-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-steam-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-stop-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-windows-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/apps/faugus-launcher.svg",
 				"/usr/share/icons/hicolor/scalable/apps/faugus-mono.svg",
 				"/usr/share/icons/hicolor/scalable/apps/io.github.Faugus.faugus-launcher.svg",
@@ -116,6 +120,6 @@
 		}
 	},
 	"source-name": "faugus-launcher",
-	"source-release": "30",
-	"source-version": "2.6.1"
+	"source-release": "31",
+	"source-version": "2.6.3"
 }
