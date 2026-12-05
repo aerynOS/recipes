@@ -15,9 +15,9 @@
 			],
 			"files": [
 				"/usr/lib/libdwarf.so.2",
-				"/usr/lib/libdwarf.so.2.3.3",
+				"/usr/lib/libdwarf.so.2.3.4",
 				"/usr/lib/libdwarfp.so.2",
-				"/usr/lib/libdwarfp.so.2.3.3"
+				"/usr/lib/libdwarfp.so.2.3.4"
 			],
 			"name": "libdwarf",
 			"provides": [
@@ -77,6 +77,6 @@
 		}
 	},
 	"source-name": "libdwarf",
-	"source-release": "3",
-	"source-version": "2.3.3"
+	"source-release": "4",
+	"source-version": "2.3.4"
 }
