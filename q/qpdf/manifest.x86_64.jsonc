@@ -189,7 +189,7 @@
 			],
 			"files": [
 				"/usr/lib/libqpdf.so.30",
-				"/usr/lib/libqpdf.so.30.4.2"
+				"/usr/lib/libqpdf.so.30.4.3"
 			],
 			"name": "qpdf-libs",
 			"provides": [
@@ -198,6 +198,6 @@
 		}
 	},
 	"source-name": "qpdf",
-	"source-release": "11",
-	"source-version": "12.4.2"
+	"source-release": "12",
+	"source-version": "12.4.3"
 }
