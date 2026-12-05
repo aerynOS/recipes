@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ktextaddons
-version     : "2.2.0"
-release     : 16
+version     : "2.3.0"
+release     : 17
 upstreams   :
-    - https://download.kde.org/stable/ktextaddons/ktextaddons-2.2.0.tar.xz : 26b78fab82ce76fa19d8d2a47757631d21dcaddb6814442b6dd2853e65cd5a81
+    - https://download.kde.org/stable/ktextaddons/ktextaddons-2.3.0.tar.xz : dba60c5872e6b3197b4e3427ca952e9af7d0717ff6503ac52c2a7562ff62bc34
 homepage    : https://invent.kde.org/libraries/ktextaddons
 summary     : Various text handling addons
 description : |
