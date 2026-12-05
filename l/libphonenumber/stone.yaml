@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libphonenumber
-version     : "9.0.41"
-release     : 19
+version     : "9.0.45"
+release     : 20
 homepage    : https://github.com/googlei18n/libphonenumber
 upstreams   :
-    - https://github.com/google/libphonenumber/archive/refs/tags/v9.0.41.tar.gz : 5a5021295990c7ec36c639ab1b0e24ef54faa5571ba1cabcd59fa034563aad4d
+    - https://github.com/google/libphonenumber/archive/refs/tags/v9.0.45.tar.gz : 8d852f586cf0288cc3fefae45301c9b97e50d6d4158882a021217ec9c344ab52
 summary     : library for working with international phone numbers
 description : |
     Google's common library for parsing, formatting, and validating international phone numbers
@@ -26,7 +26,6 @@ environment : |
 setup       : |
     %patch %(pkgdir)/remove-werror.patch
     %patch %(pkgdir)/0003-Fix-BUILD_STATIC_LIB-OFF.patch
-    %patch %(pkgdir)/ftbfs-boost-1.89.patch
 
     %cmake -S cpp \
         -DBUILD_STATIC_LIB=OFF
