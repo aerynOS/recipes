@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pango
-version     : "1.58.2"
-release     : 15
+version     : "1.58.3"
+release     : 16
 homepage    : https://gitlab.gnome.org/GNOME/pango
 upstreams   :
-    - https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz : 342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a
+    - https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz : bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac
 summary     : Pango is a library for layout and rendering of text, with an emphasis on internationalization
 description : |
     Pango is a library for layout and rendering of text, with an emphasis on internationalization. Pango can be used anywhere that text layout is needed; however, most of the work on Pango so far has been done using the GTK widget toolkit as a test platform. Pango forms the core of text and font handling for GTK.
@@ -37,8 +37,6 @@ builddeps   :
     - pkgconfig(xft)
     - pkgconfig(xrender)
 setup       : |
-    %patch %(pkgdir)/ftbfs-clang-unused-global.patch
-
     %meson \
         -Dintrospection=enabled \
         -Dman-pages=true \

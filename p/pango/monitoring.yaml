@@ -1,10 +1,11 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 11783
   rss: ~
 security:
+  # Last checked 2026-12-05
   cpe:
   - vendor: gnome
     product: pango
