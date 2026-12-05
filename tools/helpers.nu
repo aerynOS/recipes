@@ -7,7 +7,7 @@ use std null-device
 
 # Check AerynOS package is latest in recipes repo.
 export def checkupdate [
-  ...packages: string@package_list_strict # Package name(s) to check
+  ...packages: string@package_list # Package name(s) to check
   --no-color (-C) # Don't color the status ouptut
 ]: nothing -> table {
 
@@ -125,12 +125,12 @@ export def --env chpkg [
 }
 
 def package_list [
-  --strict (-s) # Only return packages with monitoring and stone yaml files
+  place: record
 ]: nothing -> table {
   ls ($"($AOS_REPO_PATH)/?/*" | into glob)
   | where type == dir
   | where {
-    (not $strict) or (($in.name | path join monitoring.yaml) | path exists) and (($in.name | path join stone.yaml) | path exists)
+    ($place.command.0 != "checkupdate") or (($in.name | path join monitoring.yaml) | path exists) and (($in.name | path join stone.yaml) | path exists)
   }
   | select name
   | rename -c {name: value}
@@ -141,9 +141,4 @@ def package_list [
     } catch { $"(ansi purple_bold)Missing (ansi s)stone.yaml(ansi rst_s) or (ansi s)summary(ansi rst_s) field!(ansi reset)" }
   }
   | update value {path basename}
-}
-
- # Completer assignment (for checkupdate) neither support passing flags, nor aliases (as of nushell 0.109), which needs -s (strict) package_list function
-def package_list_strict []: nothing -> table {
-  package_list -s
 }
