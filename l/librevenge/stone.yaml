@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : librevenge
-version     : "0.0.6"
-release     : 1
+version     : "0.0.7"
+release     : 2
 upstreams   :
-    - https://sourceforge.net/projects/libwpd/files/librevenge/librevenge-0.0.6/librevenge-0.0.6.tar.xz : 19eacf5ce55d7fe6a990a45142589cdf7da0c7b68701797f133482cb44f189fa
+    - https://sourceforge.net/projects/libwpd/files/librevenge/librevenge-0.0.7/librevenge-0.0.7.tar.xz : 8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360
 homepage    : https://sf.net/p/libwpd/librevenge
 license     :
     - LGPL-2.1
