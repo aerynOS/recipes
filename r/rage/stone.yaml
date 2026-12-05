@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : rage
-version     : "0.12.1"
-release     : 1
+version     : "0.13.0"
+release     : 2
 homepage    : https://github.com/str4d/rage
 upstreams   :
-    - https://github.com/str4d/rage/archive/refs/tags/v0.12.1.tar.gz : 3684e7e269a677180db116cb8115b008ea462dbb6f223f6983dd6750a863afaa
+    - https://github.com/str4d/rage/archive/refs/tags/v0.13.0.tar.gz : de27faca0514d83d89ab42cd52657e263b0e0b4434accb621cf571df6a803ff8
 summary     : File encryption tool
 description : |
     A simple and featureful file encryption tool based on Age/v1 protocol and UNIX-style composability
@@ -15,7 +15,9 @@ license     :
     - MIT
 networking  : true
 builddeps   :
-   - pkgconfig(fuse3)
+    - pkgconfig(fuse3)
+environment : |
+    export RAGE_ASSETS_DIR="%(workdir)/%(cargo_target_dir)"
 setup       : |
     %cargo_fetch
 build       : |
@@ -40,4 +42,4 @@ install     : |
     %install_file %(cargo_target_dir)/manpages/man1/rage-keygen.1.gz %(installroot)%(mandir)/man1/rage-keygen.1.gz
     %install_file %(cargo_target_dir)/manpages/man1/rage-mount.1.gz %(installroot)%(mandir)/man1/rage-mount.1.gz
 check       : |
-    %cargo_test --all-features
+    RUST_TEST_THREADS=1 %cargo_test --all-features
