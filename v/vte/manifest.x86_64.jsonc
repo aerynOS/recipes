@@ -249,7 +249,7 @@
 			"files": [
 				"/usr/lib/girepository-1.0/Vte-2.91.typelib",
 				"/usr/lib/libvte-2.91.so.0",
-				"/usr/lib/libvte-2.91.so.0.8400.2"
+				"/usr/lib/libvte-2.91.so.0.8400.3"
 			],
 			"name": "vte-gtk3",
 			"provides": [
@@ -427,6 +427,6 @@
 		}
 	},
 	"source-name": "vte",
-	"source-release": "30",
-	"source-version": "0.84.2"
+	"source-release": "31",
+	"source-version": "0.84.3"
 }

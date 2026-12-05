@@ -2,12 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vte
-version     : "0.84.2"
-release     : 30
+version     : "0.84.3"
+release     : 31
 homepage    : https://gitlab.gnome.org/GNOME/vte
 upstreams   :
-    # 0.84.2 never reached download.gnome.org; go back to the official tarball at the next release
-    - https://gitlab.gnome.org/api/v4/projects/1893/packages/generic/vte/0.84.2/vte-0.84.2.tar.xz : ff79a833c0faba8d6888db788dbe850f6ffd1ff916c799e6ffdb30c782537abf
+    - https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz : eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d
 summary     : GNOME Virtual Terminal Embedding library
 description : |
     GNOME Virtual Terminal Embedding library
