@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : pkgset-aeryn-xfce
+version     : "2026.10" # I guess let's just match the OS version for now
+release     : 1
+homepage    : https://aerynos.com/
+# No upstreams!
+summary     : pkgset virtual packages - XFCE Desktop
+description : |
+    pkgset virtual packages - XFCE Desktop
+license     : MPL-2.0
+install     : |
+    for i in minimal recommended full; do
+        %install_dir %(installroot)%(docdir)/%(name)-${i}
+        echo "This file will disappear when virtual packages are introduced" > %(installroot)%(docdir)/%(name)-${i}/README
+    done
+packages    :
+    - "%(name)-minimal":
+        summary: Minimal packages for a XFCE Desktop session
+        description: |
+            Minimal packages for a XFCE Desktop session
+        rundeps:
+            # XFCE core
+            - thunar
+            - thunar-volman
+            - tumbler
+            - xfce4-appfinder
+            - xfce4-panel
+            - xfce4-session
+            - xfce4-settings
+            - xfdesktop
+            - xfwl4
+            # Panel plugins used by the default panel layout
+            - xfce4-notifyd
+            - xfce4-power-manager
+            - xfce4-pulseaudio-plugin
+            - xfce4-whiskermenu-plugin
+            # Sane defaults / basic apps
+            - binary(bazaar)
+            - binary(file-roller)
+            - binary(pavucontrol)
+            - mousepad
+            - ristretto
+            - thunar-archive-plugin
+            - xfce4-screenshooter
+            - xfce4-taskmanager
+            - xfce4-terminal
+            # Desktop integration
+            - binary(nm-applet)
+            - binary(xdg-user-dirs-gtk-update)
+            - blueman
+            - gnome-keyring
+            - gvfs
+            - polkit-gnome
+            # Desktop base profile
+            - pkgset-aeryn-base-desktop
+        paths:
+            - /usr/share/doc/%(name)-minimal/README
+
+    - "%(name)-recommended":
+        summary: XFCE Desktop plus recommended applications
+        description: |
+            XFCE Desktop plus recommended applications
+        rundeps:
+            - "%(name)-minimal"
+            - binary(baobab)
+            - binary(gnome-calculator)
+            - binary(gnome-disks)
+            - binary(papers)
+            - parole
+            - xfce4-clipman-plugin
+            - xfce4-docklike-plugin
+            - xfce4-notes-plugin
+            - xfce4-places-plugin
+            - xfce4-systemload-plugin
+            - xfce4-weather-plugin
+        paths:
+            - /usr/share/doc/%(name)-recommended/README
+
+    - "%(name)-full":
+        summary: XFCE Desktop plus all XFCE applications
+        description: |
+            XFCE Desktop plus all XFCE applications
+        rundeps:
+            - "%(name)-recommended"
+            - thunar-media-tags-plugin
+            - thunar-shares-plugin
+            - thunar-vcs-plugin
+            - xfce4-battery-plugin
+            - xfce4-calculator-plugin
+            - xfce4-dict
+            - xfce4-timer-plugin
+        paths:
+            - /usr/share/doc/%(name)-full/README
