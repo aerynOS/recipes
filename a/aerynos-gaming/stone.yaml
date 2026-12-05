@@ -5,8 +5,8 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : aerynos-gaming
-version     : "2026.10"
-release     : 4
+version     : "2026.12"
+release     : 5
 summary     : AerynOS Gaming config files
 license     : LGPL-2.1-or-later
 homepage    : https://github.com/aerynOS/recipes/tree/main/a/aerynos-gaming
