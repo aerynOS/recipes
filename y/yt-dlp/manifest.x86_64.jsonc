@@ -15,11 +15,11 @@
 			],
 			"files": [
 				"/usr/bin/yt-dlp",
-				"/usr/lib/python3.14/site-packages/yt_dlp-2026.11.23.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/yt_dlp-2026.11.23.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/yt_dlp-2026.11.23.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/yt_dlp-2026.11.23.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/yt_dlp-2026.11.23.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/yt_dlp-2026.12.6.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/yt_dlp-2026.12.6.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/yt_dlp-2026.12.6.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/yt_dlp-2026.12.6.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/yt_dlp-2026.12.6.dist-info/licenses/LICENSE",
 				"/usr/lib/python3.14/site-packages/yt_dlp/YoutubeDL.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/__init__.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/__main__.py",
@@ -1602,6 +1602,8 @@
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/streetvoice.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/stripchat.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/stripchat.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/studyflix.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/studyflix.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/stv.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/stv.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/__pycache__/subsplash.cpython-314.opt-1.pyc",
@@ -2747,6 +2749,7 @@
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/streamcz.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/streetvoice.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/stripchat.py",
+				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/studyflix.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/stv.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/subsplash.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp/extractor/substack.py",
@@ -3158,6 +3161,6 @@
 		}
 	},
 	"source-name": "yt-dlp",
-	"source-release": "7",
-	"source-version": "2026.11.23"
+	"source-release": "8",
+	"source-version": "2026.12.06"
 }
