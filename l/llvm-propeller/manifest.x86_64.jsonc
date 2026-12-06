@@ -1,0 +1,55 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"llvm-propeller": {
+			"build-depends": [
+				"binary(protoc)",
+				"cmake(GTest)",
+				"cmake(LLVM)",
+				"cmake(absl)",
+				"cmake(protobuf)",
+				"pkgconfig(libcrypto)",
+				"pkgconfig(libelf)",
+				"pkgconfig(zlib)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libLLVM.so.23.1(x86_64))",
+				"soname(libabsl_flags_internal.so.2608.0.0(x86_64))",
+				"soname(libabsl_flags_marshalling.so.2608.0.0(x86_64))",
+				"soname(libabsl_flags_parse.so.2608.0.0(x86_64))",
+				"soname(libabsl_flags_reflection.so.2608.0.0(x86_64))",
+				"soname(libabsl_flags_usage.so.2608.0.0(x86_64))",
+				"soname(libabsl_hash.so.2608.0.0(x86_64))",
+				"soname(libabsl_log_internal_check_op.so.2608.0.0(x86_64))",
+				"soname(libabsl_log_internal_conditions.so.2608.0.0(x86_64))",
+				"soname(libabsl_log_internal_message.so.2608.0.0(x86_64))",
+				"soname(libabsl_raw_hash_set.so.2608.0.0(x86_64))",
+				"soname(libabsl_status.so.2608.0.0(x86_64))",
+				"soname(libabsl_statusor.so.2608.0.0(x86_64))",
+				"soname(libabsl_str_format_internal.so.2608.0.0(x86_64))",
+				"soname(libabsl_strings.so.2608.0.0(x86_64))",
+				"soname(libabsl_throw_delegate.so.2608.0.0(x86_64))",
+				"soname(libabsl_time.so.2608.0.0(x86_64))",
+				"soname(libabsl_vlog_config_internal.so.2608.0.0(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcrypto.so.4(x86_64))",
+				"soname(libelf.so.1(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libprotobuf.so.36.2.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/generate_propeller_profiles"
+			],
+			"name": "llvm-propeller",
+			"provides": [
+				"binary(generate_propeller_profiles)"
+			]
+		}
+	},
+	"source-name": "llvm-propeller",
+	"source-release": "1",
+	"source-version": "0.r320.386f498"
+}

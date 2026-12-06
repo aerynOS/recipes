@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : llvm-propeller
+version     : "0.r320.386f498"
+release     : 1
+homepage    : https://github.com/google/llvm-propeller
+upstreams   :
+    # Newer snapshots need LLVM 24 APIs (BBAddrMap::FuncGUID, the DenseMap
+    # refactor); move the pin forward once LLVM 24 is packaged
+    - git|https://github.com/google/llvm-propeller.git:
+        ref: 386f4980dd80ad554921c5574ce1d4465e33ef17
+        clonedir: propeller
+    - https://github.com/google/perf_data_converter/archive/f9eb05fcce80189c311a01341bb535a382d5d740.tar.gz:
+        hash: 5c747832c94d358847c3b29c5f837271e40b980f7629a95c618eba3817c77679
+        unpackdir: quipper
+summary     : Profile-guided post-link optimizer for LLVM
+description : |
+    Propeller is a profile-guided, relinking optimizer for warehouse-scale applications.
+    It is built on top of LLVM and provides a framework for computing whole-program
+    optimizations for applications built with LLVM.
+license     :
+    - Apache-2.0
+    - BSD-3-Clause
+builddeps   :
+    - binary(protoc)
+    - cmake(LLVM)
+    - cmake(absl)
+    - cmake(protobuf)
+    - pkgconfig(libcrypto)
+    - pkgconfig(libelf)
+    - pkgconfig(zlib)
+checkdeps   :
+    - cmake(GTest)
+setup       : |
+    # perf_data_converter has no CMake build of its own
+    cp %(buildroot)/propeller/CMake/Quipper/CMakeLists.quipper.txt %(buildroot)/quipper/CMakeLists.txt
+
+    %patch %(pkgdir)/0001-Use-system-dependencies.patch
+
+    %cmake \
+        -DBUILD_TESTING=ON \
+        -DPROPELLER_QUIPPER_SOURCE_DIR=%(buildroot)/quipper
+build       : |
+    %cmake_build
+install     : |
+    %install_bin %(builddir)/propeller/generate_propeller_profiles
+check       : |
+    %cmake_test

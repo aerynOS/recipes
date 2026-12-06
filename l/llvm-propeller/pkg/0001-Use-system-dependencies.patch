@@ -1,0 +1,101 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 5 Dec 2026 12:00:00 -0600
+Subject: [PATCH] Use system libraries instead of downloaded copies
+
+The upstream CMake build downloads and builds LLVM, abseil, protobuf,
+googletest and quipper at configure time, which is unsuitable for a distro
+package. Link against the system LLVM shared library, absl and protobuf, and
+take quipper from a separately unpacked source tree.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-05
+---
+ CMakeLists.txt           | 26 ++++++++++++++++++--------
+ propeller/CMakeLists.txt | 13 ++++++-------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 07de464..ea5997f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -19,7 +19,7 @@
+ cmake_minimum_required(VERSION 3.24)
+ 
+ # Configure the project and global settings.
+-project(propeller LANGUAGES CXX)
++project(propeller LANGUAGES C CXX)
+ # LINT.IfChange(cpp_standard)
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+@@ -34,15 +34,25 @@ find_library (LIBELF_LIBRARIES NAMES elf REQUIRED)
+ find_library (LIBZ_LIBRARIES NAMES z REQUIRED)
+ find_library (LIBCRYPTO_LIBRARIES NAMES crypto REQUIRED)
+ 
+-# Set up external dependencies.
++# Set up external dependencies from the system.
+ include(CTest)
+-include(CMake/Googletest/Googletest.cmake)
++if(BUILD_TESTING)
++  find_package(GTest REQUIRED)
++endif()
+ # Absl's testing helpers depend on Googletest and CTest, so they must be
+-# imported first.
+-include(CMake/Absl/Absl.cmake)
+-include(CMake/LLVM/LLVM.cmake)
+-include(CMake/Protobuf/Protobuf.cmake)
+-include(CMake/Quipper/Quipper.cmake)
++# found first.
++find_package(absl CONFIG REQUIRED)
++find_package(LLVM REQUIRED CONFIG)
++find_package(Protobuf REQUIRED)
++
++include_directories(${Protobuf_INCLUDE_DIRS})
++include_directories(${LLVM_INCLUDE_DIRS})
++add_definitions(${LLVM_DEFINITIONS})
++
++# Quipper is shipped as a separate source tree because perf_data_converter has
++# no CMake build of its own.
++add_subdirectory(${PROPELLER_QUIPPER_SOURCE_DIR}
++                 ${CMAKE_BINARY_DIR}/quipper-build EXCLUDE_FROM_ALL)
+ 
+ include_directories(${CMAKE_HOME_DIRECTORY} ${PROJECT_BINARY_DIR})
+ 
+diff --git a/propeller/CMakeLists.txt b/propeller/CMakeLists.txt
+index a7a055a..1b35a8d 100644
+--- a/propeller/CMakeLists.txt
++++ b/propeller/CMakeLists.txt
+@@ -58,19 +58,17 @@ add_library(propeller_lib OBJECT
+ )
+ target_link_libraries(propeller_lib
+   # keep-sorted start
+-  LLVMDebugInfoDWARF
+-  LLVMSupport
++  LLVM
+   absl::base
++  absl::check
++  absl::log
++  absl::status
++  absl::statusor
+   propeller_protos
+   quipper_lib
+   quipper_protos
+   # keep-sorted end
+ )
+-foreach (tgt ${LLVM_TARGETS_TO_BUILD})
+-  foreach (tool AsmParser Desc Disassembler Info)
+-    target_link_libraries(propeller_lib LLVM${tgt}${tool})
+-  endforeach()
+-endforeach()
+ 
+ # Build the standalone profile generation tool.
+ add_executable(generate_propeller_profiles generate_propeller_profiles.cc)
+@@ -131,6 +129,7 @@ propeller_generate_tests(
+     absl::base
+     absl::flat_hash_set
+     absl::hash
++    absl::log
+     absl::status_matchers
+     propeller_lib
+     propeller_test_lib
