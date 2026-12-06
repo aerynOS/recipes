@@ -12,10 +12,10 @@
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.8.0.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.8.0.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.8.0.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.8.0.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.9.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.9.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.9.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/yt_dlp_ejs-0.9.0.dist-info/licenses/LICENSE",
 				"/usr/lib/python3.14/site-packages/yt_dlp_ejs/__init__.py",
 				"/usr/lib/python3.14/site-packages/yt_dlp_ejs/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/yt_dlp_ejs/__pycache__/__init__.cpython-314.pyc",
@@ -38,6 +38,6 @@
 		}
 	},
 	"source-name": "yt-dlp-ejs",
-	"source-release": "2",
-	"source-version": "0.8.0"
+	"source-release": "3",
+	"source-version": "0.9.0"
 }
