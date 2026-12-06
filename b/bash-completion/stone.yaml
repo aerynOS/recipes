@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bash-completion
-version     : "2.18.0"
-release     : 13
+version     : "2.19.0"
+release     : 14
 homepage    : https://github.com/scop/bash-completion
 upstreams   :
-    - https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz : 88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f
+    - https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz : 2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f
 summary     : Programmable completion functions for bash
 description : |
     bash-completion is a collection of command line command completions for the Bash shell, collection of helper functions to assist in creating new completions, and set of facilities for loading completions automatically on demand, as well as installing them.
