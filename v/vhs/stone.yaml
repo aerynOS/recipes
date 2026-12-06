@@ -1,19 +1,18 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vhs
-version     : "0.12.1"
-release     : 6
+version     : "2.0.0"
+release     : 7
 homepage    : https://github.com/charmbracelet/vhs
 upstreams   :
-    - https://github.com/charmbracelet/vhs/archive/refs/tags/v0.12.1.tar.gz : ba9fbcb40133d1734c580ccb6b0fcae9673bf51d227f00877ac581c56ad15b77
+    - https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.0.tar.gz : 96b1bc01eace8c6264172378be1dc3990fee555e013c5f7a1505018bc17dede5
 summary     : Your CLI home video recorder
 description : |
     Write terminal GIFs as code for integration testing and demoing your CLI tools.
 license     : MIT
 rundeps     :
     - binary(ffmpeg)
-    - binary(ttyd)
     - ca-certificates
 networking  : true
 setup       : |
