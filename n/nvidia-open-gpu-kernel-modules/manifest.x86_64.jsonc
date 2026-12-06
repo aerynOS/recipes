@@ -33,11 +33,11 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/video/nvidia-drm.ko.zst",
-				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/video/nvidia-modeset.ko.zst",
-				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/video/nvidia-peermem.ko.zst",
-				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/video/nvidia-uvm.ko.zst",
-				"/usr/lib/modules/7.3.7-56.gaming/extra/drivers/video/nvidia.ko.zst"
+				"/usr/lib/modules/7.3.8-57.gaming/extra/drivers/video/nvidia-drm.ko.zst",
+				"/usr/lib/modules/7.3.8-57.gaming/extra/drivers/video/nvidia-modeset.ko.zst",
+				"/usr/lib/modules/7.3.8-57.gaming/extra/drivers/video/nvidia-peermem.ko.zst",
+				"/usr/lib/modules/7.3.8-57.gaming/extra/drivers/video/nvidia-uvm.ko.zst",
+				"/usr/lib/modules/7.3.8-57.gaming/extra/drivers/video/nvidia.ko.zst"
 			],
 			"name": "nvidia-open-gpu-kernel-modules-gaming"
 		},
@@ -56,11 +56,11 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/video/nvidia-drm.ko.zst",
-				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/video/nvidia-modeset.ko.zst",
-				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/video/nvidia-peermem.ko.zst",
-				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/video/nvidia-uvm.ko.zst",
-				"/usr/lib/modules/6.18.66-53.lts/extra/drivers/video/nvidia.ko.zst"
+				"/usr/lib/modules/6.18.67-54.lts/extra/drivers/video/nvidia-drm.ko.zst",
+				"/usr/lib/modules/6.18.67-54.lts/extra/drivers/video/nvidia-modeset.ko.zst",
+				"/usr/lib/modules/6.18.67-54.lts/extra/drivers/video/nvidia-peermem.ko.zst",
+				"/usr/lib/modules/6.18.67-54.lts/extra/drivers/video/nvidia-uvm.ko.zst",
+				"/usr/lib/modules/6.18.67-54.lts/extra/drivers/video/nvidia.ko.zst"
 			],
 			"name": "nvidia-open-gpu-kernel-modules-lts"
 		},
@@ -93,16 +93,16 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/video/nvidia-drm.ko.zst",
-				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/video/nvidia-modeset.ko.zst",
-				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/video/nvidia-peermem.ko.zst",
-				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/video/nvidia-uvm.ko.zst",
-				"/usr/lib/modules/7.3.7-79.stable/extra/drivers/video/nvidia.ko.zst"
+				"/usr/lib/modules/7.3.8-80.stable/extra/drivers/video/nvidia-drm.ko.zst",
+				"/usr/lib/modules/7.3.8-80.stable/extra/drivers/video/nvidia-modeset.ko.zst",
+				"/usr/lib/modules/7.3.8-80.stable/extra/drivers/video/nvidia-peermem.ko.zst",
+				"/usr/lib/modules/7.3.8-80.stable/extra/drivers/video/nvidia-uvm.ko.zst",
+				"/usr/lib/modules/7.3.8-80.stable/extra/drivers/video/nvidia.ko.zst"
 			],
 			"name": "nvidia-open-gpu-kernel-modules-stable"
 		}
 	},
 	"source-name": "nvidia-open-gpu-kernel-modules",
-	"source-release": "150",
+	"source-release": "151",
 	"source-version": "620.85.02"
 }
