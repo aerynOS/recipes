@@ -1,22 +1,31 @@
-diff --git a/src/glob_vars.rs b/src/glob_vars.rs
-index 5dadc7d..8ad36f3 100644
---- a/src/glob_vars.rs
-+++ b/src/glob_vars.rs
-@@ -91,13 +91,16 @@ fn load_config() -> Result<Config, Box<dyn std::error::Error>> {
-     let user_config_path = USER_CONFIG_PATH.get_or_init(|| String::new());
-     let home_dir = env::var("HOME").unwrap_or_else(|_| "/".to_string());
-     let xdg_config_path = format!("{}/.config/otter-launcher/config.toml", home_dir);
-+    let system_config_path = "/etc/otter-launcher/config.toml";
+From 28f72b0fc68d380b59c292a8deaf76e3d850f844 Mon Sep 17 00:00:00 2001
+From: K1ngfish3r <26593485+K1ngfish3r@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 23:20:06 +0500
+Subject: [PATCH] config: add fallback to vendordir
+
+---
+ src/config.rs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/config.rs b/src/config.rs
+index 1ce6967..cf8cda0 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -168,11 +168,14 @@ fn load_config(override_path: Option<&Path>) -> Result<Config, Box<dyn std::erro
+             let home_dir = env::var("HOME").unwrap_or_else(|_| "/".to_owned());
  
-     let config_file = if !user_config_path.is_empty() {
-         user_config_path.to_string()
-     } else if Path::new(&xdg_config_path).exists() {
-         xdg_config_path
-+    } else if Path::new(system_config_path).exists() {
-+        system_config_path.to_string()
-     } else {
--        "/etc/otter-launcher/config.toml".to_string()
-+        "/usr/share/defaults/otter-launcher/config.toml".to_string()
+             let user_path = PathBuf::from(home_dir).join(".config/otter-launcher/config.toml");
++            let system_path = PathBuf::from("/etc/otter-launcher/config.toml");
+ 
+             if user_path.exists() {
+                 user_path
++            } else if system_path.exists() {
++                system_path
+             } else {
+-                PathBuf::from("/etc/otter-launcher/config.toml")
++                PathBuf::from("/usr/share/defaults/otter-launcher/config.toml")
+             }
+         }
      };
- 
-     // if config_file not exist
+-- 
+2.56.1

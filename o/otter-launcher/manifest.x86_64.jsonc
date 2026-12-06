@@ -8,7 +8,8 @@
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libgcc_s.so.1(x86_64))"
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))"
 			],
 			"files": [
 				"/usr/bin/ot",
@@ -24,6 +25,6 @@
 		}
 	},
 	"source-name": "otter-launcher",
-	"source-release": "4",
-	"source-version": "0.7.9"
+	"source-release": "5",
+	"source-version": "0.8.2"
 }

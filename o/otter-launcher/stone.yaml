@@ -1,28 +1,29 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : otter-launcher
-version     : "0.7.9"
-release     : 4
+version     : "0.8.2"
+release     : 5
 homepage    : https://github.com/kuokuo123/otter-launcher
 upstreams   :
-    - https://github.com/kuokuo123/otter-launcher/archive/refs/tags/v0.7.9.tar.gz : 00c7163c2444c45ff465c221094c065d578ff2c3a8da3bde2b6bdd6a8ce24027
+    - https://github.com/kuokuo123/otter-launcher/archive/refs/tags/v0.8.2.tar.gz : e40c2301a1e5b31998102d64431164b0d83d7f830904ccace32ae57354200b57
 summary     : minimalist, blazingly fast, keyboard-centric
 description : |
-     A hackable cli/tui launcher built for keyboard-centric wm users, featuring vi & emacs keybinds, ansi decoration, etc.
+    A hackable cli/tui launcher built for keyboard-centric wm users, featuring vi & emacs keybinds, ansi decoration, etc.
 license     : GPL-3.0-or-later
 networking  : true
 rundeps     :
     - binary(fzf)
 setup       : |
     %patch %(pkgdir)/Fall-back-to-stateless-vendor-config.patch
+
+    %cargo_fetch
 build       : |
-    cargo build --release
+    %cargo_build
 install     : |
-    %install_bin target/release/%(name)
-    %install_file config_example/config.toml %(installroot)%(vendordir)/%(name)/config.toml
-    %install_dir %(installroot)%(datadir)/licenses/%(name)
-    %install_file LICENSE %(installroot)%(datadir)/licenses/%(name)
-    ln -s /usr/bin/%(name) %(installroot)%(bindir)/ot
+    %cargo_install
+    ln -srv %(installroot)%(bindir)/%(name) %(installroot)%(bindir)/ot
+    %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)
+    %install_file config_example/config.toml -t %(installroot)%(vendordir)/%(name)
 check       : |
     %cargo_test
