@@ -1,14 +1,9 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 372963
   rss: https://github.com/abenz1267/walker/releases.atom
 security:
-  cpe:
-  - vendor: bookwalker
-    product: book_walker
-  - vendor: street_walker_project
-    product: street_walker
-  - vendor: facebook
-    product: street_walker
+  # Last checked 2026-11-30
+  cpe: ~
