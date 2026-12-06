@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : tuba
+version     : "0.11.1"
+release     : 1
+homepage    : https://tuba.geopjr.dev/
+upstreams   :
+    - https://codeberg.org/GeopJr/Tuba/archive/v0.11.1.tar.gz : ccda501d4ee1638e4f7ed9fa936b0748a9c560234c052de601c651470736f7f8
+summary     : Browse the Fediverse
+description : |
+  Browse the Fediverse ⸻ Mastodon, GoToSocial, Iceshrimp.NET, Akkoma and more, natively on every* platform.
+license     : GPL-3.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - binary(valac)
+    - pkgconfig(gee-0.8)
+    - pkgconfig(gtk4)
+    - pkgconfig(gtksourceview-5)
+    - pkgconfig(json-glib-1.0)
+    - pkgconfig(libadwaita-1)
+    - pkgconfig(libsecret-1)
+    - pkgconfig(libsoup-3.0)
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
