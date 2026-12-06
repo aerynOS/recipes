@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 385463
   rss: https://github.com/hyprwm/hyprpolkitagent/tags.atom
 security:
-  # No known CPE, checked 2025-10-05
+  # No CPE found, last checked 2026-12-06
   cpe: ~

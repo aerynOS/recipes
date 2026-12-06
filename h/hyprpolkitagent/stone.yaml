@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : hyprpolkitagent
 version     : "0.2.0"
-release     : 4
+release     : 5
 upstreams   :
     - https://github.com/hyprwm/hyprpolkitagent/archive/refs/tags/v0.2.0.tar.gz : dcb1147e28efe03f308513f9dad69ab54e3cb9eca38795c4498d968b4f5ec602
 homepage    : https://github.com/hyprwm/hyprpolkitagent
