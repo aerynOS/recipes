@@ -1,32 +1,30 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lua-language-server
-version     : "3.19.1"
-release     : 1
+version     : "3.19.2"
+release     : 2
 homepage    : https://luals.github.io/
 upstreams   :
-    - https://github.com/LuaLS/lua-language-server/releases/download/3.19.1/lua-language-server-3.19.1-submodules.zip:
-        hash: 9796297d5f6932c68cb75b3fa008d9194b54d08c11afe831c9664847cbc63d63
+    - https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-submodules.zip:
+        hash: 819ecf3bba08c1e6ea182c78d0236990004d47651cc5165aaafc879cb0d71444
         stripdirs: 0
 summary     : A language server that offers Lua language support - programmed in Lua
 description : |
     The Lua language server provides various language features for Lua to make development easier and faster.
     With nearly a million installs in Visual Studio Code, it is the most popular extension for Lua language support.
-builddeps   :
-    - binary(ninja)
-    - libstdc++-static
 license     : MIT
-build       : |
+setup       : |
     %patch %(pkgdir)/use-clang.patch
-    pushd 3rd/luamake
-    ./compile/build.sh notest
-    popd
-    ./3rd/luamake/luamake rebuild --cc "${CC}" --ar "${AR}" --notest
+
+    %ninja -C 3rd/luamake -f compile/ninja/linux.ninja notest
+build       : |
+    ./3rd/luamake/luamake rebuild --compiler "${CC}" --ar "${AR}" --notest
 install     : |
-    %install_dir %(installroot)%(libdir)/lua-language-server
-    cp -a meta locale script bin main.lua debugger.lua changelog.md %(installroot)%(libdir)/lua-language-server
-    %install_exe %(pkgdir)/wrapper.sh %(installroot)%(bindir)/lua-language-server
+    %install_dir %(installroot)%(libdir)/%(name)
+    cp -a meta locale script bin %(installroot)%(libdir)/%(name)
+    %install_file main.lua debugger.lua changelog.md -t %(installroot)%(libdir)/%(name)
+    %install_exe %(pkgdir)/wrapper.sh %(installroot)%(bindir)/%(name)
 check       : |
     # rebuild cleans the dir
-    ./3rd/luamake/luamake build --cc "${CC}" --ar "${AR}"
+    ./3rd/luamake/luamake build --compiler "${CC}" --ar "${AR}"

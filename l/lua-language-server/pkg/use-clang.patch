@@ -1,5 +1,37 @@
+From f661384db6bad4f4abfbbd4688d0f6ed832c3183 Mon Sep 17 00:00:00 2001
+From: K1ngfish3r <26593485+K1ngfish3r@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 01:45:07 +0500
+Subject: [PATCH] build(linux): link libstdc++ dynamically and build with clang
+
+---
+ 3rd/bee.lua/compile/common.lua        | 3 +--
+ 3rd/luamake/compile/ninja/linux.ninja | 6 +++---
+ make.lua                              | 2 +-
+ 3 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/3rd/bee.lua/compile/common.lua b/3rd/bee.lua/compile/common.lua
+index 9e54a64..c19b697 100644
+--- a/3rd/bee.lua/compile/common.lua
++++ b/3rd/bee.lua/compile/common.lua
+@@ -35,7 +35,7 @@ lm:conf {
+         sys = macos_version(),
+     },
+     linux = {
+-        crt = "static",
++        crt = "dynamic",
+         flags = "-fPIC",
+         ldflags = {
+             "-Wl,-E",
+@@ -270,7 +270,6 @@ lm:source_set "source_bee" {
+     linux = {
+         ldflags = "-pthread",
+         links = {
+-            "stdc++fs",
+             --"unwind",
+             --"bfd",
+         }
 diff --git a/3rd/luamake/compile/ninja/linux.ninja b/3rd/luamake/compile/ninja/linux.ninja
-index b6a8d67..a6dabbd 100644
+index b6a8d67..e444940 100644
 --- a/3rd/luamake/compile/ninja/linux.ninja
 +++ b/3rd/luamake/compile/ninja/linux.ninja
 @@ -2,8 +2,8 @@ ninja_required_version = 1.7
@@ -13,3 +45,27 @@ index b6a8d67..a6dabbd 100644
  luamake = luamake
  rule c_source_lua
    command = $cc -MMD -MT $out -MF $out.d -std=c11 -O2 -Wall $
+@@ -139,7 +139,7 @@ rule test
+   description = Run test.
+   pool = console
+ rule link_luamake
+-  command = $cc $in -o $out -lstdc++fs -pthread -lm -ldl -lstdc++ -s
++  command = $cc $in -o $out -pthread -lm -ldl -lstdc++ -s
+   description = Link    Exe $out
+ rule build_luamake_test
+   command = $bin/luamake bee.lua/test/test.lua
+diff --git a/make.lua b/make.lua
+index 59bfb2d..79502bf 100644
+--- a/make.lua
++++ b/make.lua
+@@ -54,7 +54,7 @@ lm:executable "lua-language-server" {
+         includeCodeFormat and 'CODE_FORMAT' or nil,
+     },
+     linux = {
+-        crt = "static",
++        crt = "dynamic",
+         ldflags = { "-rdynamic" },
+     }
+ }
+-- 
+2.56.1
