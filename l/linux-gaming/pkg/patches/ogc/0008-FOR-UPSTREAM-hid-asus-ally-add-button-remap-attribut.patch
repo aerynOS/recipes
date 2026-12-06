@@ -1,4 +1,4 @@
-From 0d0e84a5065deadec24591e3dcb0e5e73fb441c8 Mon Sep 17 00:00:00 2001
+From caaa8b4b27a2041895bda31145db78d116f58720 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 14:58:33 +1300
 Subject: [PATCH 008/218] [FOR-UPSTREAM] hid-asus-ally: add button remap

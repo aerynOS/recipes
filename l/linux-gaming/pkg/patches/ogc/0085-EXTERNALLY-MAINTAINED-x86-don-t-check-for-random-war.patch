@@ -1,4 +1,4 @@
-From 6eaed884d0358941724428cb7018416a8a70b8d9 Mon Sep 17 00:00:00 2001
+From 8f9850a6235d2653197fc64ca851f7e6b16b9640 Mon Sep 17 00:00:00 2001
 From: Steven Noonan <steven@uplinklabs.net>
 Date: Wed, 17 Nov 2021 19:42:32 -0800
 Subject: [PATCH 085/218] [EXTERNALLY-MAINTAINED] x86: don't check for random

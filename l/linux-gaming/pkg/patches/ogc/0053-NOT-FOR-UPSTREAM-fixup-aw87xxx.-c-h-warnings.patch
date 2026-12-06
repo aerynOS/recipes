@@ -1,4 +1,4 @@
-From c0b8ddae720625f14b06ae7d9eb3be9213dae926 Mon Sep 17 00:00:00 2001
+From a92c94b46515a46b63fb30a8756d91b68adca66a Mon Sep 17 00:00:00 2001
 From: Bouke Sybren Haarsma <boukehaarsma23@gmail.com>
 Date: Sat, 27 Jul 2024 08:22:20 +0200
 Subject: [PATCH 053/218] [NOT-FOR-UPSTREAM] fixup aw87xxx.{c,h} warnings

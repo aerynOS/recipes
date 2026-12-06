@@ -1,4 +1,4 @@
-From 6d94fcd9770b35fbc990c84d6295e47230e6943d Mon Sep 17 00:00:00 2001
+From 8afe95d05e15ec11f57efd8eef6bbdc9cedc063d Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:59:35 +0900
 Subject: [PATCH 057/218] [NOT-FOR-UPSTREAM] aw87xxx: request the reset GPIO

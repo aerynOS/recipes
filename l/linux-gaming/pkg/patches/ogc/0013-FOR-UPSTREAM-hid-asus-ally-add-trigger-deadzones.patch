@@ -1,4 +1,4 @@
-From 75946fd9821a305ffec697f4e549ab0ad60e5f37 Mon Sep 17 00:00:00 2001
+From 3f297965b15367e3a774ca6818f3905964e4cb26 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 21:37:27 +1300
 Subject: [PATCH 013/218] [FOR-UPSTREAM] hid-asus-ally: add trigger deadzones

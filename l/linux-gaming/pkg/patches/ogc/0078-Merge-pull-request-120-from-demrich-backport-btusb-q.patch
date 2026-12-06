@@ -1,4 +1,4 @@
-From b8664c8f418d4671c6186e78dfd21f96a5ce6757 Mon Sep 17 00:00:00 2001
+From 769e70952435077a53575c8a91743cd48a6dd79c Mon Sep 17 00:00:00 2001
 From: Kyle Gospodnetich <me@kylegospodneti.ch>
 Date: Fri, 18 Sep 2026 14:21:05 -0700
 Subject: [PATCH 078/218] Merge pull request #120 from
@@ -10,10 +10,10 @@ Subject: [PATCH 078/218] Merge pull request #120 from
  1 file changed, 26 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 67b7271c9eb9..cc0e42863478 100644
+index 2cc28d4af2db..d4cbab368a5c 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
-@@ -3772,7 +3772,6 @@ static int btusb_setup_qca(struct hci_dev *hdev)
+@@ -3774,7 +3774,6 @@ static int btusb_setup_qca(struct hci_dev *hdev)
  	const struct qca_device_info *info = NULL;
  	struct qca_version ver;
  	u32 ver_rom;
@@ -21,7 +21,7 @@ index 67b7271c9eb9..cc0e42863478 100644
  	int i, err;
  
  	err = btusb_qca_send_vendor_req(udev, QCA_GET_TARGET_VERSION, &ver,
-@@ -3798,17 +3797,25 @@ static int btusb_setup_qca(struct hci_dev *hdev)
+@@ -3800,17 +3799,25 @@ static int btusb_setup_qca(struct hci_dev *hdev)
  		return -ENODEV;
  	}
  
@@ -56,7 +56,7 @@ index 67b7271c9eb9..cc0e42863478 100644
  	err = btusb_qca_send_vendor_req(udev, QCA_GET_TARGET_VERSION, &ver,
  					sizeof(ver));
  	if (err)
-@@ -3821,18 +3828,16 @@ static int btusb_setup_qca(struct hci_dev *hdev)
+@@ -3823,18 +3830,16 @@ static int btusb_setup_qca(struct hci_dev *hdev)
  		btqca_data->qca_dump.controller_id = le32_to_cpu(ver.rom_version);
  	}
  

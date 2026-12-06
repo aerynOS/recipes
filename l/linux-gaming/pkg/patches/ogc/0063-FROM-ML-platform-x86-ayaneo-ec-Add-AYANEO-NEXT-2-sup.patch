@@ -1,4 +1,4 @@
-From 95c14a966df682a336e8302948915acc8c9e58d5 Mon Sep 17 00:00:00 2001
+From 47dae08bbea4498a857a6fea2b08c2bcf641226e Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Mon, 2 Nov 2026 18:32:40 +0100
 Subject: [PATCH 063/218] [FROM-ML] platform/x86: ayaneo-ec: Add AYANEO NEXT 2

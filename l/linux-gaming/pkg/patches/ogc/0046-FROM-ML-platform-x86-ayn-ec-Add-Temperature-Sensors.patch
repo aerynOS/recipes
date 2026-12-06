@@ -1,4 +1,4 @@
-From fa530f4f2d6759a769a9a56fcce7841358f07d9d Mon Sep 17 00:00:00 2001
+From ee6cc0fb41b853e6f2ba74e91a21be496cf32ed1 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 26 Jul 2025 13:40:39 -0700
 Subject: [PATCH 046/218] [FROM-ML] platform/x86: (ayn-ec) Add Temperature

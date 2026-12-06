@@ -1,4 +1,4 @@
-From 08773c1c2631cc435e35892d9252651f3ba195c5 Mon Sep 17 00:00:00 2001
+From 144dc5b5a53daba6281821a8c548cfa4a4a3d464 Mon Sep 17 00:00:00 2001
 From: Luke Jones <luke@ljones.dev>
 Date: Mon, 10 Feb 2025 17:15:01 +1300
 Subject: [PATCH 016/218] [FOR-UPSTREAM] hid-asus-ally: mcu_version attribute

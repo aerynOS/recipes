@@ -1,4 +1,4 @@
-From c486d888cef97245e7e952c3d88ebb0bf063bc72 Mon Sep 17 00:00:00 2001
+From 27ec580a0c30ab00aa37aca9388e13b2b00bf8c1 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sun, 6 Oct 2024 19:49:24 +1300
 Subject: [PATCH 014/218] [FOR-UPSTREAM] hid-asus-ally: add anti-deadzones

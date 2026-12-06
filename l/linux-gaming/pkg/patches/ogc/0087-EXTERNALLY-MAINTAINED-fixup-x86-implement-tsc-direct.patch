@@ -1,4 +1,4 @@
-From 96588b4f0fb8a0fb7c002df55546154bd603444d Mon Sep 17 00:00:00 2001
+From 73a0b91d76507638e4bee1f7e3d0c263fd48ff58 Mon Sep 17 00:00:00 2001
 From: Eric Naim <dnaim@cachyos.org>
 Date: Thu, 16 Jul 2026 09:13:05 +0700
 Subject: [PATCH 087/218] [EXTERNALLY-MAINTAINED] fixup! x86: implement

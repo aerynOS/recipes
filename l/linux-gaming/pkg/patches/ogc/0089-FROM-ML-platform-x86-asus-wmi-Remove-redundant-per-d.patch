@@ -1,4 +1,4 @@
-From 79eac9dd4332c9a8befa252b7cf366442302449d Mon Sep 17 00:00:00 2001
+From f5f828f0bab16c2b5b33ca4c499e07af266a6616 Mon Sep 17 00:00:00 2001
 From: Marco Scardovi <scardracs@disroot.org>
 Date: Fri, 18 Sep 2026 11:15:00 +0200
 Subject: [PATCH 089/218] [FROM-ML] platform/x86: asus-wmi: Remove redundant
@@ -23,10 +23,10 @@ Reviewed-by: Denis Benato <denis.benato@linux.dev>
  1 file changed, 2 insertions(+), 35 deletions(-)
 
 diff --git a/drivers/platform/x86/asus-wmi.c b/drivers/platform/x86/asus-wmi.c
-index 53d694bffc61..640669aeff3d 100644
+index 261cb3bd9f2f..4ad688ab7e5b 100644
 --- a/drivers/platform/x86/asus-wmi.c
 +++ b/drivers/platform/x86/asus-wmi.c
-@@ -332,7 +332,6 @@ struct asus_wmi {
+@@ -338,7 +338,6 @@ struct asus_wmi {
  
  	struct hotplug_slot hotplug_slot;
  	struct mutex hotplug_lock;
@@ -34,7 +34,7 @@ index 53d694bffc61..640669aeff3d 100644
  	struct workqueue_struct *hotplug_workqueue;
  	struct work_struct hotplug_work;
  
-@@ -2257,9 +2256,7 @@ static void asus_rfkill_hotplug(struct asus_wmi *asus)
+@@ -2299,9 +2298,7 @@ static void asus_rfkill_hotplug(struct asus_wmi *asus)
  	bool absent;
  	u32 l;
  
@@ -44,7 +44,7 @@ index 53d694bffc61..640669aeff3d 100644
  
  	mutex_lock(&asus->hotplug_lock);
  	pci_lock_rescan_remove();
-@@ -2461,30 +2458,6 @@ static void asus_rfkill_query(struct rfkill *rfkill, void *data)
+@@ -2503,30 +2500,6 @@ static void asus_rfkill_query(struct rfkill *rfkill, void *data)
  	rfkill_set_sw_state(priv->rfkill, !result);
  }
  
@@ -75,7 +75,7 @@ index 53d694bffc61..640669aeff3d 100644
  static const struct rfkill_ops asus_rfkill_ops = {
  	.set_block = asus_rfkill_set,
  	.query = asus_rfkill_query,
-@@ -2503,13 +2476,8 @@ static int asus_new_rfkill(struct asus_wmi *asus,
+@@ -2545,13 +2518,8 @@ static int asus_new_rfkill(struct asus_wmi *asus,
  	arfkill->dev_id = dev_id;
  	arfkill->asus = asus;
  
@@ -91,7 +91,7 @@ index 53d694bffc61..640669aeff3d 100644
  
  	if (!*rfkill)
  		return -EINVAL;
-@@ -2583,7 +2551,6 @@ static int asus_wmi_rfkill_init(struct asus_wmi *asus)
+@@ -2625,7 +2593,6 @@ static int asus_wmi_rfkill_init(struct asus_wmi *asus)
  	int result = 0;
  
  	mutex_init(&asus->hotplug_lock);

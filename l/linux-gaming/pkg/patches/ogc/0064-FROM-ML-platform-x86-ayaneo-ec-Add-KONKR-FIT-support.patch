@@ -1,4 +1,4 @@
-From 3c05eedb16b4b2e56d4470cd682472bd2e5950b6 Mon Sep 17 00:00:00 2001
+From 51537682ee15c28f949ee5ba98a163f0bd6c4770 Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Mon, 2 Nov 2026 18:32:41 +0100
 Subject: [PATCH 064/218] [FROM-ML] platform/x86: ayaneo-ec: Add KONKR FIT

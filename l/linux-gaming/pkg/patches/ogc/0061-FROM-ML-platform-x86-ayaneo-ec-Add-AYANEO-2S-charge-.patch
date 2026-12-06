@@ -1,4 +1,4 @@
-From 8875353d458068fe4611b615f7058ddbd9a6f624 Mon Sep 17 00:00:00 2001
+From 709cc22e0d863406920ebe19886d65a63f5cdeda Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 20 Sep 2026 20:57:59 +0200
 Subject: [PATCH 061/218] [FROM-ML] platform/x86: ayaneo-ec: Add AYANEO 2S

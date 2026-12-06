@@ -1,4 +1,4 @@
-From 4fdc15acde31b3bbb2dc65ad911ce3b3d3a7b0bb Mon Sep 17 00:00:00 2001
+From d4ca8723e158ee6c72be6d582737962a44800e9b Mon Sep 17 00:00:00 2001
 From: Idotoho Reimon Simanjuntak <idotohors@gmail.com>
 Date: Thu, 3 Sep 2026 00:47:18 +0700
 Subject: [PATCH 027/218] [FROM-ML] platform/x86: asus-wmi: re-assert FA401

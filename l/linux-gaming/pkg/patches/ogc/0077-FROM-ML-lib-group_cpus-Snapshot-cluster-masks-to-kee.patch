@@ -1,4 +1,4 @@
-From f0ecd9eed24e01f4a286797d36ecbf7387c8362e Mon Sep 17 00:00:00 2001
+From b956611c454f28734b481b6f8352762003e8bffb Mon Sep 17 00:00:00 2001
 From: Vishal Badole <Vishal.Badole@amd.com>
 Date: Wed, 26 Aug 2026 22:45:37 +0530
 Subject: [PATCH 077/218] [FROM-ML] lib/group_cpus: Snapshot cluster masks to

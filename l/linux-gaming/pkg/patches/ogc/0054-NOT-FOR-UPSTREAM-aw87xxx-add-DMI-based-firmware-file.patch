@@ -1,4 +1,4 @@
-From 2f1c98c3787ff128d9abfc98651989e224d47d7c Mon Sep 17 00:00:00 2001
+From 879a94c6672f1709855a28f7677f3a0405f3abba Mon Sep 17 00:00:00 2001
 From: Hijae Song <hijae@naver.com>
 Date: Tue, 1 Sep 2026 22:48:15 +0900
 Subject: [PATCH 054/218] [NOT-FOR-UPSTREAM] aw87xxx: add DMI-based firmware

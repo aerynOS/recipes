@@ -1,4 +1,4 @@
-From 09ee2e4f5553f2b9e7da64c1f755352b54899f4d Mon Sep 17 00:00:00 2001
+From 60c7927e1354f56386f5a8c8402b2f4c597f4ace Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Mon, 2 Nov 2026 18:32:39 +0100
 Subject: [PATCH 062/218] [FROM-ML] platform/x86: ayaneo-ec: Add SuiPlay0X1

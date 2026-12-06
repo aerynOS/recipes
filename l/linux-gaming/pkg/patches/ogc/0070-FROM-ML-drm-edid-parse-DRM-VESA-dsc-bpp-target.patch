@@ -1,4 +1,4 @@
-From 4cef8e581b29bda9fa4d68c9c86fe32eaa32d7ab Mon Sep 17 00:00:00 2001
+From ba57b7695af6746fa003876da02e4471ced6cc86 Mon Sep 17 00:00:00 2001
 From: Yaroslav Bolyukin <iam@lach.pw>
 Date: Tue, 2 Dec 2025 12:02:17 +0100
 Subject: [PATCH 070/218] [FROM-ML] drm/edid: parse DRM VESA dsc bpp target
