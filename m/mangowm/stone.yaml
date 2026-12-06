@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mangowm
-version     : "0.19.10"
-release     : 18
+version     : "0.19.11"
+release     : 19
 homepage    : https://github.com/mangowm/mango
 upstreams   :
-        - https://github.com/mangowm/mango/archive/refs/tags/0.19.10.tar.gz : a6b3956b0571118d1352ad1a0fab34dbf4fb5dd738e900451c1a9e2a39a0c18a
+        - https://github.com/mangowm/mango/archive/refs/tags/0.19.11.tar.gz : fcef5c48404d8e96763079e7c3f723fe2a5860d2e4e9cc682279ea75c094be27
 summary     : A Wayland compositor with smooth animation
 description : |
     A wayland compositor utilizing wlroots as a base and SceneFX for aesthetics
