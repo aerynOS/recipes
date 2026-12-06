@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libva-intel-hybrid-driver
-version     : "2.4.5"
-release     : 2
+version     : "2.4.6"
+release     : 3
 upstreams   :
-    - https://github.com/irql-notlessorequal/intel-vaapi-driver/archive/refs/tags/2.4.5.tar.gz : f89f77bc46ec6f46392c1b90b9bf34d09f908bf33c9d16d385897b1fe282bacc
+    - https://github.com/irql-notlessorequal/intel-vaapi-driver/archive/refs/tags/2.4.6.tar.gz : c8c4d9f017504a212917e9694a93f3daabae916ba4c561112f711e1ce9f0b864
 homepage    : https://github.com/irql-notlessorequal/intel-vaapi-driver
 license     : MIT
 summary     : VA driver for Intel G45 & HD Graphics family

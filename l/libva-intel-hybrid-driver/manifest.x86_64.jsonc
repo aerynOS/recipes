@@ -24,6 +24,6 @@
 		}
 	},
 	"source-name": "libva-intel-hybrid-driver",
-	"source-release": "2",
-	"source-version": "2.4.5"
+	"source-release": "3",
+	"source-version": "2.4.6"
 }

@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 384093
   rss: https://github.com/irql-notlessorequal/intel-vaapi-driver/releases.atom
 security:
-  # Last checked 20251209
+  # No CPE found, last checked 2026-12-06
   cpe: ~
