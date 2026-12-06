@@ -167,6 +167,7 @@
 				"/usr/lib/signal/resources/app.asar.unpacked/node_modules/fs-xattr/build/Release/xattr.node",
 				"/usr/lib/signal/resources/apparmor-profile",
 				"/usr/lib/signal/resources/org.signalapp.enable-backups.policy",
+				"/usr/lib/signal/resources/org.signalapp.link-device.policy",
 				"/usr/lib/signal/resources/org.signalapp.plaintext-export.policy",
 				"/usr/lib/signal/resources/org.signalapp.view-aep.policy",
 				"/usr/lib/signal/resources/package-type",
@@ -194,6 +195,6 @@
 		}
 	},
 	"source-name": "signal-desktop",
-	"source-release": "35",
-	"source-version": "8.36.0"
+	"source-release": "36",
+	"source-version": "8.37.0"
 }
