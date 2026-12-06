@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : hyprtoolkit
-version     : "0.7.0"
-release     : 12
+version     : "0.8.0"
+release     : 13
 upstreams   :
-    - https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v0.7.0.tar.gz : 7dc82a531537fd068f51110fa49c4cab01f3419d9e2cb8c2c2f2e8c49e26bcde
+    - https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v0.8.0.tar.gz : 9dc546ec22210bd0a3a3b4b0dff9418fd322ab63b9a8f6205e81fef302e1b8f3
 homepage    : https://github.com/hyprwm/hyprtoolkit
 license     : BSD-3-Clause
 summary     : A modern C++ Wayland-native GUI toolkit

@@ -47,12 +47,12 @@
 				"soname(libxkbcommon.so.0(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libhyprtoolkit.so.0.7.0",
-				"/usr/lib/libhyprtoolkit.so.7"
+				"/usr/lib/libhyprtoolkit.so.0.8.0",
+				"/usr/lib/libhyprtoolkit.so.8"
 			],
 			"name": "hyprtoolkit",
 			"provides": [
-				"soname(libhyprtoolkit.so.7(x86_64))"
+				"soname(libhyprtoolkit.so.8(x86_64))"
 			]
 		},
 		"hyprtoolkit-devel": {
@@ -98,13 +98,17 @@
 				"/usr/include/hyprtoolkit/core/Backend.hpp",
 				"/usr/include/hyprtoolkit/core/BackendServices.hpp",
 				"/usr/include/hyprtoolkit/core/CoreMacros.hpp",
+				"/usr/include/hyprtoolkit/core/DragAndDrop.hpp",
 				"/usr/include/hyprtoolkit/core/EmbeddedBackend.hpp",
 				"/usr/include/hyprtoolkit/core/Input.hpp",
 				"/usr/include/hyprtoolkit/core/LogTypes.hpp",
+				"/usr/include/hyprtoolkit/core/Markup.hpp",
 				"/usr/include/hyprtoolkit/core/Output.hpp",
+				"/usr/include/hyprtoolkit/core/Screencopy.hpp",
 				"/usr/include/hyprtoolkit/core/SessionLock.hpp",
 				"/usr/include/hyprtoolkit/core/Timer.hpp",
 				"/usr/include/hyprtoolkit/element/Button.hpp",
+				"/usr/include/hyprtoolkit/element/Canvas.hpp",
 				"/usr/include/hyprtoolkit/element/Checkbox.hpp",
 				"/usr/include/hyprtoolkit/element/ColumnLayout.hpp",
 				"/usr/include/hyprtoolkit/element/Combobox.hpp",
@@ -124,11 +128,15 @@
 				"/usr/include/hyprtoolkit/palette/Color.hpp",
 				"/usr/include/hyprtoolkit/palette/Gradient.hpp",
 				"/usr/include/hyprtoolkit/palette/Palette.hpp",
+				"/usr/include/hyprtoolkit/system/DesktopMethods.hpp",
 				"/usr/include/hyprtoolkit/system/Icons.hpp",
+				"/usr/include/hyprtoolkit/types/CornerRadii.hpp",
 				"/usr/include/hyprtoolkit/types/FontTypes.hpp",
 				"/usr/include/hyprtoolkit/types/ImageTypes.hpp",
+				"/usr/include/hyprtoolkit/types/LayoutTypes.hpp",
 				"/usr/include/hyprtoolkit/types/PointerShape.hpp",
 				"/usr/include/hyprtoolkit/types/SizeType.hpp",
+				"/usr/include/hyprtoolkit/window/ContextMenu.hpp",
 				"/usr/include/hyprtoolkit/window/EmbeddedSurface.hpp",
 				"/usr/include/hyprtoolkit/window/Window.hpp",
 				"/usr/lib/libhyprtoolkit.so",
@@ -141,6 +149,6 @@
 		}
 	},
 	"source-name": "hyprtoolkit",
-	"source-release": "12",
-	"source-version": "0.7.0"
+	"source-release": "13",
+	"source-version": "0.8.0"
 }
