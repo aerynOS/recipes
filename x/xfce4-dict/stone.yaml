@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-dict
+version     : "0.8.10"
+release     : 1
+homepage    : https://docs.xfce.org/apps/xfce4-dict/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/xfce4-dict/0.8/xfce4-dict-0.8.10.tar.xz : 0a0be97fd056a528a1f37c8db05f5385ffc3dc9945b424cdafa05caf5f054b67
+summary     : Dictionary client and panel plugin for Xfce
+description : |
+    Dictionary client and panel plugin for Xfce
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
