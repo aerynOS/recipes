@@ -57,6 +57,7 @@
 				"/usr/bin/mogrify",
 				"/usr/bin/montage",
 				"/usr/bin/stream",
+				"/usr/share/doc/ImageMagick-7/LICENSE.md",
 				"/usr/share/man/man1/ImageMagick.1",
 				"/usr/share/man/man1/animate.1",
 				"/usr/share/man/man1/compare.1",
@@ -150,7 +151,8 @@
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libxml2.so.16(x86_64))",
 				"soname(libz.so.1(x86_64))",
-				"soname(libzip.so.5(x86_64))"
+				"soname(libzip.so.5(x86_64))",
+				"soname(libzstd.so.1(x86_64))"
 			],
 			"files": [
 				"/usr/lib/libMagick++-7.Q16HDRI.so.5",
@@ -748,7 +750,8 @@
 				"soname(libwmflite-0.2.so.7(x86_64))",
 				"soname(libxml2.so.16(x86_64))",
 				"soname(libz.so.1(x86_64))",
-				"soname(libzip.so.5(x86_64))"
+				"soname(libzip.so.5(x86_64))",
+				"soname(libzstd.so.1(x86_64))"
 			],
 			"files": [
 				"/usr/lib/ImageMagick-7.1.2/config-Q16HDRI/configure.xml",
@@ -1050,8 +1053,7 @@
 				"/usr/share/defaults/ImageMagick-7/type-urw-base35-type1.xml",
 				"/usr/share/defaults/ImageMagick-7/type-urw-base35.xml",
 				"/usr/share/defaults/ImageMagick-7/type-windows.xml",
-				"/usr/share/defaults/ImageMagick-7/type.xml",
-				"/usr/share/doc/ImageMagick-7/LICENSE"
+				"/usr/share/defaults/ImageMagick-7/type.xml"
 			],
 			"name": "imagemagick-libs",
 			"provides": [
@@ -1259,6 +1261,6 @@
 		}
 	},
 	"source-name": "imagemagick",
-	"source-release": "32",
-	"source-version": "7.1.2-36"
+	"source-release": "33",
+	"source-version": "7.1.2-37"
 }
