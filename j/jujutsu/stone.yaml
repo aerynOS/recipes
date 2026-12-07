@@ -3,11 +3,11 @@
 
 name        : jujutsu
 version     : "0.48.0"
-release     : 20
+release     : 21
 homepage    : https://jj-vcs.github.io/jj/
 upstreams   :
     - https://github.com/jj-vcs/jj/archive/refs/tags/v0.48.0.tar.gz : 2d93a81fdec6ea90e40dc50f781bbdab0b91cfbf47724b37ffdfec23f8b71a52
-summary     : Git-compatible VCS that is both simple and powerful
+summary     : Git-compatible VCS that is both simple and powerful (jj)
 description : |
     Git-compatible VCS that is both simple and powerful
 license     : Apache-2.0
