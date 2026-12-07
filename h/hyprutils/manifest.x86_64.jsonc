@@ -14,7 +14,7 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libhyprutils.so.0.14.4",
+				"/usr/lib/libhyprutils.so.0.14.5",
 				"/usr/lib/libhyprutils.so.13"
 			],
 			"name": "hyprutils",
@@ -84,6 +84,6 @@
 		}
 	},
 	"source-name": "hyprutils",
-	"source-release": "8",
-	"source-version": "0.14.4"
+	"source-release": "9",
+	"source-version": "0.14.5"
 }
