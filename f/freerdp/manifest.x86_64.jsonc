@@ -461,17 +461,17 @@
 				"/usr/lib/freerdp3/proxy/libproxy-demo-plugin.so",
 				"/usr/lib/freerdp3/proxy/libproxy-dyn-channel-dump-plugin.so",
 				"/usr/lib/libfreerdp-client3.so.3",
-				"/usr/lib/libfreerdp-client3.so.3.34.1",
+				"/usr/lib/libfreerdp-client3.so.3.34.2",
 				"/usr/lib/libfreerdp-server-proxy3.so.3",
-				"/usr/lib/libfreerdp-server-proxy3.so.3.34.1",
+				"/usr/lib/libfreerdp-server-proxy3.so.3.34.2",
 				"/usr/lib/libfreerdp-server3.so.3",
-				"/usr/lib/libfreerdp-server3.so.3.34.1",
+				"/usr/lib/libfreerdp-server3.so.3.34.2",
 				"/usr/lib/libfreerdp-shadow-subsystem3.so.3",
-				"/usr/lib/libfreerdp-shadow-subsystem3.so.3.34.1",
+				"/usr/lib/libfreerdp-shadow-subsystem3.so.3.34.2",
 				"/usr/lib/libfreerdp-shadow3.so.3",
-				"/usr/lib/libfreerdp-shadow3.so.3.34.1",
+				"/usr/lib/libfreerdp-shadow3.so.3.34.2",
 				"/usr/lib/libfreerdp3.so.3",
-				"/usr/lib/libfreerdp3.so.3.34.1",
+				"/usr/lib/libfreerdp3.so.3.34.2",
 				"/usr/lib/libuwac0.so.0",
 				"/usr/lib/libuwac0.so.0.2.0",
 				"/usr/share/FreeRDP/images/test_icon.bmp",
@@ -542,9 +542,9 @@
 			],
 			"files": [
 				"/usr/lib/libwinpr-tools3.so.3",
-				"/usr/lib/libwinpr-tools3.so.3.34.1",
+				"/usr/lib/libwinpr-tools3.so.3.34.2",
 				"/usr/lib/libwinpr3.so.3",
-				"/usr/lib/libwinpr3.so.3.34.1"
+				"/usr/lib/libwinpr3.so.3.34.2"
 			],
 			"name": "libwinpr",
 			"provides": [
@@ -692,6 +692,6 @@
 		}
 	},
 	"source-name": "freerdp",
-	"source-release": "46",
-	"source-version": "3.34.1"
+	"source-release": "47",
+	"source-version": "3.34.2"
 }

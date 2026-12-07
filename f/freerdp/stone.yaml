@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : freerdp
-version     : "3.34.1"
-release     : 46
+version     : "3.34.2"
+release     : 47
 homepage    : https://www.freerdp.com
 upstreams   :
     # TODO: Switch back to source archive
-    - https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.34.1.tar.gz : 05a471d343984f5d0d0d6f7b568976100b63eb2b3ae23b9ff377f01a779e75be
+    - https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.34.2.tar.gz : 257b0a89562166adc3e752a2425a4e26dead741f2eaed8afefb741c8f631d187
 summary     : FreeRDP is a free remote desktop protocol library and clients
 description : |
     FreeRDP is a free implementation of the Remote Desktop Protocol (RDP), released
