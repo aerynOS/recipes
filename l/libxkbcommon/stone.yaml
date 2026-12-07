@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libxkbcommon
-version     : "1.13.2"
-release     : 17
+version     : "1.13.3"
+release     : 18
 homepage    : https://xkbcommon.org
 upstreams   :
-    - https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz : acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528
+    - https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.3.tar.gz : b50339154ec5351fe985cfa874cd3367e1e656b2688a1f23f3ed856fbb94d6f2
 summary     : Library for handling of keyboard descriptions
 description : |
     xkbcommon is a library for handling of keyboard descriptions, including
@@ -18,19 +18,17 @@ builddeps   :
     - binary(bison)
     - binary(m4)
     - pkgconfig(wayland-protocols)
+    - pkgconfig(xkeyboard-config)
     - pkgconfig32(icu-uc)
     - pkgconfig32(libxml-2.0)
     - pkgconfig32(wayland-client)
     - pkgconfig32(wayland-scanner)
     - pkgconfig32(xcb)
     - pkgconfig32(xcb-xkb)
-    - pkgconfig(xkeyboard-config)
     - python(jinja2)
 rundeps     :
     - xkeyboard-config
 setup       : |
-    %patch %(pkgdir)/1038.patch
-
     %meson \
         -Denable-docs=false
 build       : |
