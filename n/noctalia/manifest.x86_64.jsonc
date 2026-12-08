@@ -4,6 +4,7 @@
 	"packages": {
 		"noctalia": {
 			"build-depends": [
+				"dejavu-fonts-ttf",
 				"pkgconfig(epoxy)",
 				"pkgconfig(fontconfig)",
 				"pkgconfig(freetype2)",
@@ -182,6 +183,7 @@
 				"/usr/share/noctalia/assets/translations/ro.json",
 				"/usr/share/noctalia/assets/translations/ru.json",
 				"/usr/share/noctalia/assets/translations/sv.json",
+				"/usr/share/noctalia/assets/translations/th.json",
 				"/usr/share/noctalia/assets/translations/tr.json",
 				"/usr/share/noctalia/assets/translations/uk-UA.json",
 				"/usr/share/noctalia/assets/translations/vi.json",
@@ -197,6 +199,6 @@
 		}
 	},
 	"source-name": "noctalia",
-	"source-release": "15",
-	"source-version": "5.6.0"
+	"source-release": "16",
+	"source-version": "5.7.0"
 }
