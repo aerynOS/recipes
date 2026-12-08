@@ -29,6 +29,7 @@ d     /var/lib/libvirt/qemu/nvram           0755 root root -   -
 d     /var/lib/libvirt/qemu/ram             0755 root root -   -
 d     /var/lib/libvirt/qemu/save            0755 root root -   -
 d     /var/lib/libvirt/qemu/snapshot        0755 root root -   -
+d     /var/lib/libvirt/secrets              0700 root root -   -
 d     /var/lib/libvirt/swtpm                0755 root root -   -
 d     /var/log/libvirt/lxc                  0755 root root -   -
 d     /var/log/libvirt/qemu                 0755 root root -   -

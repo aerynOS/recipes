@@ -1050,6 +1050,6 @@
 		}
 	},
 	"source-name": "libvirt",
-	"source-release": "25",
+	"source-release": "26",
 	"source-version": "12.10.0"
 }

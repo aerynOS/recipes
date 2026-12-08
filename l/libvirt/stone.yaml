@@ -3,7 +3,7 @@
 
 name        : libvirt
 version     : "12.10.0"
-release     : 25
+release     : 26
 homepage    : https://gitlab.com/libvirt/libvirt
 upstreams   :
     - https://libvirt.org/sources/libvirt-12.10.0.tar.xz : 1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588
