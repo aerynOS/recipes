@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : firefox
-version     : "161.0.1"
-release     : 99
+version     : "162.0"
+release     : 100
 homepage    : https://www.mozilla.org/
 upstreams   :
-    - https://releases.mozilla.org/pub/firefox/releases/161.0.1/source/firefox-161.0.1.source.tar.xz:
-        hash: 6b87d451c34a5d9887ba8943fd422b41178c0ec8e7fe5e06e96a9d7689947967
+    - https://releases.mozilla.org/pub/firefox/releases/162.0/source/firefox-162.0.source.tar.xz:
+        hash: a153aa09209517df35a7adf2c74a2b91d10f0a7f39603387e6cd926c3074d635
         unpackdir: firefox
 
     # This should _usually_ be the latest version unless it's somehow incompatible with the used LLVM toolchain
@@ -81,12 +81,13 @@ setup       : |
     %patch %(pkgdir)/patches/0001-Fix-Firefox-Thunderbird-envvar-conflicts.patch
     %patch %(pkgdir)/patches/wasm-sdk.patch
 
-    # Backports from 162/163, drop them on the 162.0 update
-    %patch %(pkgdir)/patches/0002-Wayland-Align-wl_shm-pool-size-and-stride.patch
-    %patch %(pkgdir)/patches/0003-Wayland-Skip-direct-composition-for-tiny-YUV-surfaces.patch
-    %patch %(pkgdir)/patches/0004-Wayland-Disable-YUV-direct-composition-on-NVIDIA.patch
-    %patch %(pkgdir)/patches/0005-GTK-Fix-GdkEventQueue-IndexOf.patch
-    %patch %(pkgdir)/patches/0006-Linux-Launch-local-handlers-through-GIO.patch
+    # Backports from 163, drop them on the 163.0 update
+    %patch %(pkgdir)/patches/0002-Wayland-Skip-direct-composition-for-tiny-YUV-surfaces.patch
+    %patch %(pkgdir)/patches/0003-Wayland-Disable-YUV-direct-composition-on-NVIDIA.patch
+    %patch %(pkgdir)/patches/0004-Linux-Connect-to-GeoClue-Manager-asynchronously.patch
+    %patch %(pkgdir)/patches/0005-Wayland-Dont-report-locked-Level3-Level5-modifiers-as-AltGraph.patch
+    %patch %(pkgdir)/patches/0006-GTK-Cancel-the-GTK-drag-when-the-source-drag-session-ends-early.patch
+    %patch %(pkgdir)/patches/0007-Avoid-enabling-unused-AV1-ref-frame-mvs-on-NVIDIA-Vulkan.patch
 
     cp %(pkgdir)/build/mozconfig mozconfig.save
     sed -e 's|@@JOBCOUNT@@|%(jobs)|' \
