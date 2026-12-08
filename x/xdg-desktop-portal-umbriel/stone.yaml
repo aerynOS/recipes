@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xdg-desktop-portal-umbriel
+version     : "1.0.0"
+release     : 1
+upstreams   :
+    - https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/refs/tags/v1.0.0.tar.gz : c0ed592a943da0d97f7f018dccb167138bcfcc277a28fac5f499cb48721c8877
+homepage    : https://noctalia.dev/
+license     : MIT
+summary     : xdg-desktop-portal backend for Umbriel
+description : |
+    An xdg-desktop-portal backend for the Umbriel compositor, providing the
+    ScreenCast, Screenshot, InputCapture and GlobalShortcuts interfaces.
+builddeps   :
+    - binary(wayland-scanner)
+    - pkgconfig(cairo)
+    - pkgconfig(cairo-ft)
+    - pkgconfig(egl)
+    - pkgconfig(fontconfig)
+    - pkgconfig(freetype2)
+    - pkgconfig(gbm)
+    - pkgconfig(glesv2)
+    - pkgconfig(harfbuzz)
+    - pkgconfig(libdrm)
+    - pkgconfig(libei-1.0)
+    - pkgconfig(libpipewire-0.3)
+    - pkgconfig(nlohmann_json)
+    - pkgconfig(pango)
+    - pkgconfig(pangoft2)
+    - pkgconfig(sdbus-c++)
+    - pkgconfig(tomlplusplus)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-egl)
+    - pkgconfig(wayland-protocols)
+    - pkgconfig(xkbcommon)
+    - stb
+rundeps     :
+    - xdg-desktop-portal
+    - xdg-desktop-portal-gtk
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
