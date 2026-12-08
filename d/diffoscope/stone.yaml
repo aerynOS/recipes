@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : diffoscope
-version     : "340"
-release     : 15
+version     : "341"
+release     : 16
 homepage    : https://diffoscope.org/
 upstreams   :
-    - https://diffoscope.org/archive/diffoscope-340.tar.bz2 : e0b3f99ff4a4620d01c49cd6de3a278eff6df6547b872dd4c5b1e0d1dc648b55
+    - https://diffoscope.org/archive/diffoscope-341.tar.bz2 : c1cb5ae14302a84e0807bb2680f61f83a4b867752246aa4267f8bc17fcd542ba
 summary     : Tool for in-depth comparison of files, archives, and directories
 description : |
     Tool for in-depth comparison of files, archives, and directories
