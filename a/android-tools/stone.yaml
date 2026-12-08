@@ -2,17 +2,24 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : android-tools
-version     : "37.0.0p1"
-release     : 10
+version     : "37.0.1"
+release     : 11
 homepage    : https://developer.android.com/tools
 upstreams   :
-    - https://github.com/nmeum/android-tools/releases/download/37.0.0p1/android-tools-37.0.0p1.tar.xz : 2c6de1abe16b211c7d9f59276217e14fd9e0e18b20e331d3c84358f5dffd576e
+    - https://github.com/nmeum/android-tools/releases/download/37.0.1/android-tools-37.0.1.tar.xz:
+        hash: bf9647dd9cdfebf9540765c075c002b4a562bae911d226ef47be4db38a37cc03
+        unpackdir: android-tools
+    - https://github.com/nmeum/android-tools/releases/download/37.0.1/android-tools-37.0.1-vendor.tar.xz:
+        hash: 172a9a2eff15ab9c27dc690c90c7c3aa5f484789ae64afcccf45b9d5bd50c32f
+        unpackdir: android-tools/vendor
 summary     : Android SDK Platform-Tools
 description : |
     Android SDK Platform-Tools is a component for the Android SDK.
     It includes tools that interface with the Android platform, primarily adb and fastboot.
 license     : Apache-2.0
 builddeps   :
+    - binary(cargo)
+    - cmake(Corrosion)
     - pkgconfig(fmt)
     - pkgconfig(libbrotlicommon)
     - pkgconfig(liblz4)
@@ -23,7 +30,8 @@ builddeps   :
     - pkgconfig(zlib)
     - protobuf-staticlib
 setup       : |
-    %cmake
+    %cmake \
+        -DANDROID_TOOLS_ADB_ENABLE_MDNS=ON
 build       : |
     %cmake_build
 install     : |
