@@ -630,14 +630,14 @@
 				"/usr/share/cups/templates/trailer.tmpl",
 				"/usr/share/cups/templates/users.tmpl",
 				"/usr/share/cups/usb/org.cups.usb-quirks",
-				"/usr/share/defaults/etc/cups/cups-files.conf",
-				"/usr/share/defaults/etc/cups/cups-files.conf.default",
-				"/usr/share/defaults/etc/cups/cupsd.conf",
-				"/usr/share/defaults/etc/cups/cupsd.conf.default",
-				"/usr/share/defaults/etc/cups/ppd",
-				"/usr/share/defaults/etc/cups/snmp.conf",
-				"/usr/share/defaults/etc/cups/snmp.conf.default",
-				"/usr/share/defaults/etc/cups/ssl",
+				"/usr/share/defaults/cups/cups-files.conf",
+				"/usr/share/defaults/cups/cups-files.conf.default",
+				"/usr/share/defaults/cups/cupsd.conf",
+				"/usr/share/defaults/cups/cupsd.conf.default",
+				"/usr/share/defaults/cups/ppd",
+				"/usr/share/defaults/cups/snmp.conf",
+				"/usr/share/defaults/cups/snmp.conf.default",
+				"/usr/share/defaults/cups/ssl",
 				"/usr/share/defaults/pam.d/cups",
 				"/usr/share/defaults/pam.d/cups.N",
 				"/usr/share/doc/cups/apple-touch-icon.png",
@@ -1112,6 +1112,6 @@
 		}
 	},
 	"source-name": "cups",
-	"source-release": "28",
-	"source-version": "2.4.20"
+	"source-release": "29",
+	"source-version": "2.4.21"
 }

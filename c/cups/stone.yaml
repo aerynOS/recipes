@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cups
-version     : "2.4.20"
-release     : 28
+version     : "2.4.21"
+release     : 29
 homepage    : https://openprinting.github.io/cups/
 upstreams   :
-    - https://github.com/OpenPrinting/cups/releases/download/v2.4.20/cups-2.4.20-source.tar.gz : ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff
+    - https://github.com/OpenPrinting/cups/releases/download/v2.4.21/cups-2.4.21-source.tar.gz : 7ec48cf2a818266a31f8c38cb4c986c689f7776605de83b352a55e7281bea70f
 summary     : CUPS uses IPP Everywhere™ to support printing to local and network printers.
 description : |
     The current standards-based, open source printing system developed by OpenPrinting for Linux® and other Unix®-like operating systems. CUPS uses IPP Everywhere™ to support printing to local and network printers.
@@ -45,8 +45,8 @@ build       : |
 install     : |
     %make_install
 
-    %install_dir %(installroot)/usr/share/defaults/etc/
-    mv %(installroot)/etc/* %(installroot)/usr/share/defaults/etc/
+    %install_dir %(installroot)/usr/share/defaults/cups/
+    mv %(installroot)/etc/cups/* %(installroot)/usr/share/defaults/cups/
     %install_file %(pkgdir)/cups.pam %(installroot)%(vendordir)/pam.d/cups
     ln -s cups %(installroot)%(vendordir)/pam.d/cups.N
 
