@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : librist
-version     : "0.2.20"
-release     : 1
+version     : "0.2.21"
+release     : 2
 homepage    : https://code.videolan.org/rist/librist/
 upstreams   :
-    - https://code.videolan.org/rist/librist/-/archive/v0.2.20/librist-v0.2.20.tar.gz : 9e40eeb87f014790531ad41326cc271b930a65962e4b15231b301fc59b29fe31
+    - https://code.videolan.org/rist/librist/-/archive/v0.2.21/librist-v0.2.21.tar.gz : d91bb46e22f28bbb4ba92a3c7b75f045ce4da5cebb1a4d16efa8439c09adf790
 summary     : A library that can be used to add the RIST protocol to applications
 description : |
     A library that can be used to add the RIST protocol to applications
@@ -23,6 +23,9 @@ builddeps   :
 checkdeps   :
     - pkgconfig(cmocka)
 setup       : |
+    %patch %(pkgdir)/fix-no-mbedtls-eap-build.patch
+    %patch %(pkgdir)/fix-nettle-base64-decode.patch
+
     %meson \
         -Dfallback_builtin=false \
         -Duse_gnutls=true \

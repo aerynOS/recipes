@@ -24,7 +24,7 @@
 			],
 			"files": [
 				"/usr/lib/librist.so.4",
-				"/usr/lib/librist.so.4.12.1"
+				"/usr/lib/librist.so.4.13.0"
 			],
 			"name": "librist",
 			"provides": [
@@ -64,6 +64,7 @@
 				"/usr/include/librist/receiver.h",
 				"/usr/include/librist/sender.h",
 				"/usr/include/librist/stats.h",
+				"/usr/include/librist/sync.h",
 				"/usr/include/librist/transport.h",
 				"/usr/include/librist/tun.h",
 				"/usr/include/librist/tunnel.h",
@@ -117,6 +118,6 @@
 		}
 	},
 	"source-name": "librist",
-	"source-release": "1",
-	"source-version": "0.2.20"
+	"source-release": "2",
+	"source-version": "0.2.21"
 }

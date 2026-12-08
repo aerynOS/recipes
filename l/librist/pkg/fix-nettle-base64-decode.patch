@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 7 Dec 2026 20:20:00 -0600
+Subject: [PATCH] Fix nettle base64 decoding of SRP verifier entries
+
+nettle treats *dst_length as the capacity of the destination buffer on
+entry and fails when it is zero, so pass a real capacity and size the
+buffer with BASE64_DECODE_LENGTH. This makes parse_line() succeed with
+nettle as well as mbedtls (the new srp_file_parser test caught it).
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-07
+---
+ tools/srp_shared.c | 4 +++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tools/srp_shared.c b/tools/srp_shared.c
+--- a/tools/srp_shared.c
++++ b/tools/srp_shared.c
+@@ -68,10 +68,12 @@ int srp_base64_decode(char *string, size_t string_len, size_t *out_len, uint8_t
+ #elif HAVE_NETTLE
+ 	struct base64_decode_ctx ctx;
+ 	nettle_base64_decode_init(&ctx);
+-	size_t len = BASE64_ENCODE_LENGTH(string_len);
++	size_t len = BASE64_DECODE_LENGTH(string_len);
+ 	*out = malloc(len);
+ 	if (!*out)
+ 		return -1;
++	/* nettle treats *out_len as the capacity of the output buffer */
++	*out_len = len;
+ 	if (nettle_base64_decode_update(&ctx, out_len, *out, string_len, string) != 1)
+ 		goto fail_decode;
+ 	if (nettle_base64_decode_final(&ctx) != 1)

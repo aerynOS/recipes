@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 7 Dec 2026 20:16:00 -0600
+Subject: [PATCH] Guard mbedtls-only SRP fields in the EAP failure path
+
+The authenticator_bytes_salt_old/authenticator_bytes_verifier_old members
+only exist when building with mbedtls, but the cleanup path frees them
+unconditionally, which breaks builds against gnutls/nettle.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-07
+---
+ src/proto/eap.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/proto/eap.c b/src/proto/eap.c
+--- a/src/proto/eap.c
++++ b/src/proto/eap.c
+@@ -1643,8 +1643,10 @@
+ 			if (ret == 0)
+ 			ret = librist_crypto_srp_create_verifier(n, g, username, password, &ctx->authenticator_bytes_salt, &ctx->authenticator_len_salt, &ctx->authenticator_bytes_verifier, &ctx->authenticator_len_verifier, true);
+ 			if (ret != 0) {
++#if HAVE_MBEDTLS
+ 				free(ctx->authenticator_bytes_salt_old);
+ 				free(ctx->authenticator_bytes_verifier_old);
++#endif
+ 				free(ctx->authenticator_bytes_salt);
+ 				free(ctx->authenticator_bytes_verifier);
+ 				pthread_mutex_destroy(&ctx->eap_lock);

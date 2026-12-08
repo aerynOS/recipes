@@ -5,4 +5,5 @@ releases:
   id: 267533
   rss: https://code.videolan.org/rist/librist/-/tags?format=atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-10-11)
+  # No CPE found, last checked 2026-10-11
+  cpe: ~
