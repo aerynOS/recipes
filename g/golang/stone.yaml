@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : golang
-version     : "1.27.4"
-release     : 41
+version     : "1.27.5"
+release     : 42
 homepage    : https://go.dev
 upstreams   :
-    - https://go.dev/dl/go1.27.4.linux-amd64.tar.gz : 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+    - https://go.dev/dl/go1.27.5.linux-amd64.tar.gz : 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
 summary     : The Go programming language
 description : |
     Go is an open source programming language that makes it easy to build simple, reliable, and efficient software.
