@@ -1,0 +1,228 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Wei Wang <apollo.mobility@gmail.com>
+Date: Mon, 7 Dec 2026 23:32:21 -0600
+Subject: [PATCH] Add -Caeryn-hack-pseudo-probe-for-profiling
+
+Backport of rust-lang/rust#165492, adapted to 1.100.1: with the flag LLVM
+emits pseudo probes and probe descriptors in the .pseudo_probe and
+.pseudo_probe_desc sections, the same as Clang's -fpseudo-probe-for-profiling.
+Pseudo probes are needed for context-sensitive PGO (CSSPGO) and correlate
+addresses to source better than line based AutoFDO.
+
+aerynOS-local: upstream adds this as -Z; we expose it as a stable -C option so
+it works on our stable-channel compiler without RUSTC_BOOTSTRAP, and name it
+aeryn-hack-* so it cannot be mistaken for the eventual upstream flag. Rename it
+back to pseudo-probe-for-profiling or drop the patch once upstream merges.
+
+The flag is rejected with -C profile-generate and -C profile-use, as it is
+meant for sampling PGO only.
+
+Differences from the upstream PR: the extra PGOOptions branch for the
+probe-only case is folded into the debug-info-for-profiling branch and the
+clang-format reformat of LLVMRustOptimize is dropped. The tests/ui diagnostic
+pairs and a codegen-options doc row are carried; the tests/codegen-llvm test
+(LLVM-version-sensitive FileCheck patterns) and the unstable-book page (the
+recipe builds with docs=false) are not.
+---
+ compiler/rustc_codegen_llvm/src/back/write.rs      |  1 +
+ compiler/rustc_codegen_llvm/src/llvm/ffi.rs        |  1 +
+ compiler/rustc_codegen_ssa/src/back/write.rs       |  2 ++
+ compiler/rustc_interface/src/tests.rs              |  1 +
+ compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp   | 10 ++++++----
+ compiler/rustc_session/src/config.rs               |  8 ++++++++
+ compiler/rustc_session/src/options.rs              |  4 ++++
+ src/doc/rustc/src/codegen-options/index.md         | 14 ++++++++++++++
+ ...-pseudo-probe-and-generate-conflicting-flags.rs |  2 ++
+ ...udo-probe-and-generate-conflicting-flags.stderr |  2 ++
+ ...o-probe-and-instrument-use-conflicting-flags.rs |  2 ++
+ ...obe-and-instrument-use-conflicting-flags.stderr |  2 ++
+ 12 files changed, 45 insertions(+), 4 deletions(-)
+ create mode 100644 tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.rs
+ create mode 100644 tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.stderr
+ create mode 100644 tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.rs
+ create mode 100644 tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.stderr
+
+diff --git a/compiler/rustc_codegen_llvm/src/back/write.rs b/compiler/rustc_codegen_llvm/src/back/write.rs
+index deaa78f..480d63d 100644
+--- a/compiler/rustc_codegen_llvm/src/back/write.rs
++++ b/compiler/rustc_codegen_llvm/src/back/write.rs
+@@ -791,6 +791,7 @@ pub(crate) unsafe fn llvm_optimize(
+             instr_profile_output_path.as_ref().map_or(std::ptr::null(), |s| s.as_ptr()),
+             pgo_sample_use_path.as_ref().map_or(std::ptr::null(), |s| s.as_ptr()),
+             config.debug_info_for_profiling,
++            config.aeryn_hack_pseudo_probe_for_profiling,
+             llvm_selfprofiler,
+             selfprofile_before_pass_callback,
+             selfprofile_after_pass_callback,
+diff --git a/compiler/rustc_codegen_llvm/src/llvm/ffi.rs b/compiler/rustc_codegen_llvm/src/llvm/ffi.rs
+index 655a79e..af7e1bc 100644
+--- a/compiler/rustc_codegen_llvm/src/llvm/ffi.rs
++++ b/compiler/rustc_codegen_llvm/src/llvm/ffi.rs
+@@ -2473,6 +2473,7 @@ unsafe extern "C" {
+         InstrProfileOutput: *const c_char,
+         PGOSampleUsePath: *const c_char,
+         DebugInfoForProfiling: bool,
++        PseudoProbeForProfiling: bool,
+         llvm_selfprofiler: *mut c_void,
+         begin_callback: SelfProfileBeforePassCallback,
+         end_callback: SelfProfileAfterPassCallback,
+diff --git a/compiler/rustc_codegen_ssa/src/back/write.rs b/compiler/rustc_codegen_ssa/src/back/write.rs
+index 9f239bb..3848d10 100644
+--- a/compiler/rustc_codegen_ssa/src/back/write.rs
++++ b/compiler/rustc_codegen_ssa/src/back/write.rs
+@@ -80,6 +80,7 @@ pub struct ModuleConfig {
+     pub pgo_use: Option<PathBuf>,
+     pub pgo_sample_use: Option<PathBuf>,
+     pub debug_info_for_profiling: bool,
++    pub aeryn_hack_pseudo_probe_for_profiling: bool,
+     pub instrument_coverage: bool,
+ 
+     pub sanitizer: SanitizerSet,
+@@ -182,6 +183,7 @@ impl ModuleConfig {
+             pgo_use: if_regular!(sess.opts.cg.profile_use.clone(), None),
+             pgo_sample_use: if_regular!(sess.opts.cg.profile_sample_use.clone(), None),
+             debug_info_for_profiling: sess.opts.unstable_opts.debuginfo_for_profiling,
++            aeryn_hack_pseudo_probe_for_profiling: sess.opts.cg.aeryn_hack_pseudo_probe_for_profiling,
+             instrument_coverage: if_regular!(sess.instrument_coverage(), false),
+ 
+             sanitizer: if_regular!(sess.sanitizers(), SanitizerSet::empty()),
+diff --git a/compiler/rustc_interface/src/tests.rs b/compiler/rustc_interface/src/tests.rs
+index 0d584be..a5bdcf6 100644
+--- a/compiler/rustc_interface/src/tests.rs
++++ b/compiler/rustc_interface/src/tests.rs
+@@ -632,6 +632,7 @@ fn test_codegen_options_tracking_hash() {
+ 
+     // Make sure that changing a [TRACKED] option changes the hash.
+     // tidy-alphabetical-start
++    tracked!(aeryn_hack_pseudo_probe_for_profiling, true);
+     tracked!(code_model, Some(CodeModel::Large));
+     tracked!(collapse_macro_debuginfo, CollapseMacroDebuginfo::Yes);
+     tracked!(control_flow_guard, CFGuard::Checks);
+diff --git a/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp b/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp
+index beb63ad..4b3b477 100644
+--- a/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp
++++ b/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp
+@@ -695,7 +695,8 @@ extern "C" LLVMRustResult LLVMRustOptimize(
+     LLVMRustSanitizerOptions *SanitizerOptions, const char *PGOGenPath,
+     const char *PGOUsePath, bool InstrumentCoverage,
+     const char *InstrProfileOutput, const char *PGOSampleUsePath,
+-    bool DebugInfoForProfiling, void *LlvmSelfProfiler,
++    bool DebugInfoForProfiling, bool PseudoProbeForProfiling,
++    void *LlvmSelfProfiler,
+     LLVMRustSelfProfileBeforePassCallback BeforePassCallback,
+     LLVMRustSelfProfileAfterPassCallback AfterPassCallback,
+     const char *PostEnzymePasses, size_t PostEnzymePassesLen,
+@@ -749,15 +750,16 @@ extern "C" LLVMRustResult LLVMRustOptimize(
+         PGOOptions(PGOSampleUsePath, "", "", "", FS, PGOOptions::SampleUse,
+ #endif
+                    PGOOptions::NoCSAction, PGOOptions::ColdFuncOpt::Default,
+-                   DebugInfoForProfiling);
+-  } else if (DebugInfoForProfiling) {
++                   DebugInfoForProfiling, PseudoProbeForProfiling);
++  } else if (DebugInfoForProfiling || PseudoProbeForProfiling) {
+     PGOOpt = PGOOptions(
+ #if LLVM_VERSION_GE(22, 0)
+         "", "", "", "", PGOOptions::NoAction, PGOOptions::NoCSAction,
+ #else
+         "", "", "", "", FS, PGOOptions::NoAction, PGOOptions::NoCSAction,
+ #endif
+-        PGOOptions::ColdFuncOpt::Default, DebugInfoForProfiling);
++        PGOOptions::ColdFuncOpt::Default, DebugInfoForProfiling,
++        PseudoProbeForProfiling);
+   }
+ 
+   auto PB = PassBuilder(TM, PTO, PGOOpt, &PIC);
+diff --git a/compiler/rustc_session/src/config.rs b/compiler/rustc_session/src/config.rs
+index 753a4ed..6c2b33d 100644
+--- a/compiler/rustc_session/src/config.rs
++++ b/compiler/rustc_session/src/config.rs
+@@ -2776,6 +2776,14 @@ pub fn build_session_options(early_dcx: &mut EarlyDiagCtxt, matches: &getopts::M
+         );
+     }
+ 
++    if cg.aeryn_hack_pseudo_probe_for_profiling
++        && (cg.profile_generate.enabled() || cg.profile_use.is_some())
++    {
++        early_dcx.early_fatal(
++            "option `-C aeryn-hack-pseudo-probe-for-profiling` cannot be used with `-C profile-generate` or `-C profile-use`",
++        );
++    }
++
+     // Check for unstable values of `-C symbol-mangling-version`.
+     // This is what prevents them from being used on stable compilers.
+     match cg.symbol_mangling_version {
+diff --git a/compiler/rustc_session/src/options.rs b/compiler/rustc_session/src/options.rs
+index 0e06713..f2d4468 100644
+--- a/compiler/rustc_session/src/options.rs
++++ b/compiler/rustc_session/src/options.rs
+@@ -2204,6 +2204,10 @@ options! {
+     // - src/doc/rustc/src/codegen-options/index.md
+ 
+     // tidy-alphabetical-start
++    // Backported from rust-lang/rust#165492. aerynOS-local option: rename it back
++    // to `pseudo-probe-for-profiling` (or drop it) once the upstream flag lands.
++    aeryn_hack_pseudo_probe_for_profiling: bool = (false, parse_bool, [TRACKED],
++        "emit pseudo probes for context-sensitive sample profiling (CSSPGO) (default: no)"),
+     ar: () = ((), parse_ignore, [UNTRACKED],
+         "this option has been removed",
+         removed: Err),
+diff --git a/src/doc/rustc/src/codegen-options/index.md b/src/doc/rustc/src/codegen-options/index.md
+index 0f85e6d..b2081df 100644
+--- a/src/doc/rustc/src/codegen-options/index.md
++++ b/src/doc/rustc/src/codegen-options/index.md
+@@ -3,6 +3,20 @@
+ All of these options are passed to `rustc` via the `-C` flag, short for "codegen." You can see
+ a version of this list for your exact compiler by running `rustc -C help`.
+ 
++## aeryn-hack-pseudo-probe-for-profiling
++
++aerynOS-local option, backported from
++[rust-lang/rust#165492](https://github.com/rust-lang/rust/pull/165492).
++Emit LLVM pseudo probes, which land in the `.pseudo_probe` and
++`.pseudo_probe_desc` sections and let `llvm-profgen` build a
++context-sensitive (CSSPGO) sample profile that keeps inline context. Pair it
++with `-C debuginfo=line-tables-only` or `-Z debuginfo-for-profiling`.
++
++It cannot be combined with `-C profile-generate` or `-C profile-use`.
++
++The option is expected to be renamed to `pseudo-probe-for-profiling` (or
++dropped) once the upstream flag has landed.
++
+ ## code-model
+ 
+ This option lets you choose which code model to use. \
+diff --git a/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.rs b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.rs
+new file mode 100644
+index 0000000..ec21f36
+--- /dev/null
++++ b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.rs
+@@ -0,0 +1,2 @@
++//@ compile-flags: -C aeryn-hack-pseudo-probe-for-profiling -C profile-generate
++//~? ERROR option `-C aeryn-hack-pseudo-probe-for-profiling` cannot be used with `-C profile-generate` or `-C profile-use`
+diff --git a/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.stderr b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.stderr
+new file mode 100644
+index 0000000..7b30313
+--- /dev/null
++++ b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-generate-conflicting-flags.stderr
+@@ -0,0 +1,2 @@
++error: option `-C aeryn-hack-pseudo-probe-for-profiling` cannot be used with `-C profile-generate` or `-C profile-use`
++
+diff --git a/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.rs b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.rs
+new file mode 100644
+index 0000000..4a3eeea
+--- /dev/null
++++ b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.rs
+@@ -0,0 +1,2 @@
++//@ compile-flags: -C aeryn-hack-pseudo-probe-for-profiling -C profile-use=path
++//~? ERROR option `-C aeryn-hack-pseudo-probe-for-profiling` cannot be used with `-C profile-generate` or `-C profile-use`
+diff --git a/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.stderr b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.stderr
+new file mode 100644
+index 0000000..7b30313
+--- /dev/null
++++ b/tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.stderr
+@@ -0,0 +1,2 @@
++error: option `-C aeryn-hack-pseudo-probe-for-profiling` cannot be used with `-C profile-generate` or `-C profile-use`
++
+-- 
+2.56.1
+

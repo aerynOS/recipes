@@ -4,7 +4,7 @@
 name        : rust
 ### IMPORTANT NOTE: Rust does not have a stable ABI. This is particularly important for the kernel where the version of Rust used to build the kernel must exactly match the version used to build extramodules. In other words you MUST do a round of kernel rebuilds whenever Rust is upgraded.
 version     : "1.100.1"
-release     : 49
+release     : 50
 homepage    : https://www.rust-lang.org/
 upstreams   :
     - https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.xz : 0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad
@@ -80,6 +80,7 @@ setup       : |
 
     %patch %(pkgdir)/ldd-default.patch
     %patch %(pkgdir)/libdir.patch
+    %patch %(pkgdir)/aeryn-hack-pseudo-probe-for-profiling.patch
 build       : |
     LLVM_VERSION=$(${LLVM_CONFIG} --version)
     LLVM_MAJOR="$( cut -d '.' -f 1 <<< "${LLVM_VERSION}" )"
