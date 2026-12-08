@@ -23,6 +23,7 @@
 			"files": [
 				"/usr/bin/miriway",
 				"/usr/bin/miriway-background",
+				"/usr/bin/miriway-first-run",
 				"/usr/bin/miriway-run",
 				"/usr/bin/miriway-run-shell",
 				"/usr/bin/miriway-session",
@@ -42,6 +43,7 @@
 			"provides": [
 				"binary(miriway)",
 				"binary(miriway-background)",
+				"binary(miriway-first-run)",
 				"binary(miriway-run)",
 				"binary(miriway-run-shell)",
 				"binary(miriway-session)",
@@ -53,6 +55,6 @@
 		}
 	},
 	"source-name": "miriway",
-	"source-release": "4",
-	"source-version": "26.11"
+	"source-release": "5",
+	"source-version": "26.11.1"
 }

@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : miriway
-version     : "26.11"
-release     : 4
+version     : "26.11.1"
+release     : 5
 upstreams   :
-    - https://github.com/Miriway/Miriway/archive/refs/tags/v26.11.tar.gz : 59df3a4f0d69eb79b5c61bf2af6ad5751e0506511f34b4731334f17eaf4238ff
+    - https://github.com/Miriway/Miriway/archive/refs/tags/v26.11.1.tar.gz : 80930f88a808c5e17ade3e8a0330bbe9031a26ed2763493f9284e67cae9bbf39
 homepage    : https://github.com/Miriway/Miriway
 license     : GPL-3.0-only
 summary     : Mir based Wayland compositor
