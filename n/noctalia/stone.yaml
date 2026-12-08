@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : noctalia
-version     : "5.6.0"
-release     : 15
+version     : "5.7.0"
+release     : 16
 homepage    : https://github.com/noctalia-dev/noctalia
 upstreams   :
-    - https://github.com/noctalia-dev/noctalia/archive/refs/tags/v5.6.0.tar.gz : c2f0fcc30bae289ecc39ab495ae68120c5882902371cde14f4f08b8bf14210a1
+    - https://github.com/noctalia-dev/noctalia/archive/refs/tags/v5.7.0.tar.gz : 994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457
 summary     : A sleek and minimal desktop shell thoughtfully crafted for Wayland
 description : |
     Noctalia is a native Wayland desktop shell providing the shell layer around
@@ -40,12 +40,14 @@ builddeps   :
     - pkgconfig(wireplumber-0.5)
     - pkgconfig(xkbregistry)
     - stb
-rundeps:
+rundeps     :
     - binary(ddcutil)
     - binary(git)
     - binary(powerprofilesctl)
     - binary(upower)
     - sound-theme-freedesktop
+checkdeps   :
+    - dejavu-fonts-ttf
 setup       : |
     export CFLAGS+=" -I%(includedir)/stb"
     export CXXFLAGS+=" -I%(includedir)/stb"
@@ -53,7 +55,7 @@ setup       : |
     %meson \
         --libexecdir=lib \
         -Djemalloc=enabled \
-        -Dtests=disabled
+        -Dtests=enabled
 build       : |
     %meson_build
 install     : |
@@ -67,3 +69,5 @@ install     : |
     %install_file bash-completions %(installroot)%(bashcompletionsdir)/noctalia
     %install_file zsh-completions  %(installroot)%(zshcompletionsdir)/_noctalia
     %install_file fish-completions %(installroot)%(fishcompletionsdir)/noctalia.fish
+check       : |
+    %meson_test
