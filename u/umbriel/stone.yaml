@@ -3,7 +3,7 @@
 
 name        : umbriel
 version     : "1.0.0"
-release     : 1
+release     : 2
 homepage    : https://github.com/noctalia-dev/umbriel
 upstreams   :
     - https://github.com/noctalia-dev/umbriel/archive/refs/tags/v1.0.0.tar.gz : d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05
@@ -42,6 +42,8 @@ builddeps   :
 rundeps     :
     - xdg-desktop-portal-umbriel
 setup       : |
+    %csspgo_setup
+
     %meson
 build       : |
     %meson_build
