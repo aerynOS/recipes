@@ -3,7 +3,7 @@
 
 name        : pixman
 version     : "0.46.4"
-release     : 11
+release     : 12
 homepage    : https://gitlab.freedesktop.org/pixman/pixman
 upstreams   :
     - https://gitlab.freedesktop.org/pixman/pixman/-/archive/pixman-0.46.4/pixman-pixman-0.46.4.tar.gz : 1b8288086e5da0ec5cb95cf174a919cc6fe4548f10dc3cd873b3bb1d9e8fdeab
@@ -14,6 +14,8 @@ license     : MIT
 checkdeps   :
     - pkgconfig(libpng)
 setup       : |
+    %csspgo_setup
+
     %meson \
         -Dtests=enabled
 build       : |
