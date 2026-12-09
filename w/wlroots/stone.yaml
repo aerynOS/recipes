@@ -3,7 +3,7 @@
 
 name        : wlroots
 version     : "0.20.2"
-release     : 13
+release     : 14
 homepage    : https://gitlab.freedesktop.org/wlroots/wlroots/
 upstreams   :
     - https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.2/downloads/wlroots-0.20.2.tar.gz:
@@ -44,15 +44,14 @@ builddeps   :
 rundeps     :
     - binary(Xwayland)
     - hwdata
-tuning      :
-    - lto: false
-    - symbolic: false
 setup       : |
     if [ -d ../compat ]; then
         pushd ../compat
         %meson
         popd
     fi
+
+    %csspgo_setup
 
     %meson
 build       : |
