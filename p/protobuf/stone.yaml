@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : protobuf
-version     : "36.2"
-release     : 19
+version     : "37.0"
+release     : 20
 homepage    : https://github.com/protocolbuffers/protobuf
 upstreams   :
-    - https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protobuf-36.2.tar.gz : 3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64
+    - https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz : d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d
 summary     : Protocol Buffers - Google's data interchange format
 description : |
     Protocol Buffers - Google's data interchange format
