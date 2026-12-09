@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cpp-utilities
-version     : "5.37.0"
-release     : 15
+version     : "5.38.0"
+release     : 16
 upstreams   :
-    - https://github.com/Martchus/cpp-utilities/archive/refs/tags/v5.37.0.tar.gz : 9e212e8c873b2de410bb9e23a7fcf65ddbae3ba5484cd52992ed66eefa30e608
+    - https://github.com/Martchus/cpp-utilities/archive/refs/tags/v5.38.0.tar.gz : 3d3aac45e9cdc4c98a3e2b260e1aa9e479c4f4287f4e4d579490d7905916df78
 homepage    : https://github.com/Martchus/cpp-utilities
 license     : GPL-2.0-or-later
 summary     : Common C++ classes and routines such as argument parser, IO and conversion utilities

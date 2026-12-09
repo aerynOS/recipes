@@ -15,7 +15,7 @@
 			],
 			"files": [
 				"/usr/lib/libc++utilities.so.5",
-				"/usr/lib/libc++utilities.so.5.37.0"
+				"/usr/lib/libc++utilities.so.5.38.0"
 			],
 			"name": "cpp-utilities",
 			"provides": [
@@ -114,6 +114,6 @@
 		}
 	},
 	"source-name": "cpp-utilities",
-	"source-release": "15",
-	"source-version": "5.37.0"
+	"source-release": "16",
+	"source-version": "5.38.0"
 }
