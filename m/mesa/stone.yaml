@@ -5,15 +5,15 @@ name        : mesa
 ### IMPORTANT: Use the update-mesa.py script to update this package
 
 ##@@BEGIN_VERSION
-version     : "26.3.1"
+version     : "26.3.2"
 ##@@END_VERSION
 # Note: keep mesa-clc in-sync with this package version-wise
-release     : 101
+release     : 102
 homepage    : https://mesa3d.org/
 upstreams   :
 ##@@BEGIN_SOURCE
-    - https://mesa.freedesktop.org/archive/mesa-26.3.1.tar.xz:
-        hash: 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
+    - https://mesa.freedesktop.org/archive/mesa-26.3.2.tar.xz:
+        hash: a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
         unpackdir: mesa
 ##@@END_SOURCE
 
@@ -206,7 +206,6 @@ builddeps   :
     - rust-32bit
 tuning      :
     - lto: false
-    - symbolic: false
     - optimize: speed
 emul32      : true
 profiles    :
@@ -227,12 +226,7 @@ environment : |
     _IS_64BIT_FEAT="enabled"
 
     # Temporary for testing PGO server
-    export CFLAGS+=" -fdebug-info-for-profiling -funique-internal-linkage-names"
-    export CXXFLAGS+=" -fdebug-info-for-profiling -funique-internal-linkage-names"
-
-    # BB address map + block hashes for Propeller profile collection
-    export CFLAGS+=" -fbasic-block-address-map -mllvm -emit-bb-hash"
-    export CXXFLAGS+=" -fbasic-block-address-map -mllvm -emit-bb-hash"
+    %csspgo_setup
 
     EXTRA_VK_DRIVERS=",gfxstream,nouveau"
 setup       : |
