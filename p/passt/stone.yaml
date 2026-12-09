@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : passt
-version     : "2026_10_02.cba3570"
-release     : 5
+version     : "2026_12_04.a39d958"
+release     : 6
 homepage    : https://passt.top/passt/about/
 upstreams   :
-    - https://passt.top/passt/snapshot/passt-2026_10_02.cba3570.tar.zst : e56b9695239eae3675ba461a4d70bdf3840599f82e5cefe0f1a1fe185f1f128d
+    - https://passt.top/passt/snapshot/passt-2026_12_04.a39d958.tar.zst : abcac0aa4e8cfc7410ed4b3b068dafc90047592c382d30724668adb218bc18b7
 summary     : User-mode networking daemons for virtual machines and namespaces
 description : |
     passt implements a translation layer between a Layer-2 network interface and
@@ -18,7 +18,7 @@ description : |
     for network namespaces: traffic is forwarded using a tap interface inside the
     namespace, without the need to create further interfaces on the host, hence not
     requiring any capabilities or privileges.
-license     : 
+license     :
     - GPL-2.0-or-later
     - BSD-3-Clause
 build       : |
