@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python
-version     : "3.14.10"
-release     : 30
+version     : "3.14.11"
+release     : 31
 homepage    : https://www.python.org
 upstreams   :
-    - https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz : de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
+    - https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz : 700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335
 summary     : Python language interpreter
 description : |
     Python language interpreter
