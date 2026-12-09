@@ -3,7 +3,7 @@
 
 name        : llvm-propeller
 version     : "0.r320.386f498"
-release     : 1
+release     : 2
 homepage    : https://github.com/google/llvm-propeller
 upstreams   :
     # Newer snapshots need LLVM 24 APIs (BBAddrMap::FuncGUID, the DenseMap
