@@ -37,7 +37,7 @@
 				"soname(libcrypto.so.4(x86_64))",
 				"soname(libelf.so.1(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
-				"soname(libprotobuf.so.36.2.0(x86_64))",
+				"soname(libprotobuf.so.37.0.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -50,6 +50,6 @@
 		}
 	},
 	"source-name": "llvm-propeller",
-	"source-release": "1",
+	"source-release": "2",
 	"source-version": "0.r320.386f498"
 }
