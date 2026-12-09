@@ -3,7 +3,7 @@
 
 name        : libglvnd
 version     : "1.7.0"
-release     : 11
+release     : 12
 homepage    : https://gitlab.freedesktop.org/glvnd/libglvnd
 upstreams   :
     - https://gitlab.freedesktop.org/-/project/4399/uploads/c24806c283070dc70700234ca8ffacf8/libglvnd-1.7.0.tar.gz : 13ae5bb99a5a2869fbe00aadb49b21fd9c13dfbf59844b0f88d521098094d44a
@@ -21,6 +21,8 @@ tuning      :
     - optimize: speed
 emul32      : true
 setup       : |
+    %csspgo_setup
+
     %meson \
         -Dgles1=false
 build       : |
