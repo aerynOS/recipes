@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dbus
-version     : "1.16.4"
-release     : 16
+version     : "1.16.6"
+release     : 17
 summary     : D-Bus Message Bus System
 license     :
     - AFL-2.1
@@ -12,7 +12,7 @@ homepage    : https://www.freedesktop.org/wiki/Software/dbus
 description : |
     D-Bus Message Bus System
 upstreams   :
-    - https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz: d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac
+    - https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz: b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a
 builddeps   :
     - pkgconfig(audit)
     - pkgconfig32(expat)
