@@ -5,6 +5,7 @@ releases:
   id: 1215
   rss: ~
 security:
+  # Last checked 2026-12-09
   cpe:
   - vendor: gnupg
     product: gnupg
