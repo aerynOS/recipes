@@ -2974,7 +2974,7 @@
 				"soname(libmatroska.so.7(x86_64))",
 				"soname(libmtp.so.9(x86_64))",
 				"soname(libnfs.so.18(x86_64))",
-				"soname(libprotobuf-lite.so.36.2.0(x86_64))",
+				"soname(libprotobuf-lite.so.37.0.0(x86_64))",
 				"soname(libsamplerate.so.0(x86_64))",
 				"soname(libsoxr.so.0(x86_64))",
 				"soname(libspeexdsp.so.1(x86_64))",
@@ -3308,6 +3308,6 @@
 		}
 	},
 	"source-name": "vlc",
-	"source-release": "36",
+	"source-release": "37",
 	"source-version": "3.0.24"
 }
