@@ -1,0 +1,61 @@
+diff --git a/PACKAGING.md b/PACKAGING.md
+index f38500456f..9a9c82eb56 100644
+--- a/PACKAGING.md
++++ b/PACKAGING.md
+@@ -240,7 +240,7 @@ ## Verification
+ meson test -C build-check --print-errorlogs
+ ```
+ 
+-Tests additionally need Python 3, `dbus-daemon`, `glib-compile-schemas`, `wayland-server` development files and libwebp development files. Provide FFmpeg, ffmpegthumbnailer, Poppler utilities, 7-Zip and image loaders, including AVIF/HEIF support. The `thumbnail` suite's format checks expect a Glycin-enabled GdkPixbuf; without Glycin its PNG-compressed ICO check fails. Ordinary headless suites need no compositor; their local-VFS override does not verify GVfs activation.
++Tests additionally need Python 3, `dbus-daemon`, `glib-compile-schemas`, `wayland-server` development files and libwebp development files. Provide FFmpeg, Poppler utilities, 7-Zip and image loaders, including AVIF/HEIF support. The optional `ffmpegthumbnailer` executable enables the real filmstrip comparison in the `thumbnail` suite; without it the suite checks plain video thumbnails, and missing and failing helper fallback checks always run. The suite's format checks expect a Glycin-enabled GdkPixbuf; without Glycin its PNG-compressed ICO check fails. Ordinary headless suites need no compositor; their local-VFS override does not verify GVfs activation.
+ 
+ Smoke-test the installed binary's help/version, configuration validation, fonts, completions and an installed window with asset overrides unset. Verify image/helper availability and session access to `trash:///`. Use disposable files for operation checks. Destructive whole-Trash checks require a private mount namespace hiding user drives, not just temporary HOME/XDG directories.
+ 
+diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
+index 378d99d473..54073b92e7 100644
+--- a/tests/thumbnail_test.cpp
++++ b/tests/thumbnail_test.cpp
+@@ -933,7 +933,6 @@
+   }
+   void testVideoFilmstrips(const Fixture& fixture) {
+     const luciole::GString helper(g_find_program_in_path("ffmpegthumbnailer"));
+-    TEST_CHECK(helper);
+     const auto video = fixture.root / "filmstrip café\n.mp4";
+     command(
+         {"ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "color=c=red:s=128x64:r=10:d=1", "-c:v", "mpeg4",
+@@ -948,17 +947,24 @@
+     const auto plain = render(luciole::ThumbnailPurpose::Preview);
+     const auto framed = render(luciole::ThumbnailPurpose::Thumbnail);
+     TEST_CHECK(plain && framed && plain->width == 128 && plain->height == 64);
+-    const auto pngInput = fixture.root / "selected-frame.png";
+-    const auto referencePath = fixture.root / "reference-filmstrip.png";
+-    write(pngInput, png(*plain));
+-    command(
+-        {helper.get(), "-i", pngInput.native(), "-o", referencePath.native(), "-s", "128", "-t", "0", "-f", "-c", "png"}
+-    );
+-    const auto bytes = luciole::readThumbnailFile(referencePath, 8U * 1024U * 1024U);
+-    TEST_CHECK(bytes);
+-    const auto reference = luciole::readThumbnailPng(*bytes, 128);
+-    TEST_CHECK(reference && framed->width == reference->image.width && framed->height == reference->image.height);
+-    TEST_CHECK(framed->rgba == reference->image.rgba && framed->rgba != plain->rgba);
++    TEST_CHECK(framed->width == plain->width && framed->height == plain->height);
++    if (helper) {
++      const auto pngInput = fixture.root / "selected-frame.png";
++      const auto referencePath = fixture.root / "reference-filmstrip.png";
++      write(pngInput, png(*plain));
++      command(
++          {helper.get(), "-i", pngInput.native(), "-o", referencePath.native(), "-s", "128", "-t", "0", "-f", "-c",
++           "png"}
++      );
++      const auto bytes = luciole::readThumbnailFile(referencePath, 8U * 1024U * 1024U);
++      TEST_CHECK(bytes);
++      const auto reference = luciole::readThumbnailPng(*bytes, 128);
++      TEST_CHECK(reference && framed->width == reference->image.width && framed->height == reference->image.height);
++      TEST_CHECK(framed->rgba == reference->image.rgba && framed->rgba != plain->rgba);
++    } else {
++      std::println("ffmpegthumbnailer unavailable: verifying plain video thumbnail fallback");
++      TEST_CHECK(framed->rgba == plain->rgba);
++    }
+     const auto center = (static_cast<std::size_t>(framed->height / 2) * framed->width + framed->width / 2) * 4;
+     TEST_CHECK(framed->rgba[center] > 200 && framed->rgba[center + 1] < 20);
+ 
