@@ -21,7 +21,7 @@
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libicui18n.so.79(x86_64))",
 				"soname(libicuuc.so.79(x86_64))",
-				"soname(libprotobuf.so.36.2.0(x86_64))",
+				"soname(libprotobuf.so.37.0.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -99,6 +99,6 @@
 		}
 	},
 	"source-name": "libphonenumber",
-	"source-release": "20",
+	"source-release": "21",
 	"source-version": "9.0.45"
 }
