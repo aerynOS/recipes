@@ -3,7 +3,7 @@
 
 name        : sqlite
 version     : "3.55.0"
-release     : 27
+release     : 28
 homepage    : https://www.sqlite.org
 upstreams   :
     - https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz:
@@ -40,6 +40,10 @@ profiles    :
             extra_args="--enable-readline"
             export CFLAGS+=" -mllvm -vp-counters-per-site=4"
         workload: |
+            # The library is built as libsqlite3.so but we need libsqlite3.so.0 for the dynamic loader to be satisfied
+            ln -s libsqlite3.so libsqlite3.so.0
+            export LD_LIBRARY_PATH=$PWD
+
             pushd ../ClickBench/sqlite
 
             # Expected to fail
@@ -59,6 +63,9 @@ profiles    :
                     %(workdir)/sqlite3 mydb <<<"${query}"
                 done
             done
+
+            popd
+            rm libsqlite3.so.0
 setup       : |
     # When this C-preprocessor macro is defined, SQLite includes some additional APIs that provide convenient access to meta-data about tables and queries
     export CPPFLAGS+=" -DSQLITE_ENABLE_COLUMN_METADATA=1"
@@ -89,7 +96,7 @@ setup       : |
     # --soname=legacy ensures that the soname is set to the legacy libsqlite3.so.0 value (https://sqlite.org/src/forumpost/5a3b44f510df8ded)
     %configure \
         --disable-static \
-        --disable-static-cli-shell \
+        --disable-static-shell \
         --enable-fts4 \
         --enable-fts5 \
         --enable-geopoly \
