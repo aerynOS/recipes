@@ -3,7 +3,7 @@
 
 name        : wayland
 version     : "1.26.0"
-release     : 10
+release     : 11
 homepage    : https://wayland.freedesktop.org
 upstreams   :
     - https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz : 64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3
@@ -25,6 +25,8 @@ builddeps   :
     # mdbook for docs
 emul32      : true
 setup       : |
+    %csspgo_setup
+
     %meson \
         -Ddocumentation=false \
         -Dtests=false

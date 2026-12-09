@@ -49,7 +49,6 @@
 			"depends": [
 				"soname(libc.so.6(386))",
 				"soname(libffi.so.8(386))",
-				"soname(libgcc_s.so.1(386))",
 				"wayland"
 			],
 			"files": [
@@ -169,6 +168,6 @@
 		}
 	},
 	"source-name": "wayland",
-	"source-release": "10",
+	"source-release": "11",
 	"source-version": "1.26.0"
 }
