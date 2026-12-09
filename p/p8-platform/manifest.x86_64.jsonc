@@ -10,7 +10,7 @@
 			],
 			"files": [
 				"/usr/lib/libp8-platform.so.2",
-				"/usr/lib/libp8-platform.so.2.1.0"
+				"/usr/lib/libp8-platform.so.2.2.0"
 			],
 			"name": "p8-platform",
 			"provides": [
@@ -50,6 +50,6 @@
 		}
 	},
 	"source-name": "p8-platform",
-	"source-release": "2",
-	"source-version": "2.1.0.1"
+	"source-release": "3",
+	"source-version": "2.2.0"
 }
