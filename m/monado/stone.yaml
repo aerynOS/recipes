@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : monado
-version     : "25.1.0~git.2b7f5cb"
-release     : 6
+version     : "25.1.0~git.07c0fe1"
+release     : 7
 homepage    : https://monado.dev/
 upstreams   :
-    - git|https://gitlab.freedesktop.org/monado/monado.git : 2b7f5cb0fb0b5b5e7b6b12e85e94b08bd37e4463 # 2b7f5cb0fb0b5b5e7b6b12e85e94b08bd37e446
+    - git|https://gitlab.freedesktop.org/monado/monado.git : 07c0fe1c9091352cccd71e3f4e9301ec6ab3cc52
 summary     : The open source XR runtime
 description : |
     Monado is an open source XR runtime delivering immersive experiences such as VR and AR on mobile, PC/desktop,
@@ -52,6 +52,7 @@ builddeps   :
     # - LeapV2
     # - LeapSDK
     # - ONNXRuntime
+    # - Ceres
     # - Percetto
     # - libuvc
     # - survive
