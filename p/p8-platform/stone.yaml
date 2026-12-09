@@ -1,25 +1,21 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : p8-platform
-version     : "2.1.0.1"
-release     : 2
-upstreams   :
-    - https://github.com/Pulse-Eight/platform/archive/p8-platform-2.1.0.1.tar.gz : 064f8d2c358895c7e0bea9ae956f8d46f3f057772cb97f2743a11d478a0f68a0
-license     : GPL-2.0-or-later
+version     : "2.2.0"
+release     : 3
 homepage    : https://github.com/Pulse-Eight/platform
+upstreams   :
+    - https://github.com/Pulse-Eight/platform/archive/p8-platform-2.2.0.tar.gz : e1a0669e54793794afb5965d7d35a5456d8dbbda772fe505824c481279887ba0
 summary     : Platform support library used by libCEC and binary add-ons for Kodi
 description : |
     Platform support library used by libCEC and binary add-ons for Kodi
+license     : GPL-2.0-or-later
 tuning      :
     - lto: full
 setup       : |
     %cmake \
-        -DBUILD_SHARED_LIBS=TRUE \
-        -DCMAKE_INSTALL_PREFIX=%(prefix) \
-        -DCMAKE_INSTALL_LIBDIR=%(libdir) \
-        -DCMAKE_INSTALL_LIBDIR_NOARCH=%(libdir) \
-        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+        -DBUILD_SHARED_LIBS=TRUE
 build       : |
     %cmake_build
 install     : |
