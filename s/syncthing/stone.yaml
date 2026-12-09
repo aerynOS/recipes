@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : syncthing
-version     : "2.1.7"
-release     : 19
+version     : "2.2.0"
+release     : 20
 homepage    : https://syncthing.net
 upstreams   :
-    - https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-source-v2.1.7.tar.gz : 5b84abd0e8b187f618fb2c38c37fa37ce0b377a275d3e0b981bad94176a24afa
+    - https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-source-v2.2.0.tar.gz : 52c5d17cb293e491485f284f4148cb9d0379c68c087179d350ee7bbb993b5540
 summary     : Continuous file synchronization program
 description : |
     It synchronizes files between two or more computers in real time,
