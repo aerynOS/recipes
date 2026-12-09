@@ -5,6 +5,7 @@ releases:
   id: 1623
   rss: ~
 security:
+  # Last checked 2026-12-09
   cpe:
   - vendor: gnupg
     product: libgcrypt

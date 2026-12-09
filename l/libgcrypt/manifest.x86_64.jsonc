@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libgcrypt.so.20",
-				"/usr/lib/libgcrypt.so.20.8.9"
+				"/usr/lib/libgcrypt.so.20.9.0"
 			],
 			"name": "libgcrypt",
 			"provides": [
@@ -56,6 +56,6 @@
 		}
 	},
 	"source-name": "libgcrypt",
-	"source-release": "13",
-	"source-version": "1.12.4"
+	"source-release": "14",
+	"source-version": "1.12.5"
 }
