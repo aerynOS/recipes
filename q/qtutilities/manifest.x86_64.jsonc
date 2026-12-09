@@ -23,7 +23,7 @@
 			],
 			"files": [
 				"/usr/lib/libqtutilities-qt6.so.6",
-				"/usr/lib/libqtutilities-qt6.so.6.23.0"
+				"/usr/lib/libqtutilities-qt6.so.6.24.0"
 			],
 			"name": "qtutilities",
 			"provides": [
@@ -87,6 +87,7 @@
 				"/usr/share/qtutilities-qt6/cmake/modules/QtGuiConfig.cmake",
 				"/usr/share/qtutilities-qt6/cmake/modules/QtJsProviderConfig.cmake",
 				"/usr/share/qtutilities-qt6/cmake/modules/QtLinkage.cmake",
+				"/usr/share/qtutilities-qt6/cmake/modules/QtUtilitiesIcons.cmake",
 				"/usr/share/qtutilities-qt6/cmake/modules/QtWebViewProviderConfig.cmake",
 				"/usr/share/qtutilities-qt6/cmake/qtutilities-qt6Config.cmake",
 				"/usr/share/qtutilities-qt6/cmake/qtutilities-qt6ConfigVersion.cmake",
@@ -110,6 +111,6 @@
 		}
 	},
 	"source-name": "qtutilities",
-	"source-release": "17",
-	"source-version": "6.23.0"
+	"source-release": "18",
+	"source-version": "6.24.0"
 }

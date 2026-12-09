@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : qtutilities
-version     : "6.23.0"
-release     : 17
+version     : "6.24.0"
+release     : 18
 upstreams   :
-    - https://github.com/Martchus/qtutilities/archive/refs/tags/v6.23.0.tar.gz : ae984301e080278b5eda612a8628845fd826efda5fb8b8aa651df7f28c347a78
+    - https://github.com/Martchus/qtutilities/archive/refs/tags/v6.24.0.tar.gz : d558b56157e77dece041f8a65179de6118115bb8b69e3dbda16b4fafd0ed5945
 homepage    : https://github.com/Martchus/qtutilities
 license     : GPL-2.0-or-later
 summary     : Common Qt related C++ classes and routines used by Martchus applications such as dialogs, widgets and models
