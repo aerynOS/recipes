@@ -20,9 +20,9 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libqtforkawesome-qt6.so.0.3.4",
+				"/usr/lib/libqtforkawesome-qt6.so.0.3.5",
 				"/usr/lib/libqtforkawesome-qt6.so.1",
-				"/usr/lib/libqtquickforkawesome-qt6.so.0.3.4",
+				"/usr/lib/libqtquickforkawesome-qt6.so.0.3.5",
 				"/usr/lib/libqtquickforkawesome-qt6.so.1",
 				"/usr/lib/qt6/plugins/iconengines/libqtforkawesomeiconengine-qt6.so"
 			],
@@ -91,6 +91,6 @@
 		}
 	},
 	"source-name": "qtforkawesome",
-	"source-release": "5",
-	"source-version": "0.3.4"
+	"source-release": "6",
+	"source-version": "0.3.5"
 }

@@ -5,5 +5,5 @@ releases:
   id: 382286
   rss: https://github.com/Martchus/qtforkawesome/releases.atom
 security:
-  # Last checked 20250525
+  # No CPE found, last checked 2026-12-09
   cpe: ~
