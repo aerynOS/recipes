@@ -668,7 +668,7 @@
 				"soname(libopencv_geometry.so.501(x86_64))",
 				"soname(libopencv_imgcodecs.so.501(x86_64))",
 				"soname(libopencv_imgproc.so.501(x86_64))",
-				"soname(libprotobuf.so.36.2.0(x86_64))",
+				"soname(libprotobuf.so.37.0.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -1586,6 +1586,6 @@
 		}
 	},
 	"source-name": "opencv",
-	"source-release": "29",
+	"source-release": "30",
 	"source-version": "5.1.0"
 }
