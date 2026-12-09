@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : thunderbird
-version     : "161.0"
-release     : 64
+version     : "162.0"
+release     : 65
 homepage    : https://www.thunderbird.net/
 upstreams   :
-    - https://releases.mozilla.org/pub/thunderbird/releases/161.0/source/thunderbird-161.0.source.tar.xz : 8b5c3b7757dd4ca60d1df67b7c3c047d8e171d6756a46c8bb7826aecd2429709
+    - https://releases.mozilla.org/pub/thunderbird/releases/162.0/source/thunderbird-162.0.source.tar.xz : 8c3971db493d1e2dc9df325b5a28c0562ef756d773eb6e4dad38186b2ccd5792
 summary     : Thunderbird Email Client
 description : |
     Thunderbird Email Client
@@ -62,6 +62,8 @@ environment : |
 setup       : |
     %patch %(pkgdir)/patches/0001-Fix-Firefox-Thunderbird-envvar-conflicts.patch
     %patch %(pkgdir)/patches/0002-Add-launchable-to-AppStream-metadata.patch
+    # Remove when updating to 163+: https://github.com/mozilla-firefox/firefox/commit/9c73b0ade317
+    %patch %(pkgdir)/patches/0003-Add-missing-include-for-GdkIsWaylandDisplay.patch
 
     cp %(pkgdir)/build/mozconfig .
     sed -e 's|@@JOBCOUNT@@|%(jobs)|' -e 's|@@LIBDIR@@|%(libdir)|' -i mozconfig

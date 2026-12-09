@@ -1,0 +1,33 @@
+From 9c73b0ade31703ca8b5493a698b3fd501cabbf28 Mon Sep 17 00:00:00 2001
+From: Robert Mader <robert.mader@collabora.com>
+Date: Wed, 25 Nov 2026 09:21:52 +0000
+Subject: [PATCH] Bug 2097552 - Add missing include for GdkIsWaylandDisplay(),
+ r=stransky,gtk-reviewers
+
+Otherwise Wayland-only builds fail - at least on my setup.
+
+Differential Revision: https://phabricator.services.mozilla.com/D346029
+
+Backported to Thunderbird 162; fixed upstream in 163.
+
+Origin: https://github.com/mozilla-firefox/firefox/commit/9c73b0ade31703ca8b5493a698b3fd501cabbf28
+Bug: https://bugzilla.mozilla.org/show_bug.cgi?id=2097552
+Forwarded: not-needed
+Last-Update: 2026-12-08
+
+---
+ widget/gtk/BufferSurface.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/widget/gtk/BufferSurface.cpp b/widget/gtk/BufferSurface.cpp
+index b703217d17e59..8158171f8ed7c 100644
+--- a/widget/gtk/BufferSurface.cpp
++++ b/widget/gtk/BufferSurface.cpp
+@@ -17,6 +17,7 @@
+ #include "GLContextEGL.h"
+ #include "GLContextProvider.h"
+ #include "ScopedGLHelpers.h"
++#include "mozilla/WidgetUtilsGtk.h"
+ #include "mozilla/widget/DMABufDevice.h"
+ 
+ using namespace mozilla;
