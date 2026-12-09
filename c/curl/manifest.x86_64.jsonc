@@ -736,6 +736,6 @@
 		}
 	},
 	"source-name": "curl",
-	"source-release": "35",
-	"source-version": "8.23.0"
+	"source-release": "36",
+	"source-version": "8.24.0"
 }
