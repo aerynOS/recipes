@@ -17,8 +17,7 @@
 				"cmake(Qt6WebEngineWidgets)",
 				"cmake(c++utilities)",
 				"cmake(qtforkawesome-qt6)",
-				"cmake(qtutilities-qt6)",
-				"pkgconfig(cppunit)"
+				"cmake(qtutilities-qt6)"
 			],
 			"depends": [
 				"binary(syncthing)",
@@ -48,12 +47,12 @@
 			"files": [
 				"/usr/bin/syncthingctl",
 				"/usr/bin/syncthingtray",
-				"/usr/lib/libsyncthingconnector.so.2.1.9",
-				"/usr/lib/libsyncthingconnector.so.41",
-				"/usr/lib/libsyncthingmodel.so.2.1.9",
-				"/usr/lib/libsyncthingmodel.so.41",
-				"/usr/lib/libsyncthingwidgets.so.2.1.9",
-				"/usr/lib/libsyncthingwidgets.so.41",
+				"/usr/lib/libsyncthingconnector.so.2.1.10",
+				"/usr/lib/libsyncthingconnector.so.42",
+				"/usr/lib/libsyncthingmodel.so.2.1.10",
+				"/usr/lib/libsyncthingmodel.so.42",
+				"/usr/lib/libsyncthingwidgets.so.2.1.10",
+				"/usr/lib/libsyncthingwidgets.so.42",
 				"/usr/share/applications/syncthingtray.desktop",
 				"/usr/share/bash-completion/completions/syncthingctl",
 				"/usr/share/bash-completion/completions/syncthingtray",
@@ -64,9 +63,9 @@
 			"provides": [
 				"binary(syncthingctl)",
 				"binary(syncthingtray)",
-				"soname(libsyncthingconnector.so.41(x86_64))",
-				"soname(libsyncthingmodel.so.41(x86_64))",
-				"soname(libsyncthingwidgets.so.41(x86_64))"
+				"soname(libsyncthingconnector.so.42(x86_64))",
+				"soname(libsyncthingmodel.so.42(x86_64))",
+				"soname(libsyncthingwidgets.so.42(x86_64))"
 			]
 		},
 		"syncthingtray-devel": {
@@ -84,8 +83,7 @@
 				"cmake(Qt6WebEngineWidgets)",
 				"cmake(c++utilities)",
 				"cmake(qtforkawesome-qt6)",
-				"cmake(qtutilities-qt6)",
-				"pkgconfig(cppunit)"
+				"cmake(qtutilities-qt6)"
 			],
 			"depends": [
 				"pkgconfig(Qt6Core)",
@@ -215,8 +213,7 @@
 				"cmake(Qt6WebEngineWidgets)",
 				"cmake(c++utilities)",
 				"cmake(qtforkawesome-qt6)",
-				"cmake(qtutilities-qt6)",
-				"pkgconfig(cppunit)"
+				"cmake(qtutilities-qt6)"
 			],
 			"depends": [
 				"soname(libKF6ConfigCore.so.6(x86_64))",
@@ -236,36 +233,15 @@
 				"soname(libqtquickforkawesome-qt6.so.1(x86_64))",
 				"soname(libqtutilities-qt6.so.6(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
-				"soname(libsyncthingconnector.so.41(x86_64))",
-				"soname(libsyncthingmodel.so.41(x86_64))",
-				"soname(libsyncthingwidgets.so.41(x86_64))"
+				"soname(libsyncthingconnector.so.42(x86_64))",
+				"soname(libsyncthingmodel.so.42(x86_64))",
+				"soname(libsyncthingwidgets.so.42(x86_64))"
 			],
 			"files": [
 				"/usr/lib/qt6/plugins/kf6/kfileitemaction/libsyncthingfileitemaction.so",
 				"/usr/lib/qt6/plugins/plasma/applets/martchus.syncthingplasmoid.so",
 				"/usr/share/metainfo/io.github.martchus.syncthingfileitemaction.metainfo.xml",
-				"/usr/share/metainfo/io.github.martchus.syncthingplasmoid.metainfo.xml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/CompactRepresentation.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DetailItem.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DetailView.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DevicesPage.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DirectoriesPage.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DownloadsPage.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/FilterTextField.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/FullRepresentation.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/IconLabel.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/RecentChangesPage.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/SectionHeader.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/StatisticsView.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TabButton.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TinyButton.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolBar.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolButton.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolTipView.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TopLevelItem.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TopLevelView.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/main.qml",
-				"/usr/share/plasma/plasmoids/martchus.syncthingplasmoid/metadata.json"
+				"/usr/share/metainfo/io.github.martchus.syncthingplasmoid.metainfo.xml"
 			],
 			"name": "syncthingtray-kde",
 			"provides": [
@@ -275,6 +251,6 @@
 		}
 	},
 	"source-name": "syncthingtray",
-	"source-release": "26",
-	"source-version": "2.1.9"
+	"source-release": "27",
+	"source-version": "2.1.10"
 }

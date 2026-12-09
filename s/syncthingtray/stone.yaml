@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : syncthingtray
-version     : "2.1.9"
-release     : 26
+version     : "2.1.10"
+release     : 27
 homepage    : https://martchus.github.io/syncthingtray/
 upstreams   :
-    - https://github.com/Martchus/syncthingtray/archive/refs/tags/v2.1.9.tar.gz : 1ea90b8e92d19989f6e3fd900027b4e11c8e28bf2e1994834df7aeab8924cbca
+    - https://github.com/Martchus/syncthingtray/archive/refs/tags/v2.1.10.tar.gz : ff5cabb5edf4057dc7cf59833fd272e2099ad2b6c53ee7abd03ba60b93caa882
 summary     : Tray application for Syncthing
 description : |
     Syncthing Tray provides a tray icon and further platform integration for Syncthing.
@@ -26,8 +26,7 @@ builddeps   :
     - cmake(c++utilities)
     - cmake(qtforkawesome-qt6)
     - cmake(qtutilities-qt6)
-checkdeps   :
-    - pkgconfig(cppunit)
+# Tests spawn a live Syncthing instance and need a desktop session, so they cannot run in the sandbox
 rundeps     :
     - binary(syncthing)
 setup       : |

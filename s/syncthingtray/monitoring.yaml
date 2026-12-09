@@ -5,5 +5,5 @@ releases:
   id: 382288
   rss: https://github.com/Martchus/syncthingtray/releases.atom
 security:
-  # Last checked 20250813
+  # No CPE found, last checked 2026-12-09
   cpe: ~
