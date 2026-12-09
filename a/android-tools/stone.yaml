@@ -3,7 +3,7 @@
 
 name        : android-tools
 version     : "37.0.1"
-release     : 11
+release     : 12
 homepage    : https://developer.android.com/tools
 upstreams   :
     - https://github.com/nmeum/android-tools/releases/download/37.0.1/android-tools-37.0.1.tar.xz:
