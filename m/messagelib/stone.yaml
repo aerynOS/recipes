@@ -3,7 +3,7 @@
 
 name        : messagelib
 version     : "26.12.0"
-release     : 28
+release     : 29
 homepage    : https://invent.kde.org/pim/messagelib
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/messagelib-26.12.0.tar.xz : 447169c860762ae96a411fd63b5dae3caad3348aa88e1b778265582cc8d902a1
@@ -31,6 +31,7 @@ builddeps   :
     - cmake(KF6Mime)
     - cmake(KF6NewStuff)
     - cmake(KF6Notifications)
+    - cmake(KF6Service)
     - cmake(KF6Sonnet)
     - cmake(KF6SyntaxHighlighting)
     - cmake(KF6TextTemplate)
