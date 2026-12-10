@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ksanecore
-version     : "26.08.3"
-release     : 16
+version     : "26.12.0"
+release     : 17
 homepage    : https://invent.kde.org/libraries/ksanecore
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/ksanecore-26.08.3.tar.xz : 360f87193ed6dd6729e67ce09096df1743f892e13db43b6e03b02a8a036524dd
+    - https://download.kde.org/stable/release-service/26.12.0/src/ksanecore-26.12.0.tar.xz : 7fb79840d0a68e1eaa654d029920bc2269158031f7eb88038edd2dd323cc36f2
 summary     : Library providing logic to interface scanners
 description : |
     KSaneCore is a library that provides a Qt interface for the SANE library for scanner hardware.
