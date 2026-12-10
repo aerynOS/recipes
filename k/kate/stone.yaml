@@ -3,7 +3,7 @@
 
 name        : kate
 version     : "26.12.0"
-release     : 33
+release     : 34
 homepage    : https://apps.kde.org/kate
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/kate-26.12.0.tar.xz : 960f769992343107917b85f73513ac3e1701928014532faa50b6085436ec5e0b
@@ -35,6 +35,7 @@ builddeps   :
     - cmake(KF6UserFeedback)
     - cmake(Qt6CorePrivate)
     - cmake(Qt6Keychain)
+    - cmake(Qt6Network)
 setup       : |
     %cmake_kf6
 build       : |

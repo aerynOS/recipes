@@ -18,7 +18,8 @@
 				"cmake(KF6TextEditor)",
 				"cmake(KF6UserFeedback)",
 				"cmake(Qt6CorePrivate)",
-				"cmake(Qt6Keychain)"
+				"cmake(Qt6Keychain)",
+				"cmake(Qt6Network)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -2035,7 +2036,8 @@
 				"cmake(KF6TextEditor)",
 				"cmake(KF6UserFeedback)",
 				"cmake(Qt6CorePrivate)",
-				"cmake(Qt6Keychain)"
+				"cmake(Qt6Keychain)",
+				"cmake(Qt6Network)"
 			],
 			"depends": [
 				"soname(libKF6ColorScheme.so.6(x86_64))",
@@ -2091,7 +2093,8 @@
 				"cmake(KF6TextEditor)",
 				"cmake(KF6UserFeedback)",
 				"cmake(Qt6CorePrivate)",
-				"cmake(Qt6Keychain)"
+				"cmake(Qt6Keychain)",
+				"cmake(Qt6Network)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -2130,6 +2133,6 @@
 		}
 	},
 	"source-name": "kate",
-	"source-release": "33",
+	"source-release": "34",
 	"source-version": "26.12.0"
 }
