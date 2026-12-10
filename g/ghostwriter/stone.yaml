@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ghostwriter
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://ghostwriter.kde.org/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/ghostwriter-26.08.3.tar.xz : cbe3942aa77c3be2ba69de7d84702558d3776495673040f95b99c3cb3387240b
+    - https://download.kde.org/stable/release-service/26.12.0/src/ghostwriter-26.12.0.tar.xz : 5fb41b88876d2f703882b8d01da00854eca5ddf97ff19ee2ffb6c15a890fdd05
 summary     : Distraction-free Markdown editor
 description : |
     ghostwriter is a text editor for Markdown, providing a relaxing, distraction-free writing environment.
