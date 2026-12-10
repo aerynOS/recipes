@@ -37,6 +37,7 @@
 				"/usr/share/locale/ca@valencia/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/cs/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/de/LC_MESSAGES/kio6_admin.mo",
+				"/usr/share/locale/el/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/en_GB/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/eo/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/es/LC_MESSAGES/kio6_admin.mo",
@@ -55,6 +56,7 @@
 				"/usr/share/locale/ka/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/lt/LC_MESSAGES/kio6_admin.mo",
+				"/usr/share/locale/nb/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/nl/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/nn/LC_MESSAGES/kio6_admin.mo",
 				"/usr/share/locale/pl/LC_MESSAGES/kio6_admin.mo",
@@ -86,6 +88,6 @@
 		}
 	},
 	"source-name": "kio-admin",
-	"source-release": "16",
-	"source-version": "26.08.3"
+	"source-release": "17",
+	"source-version": "26.12.0"
 }
