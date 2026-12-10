@@ -1614,12 +1614,6 @@
 				"/usr/share/doc/HTML/it/kioworker6/xz/index.docbook",
 				"/usr/share/doc/HTML/it/kioworker6/zstd/index.cache.bz2",
 				"/usr/share/doc/HTML/it/kioworker6/zstd/index.docbook",
-				"/usr/share/doc/HTML/nb/kcontrol6/trash/index.cache.bz2",
-				"/usr/share/doc/HTML/nb/kcontrol6/trash/index.docbook",
-				"/usr/share/doc/HTML/nb/kioworker6/man/index.cache.bz2",
-				"/usr/share/doc/HTML/nb/kioworker6/man/index.docbook",
-				"/usr/share/doc/HTML/nb/kioworker6/thumbnail/index.cache.bz2",
-				"/usr/share/doc/HTML/nb/kioworker6/thumbnail/index.docbook",
 				"/usr/share/doc/HTML/nl/kcontrol6/proxy/index.cache.bz2",
 				"/usr/share/doc/HTML/nl/kcontrol6/proxy/index.docbook",
 				"/usr/share/doc/HTML/nl/kcontrol6/trash/index.cache.bz2",
@@ -1913,6 +1907,6 @@
 		}
 	},
 	"source-name": "kio-extras",
-	"source-release": "25",
+	"source-release": "26",
 	"source-version": "26.12.0"
 }
