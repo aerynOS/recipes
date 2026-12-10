@@ -32,7 +32,6 @@
 				"cmake(KPim6EventViews)",
 				"cmake(KPim6IncidenceEditor)",
 				"cmake(KPim6KontactInterface)",
-				"cmake(KPim6LdapWidgets)",
 				"cmake(KPim6Libkdepim)",
 				"cmake(KPim6MailTransport)",
 				"cmake(KPim6PimCommonActivities)",
@@ -410,7 +409,6 @@
 				"cmake(KPim6EventViews)",
 				"cmake(KPim6IncidenceEditor)",
 				"cmake(KPim6KontactInterface)",
-				"cmake(KPim6LdapWidgets)",
 				"cmake(KPim6Libkdepim)",
 				"cmake(KPim6MailTransport)",
 				"cmake(KPim6PimCommonActivities)",
@@ -487,6 +485,6 @@
 		}
 	},
 	"source-name": "korganizer",
-	"source-release": "3",
+	"source-release": "4",
 	"source-version": "26.12.0"
 }
