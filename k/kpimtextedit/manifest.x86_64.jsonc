@@ -35,8 +35,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6TextEdit.so.6",
-				"/usr/lib/libKPim6TextEdit.so.6.8.3",
+				"/usr/lib/libKPim6TextEdit.so.6.9",
+				"/usr/lib/libKPim6TextEdit.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/libkpimtextedit6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libkpimtextedit6.mo",
 				"/usr/share/locale/az/LC_MESSAGES/libkpimtextedit6.mo",
@@ -99,7 +99,7 @@
 			],
 			"name": "kpimtextedit",
 			"provides": [
-				"soname(libKPim6TextEdit.so.6(x86_64))"
+				"soname(libKPim6TextEdit.so.6.9(x86_64))"
 			]
 		},
 		"kpimtextedit-devel": {
@@ -159,6 +159,6 @@
 		}
 	},
 	"source-name": "kpimtextedit",
-	"source-release": "20",
-	"source-version": "26.08.3"
+	"source-release": "21",
+	"source-version": "26.12.0"
 }
