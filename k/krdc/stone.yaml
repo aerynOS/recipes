@@ -3,7 +3,7 @@
 
 name        : krdc
 version     : "26.12.0"
-release     : 25
+release     : 26
 homepage    : https://apps.kde.org/krdc/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/krdc-26.12.0.tar.xz : 08c58b5fb8772ac53d0c726726bd00939ff1af13b8819eb9f4c6e7e6175e6a51
@@ -31,13 +31,18 @@ builddeps   :
     - cmake(KF6KIO)
     - cmake(KF6Notifications)
     - cmake(KF6NotifyConfig)
+    - cmake(KF6Screen)
+    - cmake(KF6Solid)
     - cmake(KF6StatusNotifierItem)
     - cmake(KF6WidgetsAddons)
     - cmake(KF6WindowSystem)
     - cmake(KF6XmlGui)
     - cmake(Qt6CorePrivate)
+    - cmake(Qt6DBus)
     - cmake(Qt6Keychain)
+    - cmake(Qt6Network)
     - cmake(Qt6WaylandClient)
+    - pkgconfig(glib-2.0)
     - pkgconfig(libssh)
     - pkgconfig(libvncclient)
     - pkgconfig(spice-client-glib-2.0)
