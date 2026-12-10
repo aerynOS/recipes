@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libkmahjongg
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://invent.kde.org/games/libkmahjongg
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libkmahjongg-26.08.3.tar.xz : d13c7184dfee6596c23ad4f3b72d4c2fd9b0671383a7bdc7c0c9b657be2db267
+    - https://download.kde.org/stable/release-service/26.12.0/src/libkmahjongg-26.12.0.tar.xz : 109a00a50937cca7cbfa486d133163e20172aa7511b2a5b82dd4ac1a44c8f9c3
 summary     : Common code and assets for KMahjongg
 description : |
     Library providing common code and assets for KMahjongg.
