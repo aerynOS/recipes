@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : isoimagewriter
-version     : "26.08.3"
-release     : 7
+version     : "26.12.0"
+release     : 8
 homepage    : https://apps.kde.org/isoimagewriter/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/isoimagewriter-26.08.3.tar.xz : 768fba424780a321590c93d599048579cfa4a23f5c01313b31116512ece7d46c
+    - https://download.kde.org/stable/release-service/26.12.0/src/isoimagewriter-26.12.0.tar.xz : af0de809e268a03d8127f0f84490caa3ec832c30d2fa7a11940cc12a8cf3e329
 summary     : ISO Image Writer is a KDE tool to write a .iso file to a USB disk
 description : |
     ISO Image Writer is a KDE tool to write a .iso file to a USB disk
