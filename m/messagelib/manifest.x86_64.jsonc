@@ -20,6 +20,7 @@
 				"cmake(KF6Mime)",
 				"cmake(KF6NewStuff)",
 				"cmake(KF6Notifications)",
+				"cmake(KF6Service)",
 				"cmake(KF6Sonnet)",
 				"cmake(KF6SyntaxHighlighting)",
 				"cmake(KF6TextTemplate)",
@@ -625,6 +626,7 @@
 				"cmake(KF6Mime)",
 				"cmake(KF6NewStuff)",
 				"cmake(KF6Notifications)",
+				"cmake(KF6Service)",
 				"cmake(KF6Sonnet)",
 				"cmake(KF6SyntaxHighlighting)",
 				"cmake(KF6TextTemplate)",
@@ -1258,6 +1260,6 @@
 		}
 	},
 	"source-name": "messagelib",
-	"source-release": "28",
+	"source-release": "29",
 	"source-version": "26.12.0"
 }
