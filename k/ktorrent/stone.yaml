@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ktorrent
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/ktorrent/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/ktorrent-26.08.3.tar.xz : 39f4c73037fed5dd9364256b6ad7e4ff05b300a048d88a89f13d9334d5a1e20c
+    - https://download.kde.org/stable/release-service/26.12.0/src/ktorrent-26.12.0.tar.xz : cf46b06d43f99a815d3a4463cd4f72251a1aadecc491c0db29a3bbd976c06590
 summary     : BitTorrent client
 description : |
     KTorrent is a BitTorrent application by KDE which allows you to download files using the BitTorrent protocol. It enables you to run multiple torrents at the same time and comes with extended features to make it a full-featured client.

@@ -64,7 +64,6 @@
 				"soname(libKF6Plotting.so.6(x86_64))",
 				"soname(libKF6StatusNotifierItem.so.6(x86_64))",
 				"soname(libKF6Syndication.so.6(x86_64))",
-				"soname(libKF6TextWidgets.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6WindowSystem.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
@@ -105,6 +104,7 @@
 				"/usr/lib/qt6/plugins/ktorrent_plugins/UPnPPlugin.so",
 				"/usr/lib/qt6/plugins/ktorrent_plugins/ZeroconfPlugin.so",
 				"/usr/share/applications/org.kde.ktorrent.desktop",
+				"/usr/share/config.kcfg/ktorrent.kcfg",
 				"/usr/share/icons/hicolor/128x128/apps/ktorrent.png",
 				"/usr/share/icons/hicolor/16x16/actions/kt-add-feeds.png",
 				"/usr/share/icons/hicolor/16x16/actions/kt-add-filters.png",
@@ -330,6 +330,8 @@
 				"pkgconfig(taglib)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/ktorrent/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/ktorrent/index.docbook",
 				"/usr/share/doc/HTML/ca/ktorrent/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/ktorrent/index.docbook",
 				"/usr/share/doc/HTML/de/ktorrent/index.cache.bz2",
@@ -367,6 +369,6 @@
 		}
 	},
 	"source-name": "ktorrent",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
