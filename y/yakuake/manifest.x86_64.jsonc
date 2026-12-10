@@ -72,6 +72,7 @@
 			"files": [
 				"/usr/bin/yakuake",
 				"/usr/share/applications/org.kde.yakuake.desktop",
+				"/usr/share/config.kcfg/yakuake.kcfg",
 				"/usr/share/dbus-1/services/org.kde.yakuake.service",
 				"/usr/share/icons/hicolor/128x128/apps/yakuake.png",
 				"/usr/share/icons/hicolor/16x16/apps/yakuake.png",
@@ -276,6 +277,6 @@
 		}
 	},
 	"source-name": "yakuake",
-	"source-release": "29",
-	"source-version": "26.08.3"
+	"source-release": "30",
+	"source-version": "26.12.0"
 }
