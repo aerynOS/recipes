@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdegraphics-mobipocket
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://invent.kde.org/graphics/kdegraphics-mobipocket
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kdegraphics-mobipocket-26.08.3.tar.xz : ea5d978c66332fd377f97d683b4c3902133f22b7aec586fcc9e810307f2f1f38
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdegraphics-mobipocket-26.12.0.tar.xz : 862137f40ac3daef29fb3cd83065373b70cb55aa42c3153a5b95aeaa4ac8daf7
 summary     : Plugins for mobipocket
 description : |
     A collection of plugins to handle mobipocket files.
