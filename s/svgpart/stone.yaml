@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : svgpart
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/svgpart/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/svgpart-26.12.0.tar.xz : 8ba6b333969364c32e94b6fd7a5ce304b9ae8aece23f72c36b5da10b6a877150
+summary     : Rendered display of SVG files in KParts-using software
+description : |
+    The SVG Viewer KPart allows KParts-using software to display SVG files in a rendered view.
+license     : GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Parts)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Svg)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
