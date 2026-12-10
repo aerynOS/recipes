@@ -3,7 +3,7 @@
 
 name        : elisa
 version     : "26.12.0"
-release     : 31
+release     : 32
 homepage    : https://apps.kde.org/elisa/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/elisa-26.12.0.tar.xz : f10752d40158034b548bf774b38f168fb3c7919153c2062470e3fd4201490167
@@ -22,6 +22,7 @@ builddeps   :
     - cmake(KF6FileMetaData)
     - cmake(KF6I18n)
     - cmake(KF6IconThemes)
+    - cmake(KF6ImageFormats)
     - cmake(KF6KIO)
     - cmake(KF6KirigamiAddons)
     - cmake(Qt6CorePrivate)
@@ -32,6 +33,7 @@ builddeps   :
     - kf6-kirigami
 rundeps     :
     - breeze-icons
+    - kf6-kimageformats
     - kf6-kirigami
     - kf6-kirigami-addons
     - kf6-qqc2-desktop-style
