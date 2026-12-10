@@ -28,7 +28,6 @@
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
-				"soname(libQt6Core5Compat.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6PrintSupport.so.6(x86_64))",
@@ -43,7 +42,7 @@
 			"files": [
 				"/usr/bin/kgraphviewer",
 				"/usr/lib/libkgraphviewer.so.0",
-				"/usr/lib/libkgraphviewer.so.2.5.26083",
+				"/usr/lib/libkgraphviewer.so.2.5.26120",
 				"/usr/lib/qt6/plugins/kf6/parts/kgraphviewerpart.so",
 				"/usr/share/applications/org.kde.kgraphviewer.desktop",
 				"/usr/share/config.kcfg/kgraphviewer_partsettings.kcfg",
@@ -161,6 +160,8 @@
 				"pkgconfig(libgvc)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kgraphviewer/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kgraphviewer/index.docbook",
 				"/usr/share/doc/HTML/ca/kgraphviewer/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kgraphviewer/index.docbook",
 				"/usr/share/doc/HTML/ca/kgraphviewer/kgraphviewer-snap-ask1.png",
@@ -238,6 +239,6 @@
 		}
 	},
 	"source-name": "kgraphviewer",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
