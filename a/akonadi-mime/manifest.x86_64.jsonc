@@ -23,9 +23,9 @@
 				"soname(libKF6Mime.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiPrivate.so.6(x86_64))",
-				"soname(libKPim6AkonadiWidgets.so.6(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiPrivate.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiWidgets.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -35,8 +35,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6AkonadiMime.so.6",
-				"/usr/lib/libKPim6AkonadiMime.so.6.8.3",
+				"/usr/lib/libKPim6AkonadiMime.so.6.9",
+				"/usr/lib/libKPim6AkonadiMime.so.6.9.0",
 				"/usr/lib/qt6/plugins/akonadi_serializer_mail.so",
 				"/usr/lib/qt6/qml/org/kde/akonadi/mime/akonadi_mime_quick_plugin.qmltypes",
 				"/usr/lib/qt6/qml/org/kde/akonadi/mime/kde-qmlmodule.version",
@@ -108,7 +108,7 @@
 			],
 			"name": "akonadi-mime",
 			"provides": [
-				"soname(libKPim6AkonadiMime.so.6(x86_64))",
+				"soname(libKPim6AkonadiMime.so.6.9(x86_64))",
 				"soname(qt6/plugins/akonadi_serializer_mail.so(x86_64))",
 				"soname(qt6/qml/org/kde/akonadi/mime/libakonadi_mime_quick_plugin.so(x86_64))"
 			]
@@ -193,6 +193,6 @@
 		}
 	},
 	"source-name": "akonadi-mime",
-	"source-release": "29",
-	"source-version": "26.08.3"
+	"source-release": "30",
+	"source-version": "26.12.0"
 }
