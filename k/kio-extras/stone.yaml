@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kio-extras
-version     : "26.08.3"
-release     : 24
+version     : "26.12.0"
+release     : 25
 homepage    : https://invent.kde.org/network/kio-extras
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kio-extras-26.08.3.tar.xz : 5ff1e1091b162cd02c226880a6af93e6908ab32993b420fbe8fc10718e168780
+    - https://download.kde.org/stable/release-service/26.12.0/src/kio-extras-26.12.0.tar.xz : 03aaf123292172b189d22f2591fa6aded3cd97be0647998d7290aabed53f2883
 summary     : Additional components to increase the functionality of KIO
 description : |
     Additional components to increase the functionality of KIO
