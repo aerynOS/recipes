@@ -17,9 +17,9 @@
 				"soname(libKF6CalendarCore.so.6(x86_64))",
 				"soname(libKF6CoreAddons.so.6(x86_64))",
 				"soname(libKF6I18n.so.6(x86_64))",
-				"soname(libKPim6AkonadiCalendar.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6CalendarSupport.so.6(x86_64))",
+				"soname(libKPim6AkonadiCalendar.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6CalendarSupport.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -178,6 +178,8 @@
 				"cmake(KPim6CalendarSupport)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/konsolekalendar/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/konsolekalendar/index.docbook",
 				"/usr/share/doc/HTML/ca/konsolekalendar/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/konsolekalendar/index.docbook",
 				"/usr/share/doc/HTML/de/konsolekalendar/index.cache.bz2",
@@ -209,6 +211,6 @@
 		}
 	},
 	"source-name": "akonadi-calendar-tools",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

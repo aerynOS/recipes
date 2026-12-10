@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : akonadi-calendar-tools
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://invent.kde.org/pim/akonadi-calendar-tools
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/akonadi-calendar-tools-26.08.3.tar.xz : 0d40c12988d8633f956a86c22f8dfd2980676576380951d649d7e9d7ebe268a8
+    - https://download.kde.org/stable/release-service/26.12.0/src/akonadi-calendar-tools-26.12.0.tar.xz : 82ae203d1aced5764d0da8b06e865b2898e42eabc96d9faffa149100ba20e309
 summary     : Console tools for managing Akonadi calendars
 description : |
     A collection of command-line tools for managing calendars stored in Akonadi, including konsolekalendar.
