@@ -19,7 +19,6 @@
 			"depends": [
 				"soname(libKF6Codecs.so.6(x86_64))",
 				"soname(libKF6ColorScheme.so.6(x86_64))",
-				"soname(libKF6Completion.so.6(x86_64))",
 				"soname(libKF6ConfigCore.so.6(x86_64))",
 				"soname(libKF6ConfigGui.so.6(x86_64))",
 				"soname(libKF6CoreAddons.so.6(x86_64))",
@@ -36,8 +35,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6Libkleo.so.6",
-				"/usr/lib/libKPim6Libkleo.so.6.8.3",
+				"/usr/lib/libKPim6Libkleo.so.6.9",
+				"/usr/lib/libKPim6Libkleo.so.6.9.0",
 				"/usr/share/libkleopatra/pics/smartcard.xpm",
 				"/usr/share/locale/ar/LC_MESSAGES/libkleopatra6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libkleopatra6.mo",
@@ -117,7 +116,7 @@
 			],
 			"name": "libkleo",
 			"provides": [
-				"soname(libKPim6Libkleo.so.6(x86_64))"
+				"soname(libKPim6Libkleo.so.6.9(x86_64))"
 			]
 		},
 		"libkleo-devel": {
@@ -326,6 +325,6 @@
 		}
 	},
 	"source-name": "libkleo",
-	"source-release": "24",
-	"source-version": "26.08.3"
+	"source-release": "25",
+	"source-version": "26.12.0"
 }
