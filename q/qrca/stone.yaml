@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : qrca
-version     : "26.08.3"
-release     : 10
+version     : "26.12.0"
+release     : 11
 homepage    : https://apps.kde.org/qrca/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/qrca-26.08.3.tar.xz : a68586780d3ca405855ab9fe9147882c1ebf9e44d6e2a9d1450072265cd70fa0
+    - https://download.kde.org/stable/release-service/26.12.0/src/qrca-26.12.0.tar.xz : e8be08e953d762f21886521e940c03f37782660baca4f4fd8075ea3c1cd5f6a3
 summary     : Scan QR-Codes with your camera on phones and laptops, and create your own for easily sharing data between devices
 description : |
     Qrca is a simple application for Plasma Desktop and Plasma Mobile that lets you scan many barcode formats and create your own QR code images.
@@ -30,11 +30,13 @@ builddeps   :
     - cmake(KF6NetworkManagerQt)
     - cmake(KF6Notifications)
     - cmake(KF6Prison)
+    - cmake(KF6Purpose)
     - cmake(KF6Service)
     - cmake(Qt6Multimedia)
     - cmake(Qt6Quick)
     - cmake(Qt6Svg)
 rundeps     :
+    - kf6-purpose
     - qt6-wayland
 setup       : |
     %cmake_kf6
