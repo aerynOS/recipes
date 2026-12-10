@@ -226,6 +226,8 @@
 				"pkgconfig(sqlite3)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kget/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kget/index.docbook",
 				"/usr/share/doc/HTML/ca/kget/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kget/index.docbook",
 				"/usr/share/doc/HTML/cs/kget/index.cache.bz2",
@@ -389,6 +391,6 @@
 		}
 	},
 	"source-name": "kget",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
