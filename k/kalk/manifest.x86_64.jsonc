@@ -9,6 +9,7 @@
 				"cmake(KF6CoreAddons)",
 				"cmake(KF6I18n)",
 				"cmake(KF6Kirigami)",
+				"cmake(KF6KirigamiAddons)",
 				"cmake(KF6UnitConversion)",
 				"cmake(Qt6CorePrivate)",
 				"cmake(Qt6Qml)",
@@ -28,10 +29,10 @@
 				"soname(libKF6I18n.so.6(x86_64))",
 				"soname(libKF6I18nQml.so.6(x86_64))",
 				"soname(libKF6UnitConversion.so.6(x86_64))",
+				"soname(libKirigamiApp.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Qml.so.6(x86_64))",
-				"soname(libQt6QuickControls2.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libqalculate.so.23(x86_64))",
@@ -93,6 +94,6 @@
 		}
 	},
 	"source-name": "kalk",
-	"source-release": "28",
-	"source-version": "26.08.3"
+	"source-release": "29",
+	"source-version": "26.12.0"
 }
