@@ -14,7 +14,6 @@
 				"cmake(KF6Notifications)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6XmlGui)",
-				"cmake(KPim6CalendarUtils)",
 				"cmake(KPim6IdentityManagementCore)",
 				"cmake(KPim6MailTransport)",
 				"cmake(KPim6MessageCore)"
@@ -38,17 +37,16 @@
 				"soname(libKF6Service.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiContactCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiContactWidgets.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiMime.so.6(x86_64))",
-				"soname(libKPim6AkonadiWidgets.so.6(x86_64))",
-				"soname(libKPim6CalendarUtils.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementCore.so.6(x86_64))",
-				"soname(libKPim6Libkleo.so.6(x86_64))",
-				"soname(libKPim6MailTransport.so.6(x86_64))",
-				"soname(libKPim6MessageComposer.so.6(x86_64))",
-				"soname(libKPim6MessageCore.so.6(x86_64))",
+				"soname(libKPim6AkonadiContactCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiContactWidgets.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiMime.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiWidgets.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementCore.so.6.9(x86_64))",
+				"soname(libKPim6Libkleo.so.6.9(x86_64))",
+				"soname(libKPim6MailTransport.so.6.9(x86_64))",
+				"soname(libKPim6MessageComposer.so.6.9(x86_64))",
+				"soname(libKPim6MessageCore.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -61,10 +59,10 @@
 			],
 			"files": [
 				"/usr/bin/kalendarac",
-				"/usr/lib/libKPim6AkonadiCalendar.so.6",
-				"/usr/lib/libKPim6AkonadiCalendar.so.6.8.3",
-				"/usr/lib/libKPim6AkonadiCalendarCore.so.6",
-				"/usr/lib/libKPim6AkonadiCalendarCore.so.6.8.3",
+				"/usr/lib/libKPim6AkonadiCalendar.so.6.9",
+				"/usr/lib/libKPim6AkonadiCalendar.so.6.9.0",
+				"/usr/lib/libKPim6AkonadiCalendarCore.so.6.9",
+				"/usr/lib/libKPim6AkonadiCalendarCore.so.6.9.0",
 				"/usr/lib/qt6/plugins/akonadi_serializer_kcalcore.so",
 				"/usr/lib/qt6/plugins/kf6/org.kde.kcalendarcore.calendars/libakonadicalendarplugin.so",
 				"/usr/share/akonadi/plugins/serializer/akonadi_serializer_kcalcore.desktop",
@@ -239,8 +237,8 @@
 			"name": "akonadi-calendar",
 			"provides": [
 				"binary(kalendarac)",
-				"soname(libKPim6AkonadiCalendar.so.6(x86_64))",
-				"soname(libKPim6AkonadiCalendarCore.so.6(x86_64))",
+				"soname(libKPim6AkonadiCalendar.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiCalendarCore.so.6.9(x86_64))",
 				"soname(qt6/plugins/akonadi_serializer_kcalcore.so(x86_64))",
 				"soname(qt6/plugins/kf6/org.kde.kcalendarcore.calendars/libakonadicalendarplugin.so(x86_64))"
 			]
@@ -257,7 +255,6 @@
 				"cmake(KF6Notifications)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6XmlGui)",
-				"cmake(KPim6CalendarUtils)",
 				"cmake(KPim6IdentityManagementCore)",
 				"cmake(KPim6MailTransport)",
 				"cmake(KPim6MessageCore)"
@@ -266,7 +263,6 @@
 				"akonadi-calendar"
 			],
 			"files": [
-				"/usr/include/KPim6/AkonadiCalendar/Akonadi/BlockAlarmsAttribute",
 				"/usr/include/KPim6/AkonadiCalendar/Akonadi/CalFilterPartStatusProxyModel",
 				"/usr/include/KPim6/AkonadiCalendar/Akonadi/CalFilterProxyModel",
 				"/usr/include/KPim6/AkonadiCalendar/Akonadi/CalendarBase",
@@ -289,7 +285,6 @@
 				"/usr/include/KPim6/AkonadiCalendar/Akonadi/TodoPurger",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi-calendar_version.h",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/akonadi-calendar_export.h",
-				"/usr/include/KPim6/AkonadiCalendar/akonadi/blockalarmsattribute.h",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/calendarbase.h",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/calendarclipboard.h",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/calendarsettings.h",
@@ -311,9 +306,11 @@
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/standardcalendaractionmanager.h",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/todomodel.h",
 				"/usr/include/KPim6/AkonadiCalendar/akonadi/todopurger.h",
+				"/usr/include/KPim6/AkonadiCalendarCore/Akonadi/BlockAlarmsAttribute",
 				"/usr/include/KPim6/AkonadiCalendarCore/Akonadi/FreeBusyProviderBase",
 				"/usr/include/KPim6/AkonadiCalendarCore/akonadi-calendar-core_version.h",
 				"/usr/include/KPim6/AkonadiCalendarCore/akonadi/akonadi-calendar-core_export.h",
+				"/usr/include/KPim6/AkonadiCalendarCore/akonadi/blockalarmsattribute.h",
 				"/usr/include/KPim6/AkonadiCalendarCore/akonadi/freebusyproviderbase.h",
 				"/usr/lib/cmake/KPim6AkonadiCalendar/KPim6AkonadiCalendarConfig.cmake",
 				"/usr/lib/cmake/KPim6AkonadiCalendar/KPim6AkonadiCalendarConfigVersion.cmake",
@@ -334,6 +331,6 @@
 		}
 	},
 	"source-name": "akonadi-calendar",
-	"source-release": "22",
-	"source-version": "26.08.3"
+	"source-release": "23",
+	"source-version": "26.12.0"
 }
