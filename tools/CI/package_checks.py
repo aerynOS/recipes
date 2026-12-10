@@ -501,7 +501,8 @@ class PackageDirectory(PullRequestCheck):
         pkg = os.path.basename(os.path.realpath(path))
         exp = [self._package_subdir(pkg), pkg]
 
-        return path.split('/') == exp
+        # Deprecated packages are kept as stubs in typos/ until moss supports removal
+        return path.split('/') in (exp, ['typos', pkg])
 
 class PackageVersion(PullRequestCheck):
     _error = 'Package version is not a string'
