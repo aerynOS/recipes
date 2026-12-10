@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pimcommon
-version     : "26.08.3"
-release     : 26
+version     : "26.12.0"
+release     : 27
 homepage    : https://invent.kde.org/pim/pimcommon
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/pimcommon-26.08.3.tar.xz : 76c76b6781779d9740eb39c283e71797a8bbf1e1c314e07d50019fcfa106d2ec
+    - https://download.kde.org/stable/release-service/26.12.0/src/pimcommon-26.12.0.tar.xz : 6dd750e8d0241a1b8469bb56b7c19be33d744cb746320acaf7a23a8d1b54bf51
 summary     : Common libraries for KDE PIM
 description : |
     Pimcommon library, used by several KDE PIM applications
