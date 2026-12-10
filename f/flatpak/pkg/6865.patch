@@ -1,0 +1,36 @@
+From c3d173bf5d8b9da5cb62963459e1b00f9f25fc81 Mon Sep 17 00:00:00 2001
+From: Ashley Wulber <ashley@system76.com>
+Date: Tue, 6 Oct 2026 12:36:05 -0400
+Subject: [PATCH] dir: Add COSMIC applet DE keys
+
+COSMIC applets use these keys, and they are harmless.
+X-CosmicApplet marks them as an applet for the settings app and the
+panel.
+X-CosmicHoverPopup marks an applet that it wants a popup on hover if a
+popup is open already in another applet.
+X-CosmicOverflowPriority marks the priority of an applet for overflow
+behavior in the panel.
+X-CosmicOverflowMinSize marks the min size of the shrinkable applet in
+applet size units.
+X-CosmicShrinkable marks a window as having padding that can be
+shrinkable in the panel so that it takes up less space.
+---
+ common/flatpak-dir.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/common/flatpak-dir.c b/common/flatpak-dir.c
+index ff38afb6fc..23f07619fb 100644
+--- a/common/flatpak-dir.c
++++ b/common/flatpak-dir.c
+@@ -360,6 +360,11 @@ static const char * const allowed_desktop_entry_keys[] = {
+   /* Exported, because they are deemed harmless: */
+   "X-AppInstall-Keywords",
+   "X-AppStream-Ignore",
++  "X-CosmicApplet",
++  "X-CosmicHoverPopup",
++  "X-CosmicOverflowMinSize",
++  "X-CosmicOverflowPriority",
++  "X-CosmicShrinkable",
+   "X-GNOME-FullName",
+   "X-GNOME-Gettext-Domain",
+   "X-GNOME-UsesNotifications",
