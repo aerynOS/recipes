@@ -79,6 +79,8 @@
 				"/usr/bin/gwenview_importer",
 				"/usr/share/applications/org.kde.gwenview.desktop",
 				"/usr/share/applications/org.kde.gwenview_importer.desktop",
+				"/usr/share/config.kcfg/gwenview-importer.kcfg",
+				"/usr/share/config.kcfg/gwenviewconfig.kcfg",
 				"/usr/share/gwenview/color-schemes/fullscreen.colors",
 				"/usr/share/gwenview/cursors/zoom.png",
 				"/usr/share/gwenview/images/background.png",
@@ -211,6 +213,8 @@
 				"pkgconfig(wayland-protocols)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/gwenview/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/gwenview/index.docbook",
 				"/usr/share/doc/HTML/ca/gwenview/browse_mode.png",
 				"/usr/share/doc/HTML/ca/gwenview/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/gwenview/index.docbook",
@@ -373,6 +377,6 @@
 		}
 	},
 	"source-name": "gwenview",
-	"source-release": "30",
-	"source-version": "26.08.3"
+	"source-release": "31",
+	"source-version": "26.12.0"
 }
