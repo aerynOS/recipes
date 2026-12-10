@@ -21,7 +21,6 @@
 				"cmake(KPim6EventViews)",
 				"cmake(KPim6IdentityManagementCore)",
 				"cmake(KPim6LdapCore)",
-				"cmake(KPim6LdapWidgets)",
 				"cmake(KPim6Libkdepim)",
 				"cmake(KPim6PimCommonAkonadi)",
 				"cmake(KPim6TextEdit)"
@@ -145,7 +144,6 @@
 				"cmake(KPim6EventViews)",
 				"cmake(KPim6IdentityManagementCore)",
 				"cmake(KPim6LdapCore)",
-				"cmake(KPim6LdapWidgets)",
 				"cmake(KPim6Libkdepim)",
 				"cmake(KPim6PimCommonAkonadi)",
 				"cmake(KPim6TextEdit)"
@@ -191,6 +189,6 @@
 		}
 	},
 	"source-name": "incidenceeditor",
-	"source-release": "21",
+	"source-release": "22",
 	"source-version": "26.12.0"
 }
