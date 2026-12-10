@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdebugsettings
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kdebugsettings/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kdebugsettings-26.08.3.tar.xz : c9c5ee899a276601e20af861b42f7376af836fcebac2ed15439144aaf12ec9bc
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdebugsettings-26.12.0.tar.xz : 135432f7b1527c68a57c9c0eedb0412a6ae6ca89defa82796580e98412ecf3b7
 summary     : Configure Qt logging categories
 description : |
     An application to enable/disable qCDebug logging categories.
@@ -24,8 +24,10 @@ builddeps   :
     - cmake(KF6CoreAddons)
     - cmake(KF6Crash)
     - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
     - cmake(KF6I18n)
     - cmake(KF6IconThemes)
+    - cmake(KF6KCMUtils)
     - cmake(KF6WidgetsAddons)
     - cmake(KF6WindowSystem)
     - cmake(KF6XmlGui)
