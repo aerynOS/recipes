@@ -697,9 +697,36 @@
 				"/usr/share/xdg/akonadi/mysql-global.conf"
 			],
 			"name": "akonadi-mysql"
+		},
+		"akonadi-postgres": {
+			"build-depends": [
+				"binary(xsltproc)",
+				"cmake(ECM)",
+				"cmake(KF6Config)",
+				"cmake(KF6ConfigWidgets)",
+				"cmake(KF6CoreAddons)",
+				"cmake(KF6Crash)",
+				"cmake(KF6I18n)",
+				"cmake(KF6IconThemes)",
+				"cmake(KF6ItemModels)",
+				"cmake(KF6XmlGui)",
+				"cmake(Qt6CorePrivate)",
+				"pkgconfig(liblzma)"
+			],
+			"depends": [
+				"akonadi",
+				"binary(createdb)",
+				"binary(pg_ctl)",
+				"binary(postgres)",
+				"qt6-base-postgres"
+			],
+			"files": [
+				"/usr/share/doc/meta/akonadi-postgres/README"
+			],
+			"name": "akonadi-postgres"
 		}
 	},
 	"source-name": "akonadi",
-	"source-release": "35",
+	"source-release": "36",
 	"source-version": "26.12.0"
 }
