@@ -7,7 +7,6 @@
 				"cmake(ECM)",
 				"cmake(Gpgmepp)",
 				"cmake(KF6CalendarCore)",
-				"cmake(KF6ConfigWidgets)",
 				"cmake(KF6Contacts)",
 				"cmake(KF6CoreAddons)",
 				"cmake(KF6Crash)",
@@ -35,6 +34,8 @@
 				"cmake(KPim6MailTransport)",
 				"cmake(KPim6Mbox)",
 				"cmake(KPim6MessageComposer)",
+				"cmake(KPim6MessageCore)",
+				"cmake(KPim6MessageList)",
 				"cmake(KPim6MimeTreeParserCore)",
 				"cmake(KPim6PimCommonAkonadi)",
 				"cmake(Plasma)",
@@ -334,6 +335,6 @@
 		}
 	},
 	"source-name": "merkuro",
-	"source-release": "38",
+	"source-release": "39",
 	"source-version": "26.12.0"
 }
