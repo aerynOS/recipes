@@ -11,11 +11,11 @@
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libcapnp-json.so.1.5.0(x86_64))",
-				"soname(libcapnp.so.1.5.0(x86_64))",
-				"soname(libcapnpc.so.1.5.0(x86_64))",
+				"soname(libcapnp-json.so.1.6.1(x86_64))",
+				"soname(libcapnp.so.1.6.1(x86_64))",
+				"soname(libcapnpc.so.1.6.1(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
-				"soname(libkj.so.1.5.0(x86_64))",
+				"soname(libkj.so.1.6.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -41,7 +41,8 @@
 			"depends": [
 				"capnproto",
 				"cmake(OpenSSL)",
-				"cmake(zlib)"
+				"cmake(zlib)",
+				"pkgconfig(openssl)"
 			],
 			"files": [
 				"/usr/include/capnp/any.h",
@@ -195,35 +196,35 @@
 				"soname(libz.so.1(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libcapnp-json.so.1.5.0",
-				"/usr/lib/libcapnp-rpc.so.1.5.0",
-				"/usr/lib/libcapnp-websocket.so.1.5.0",
-				"/usr/lib/libcapnp.so.1.5.0",
-				"/usr/lib/libcapnpc.so.1.5.0",
-				"/usr/lib/libkj-async.so.1.5.0",
-				"/usr/lib/libkj-gzip.so.1.5.0",
-				"/usr/lib/libkj-http.so.1.5.0",
-				"/usr/lib/libkj-test.so.1.5.0",
-				"/usr/lib/libkj-tls.so.1.5.0",
-				"/usr/lib/libkj.so.1.5.0"
+				"/usr/lib/libcapnp-json.so.1.6.1",
+				"/usr/lib/libcapnp-rpc.so.1.6.1",
+				"/usr/lib/libcapnp-websocket.so.1.6.1",
+				"/usr/lib/libcapnp.so.1.6.1",
+				"/usr/lib/libcapnpc.so.1.6.1",
+				"/usr/lib/libkj-async.so.1.6.1",
+				"/usr/lib/libkj-gzip.so.1.6.1",
+				"/usr/lib/libkj-http.so.1.6.1",
+				"/usr/lib/libkj-test.so.1.6.1",
+				"/usr/lib/libkj-tls.so.1.6.1",
+				"/usr/lib/libkj.so.1.6.1"
 			],
 			"name": "capnproto-libs",
 			"provides": [
-				"soname(libcapnp-json.so.1.5.0(x86_64))",
-				"soname(libcapnp-rpc.so.1.5.0(x86_64))",
-				"soname(libcapnp-websocket.so.1.5.0(x86_64))",
-				"soname(libcapnp.so.1.5.0(x86_64))",
-				"soname(libcapnpc.so.1.5.0(x86_64))",
-				"soname(libkj-async.so.1.5.0(x86_64))",
-				"soname(libkj-gzip.so.1.5.0(x86_64))",
-				"soname(libkj-http.so.1.5.0(x86_64))",
-				"soname(libkj-test.so.1.5.0(x86_64))",
-				"soname(libkj-tls.so.1.5.0(x86_64))",
-				"soname(libkj.so.1.5.0(x86_64))"
+				"soname(libcapnp-json.so.1.6.1(x86_64))",
+				"soname(libcapnp-rpc.so.1.6.1(x86_64))",
+				"soname(libcapnp-websocket.so.1.6.1(x86_64))",
+				"soname(libcapnp.so.1.6.1(x86_64))",
+				"soname(libcapnpc.so.1.6.1(x86_64))",
+				"soname(libkj-async.so.1.6.1(x86_64))",
+				"soname(libkj-gzip.so.1.6.1(x86_64))",
+				"soname(libkj-http.so.1.6.1(x86_64))",
+				"soname(libkj-test.so.1.6.1(x86_64))",
+				"soname(libkj-tls.so.1.6.1(x86_64))",
+				"soname(libkj.so.1.6.1(x86_64))"
 			]
 		}
 	},
 	"source-name": "capnproto",
-	"source-release": "5",
-	"source-version": "1.5.0"
+	"source-release": "6",
+	"source-version": "1.6.1"
 }
