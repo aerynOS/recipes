@@ -43,10 +43,10 @@
 				"soname(libKF6TextAddonsWidgets.so.1(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6GrantleeTheme.so.6(x86_64))",
-				"soname(libKPim6KontactInterface.so.6(x86_64))",
-				"soname(libKPim6Libkdepim.so.6(x86_64))",
-				"soname(libKPim6PimCommon.so.6(x86_64))",
+				"soname(libKPim6GrantleeTheme.so.6.9(x86_64))",
+				"soname(libKPim6KontactInterface.so.6.9(x86_64))",
+				"soname(libKPim6Libkdepim.so.6.9(x86_64))",
+				"soname(libKPim6PimCommon.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -59,7 +59,7 @@
 			"files": [
 				"/usr/bin/kontact",
 				"/usr/lib/libkontactprivate.so.6",
-				"/usr/lib/libkontactprivate.so.6.8.3",
+				"/usr/lib/libkontactprivate.so.6.9.0",
 				"/usr/lib/qt6/plugins/pim6/kcms/kontact/kcm_kontact.so",
 				"/usr/share/applications/org.kde.kontact.desktop",
 				"/usr/share/config.kcfg/kontact.kcfg",
@@ -182,6 +182,8 @@
 				"cmake(Qt6WebEngineCore)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kontact/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kontact/index.docbook",
 				"/usr/share/doc/HTML/ca/kontact/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kontact/index.docbook",
 				"/usr/share/doc/HTML/en/kontact/calendar-sidebar-icon.png",
@@ -251,6 +253,6 @@
 		}
 	},
 	"source-name": "kontact",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
