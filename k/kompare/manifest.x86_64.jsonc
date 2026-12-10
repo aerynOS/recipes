@@ -182,6 +182,8 @@
 				"cmake(Qt6PrintSupport)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kompare/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kompare/index.docbook",
 				"/usr/share/doc/HTML/ca/kompare/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kompare/index.docbook",
 				"/usr/share/doc/HTML/de/kompare/index.cache.bz2",
@@ -239,6 +241,6 @@
 		}
 	},
 	"source-name": "kompare",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
