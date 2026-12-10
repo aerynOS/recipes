@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kio-admin
-version     : "26.08.3"
-release     : 16
+version     : "26.12.0"
+release     : 17
 homepage    : https://invent.kde.org/system/kio-admin
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kio-admin-26.08.3.tar.xz : eda947b2a5cad3e90e30ea5b2b5480fe5a754f0ebcfc59c44cb4c21a15c2ac43
+    - https://download.kde.org/stable/release-service/26.12.0/src/kio-admin-26.12.0.tar.xz : dd88a1adb689b1bf552a8187ab4a4a053449b1c8dd05055d4e650a2925d504bc
 summary     : Manage files as administrator using the admin:// KIO protocol.
 description : |
     Manage files as administrator using the admin:// KIO protocol.
