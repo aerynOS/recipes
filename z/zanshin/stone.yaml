@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zanshin
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://zanshin.kde.org/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/zanshin-26.08.3.tar.xz : d4d87564e1e97262204e958ac10b4ee302a6058e17b4d743b59cc369b1aa2279
+    - https://download.kde.org/stable/release-service/26.12.0/src/zanshin-26.12.0.tar.xz : 01132499a695bb69a15b352e4c54a58dd56e7d7356259426426ba5913c5cf1f9
 summary     : To-do management application
 description : |
     A powerful yet simple application to manage your day to day actions.
