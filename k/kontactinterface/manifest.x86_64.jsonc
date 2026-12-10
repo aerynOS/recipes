@@ -28,8 +28,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6KontactInterface.so.6",
-				"/usr/lib/libKPim6KontactInterface.so.6.8.3",
+				"/usr/lib/libKPim6KontactInterface.so.6.9",
+				"/usr/lib/libKPim6KontactInterface.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/kontactinterfaces6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/kontactinterfaces6.mo",
 				"/usr/share/locale/az/LC_MESSAGES/kontactinterfaces6.mo",
@@ -97,7 +97,7 @@
 			],
 			"name": "kontactinterface",
 			"provides": [
-				"soname(libKPim6KontactInterface.so.6(x86_64))"
+				"soname(libKPim6KontactInterface.so.6.9(x86_64))"
 			]
 		},
 		"kontactinterface-devel": {
@@ -143,6 +143,6 @@
 		}
 	},
 	"source-name": "kontactinterface",
-	"source-release": "29",
-	"source-version": "26.08.3"
+	"source-release": "30",
+	"source-version": "26.12.0"
 }
