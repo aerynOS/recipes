@@ -42,6 +42,7 @@
 			"files": [
 				"/usr/bin/kmines",
 				"/usr/share/applications/org.kde.kmines.desktop",
+				"/usr/share/config.kcfg/kmines.kcfg",
 				"/usr/share/icons/hicolor/128x128/apps/kmines.png",
 				"/usr/share/icons/hicolor/16x16/apps/kmines.png",
 				"/usr/share/icons/hicolor/22x22/apps/kmines.png",
@@ -169,6 +170,8 @@
 				"cmake(KF6XmlGui)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kmines/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kmines/index.docbook",
 				"/usr/share/doc/HTML/ca/kmines/gameboard.png",
 				"/usr/share/doc/HTML/ca/kmines/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kmines/index.docbook",
@@ -215,6 +218,6 @@
 		}
 	},
 	"source-name": "kmines",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
