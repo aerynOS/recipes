@@ -38,7 +38,6 @@
 				"cmake(KPim6AkonadiMime)",
 				"cmake(KPim6IdentityManagementWidgets)",
 				"cmake(KPim6MailTransport)",
-				"cmake(KPim6Mime)",
 				"pkgconfig(libvlc)",
 				"pkgconfig(mpv)",
 				"pkgconfig(x11)"
@@ -254,7 +253,6 @@
 				"cmake(KPim6AkonadiMime)",
 				"cmake(KPim6IdentityManagementWidgets)",
 				"cmake(KPim6MailTransport)",
-				"cmake(KPim6Mime)",
 				"pkgconfig(libvlc)",
 				"pkgconfig(mpv)",
 				"pkgconfig(x11)"
@@ -309,6 +307,6 @@
 		}
 	},
 	"source-name": "kalarm",
-	"source-release": "4",
+	"source-release": "5",
 	"source-version": "26.12.0"
 }

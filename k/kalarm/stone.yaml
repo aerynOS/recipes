@@ -3,7 +3,7 @@
 
 name        : kalarm
 version     : "26.12.0"
-release     : 4
+release     : 5
 homepage    : https://apps.kde.org/kalarm/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/kalarm-26.12.0.tar.xz : fd03632277bdd3826ae27f9016656f4da11c070ff1eee3cfffd795a6bf536d64
@@ -52,7 +52,6 @@ builddeps   :
     - cmake(KPim6AkonadiMime)
     - cmake(KPim6IdentityManagementWidgets)
     - cmake(KPim6MailTransport)
-    - cmake(KPim6Mime)
     - pkgconfig(libvlc)
     - pkgconfig(mpv)
     - pkgconfig(x11)
