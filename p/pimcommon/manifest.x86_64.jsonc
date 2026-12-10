@@ -15,13 +15,13 @@
 				"cmake(KF6KIO)",
 				"cmake(KF6NewStuff)",
 				"cmake(KF6Purpose)",
-				"cmake(KF6TextAutoCorrectionWidgets)",
+				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6XmlGui)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6AkonadiContactWidgets)",
 				"cmake(KPim6AkonadiSearch)",
 				"cmake(KPim6IMAP)",
-				"cmake(KPim6LdapWidgets)",
+				"cmake(KPim6LdapCore)",
 				"cmake(KPim6Libkdepim)",
 				"cmake(PlasmaActivities)"
 			],
@@ -146,13 +146,13 @@
 				"cmake(KF6KIO)",
 				"cmake(KF6NewStuff)",
 				"cmake(KF6Purpose)",
-				"cmake(KF6TextAutoCorrectionWidgets)",
+				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6XmlGui)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6AkonadiContactWidgets)",
 				"cmake(KPim6AkonadiSearch)",
 				"cmake(KPim6IMAP)",
-				"cmake(KPim6LdapWidgets)",
+				"cmake(KPim6LdapCore)",
 				"cmake(KPim6Libkdepim)",
 				"cmake(PlasmaActivities)"
 			],
@@ -162,7 +162,6 @@
 				"cmake(KF6Contacts)",
 				"cmake(KF6KIO)",
 				"cmake(KF6TextAddonsWidgets)",
-				"cmake(KF6TextAutoCorrectionWidgets)",
 				"cmake(KF6TextCustomEditor)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6AkonadiContactWidgets)",
@@ -307,6 +306,6 @@
 		}
 	},
 	"source-name": "pimcommon",
-	"source-release": "27",
+	"source-release": "28",
 	"source-version": "26.12.0"
 }
