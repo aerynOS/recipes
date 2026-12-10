@@ -37,6 +37,7 @@
 				"cmake(KF6TextAutoGenerateText)",
 				"cmake(KF6TextCustomEditor)",
 				"cmake(KF6TextEditTextToSpeech)",
+				"cmake(KF6TextSpeechToText)",
 				"cmake(KF6TextUtils)",
 				"cmake(KF6UserFeedback)",
 				"cmake(KF6WidgetsAddons)",
@@ -850,6 +851,7 @@
 				"cmake(KF6TextAutoGenerateText)",
 				"cmake(KF6TextCustomEditor)",
 				"cmake(KF6TextEditTextToSpeech)",
+				"cmake(KF6TextSpeechToText)",
 				"cmake(KF6TextUtils)",
 				"cmake(KF6UserFeedback)",
 				"cmake(KF6WidgetsAddons)",
@@ -1263,6 +1265,6 @@
 		}
 	},
 	"source-name": "kmail",
-	"source-release": "3",
+	"source-release": "4",
 	"source-version": "26.12.0"
 }
