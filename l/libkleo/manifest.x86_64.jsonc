@@ -8,7 +8,6 @@
 				"cmake(ECM)",
 				"cmake(KF6Codecs)",
 				"cmake(KF6ColorScheme)",
-				"cmake(KF6Completion)",
 				"cmake(KF6Config)",
 				"cmake(KF6CoreAddons)",
 				"cmake(KF6I18n)",
@@ -125,7 +124,6 @@
 				"cmake(ECM)",
 				"cmake(KF6Codecs)",
 				"cmake(KF6ColorScheme)",
-				"cmake(KF6Completion)",
 				"cmake(KF6Config)",
 				"cmake(KF6CoreAddons)",
 				"cmake(KF6I18n)",
@@ -325,6 +323,6 @@
 		}
 	},
 	"source-name": "libkleo",
-	"source-release": "25",
+	"source-release": "26",
 	"source-version": "26.12.0"
 }
