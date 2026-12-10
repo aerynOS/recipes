@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : akonadi-search
-version     : "26.08.3"
-release     : 22
+version     : "26.12.0"
+release     : 23
 homepage    : https://invent.kde.org/pim/akonadi-search
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/akonadi-search-26.08.3.tar.xz : 18313bdae58e9a39b65da88809ba78260072faf118ce1e3c673966acdbf74101
+    - https://download.kde.org/stable/release-service/26.12.0/src/akonadi-search-26.12.0.tar.xz : 7c25601f0240c5b59af4023f7692fb6e4e3931781af63b59610a062d78ab2b35
 summary     : Libraries and daemons to implement searching in Akonadi
 description : |
     Libraries and daemons to implement searching in Akonadi.
