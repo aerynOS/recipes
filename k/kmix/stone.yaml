@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kmix
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kmix/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kmix-26.08.3.tar.xz : 752d49c09ed284a8bb8459e2dfe7d9fe2bea681b172fa7a71609d56013dd6fa8
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmix-26.12.0.tar.xz : b93058173d8d90982a274e8b3303b4e17454fda79b9a689a7fb5ef826d438625
 summary     : Volume control and mixer
 description : |
     KMix is a sound channel mixer and volume control for KDE.
