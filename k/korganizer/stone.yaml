@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : korganizer
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/korganizer/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/korganizer-26.08.3.tar.xz : 8876d26d6a5528b32ca7aaddfd87a96928fc7b94cf33f1e07accf5f6c72acaa4
+    - https://download.kde.org/stable/release-service/26.12.0/src/korganizer-26.12.0.tar.xz : ccaa3e4f85e5f0722521577d29c0522f933ea8d72c26001ef579a6bacbb3e1a2
 summary     : Calendar and scheduling program
 description : |
     KOrganizer provides management of events and tasks, alarm notification, web export, network transparent handling of data, group scheduling, import and export of calendar files and more.
@@ -46,7 +46,6 @@ builddeps   :
     - cmake(KPim6AkonadiCalendar)
     - cmake(KPim6AkonadiContactWidgets)
     - cmake(KPim6CalendarSupport)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6EventViews)
     - cmake(KPim6IncidenceEditor)
     - cmake(KPim6KontactInterface)
