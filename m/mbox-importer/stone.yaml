@@ -3,7 +3,7 @@
 
 name        : mbox-importer
 version     : "26.12.0"
-release     : 4
+release     : 5
 homepage    : https://invent.kde.org/pim/mbox-importer
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/mbox-importer-26.12.0.tar.xz : 342edfc403d131e8698317332de575b4c2827358ef4974100df987e0de63f450
@@ -24,7 +24,6 @@ builddeps   :
     - cmake(KF6Crash)
     - cmake(KF6I18n)
     - cmake(KF6IconThemes)
-    - cmake(KF6Service)
     - cmake(KF6WidgetsAddons)
     - cmake(KPim6Akonadi)
     - cmake(KPim6IdentityManagementCore)
