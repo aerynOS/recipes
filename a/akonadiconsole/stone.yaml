@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : akonadiconsole
-version     : "26.08.3"
-release     : 15
+version     : "26.12.0"
+release     : 16
 homepage    : https://invent.kde.org/pim/akonadiconsole
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/akonadiconsole-26.08.3.tar.xz : 94331e802ebb4dca2583544e17fe506ca8674b74861db5b4b2d718900ea8fc40
+    - https://download.kde.org/stable/release-service/26.12.0/src/akonadiconsole-26.12.0.tar.xz : 5de0fa36f7565b98f93f6c49f44f1e5425031f72860b39dbfa8b28061fe0bf50
 summary     : Akonadi management and debugging console
 description : |
     Akonadi management and debugging console
