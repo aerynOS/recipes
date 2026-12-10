@@ -25,8 +25,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6Gravatar.so.6",
-				"/usr/lib/libKPim6Gravatar.so.6.8.3",
+				"/usr/lib/libKPim6Gravatar.so.6.9",
+				"/usr/lib/libKPim6Gravatar.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/bg/LC_MESSAGES/libgravatar6.mo",
@@ -57,6 +57,7 @@
 				"/usr/share/locale/ko/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/lt/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/lv/LC_MESSAGES/libgravatar6.mo",
+				"/usr/share/locale/nb/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/nl/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/nn/LC_MESSAGES/libgravatar6.mo",
 				"/usr/share/locale/pl/LC_MESSAGES/libgravatar6.mo",
@@ -83,7 +84,7 @@
 			],
 			"name": "libgravatar",
 			"provides": [
-				"soname(libKPim6Gravatar.so.6(x86_64))"
+				"soname(libKPim6Gravatar.so.6.9(x86_64))"
 			]
 		},
 		"libgravatar-devel": {
@@ -102,12 +103,14 @@
 				"/usr/include/KPim6/Gravatar/Gravatar/GravatarCache",
 				"/usr/include/KPim6/Gravatar/Gravatar/GravatarConfigureSettingsDialog",
 				"/usr/include/KPim6/Gravatar/Gravatar/GravatarConfigureSettingsWidget",
+				"/usr/include/KPim6/Gravatar/Gravatar/GravatarDownloadPixmapDialog",
 				"/usr/include/KPim6/Gravatar/Gravatar/GravatarDownloadPixmapWidget",
 				"/usr/include/KPim6/Gravatar/Gravatar/GravatarResolvUrlJob",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatar_export.h",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatarcache.h",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatarconfiguresettingsdialog.h",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatarconfiguresettingswidget.h",
+				"/usr/include/KPim6/Gravatar/gravatar/gravatardownloadpixmapdialog.h",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatardownloadpixmapwidget.h",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatarresolvurljob.h",
 				"/usr/include/KPim6/Gravatar/gravatar/gravatarsettings.h",
@@ -125,6 +128,6 @@
 		}
 	},
 	"source-name": "libgravatar",
-	"source-release": "19",
-	"source-version": "26.08.3"
+	"source-release": "20",
+	"source-version": "26.12.0"
 }

@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libgravatar
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://invent.kde.org/pim/libgravatar
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libgravatar-26.08.3.tar.xz : 264a7e7bbd66067c7613367143ff13705682d6381864c85991634a9f993fddac
+    - https://download.kde.org/stable/release-service/26.12.0/src/libgravatar-26.12.0.tar.xz : 6beb1ece3745ae209dc1b178fec91b875443ca7127039d2188965d832fdff204
 summary     : KDE PIM library providing Gravatar support
 description : |
     KDE PIM library providing Gravatar support.
