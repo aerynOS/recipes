@@ -15,6 +15,7 @@
 				"cmake(KF6ItemViews)",
 				"cmake(KF6KIO)",
 				"cmake(KF6SyntaxHighlighting)",
+				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6XmlGui)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6AkonadiMime)",
@@ -161,6 +162,7 @@
 				"cmake(KF6ItemViews)",
 				"cmake(KF6KIO)",
 				"cmake(KF6SyntaxHighlighting)",
+				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6XmlGui)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6AkonadiMime)",
@@ -315,6 +317,6 @@
 		}
 	},
 	"source-name": "mailcommon",
-	"source-release": "24",
+	"source-release": "25",
 	"source-version": "26.12.0"
 }
