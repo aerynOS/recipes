@@ -3,7 +3,7 @@
 
 name        : okular
 version     : "26.12.0"
-release     : 33
+release     : 34
 homepage    : https://apps.kde.org/okular/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/okular-26.12.0.tar.xz : f082e32237f241631ff57e0bda49892450dea4d12f0ab305f5bee19f58243e0c
@@ -36,9 +36,9 @@ builddeps   :
     - cmake(KF6Wallet)
     - cmake(KF6WindowSystem)
     - cmake(KF6XmlGui)
-    - cmake(Phonon4Qt6)
     - cmake(QMobipocket6)
     - cmake(Qt6CorePrivate)
+    - cmake(Qt6MultimediaWidgets)
     - cmake(Qt6Svg)
     - cmake(Qt6TextToSpeech)
     - pkgconfig(ddjvuapi)
