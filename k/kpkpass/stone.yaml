@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kpkpass
-version     : "26.08.3"
-release     : 22
+version     : "26.12.0"
+release     : 23
 homepage    : https://invent.kde.org/pim/kpkpass
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kpkpass-26.08.3.tar.xz : 8dc57d083b02d5f1777547ffee25b55c46b866969e5c11eddb2e82b1e0f151dc
+    - https://download.kde.org/stable/release-service/26.12.0/src/kpkpass-26.12.0.tar.xz : 247785d7bb76b9155c926ed09c250d9e5fc2633e9508a5219384c719d481d1e8
 summary     : Apple Wallet Pass reader
 description : |
     Library to deal with Apple Wallet pass files.
