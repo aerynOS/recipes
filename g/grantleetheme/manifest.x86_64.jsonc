@@ -5,6 +5,7 @@
 		"grantleetheme": {
 			"build-depends": [
 				"cmake(ECM)",
+				"cmake(KF6CoreAddons)",
 				"cmake(KF6GuiAddons)",
 				"cmake(KF6I18n)",
 				"cmake(KF6IconThemes)",
@@ -98,6 +99,7 @@
 		"grantleetheme-devel": {
 			"build-depends": [
 				"cmake(ECM)",
+				"cmake(KF6CoreAddons)",
 				"cmake(KF6GuiAddons)",
 				"cmake(KF6I18n)",
 				"cmake(KF6IconThemes)",
@@ -140,6 +142,6 @@
 		}
 	},
 	"source-name": "grantleetheme",
-	"source-release": "21",
+	"source-release": "22",
 	"source-version": "26.12.0"
 }
