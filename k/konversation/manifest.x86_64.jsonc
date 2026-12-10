@@ -288,6 +288,8 @@
 				"cmake(Qt6Multimedia)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/konversation/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/konversation/index.docbook",
 				"/usr/share/doc/HTML/ca/konversation/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/konversation/index.docbook",
 				"/usr/share/doc/HTML/en/konversation/addchannel.png",
@@ -414,6 +416,6 @@
 		}
 	},
 	"source-name": "konversation",
-	"source-release": "16",
-	"source-version": "26.08.3"
+	"source-release": "17",
+	"source-version": "26.12.0"
 }
