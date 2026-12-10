@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kontact
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kontact/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kontact-26.08.3.tar.xz : d01314c0cde2a7c75f0178b640c4a32ace0f421a640daae340f5c175406ea4d6
+    - https://download.kde.org/stable/release-service/26.12.0/src/kontact-26.12.0.tar.xz : ec9aa6e1d88012dff965c2681c7f37aa1f3a38876ef21445236478d129a6e694
 summary     : Integrated personal information manager
 description : |
     Kontact is the integrated solution to your personal information management (PIM) needs. It combines well-known KDE applications like KMail, KOrganizer and KAddressBook into a single interface.
