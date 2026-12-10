@@ -3,17 +3,17 @@
 
 name        : librime
 version     : "1.18.0"
-release     : 2
+release     : 3
 homepage    : https://rime.im/
 upstreams   :
     - https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz:
         hash: 5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c
         unpackdir: rime
     - git|https://github.com/lotem/librime-octagram.git:
-        ref: bfb168ca33d8b372596fdf2007933f3da1cf360e
+        ref: 57d18b9f58e5284bd891d559f6bdd16cf60341e9
         clonedir: rime/plugins/librime-octagram
     - git|https://github.com/hchunhui/librime-lua.git:
-        ref: ec52e48ea18f11af37717a01c337f853215cf70b
+        ref: 40a921789af817afbd8691a2f2a08b63812f1cc0
         clonedir: rime/plugins/librime-lua
     - git|https://github.com/rime/librime-charcode.git:
         ref: 55e7f563e999802d41a13ba02657c1be4b2011b4
