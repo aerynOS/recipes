@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kmahjongg
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kmahjongg/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kmahjongg-26.08.3.tar.xz : 1d6af8403da4f521bf334342317f0fa6fe57551c485327c24681bfb729931c9c
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmahjongg-26.12.0.tar.xz : e4d0cb1cfd684bac36cdbf1b09d594ea09bd3c5846129a07ec50c5c72d245b8e
 summary     : Mahjongg solitaire game
 description : |
     Mahjongg is a solitaire (one player) version of the classic Eastern tile game, Mahjongg.

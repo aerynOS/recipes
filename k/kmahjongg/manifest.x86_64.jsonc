@@ -294,6 +294,8 @@
 				"cmake(Qt6Svg)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kmahjongg/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kmahjongg/index.docbook",
 				"/usr/share/doc/HTML/ca/kmahjongg/config.png",
 				"/usr/share/doc/HTML/ca/kmahjongg/config_background.png",
 				"/usr/share/doc/HTML/ca/kmahjongg/config_layout.png",
@@ -394,6 +396,6 @@
 		}
 	},
 	"source-name": "kmahjongg",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
