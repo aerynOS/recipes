@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dragon
-version     : "26.08.3"
-release     : 37
+version     : "26.12.0"
+release     : 38
 homepage    : https://apps.kde.org/dragonplayer/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/dragon-26.08.3.tar.xz : b40f419c8ac5d16a36c39001b477b0a88d19ef1abd0c2671b47dc64d846a96e3
+    - https://download.kde.org/stable/release-service/26.12.0/src/dragon-26.12.0.tar.xz : 047560b78527d79d9e78e11a99c980ce564718ad785812195bd95326dcd1697b
 summary     : Video player from KDE
 description : |
     Dragon Player is a multimedia player where the focus is on simplicity, instead of features
@@ -14,9 +14,12 @@ license     : GPL-2.0-or-later
 builddeps   :
     # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
     - cmake(ECM)
+    - cmake(KF6Config)
     - cmake(KF6CoreAddons)
     - cmake(KF6Crash)
+    - cmake(KF6Declarative)
     - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
     - cmake(KF6I18n)
     - cmake(KF6KIO)
     - cmake(KF6Kirigami)
@@ -25,6 +28,9 @@ builddeps   :
     - cmake(Qt6Multimedia)
     - pkgconfig(libavcodec)
 rundeps     :
+    - kf6-kconfig
+    - kf6-kdeclarative
+    - kf6-kguiaddons
     - kf6-kirigami
     - qt6-wayland
 setup       : |
