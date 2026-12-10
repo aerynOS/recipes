@@ -8,6 +8,7 @@
 				"cmake(Gpgmepp)",
 				"cmake(KF6CalendarCore)",
 				"cmake(KF6ColorScheme)",
+				"cmake(KF6CoreAddons)",
 				"cmake(KF6I18n)",
 				"cmake(KF6KIO)",
 				"cmake(KF6Kirigami)",
@@ -152,6 +153,7 @@
 				"cmake(Gpgmepp)",
 				"cmake(KF6CalendarCore)",
 				"cmake(KF6ColorScheme)",
+				"cmake(KF6CoreAddons)",
 				"cmake(KF6I18n)",
 				"cmake(KF6KIO)",
 				"cmake(KF6Kirigami)",
@@ -225,6 +227,6 @@
 		}
 	},
 	"source-name": "mimetreeparser",
-	"source-release": "35",
+	"source-release": "36",
 	"source-version": "26.12.0"
 }
