@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : merkuro
-version     : "26.08.3"
-release     : 37
+version     : "26.12.0"
+release     : 38
 homepage    : https://apps.kde.org/merkuro/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/merkuro-26.08.3.tar.xz : a32e7fff37d16e200ab05146a6256e5ac0bfef9a1dce4b9b40f377c7c30b73a0
+    - https://download.kde.org/stable/release-service/26.12.0/src/merkuro-26.12.0.tar.xz : f970ecd3221b70de7bfa56cbefcfb21b4987110f0a457de532263310d629d116
 summary     : Application suite designed to handle emails, calendars, contacts and tasks
 description : |
     Merkuro is a KDE personal information management suite for managing email, calendars,
@@ -34,12 +34,12 @@ builddeps   :
     - cmake(KF6KirigamiAddons) ##
     - cmake(KF6Mime)
     - cmake(KF6Notifications)
+    - cmake(KF6Purpose)
     - cmake(KF6QQC2DesktopStyle)
     - cmake(KF6WindowSystem)
     - cmake(KF6XmlGui)
     - cmake(KPim6AkonadiCalendar)
     - cmake(KPim6AkonadiSearch)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6IdentityManagementCore)
     - cmake(KPim6IdentityManagementQuick)
     - cmake(KPim6Libkdepim)
@@ -57,6 +57,7 @@ builddeps   :
     - cmake(Qt6Svg)
 rundeps     :
     - kdepim-runtime # Required for basically anything function-wise
+    - kf6-purpose
     - kf6-qqc2-desktop-style
     - qt6-location # QML dep
     - qt6-wayland
