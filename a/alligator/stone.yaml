@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : alligator
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/alligator/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/alligator-26.08.3.tar.xz : a8bdd269ad9620f3107c0db2ba8046fcb0d7bf0f52501a6583f4e60f58b8e95a
+    - https://download.kde.org/stable/release-service/26.12.0/src/alligator-26.12.0.tar.xz : 627bff2abcd31c36ae90cdf65f45ebcf0bac648d37d878025a2c1a086446dbc0
 summary     : RSS/Atom feed reader
 description : |
     Alligator is a convergent, cross-platform feed reader supporting standard RSS/Atom feeds.
