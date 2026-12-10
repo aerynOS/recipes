@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kaccounts-providers
-version     : "26.08.3"
-release     : 22
+version     : "26.12.0"
+release     : 23
 homepage    : https://invent.kde.org/network/kaccounts-providers
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kaccounts-providers-26.08.3.tar.xz : bec64fd9f9098969b12136af44c0b9b3a983cfba10a5fd25a035b8e9a09c743b
+    - https://download.kde.org/stable/release-service/26.12.0/src/kaccounts-providers-26.12.0.tar.xz : b8280a06b5fafb39da52cfb758df7f71ff027ed07f8a80701e39c7c0729f854d
 summary     : KDE Providers
 description : |
     KDE providers for accounts sign-on Provides additional configuration files for libaccounts and libsignon to recognize online services such as Facebook and Google.
