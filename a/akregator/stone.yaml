@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : akregator
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/akregator/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/akregator-26.08.3.tar.xz : 44fa1959e3dc8e72cf02d88249c6d4ee1a6ae6305e9921ea19237003c29cbdcd
+    - https://download.kde.org/stable/release-service/26.12.0/src/akregator-26.12.0.tar.xz : 7993280bffb61381ca1e2c793be1ec4332d50e76a2f297febe55ec26fb4ae343
 summary     : RSS/Atom feed reader
 description : |
     Akregator is a news feed reader for the KDE desktop. It enables you to follow news sites, blogs and other RSS/Atom-enabled websites without the need to manually check for updates using a web browser.
