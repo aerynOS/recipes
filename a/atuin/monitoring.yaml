@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: 387374
+  id: 243615
   rss: https://github.com/atuinsh/atuin/releases.atom
 security:
   # No known CPE. Last checked 2026-11-03
