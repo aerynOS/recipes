@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kruler
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kruler/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kruler-26.12.0.tar.xz : 33abfc2cdd6f2ad9db28876b781b32fcc2f8e24492b9ad967ade6a7c1a25e8be
+summary     : Screen Ruler
+description : |
+    KRuler is an on-screen ruler for measuring pixels. Position the 0 at your starting point and measure
+    the precise pixel distance between the starting point and your cursor.
+license     : GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6Notifications)
+    - cmake(KF6StatusNotifierItem)
+    - cmake(KF6WindowSystem)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6GuiPrivate)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
