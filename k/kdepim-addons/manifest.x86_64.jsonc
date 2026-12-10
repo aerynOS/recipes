@@ -29,6 +29,7 @@
 				"cmake(KF6SyntaxHighlighting)",
 				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6TextAutoGenerateText)",
+				"cmake(KF6TextAutoGenerateTextMcpProtocolWidgets)",
 				"cmake(KF6TextCustomEditor)",
 				"cmake(KF6TextGrammarCheck)",
 				"cmake(KF6TextTemplate)",
@@ -63,9 +64,9 @@
 				"cmake(KPim6PkPass)",
 				"cmake(KPim6TemplateParser)",
 				"cmake(KPim6TextEdit)",
-				"cmake(KPim6Tnef)",
 				"cmake(KPim6WebEngineViewer)",
 				"cmake(PlasmaActivities)",
+				"cmake(Qt6Qml)",
 				"cmake(Qt6WebEngineWidgets)",
 				"pkgconfig(libmarkdown)"
 			],
@@ -1696,6 +1697,6 @@
 		}
 	},
 	"source-name": "kdepim-addons",
-	"source-release": "22",
+	"source-release": "23",
 	"source-version": "26.12.0"
 }

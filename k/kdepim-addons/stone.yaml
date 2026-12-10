@@ -3,7 +3,7 @@
 
 name        : kdepim-addons
 version     : "26.12.0"
-release     : 22
+release     : 23
 homepage    : https://invent.kde.org/pim/kdepim-addons
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/kdepim-addons-26.12.0.tar.xz : a05c4d2242a13051985c6b3492263f51ae0e4dbc2cdded9b37f03767a49ecff0
@@ -40,6 +40,7 @@ builddeps   :
     - cmake(KF6SyntaxHighlighting)
     - cmake(KF6TextAddonsWidgets)
     - cmake(KF6TextAutoGenerateText)
+    - cmake(KF6TextAutoGenerateTextMcpProtocolWidgets)
     - cmake(KF6TextCustomEditor)
     - cmake(KF6TextGrammarCheck)
     - cmake(KF6TextTemplate)
@@ -74,9 +75,9 @@ builddeps   :
     - cmake(KPim6PkPass)
     - cmake(KPim6TemplateParser)
     - cmake(KPim6TextEdit)
-    - cmake(KPim6Tnef)
     - cmake(KPim6WebEngineViewer)
     - cmake(PlasmaActivities)
+    - cmake(Qt6Qml)
     - cmake(Qt6WebEngineWidgets)
     - pkgconfig(libmarkdown)
 networking  : true # Cargo
