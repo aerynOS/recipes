@@ -16,6 +16,7 @@
 				"cmake(KF6KIO)",
 				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6TextAutoGenerateText)",
+				"cmake(KF6TextSpeechToText)",
 				"cmake(KF6UserFeedback)",
 				"cmake(KF6WindowSystem)",
 				"cmake(KF6XmlGui)",
@@ -145,6 +146,7 @@
 				"cmake(KF6KIO)",
 				"cmake(KF6TextAddonsWidgets)",
 				"cmake(KF6TextAutoGenerateText)",
+				"cmake(KF6TextSpeechToText)",
 				"cmake(KF6UserFeedback)",
 				"cmake(KF6WindowSystem)",
 				"cmake(KF6XmlGui)",
@@ -194,6 +196,6 @@
 		}
 	},
 	"source-name": "pim-sieve-editor",
-	"source-release": "5",
+	"source-release": "6",
 	"source-version": "26.12.0"
 }

@@ -3,7 +3,7 @@
 
 name        : pim-sieve-editor
 version     : "26.12.0"
-release     : 5
+release     : 6
 homepage    : https://invent.kde.org/pim/pim-sieve-editor
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/pim-sieve-editor-26.12.0.tar.xz : d41562977e1786b16b74aa5820ad5a46376e0b09d4bb574c347704a2ea14f721
@@ -30,6 +30,7 @@ builddeps   :
     - cmake(KF6KIO)
     - cmake(KF6TextAddonsWidgets)
     - cmake(KF6TextAutoGenerateText)
+    - cmake(KF6TextSpeechToText)
     - cmake(KF6UserFeedback)
     - cmake(KF6WindowSystem)
     - cmake(KF6XmlGui)
