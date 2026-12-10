@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : falkon
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://apps.kde.org/falkon/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/falkon-26.08.3.tar.xz : ab2deb9c7dcbfde2769ab67565378a260ffa081df5fbd5e5f7d39d500c251c11
+    - https://download.kde.org/stable/release-service/26.12.0/src/falkon-26.12.0.tar.xz : 151782eb7b7a926eb5031b716325b44bf2f5777a25afca3a86ea65786e0b8288
 summary     : Web browser
 description : |
     Falkon is a cross-platform Qt-based web browser using the QtWebEngine engine, with support for extensions, bookmarks and a built-in ad blocker.
