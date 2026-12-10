@@ -13,6 +13,7 @@
 				"cmake(KF6FileMetaData)",
 				"cmake(KF6I18n)",
 				"cmake(KF6IconThemes)",
+				"cmake(KF6ImageFormats)",
 				"cmake(KF6KIO)",
 				"cmake(KF6KirigamiAddons)",
 				"cmake(Qt6CorePrivate)",
@@ -24,6 +25,7 @@
 			"depends": [
 				"breeze-icons",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"kf6-kimageformats",
 				"kf6-kirigami",
 				"kf6-kirigami-addons",
 				"kf6-qqc2-desktop-style",
@@ -135,6 +137,6 @@
 		}
 	},
 	"source-name": "elisa",
-	"source-release": "31",
+	"source-release": "32",
 	"source-version": "26.12.0"
 }
