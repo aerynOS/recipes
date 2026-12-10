@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : skanlite
-version     : "26.08.3"
-release     : 16
+version     : "26.12.0"
+release     : 17
 homepage    : https://apps.kde.org/skanlite/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/skanlite-26.08.3.tar.xz : 0216bdcf517ed5ee9e170cbbb5d43120329499796896f4cfc0740bf7f3508270
+    - https://download.kde.org/stable/release-service/26.12.0/src/skanlite-26.12.0.tar.xz : bb71ebbdbbf356a151160f6d3345280e01f33e829214786dafe4091b87cfdc8a
 summary     : Image Scanning Application for KDE
 description : |
     Skanlite is a simple image scanning application that does nothing more than scan and save images, based on the KSane backend.
