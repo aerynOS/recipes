@@ -3,7 +3,7 @@
 
 name        : mailcommon
 version     : "26.12.0"
-release     : 24
+release     : 25
 homepage    : https://invent.kde.org/pim/mailcommon
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/mailcommon-26.12.0.tar.xz : 4a6240f55d41bbc9c69313aa61085a4bb16c07bbf3ba9e561b62b77a600ee1a9
@@ -26,6 +26,7 @@ builddeps   :
     - cmake(KF6ItemViews)
     - cmake(KF6KIO)
     - cmake(KF6SyntaxHighlighting)
+    - cmake(KF6TextAddonsWidgets)
     - cmake(KF6XmlGui)
     - cmake(KPim6Akonadi)
     - cmake(KPim6AkonadiMime)
