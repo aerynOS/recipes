@@ -82,6 +82,10 @@
 				"/usr/share/locale/sa/LC_MESSAGES/keysmith.mo",
 				"/usr/share/locale/sk/LC_MESSAGES/keysmith.mo",
 				"/usr/share/locale/sl/LC_MESSAGES/keysmith.mo",
+				"/usr/share/locale/sr/LC_MESSAGES/keysmith.mo",
+				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/keysmith.mo",
+				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/keysmith.mo",
+				"/usr/share/locale/sr@latin/LC_MESSAGES/keysmith.mo",
 				"/usr/share/locale/sv/LC_MESSAGES/keysmith.mo",
 				"/usr/share/locale/tr/LC_MESSAGES/keysmith.mo",
 				"/usr/share/locale/ug/LC_MESSAGES/keysmith.mo",
@@ -97,6 +101,6 @@
 		}
 	},
 	"source-name": "keysmith",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }
