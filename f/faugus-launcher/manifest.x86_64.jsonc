@@ -92,6 +92,7 @@
 				"/usr/share/locale/fa/LC_MESSAGES/faugus-launcher.mo",
 				"/usr/share/locale/fi/LC_MESSAGES/faugus-launcher.mo",
 				"/usr/share/locale/fr/LC_MESSAGES/faugus-launcher.mo",
+				"/usr/share/locale/hu/LC_MESSAGES/faugus-launcher.mo",
 				"/usr/share/locale/it/LC_MESSAGES/faugus-launcher.mo",
 				"/usr/share/locale/ja/LC_MESSAGES/faugus-launcher.mo",
 				"/usr/share/locale/ka/LC_MESSAGES/faugus-launcher.mo",
@@ -120,6 +121,6 @@
 		}
 	},
 	"source-name": "faugus-launcher",
-	"source-release": "31",
-	"source-version": "2.6.3"
+	"source-release": "32",
+	"source-version": "2.6.4"
 }
