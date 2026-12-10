@@ -36,14 +36,13 @@
 				"soname(libKF6ConfigCore.so.6(x86_64))",
 				"soname(libKF6ConfigGui.so.6(x86_64))",
 				"soname(libKF6CoreAddons.so.6(x86_64))",
-				"soname(libKF6Crash.so.6(x86_64))",
 				"soname(libKF6DBusAddons.so.6(x86_64))",
 				"soname(libKF6I18n.so.6(x86_64))",
 				"soname(libKF6I18nQml.so.6(x86_64))",
-				"soname(libKF6IconThemes.so.6(x86_64))",
 				"soname(libKF6Syndication.so.6(x86_64))",
 				"soname(libKF6ThreadWeaver.so.6(x86_64))",
 				"soname(libKF6WindowSystem.so.6(x86_64))",
+				"soname(libKirigamiApp.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -73,6 +72,7 @@
 				"/usr/lib/qt6/qml/org/kde/kmediasession/libkmediasessionqmlplugin.so",
 				"/usr/lib/qt6/qml/org/kde/kmediasession/qmldir",
 				"/usr/share/applications/org.kde.kasts.desktop",
+				"/usr/share/config.kcfg/kasts.kcfg",
 				"/usr/share/icons/hicolor/scalable/actions/media-playback-cloud.svg",
 				"/usr/share/icons/hicolor/scalable/apps/kasts-tray-dark.svg",
 				"/usr/share/icons/hicolor/scalable/apps/kasts-tray-light.svg",
@@ -127,6 +127,6 @@
 		}
 	},
 	"source-name": "kasts",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }
