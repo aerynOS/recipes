@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kalm
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kalm/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kalm-26.08.3.tar.xz : 0ce0d27288157e6e1aa36c9ae2b05e427111a7230cc5a64726d5d1f8ad59beb0
+    - https://download.kde.org/stable/release-service/26.12.0/src/kalm-26.12.0.tar.xz : 87bd68ab1fd7d81a493aff58bf99d0c4ccc2567408f734af9a9d19e975a63f79
 summary     : Breathing exercise trainer
 description : |
     Kalm can teach you different breathing techniques to help you relax and focus.
