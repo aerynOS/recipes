@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kamoso
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kamoso/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kamoso-26.08.3.tar.xz : 624187492dd4ca1fae17d5e48681b3b3ad3bab1be92a010cd2cf74b386f8e5e9
+    - https://download.kde.org/stable/release-service/26.12.0/src/kamoso-26.12.0.tar.xz : d18c7bf67016a8dbeb399d6819d995283e6114b7ea0c2fb5b3c2d30ddc3a442f
 summary     : Webcam photo and video capture
 description : |
     Kamoso is a simple and friendly program to use your camera. Use it to take pictures and make videos to share.
