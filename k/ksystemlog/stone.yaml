@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ksystemlog
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://apps.kde.org/ksystemlog/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/ksystemlog-26.08.3.tar.xz : bcae616d7a69a8cc1e090aef1af062d3531d770bc603395f5fbbfbaeae295eda
+    - https://download.kde.org/stable/release-service/26.12.0/src/ksystemlog-26.12.0.tar.xz : 450d369af3522101df6c6197a3b5f562ec6b765c87a34180e9f1db9f0d5bcd2a
 summary     : System log viewer
 description : |
     KSystemLog is a system log viewer for KDE. It displays the logs of the system, grouped by category (system, authentication, kernel, X.org, ...) and by optional services such as Apache and CUPS.
