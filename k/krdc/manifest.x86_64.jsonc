@@ -27,7 +27,8 @@
 				"cmake(Qt6Keychain)",
 				"cmake(Qt6WaylandClient)",
 				"pkgconfig(libssh)",
-				"pkgconfig(libvncclient)"
+				"pkgconfig(libvncclient)",
+				"pkgconfig(spice-client-glib-2.0)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -49,10 +50,11 @@
 				"soname(libKF6XmlGui.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6Network.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libQt6Xml.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libkrdccore.so.5(x86_64))",
+				"soname(libkrdccore.so.6(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
@@ -139,6 +141,7 @@
 				"/usr/share/locale/zh_TW/LC_MESSAGES/krdc.mo",
 				"/usr/share/metainfo/org.kde.krdc.appdata.xml",
 				"/usr/share/mime/packages/org.kde.krdc-mime.xml",
+				"/usr/share/mime/packages/org.kde.krdc-spice-mime.xml",
 				"/usr/share/qlogging-categories6/krdc.categories"
 			],
 			"name": "krdc",
@@ -171,12 +174,14 @@
 				"cmake(Qt6Keychain)",
 				"cmake(Qt6WaylandClient)",
 				"pkgconfig(libssh)",
-				"pkgconfig(libvncclient)"
+				"pkgconfig(libvncclient)",
+				"pkgconfig(spice-client-glib-2.0)"
 			],
 			"depends": [
 				"krdc"
 			],
 			"files": [
+				"/usr/include/krdc/connectionerror.h",
 				"/usr/include/krdc/hostpreferences.h",
 				"/usr/include/krdc/remoteview.h",
 				"/usr/include/krdc/remoteviewfactory.h",
@@ -210,9 +215,12 @@
 				"cmake(Qt6Keychain)",
 				"cmake(Qt6WaylandClient)",
 				"pkgconfig(libssh)",
-				"pkgconfig(libvncclient)"
+				"pkgconfig(libvncclient)",
+				"pkgconfig(spice-client-glib-2.0)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/krdc/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/krdc/index.docbook",
 				"/usr/share/doc/HTML/ca/krdc/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/krdc/index.docbook",
 				"/usr/share/doc/HTML/de/krdc/address_input.png",
@@ -232,9 +240,13 @@
 				"/usr/share/doc/HTML/en/krdc/index.docbook",
 				"/usr/share/doc/HTML/en/krdc/krdc_mainwindow.png",
 				"/usr/share/doc/HTML/en/krdc/password_entry.png",
-				"/usr/share/doc/HTML/en/krdc/rdp_preferences.png",
-				"/usr/share/doc/HTML/en/krdc/view-fullscreen.png",
-				"/usr/share/doc/HTML/en/krdc/view-restore.png",
+				"/usr/share/doc/HTML/en/krdc/rdp_preferences_gateway.png",
+				"/usr/share/doc/HTML/en/krdc/rdp_preferences_general.png",
+				"/usr/share/doc/HTML/en/krdc/rdp_preferences_proxy.png",
+				"/usr/share/doc/HTML/en/krdc/rdp_preferences_security.png",
+				"/usr/share/doc/HTML/en/krdc/spice_preferences.png",
+				"/usr/share/doc/HTML/en/krdc/sshtunnel_preferences.png",
+				"/usr/share/doc/HTML/en/krdc/view-toolbar.png",
 				"/usr/share/doc/HTML/en/krdc/vnc_host_configuration.png",
 				"/usr/share/doc/HTML/en/krdc/vnc_preferences.png",
 				"/usr/share/doc/HTML/es/krdc/index.cache.bz2",
@@ -276,8 +288,22 @@
 				"/usr/share/doc/HTML/pt/krdc/index.docbook",
 				"/usr/share/doc/HTML/pt_BR/krdc/index.cache.bz2",
 				"/usr/share/doc/HTML/pt_BR/krdc/index.docbook",
+				"/usr/share/doc/HTML/ru/krdc/address_input.png",
+				"/usr/share/doc/HTML/ru/krdc/bookmarks_menu.png",
+				"/usr/share/doc/HTML/ru/krdc/general_preferences.png",
 				"/usr/share/doc/HTML/ru/krdc/index.cache.bz2",
 				"/usr/share/doc/HTML/ru/krdc/index.docbook",
+				"/usr/share/doc/HTML/ru/krdc/krdc_mainwindow.png",
+				"/usr/share/doc/HTML/ru/krdc/password_entry.png",
+				"/usr/share/doc/HTML/ru/krdc/rdp_preferences_gateway.png",
+				"/usr/share/doc/HTML/ru/krdc/rdp_preferences_general.png",
+				"/usr/share/doc/HTML/ru/krdc/rdp_preferences_proxy.png",
+				"/usr/share/doc/HTML/ru/krdc/rdp_preferences_security.png",
+				"/usr/share/doc/HTML/ru/krdc/spice_preferences.png",
+				"/usr/share/doc/HTML/ru/krdc/sshtunnel_preferences.png",
+				"/usr/share/doc/HTML/ru/krdc/view-toolbar.png",
+				"/usr/share/doc/HTML/ru/krdc/vnc_host_configuration.png",
+				"/usr/share/doc/HTML/ru/krdc/vnc_preferences.png",
 				"/usr/share/doc/HTML/sl/krdc/index.cache.bz2",
 				"/usr/share/doc/HTML/sl/krdc/index.docbook",
 				"/usr/share/doc/HTML/sr/krdc/index.cache.bz2",
@@ -316,7 +342,8 @@
 				"cmake(Qt6Keychain)",
 				"cmake(Qt6WaylandClient)",
 				"pkgconfig(libssh)",
-				"pkgconfig(libvncclient)"
+				"pkgconfig(libvncclient)",
+				"pkgconfig(spice-client-glib-2.0)"
 			],
 			"depends": [
 				"soname(libKF6Completion.so.6(x86_64))",
@@ -326,17 +353,23 @@
 				"soname(libKF6GuiAddons.so.6(x86_64))",
 				"soname(libKF6I18n.so.6(x86_64))",
 				"soname(libKF6KCMUtils.so.6(x86_64))",
-				"soname(libKF6KIOWidgets.so.6(x86_64))",
+				"soname(libKF6Solid.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6WaylandClient.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libfreerdp-client3.so.3(x86_64))",
 				"soname(libfreerdp3.so.3(x86_64))",
+				"soname(libgio-2.0.so.0(x86_64))",
+				"soname(libglib-2.0.so.0(x86_64))",
+				"soname(libgobject-2.0.so.0(x86_64))",
+				"soname(libkrb5.so.3(x86_64))",
 				"soname(libqt6keychain.so.1(x86_64))",
+				"soname(libspice-client-glib-2.0.so.8(x86_64))",
 				"soname(libssh.so.4(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libvncclient.so.1(x86_64))",
@@ -344,26 +377,30 @@
 				"soname(libwinpr3.so.3(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libkrdccore.so.26.08.3",
-				"/usr/lib/libkrdccore.so.5",
+				"/usr/lib/libkrdccore.so.26.12.0",
+				"/usr/lib/libkrdccore.so.6",
 				"/usr/lib/qt6/plugins/krdc/kcms/libkcm_krdc_rdpplugin.so",
+				"/usr/lib/qt6/plugins/krdc/kcms/libkcm_krdc_spiceplugin.so",
 				"/usr/lib/qt6/plugins/krdc/kcms/libkcm_krdc_vncplugin.so",
 				"/usr/lib/qt6/plugins/krdc/krdc_rdpplugin.so",
+				"/usr/lib/qt6/plugins/krdc/krdc_spiceplugin.so",
 				"/usr/lib/qt6/plugins/krdc/krdc_testplugin.so",
 				"/usr/lib/qt6/plugins/krdc/krdc_vncplugin.so"
 			],
 			"name": "krdc-libs",
 			"provides": [
-				"soname(libkrdccore.so.5(x86_64))",
+				"soname(libkrdccore.so.6(x86_64))",
 				"soname(qt6/plugins/krdc/kcms/libkcm_krdc_rdpplugin.so(x86_64))",
+				"soname(qt6/plugins/krdc/kcms/libkcm_krdc_spiceplugin.so(x86_64))",
 				"soname(qt6/plugins/krdc/kcms/libkcm_krdc_vncplugin.so(x86_64))",
 				"soname(qt6/plugins/krdc/krdc_rdpplugin.so(x86_64))",
+				"soname(qt6/plugins/krdc/krdc_spiceplugin.so(x86_64))",
 				"soname(qt6/plugins/krdc/krdc_testplugin.so(x86_64))",
 				"soname(qt6/plugins/krdc/krdc_vncplugin.so(x86_64))"
 			]
 		}
 	},
 	"source-name": "krdc",
-	"source-release": "24",
-	"source-version": "26.08.3"
+	"source-release": "25",
+	"source-version": "26.12.0"
 }
