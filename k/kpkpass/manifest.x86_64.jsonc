@@ -18,8 +18,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6PkPass.so.6",
-				"/usr/lib/libKPim6PkPass.so.6.8.3",
+				"/usr/lib/libKPim6PkPass.so.6.9",
+				"/usr/lib/libKPim6PkPass.so.6.9.0",
 				"/usr/lib/qt6/qml/org/kde/pkpass/kde-qmlmodule.version",
 				"/usr/lib/qt6/qml/org/kde/pkpass/kpkpassqmlplugin.qmltypes",
 				"/usr/lib/qt6/qml/org/kde/pkpass/libkpkpassqmlplugin.so",
@@ -28,7 +28,7 @@
 			],
 			"name": "kpkpass",
 			"provides": [
-				"soname(libKPim6PkPass.so.6(x86_64))",
+				"soname(libKPim6PkPass.so.6.9(x86_64))",
 				"soname(qt6/qml/org/kde/pkpass/libkpkpassqmlplugin.so(x86_64))"
 			]
 		},
@@ -73,6 +73,6 @@
 		}
 	},
 	"source-name": "kpkpass",
-	"source-release": "22",
-	"source-version": "26.08.3"
+	"source-release": "23",
+	"source-version": "26.12.0"
 }
