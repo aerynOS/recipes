@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dolphin
-version     : "26.08.3"
-release     : 35
+version     : "26.12.0"
+release     : 36
 homepage    : https://apps.kde.org/dolphin/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/dolphin-26.08.3.tar.xz : 8d73851ba561f81b9aa27bba53157a59d9eeaa548fd82f0c9c2167b5a7c4a65d
+    - https://download.kde.org/stable/release-service/26.12.0/src/dolphin-26.12.0.tar.xz : 9183717f72c2a937fead2a5819b5d6f400c38b1345e73fa389a456d20d586a16
 summary     : KDE file manager focusing on usability
 description : |
     Dolphin is a file manager focusing on usability. Focusing on usability means that features are discoverable and efficient to use.
