@@ -50,14 +50,15 @@
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libkonsoleapp.so.26.08.3(x86_64))",
-				"soname(libkonsoleprivate.so.26.08.3(x86_64))",
+				"soname(libkonsoleapp.so.26.12.0(x86_64))",
+				"soname(libkonsoleprivate.so.26.12.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
 				"/usr/bin/konsole",
 				"/usr/bin/konsoleprofile",
 				"/usr/share/applications/org.kde.konsole.desktop",
+				"/usr/share/config.kcfg/konsole.kcfg",
 				"/usr/share/kglobalaccel/org.kde.konsole.desktop",
 				"/usr/share/kio/servicemenus/konsolerun.desktop",
 				"/usr/share/knotifications6/konsole.notifyrc",
@@ -240,16 +241,16 @@
 				"soname(libxkbcommon.so.0(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libkonsoleapp.so.26.08.3",
-				"/usr/lib/libkonsoleprivate.so.26.08.3",
+				"/usr/lib/libkonsoleapp.so.26.12.0",
+				"/usr/lib/libkonsoleprivate.so.26.12.0",
 				"/usr/lib/qt6/plugins/kf6/parts/konsolepart.so",
 				"/usr/lib/qt6/plugins/konsoleplugins/konsole_quickcommandsplugin.so",
 				"/usr/lib/qt6/plugins/konsoleplugins/konsole_sshmanagerplugin.so"
 			],
 			"name": "konsole-part",
 			"provides": [
-				"soname(libkonsoleapp.so.26.08.3(x86_64))",
-				"soname(libkonsoleprivate.so.26.08.3(x86_64))",
+				"soname(libkonsoleapp.so.26.12.0(x86_64))",
+				"soname(libkonsoleprivate.so.26.12.0(x86_64))",
 				"soname(qt6/plugins/kf6/parts/konsolepart.so(x86_64))",
 				"soname(qt6/plugins/konsoleplugins/konsole_quickcommandsplugin.so(x86_64))",
 				"soname(qt6/plugins/konsoleplugins/konsole_sshmanagerplugin.so(x86_64))"
@@ -257,6 +258,6 @@
 		}
 	},
 	"source-name": "konsole",
-	"source-release": "28",
-	"source-version": "26.08.3"
+	"source-release": "29",
+	"source-version": "26.12.0"
 }

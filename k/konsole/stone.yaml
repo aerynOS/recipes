@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : konsole
-version     : "26.08.3"
-release     : 28
+version     : "26.12.0"
+release     : 29
 homepage    : https://apps.kde.org/konsole/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/konsole-26.08.3.tar.xz : 3189d1d048300fbe0628eab001b8ea11bfd6fe4fb6c0bbabc7c5aa0461dad430
+    - https://download.kde.org/stable/release-service/26.12.0/src/konsole-26.12.0.tar.xz : 91713d56582b28da2545a12498791a40e53ffa1387945e2f23ace7b99ec3e3aa
 summary     : KDE's terminal emulator
 description : |
     Konsole is a terminal program for KDE. As well as being a standalone program, it is also used by other KDE programs such as the Kate editor and KDevelop development environment to provide easy access to a terminal window.
