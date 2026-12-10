@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdenetwork-filesharing
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/network/kdenetwork-filesharing
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdenetwork-filesharing-26.12.0.tar.xz : a25500787d74b28b8503d048413660b1fd0b7a246bd6cbaf21aa773e007ba6e6
+summary     : Adds Configuration of Samba sharing for folders in Dolphin
+description : |
+    With this plugin you can set your folders to be shared on your local network using Samba, which
+    talks the SMB protocol common on Windows and other platforms.
+license     : GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Auth)
+    - cmake(KF6Completion)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6WidgetsAddons)
+    - cmake(QCoro6)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Network)
+    - cmake(Qt6Qml)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+    - samba
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
