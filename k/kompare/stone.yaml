@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kompare
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kompare/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kompare-26.08.3.tar.xz : 23b414d2d2a69b24a18b8e63aa45d18cd96e97f8dca02c8c93bfb6551fbbec96
+    - https://download.kde.org/stable/release-service/26.12.0/src/kompare-26.12.0.tar.xz : 4beca890bca31ba25e456c1732bc4003d415f893d14a394a9646f7dd1a6935fe
 summary     : Diff and merge file comparator
 description : |
     Tool to visualize changes between two versions of a file.
