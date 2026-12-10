@@ -24,10 +24,11 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6IMAP.so.6",
-				"/usr/lib/libKPim6IMAP.so.6.8.3",
+				"/usr/lib/libKPim6IMAP.so.6.9",
+				"/usr/lib/libKPim6IMAP.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/libkimap6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libkimap6.mo",
+				"/usr/share/locale/bg/LC_MESSAGES/libkimap6.mo",
 				"/usr/share/locale/bs/LC_MESSAGES/libkimap6.mo",
 				"/usr/share/locale/ca/LC_MESSAGES/libkimap6.mo",
 				"/usr/share/locale/ca@valencia/LC_MESSAGES/libkimap6.mo",
@@ -87,7 +88,7 @@
 			],
 			"name": "kimap",
 			"provides": [
-				"soname(libKPim6IMAP.so.6(x86_64))"
+				"soname(libKPim6IMAP.so.6.9(x86_64))"
 			]
 		},
 		"kimap-devel": {
@@ -242,6 +243,6 @@
 		}
 	},
 	"source-name": "kimap",
-	"source-release": "21",
-	"source-version": "26.08.3"
+	"source-release": "22",
+	"source-version": "26.12.0"
 }
