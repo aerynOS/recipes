@@ -3,7 +3,7 @@
 
 name        : merkuro
 version     : "26.12.0"
-release     : 38
+release     : 39
 homepage    : https://apps.kde.org/merkuro/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/merkuro-26.12.0.tar.xz : f970ecd3221b70de7bfa56cbefcfb21b4987110f0a457de532263310d629d116
@@ -20,7 +20,6 @@ builddeps   :
     - cmake(ECM)
     - cmake(Gpgmepp)
     - cmake(KF6CalendarCore)
-    - cmake(KF6ConfigWidgets)
     - cmake(KF6Contacts)
     - cmake(KF6CoreAddons)
     - cmake(KF6Crash)
@@ -48,6 +47,8 @@ builddeps   :
     - cmake(KPim6MailTransport)
     - cmake(KPim6Mbox)
     - cmake(KPim6MessageComposer)
+    - cmake(KPim6MessageCore)
+    - cmake(KPim6MessageList)
     - cmake(KPim6MimeTreeParserCore)
     - cmake(KPim6PimCommonAkonadi)
     - cmake(Plasma)
