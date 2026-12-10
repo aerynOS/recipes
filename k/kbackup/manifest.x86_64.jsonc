@@ -101,6 +101,7 @@
 				"/usr/share/locale/uk/LC_MESSAGES/kbackup.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/kbackup.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kbackup.mo",
+				"/usr/share/man/ar/man1/kbackup.1",
 				"/usr/share/man/ca/man1/kbackup.1",
 				"/usr/share/man/de/man1/kbackup.1",
 				"/usr/share/man/es/man1/kbackup.1",
@@ -139,6 +140,8 @@
 				"pkgconfig(shared-mime-info)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kbackup/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kbackup/index.docbook",
 				"/usr/share/doc/HTML/ca/kbackup/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kbackup/index.docbook",
 				"/usr/share/doc/HTML/ca/kbackup/mainwindow.png",
@@ -155,6 +158,7 @@
 				"/usr/share/doc/HTML/nl/kbackup/index.docbook",
 				"/usr/share/doc/HTML/pt_BR/kbackup/index.cache.bz2",
 				"/usr/share/doc/HTML/pt_BR/kbackup/index.docbook",
+				"/usr/share/doc/HTML/pt_BR/kbackup/mainwindow.png",
 				"/usr/share/doc/HTML/ru/kbackup/index.cache.bz2",
 				"/usr/share/doc/HTML/ru/kbackup/index.docbook",
 				"/usr/share/doc/HTML/sl/kbackup/index.cache.bz2",
@@ -171,6 +175,6 @@
 		}
 	},
 	"source-name": "kbackup",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
