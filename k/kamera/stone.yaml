@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kamera
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kamera/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kamera-26.08.3.tar.xz : 1ea2ecaed044f76d5c943b37b9fbd874a0a7e77f7c9d982c409f5aaf1dad51cd
+    - https://download.kde.org/stable/release-service/26.12.0/src/kamera-26.12.0.tar.xz : bf1360610ee02d68158847ff2a2390b03ce460296e9aa287f412379899b66bf1
 summary     : KDE integration for gphoto2 cameras
 description : |
     KDE integration for gphoto2 cameras.
