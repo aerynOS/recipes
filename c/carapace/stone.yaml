@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : carapace
-version     : "1.8.2"
-release     : 5
+version     : "1.8.6"
+release     : 6
 homepage    : https://carapace.sh/
 upstreams   :
-  - https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.2.tar.gz : 56b934e1c94cb4e10d912c0158a74f8b727e430e6d9c8aff5bfb99e124fa3ace
+  - https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.6.tar.gz : 0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d
 summary     : A multi-shell completion library
 description : |
     Carapace-bin provides argument completion for multiple CLI commands, works across multiple POSIX and non-POSIX shells
@@ -16,7 +16,7 @@ setup       : |
     %go_mod
 build       : |
     go generate ./cmd/...
-    export GOFLAGS+=" \"-ldflags=-linkmode=external -X=main.version=v%(version)\""
+    export GOFLAGS+=" \"-ldflags=-linkmode=external -s -w -buildid= -X=main.version=v%(version)\""
     go build -v ./cmd/carapace
 install     : |
     %install_bin carapace
