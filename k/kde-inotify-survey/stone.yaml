@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kde-inotify-survey
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://invent.kde.org/system/kde-inotify-survey
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kde-inotify-survey-26.08.3.tar.xz : 0c36382b51ece4e82e6079b41931ee4f815c64dd89fce3b0d730ee64e01f40e2
+    - https://download.kde.org/stable/release-service/26.12.0/src/kde-inotify-survey-26.12.0.tar.xz : 423e0af0570e2b5f4ec52dbc7c2dd063fed77ee9d93ca5ad1b8cfd60f16575cd
 summary     : Monitor inotify limits
 description : |
     Tooling for monitoring inotify limits and informing the user when they have been or are about to be reached.
