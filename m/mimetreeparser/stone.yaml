@@ -3,7 +3,7 @@
 
 name        : mimetreeparser
 version     : "26.12.0"
-release     : 35
+release     : 36
 homepage    : https://invent.kde.org/pim/mimetreeparser
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/mimetreeparser-26.12.0.tar.xz : 7b56c1fd94d6261ada7af3911ebe0b82ef416f0ee6376d78441c4315ed500c54
@@ -28,6 +28,7 @@ builddeps   :
     - cmake(Gpgmepp)
     - cmake(KF6CalendarCore)
     - cmake(KF6ColorScheme)
+    - cmake(KF6CoreAddons)
     - cmake(KF6I18n)
     - cmake(KF6KIO)
     - cmake(KF6Kirigami)
