@@ -76,6 +76,7 @@
 				"/usr/share/locale/bg/LC_MESSAGES/fileviewgitplugin.mo",
 				"/usr/share/locale/bg/LC_MESSAGES/fileviewhgplugin.mo",
 				"/usr/share/locale/bg/LC_MESSAGES/fileviewsvnplugin.mo",
+				"/usr/share/locale/bg/LC_MESSAGES/makefileactions.mo",
 				"/usr/share/locale/bg/LC_MESSAGES/mountisoaction.mo",
 				"/usr/share/locale/bs/LC_MESSAGES/fileviewbazaarplugin.mo",
 				"/usr/share/locale/bs/LC_MESSAGES/fileviewgitplugin.mo",
@@ -375,6 +376,6 @@
 		}
 	},
 	"source-name": "dolphin-plugins",
-	"source-release": "7",
-	"source-version": "26.08.3"
+	"source-release": "8",
+	"source-version": "26.12.0"
 }
