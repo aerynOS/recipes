@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : umbrello
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/umbrello/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/umbrello-26.08.3.tar.xz : 6395fee2110eb4de73c84aad1128a7c58e4898064bc03d48f38812a0f90bd38a
+    - https://download.kde.org/stable/release-service/26.12.0/src/umbrello-26.12.0.tar.xz : 6f3a44b3231d1a7ff6f4b4a40fbf65c1d1daf8364536c60e4b083fc6345611ae
 summary     : UML modelling and diagramming tool
 description : |
     Umbrello UML Modeller is a UML diagramming tool for KDE.
