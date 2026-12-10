@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libkdegames
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://invent.kde.org/games/libkdegames
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libkdegames-26.08.3.tar.xz : a543fe657621366b4cd9da7cba56a1844f66f8c9cc9fb616f08f0c5513f33d1a
+    - https://download.kde.org/stable/release-service/26.12.0/src/libkdegames-26.12.0.tar.xz : 2fefe7ff28c42e7fe0a68053c3a997d659e89c668e086e928a0cec6db8f707a6
 summary     : General purpose games code for KDE
 description : |
     A collection of general-purpose code, data and QML components used by many KDE games, including card decks, high scores and common game widgets.
