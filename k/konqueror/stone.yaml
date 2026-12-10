@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : konqueror
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/konqueror/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/konqueror-26.12.0.tar.xz : 03739817ea2dd23e795baab9e783f9205cd0368667b75674dcd6bb7be196f3e9
+summary     : KDE File Manager & Web Browser
+description : |
+    Konqueror is KDE's Webbrowser and swiss-army-knife for any kind of file-management and file
+    previewing.
+license     :
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Bookmarks)
+    - cmake(KF6Codecs)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6JobWidgets)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6Notifications)
+    - cmake(KF6Parts)
+    - cmake(KF6Sonnet)
+    - cmake(KF6Su)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6Wallet)
+    - cmake(KF6WindowSystem)
+    - cmake(KF6XmlGui)
+    - cmake(PlasmaActivities)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6GuiPrivate)
+    - cmake(Qt6WebEngineCore)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+    - pkgconfig(hunspell)
+    - pkgconfig(zlib)
+rundeps     :
+    - keditbookmarks
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and a non-root user, QtWebEngine won't run as root
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
