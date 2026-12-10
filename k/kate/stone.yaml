@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kate
-version     : "26.08.3"
-release     : 32
+version     : "26.12.0"
+release     : 33
 homepage    : https://apps.kde.org/kate
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kate-26.08.3.tar.xz : e929ad9dd8aeebb9c6269dbde523b80a7aeedb853855eb326e28fc3f9e6d71c2
+    - https://download.kde.org/stable/release-service/26.12.0/src/kate-26.12.0.tar.xz : 960f769992343107917b85f73513ac3e1701928014532faa50b6085436ec5e0b
 summary     : KDE advanced text editor
 description : |
     Kate is a multi-document, multi-view text editor by KDE. It features stuff like codefolding, syntaxhighlighting, dynamic word wrap, an embedded console, an extensive plugin interface and some prelimentary scripting support.
