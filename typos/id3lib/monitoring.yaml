@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: 8422
-  rss: https://sourceforge.net/projects/id3lib/rss
+  id: ~
+  rss: ~
 security:
-  # Last checked 2026-10-13
-  cpe: ~
+  cpe: ~ # No CPE found, last checked (2026-12-10)
