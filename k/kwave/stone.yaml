@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kwave
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kwave/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kwave-26.08.3.tar.xz : 8eca30668b13c8331721d4e9cf619b3bb1def5caf461944244abf8c25eb5fd6a
+    - https://download.kde.org/stable/release-service/26.12.0/src/kwave-26.12.0.tar.xz : 44d4f366af005f87f92e5c848457a3484a075cc103b41b7b7c2517885369afc6
 summary     : Sound editor
 description : |
     With Kwave you can record, play back, import and edit many sorts of audio files including multi channel files.
@@ -38,8 +38,8 @@ builddeps   :
     - pkgconfig(mad)
     - pkgconfig(opus)
     - pkgconfig(samplerate)
+    - pkgconfig(taglib)
     - pkgconfig(vorbis)
-    - id3lib-devel
 rundeps     :
     - qt6-wayland
 setup       : |
