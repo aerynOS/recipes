@@ -27,7 +27,6 @@
 				"cmake(KF6Plotting)",
 				"cmake(KF6StatusNotifierItem)",
 				"cmake(KF6Syndication)",
-				"cmake(KF6TextWidgets)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6WindowSystem)",
 				"cmake(KF6XmlGui)",
@@ -319,7 +318,6 @@
 				"cmake(KF6Plotting)",
 				"cmake(KF6StatusNotifierItem)",
 				"cmake(KF6Syndication)",
-				"cmake(KF6TextWidgets)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6WindowSystem)",
 				"cmake(KF6XmlGui)",
@@ -369,6 +367,6 @@
 		}
 	},
 	"source-name": "ktorrent",
-	"source-release": "3",
+	"source-release": "4",
 	"source-version": "26.12.0"
 }
