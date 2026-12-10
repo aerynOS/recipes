@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : skanpage
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/skanpage/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/skanpage-26.08.3.tar.xz : f2c753349f8d9e49114ed037615baab54948a528ca7f464f730b7099e19a8e6f
+    - https://download.kde.org/stable/release-service/26.12.0/src/skanpage-26.12.0.tar.xz : 3171ac6d4222b9eef9911bc7a674fbd5a5b348980ba829f5babd000b2f2065d1
 summary     : Document scanner application
 description : |
     Skanpage is a simple scanning application optimized for multi-page document scanning. It can also scan and save single-page documents and images.
