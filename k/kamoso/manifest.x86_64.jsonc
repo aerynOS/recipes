@@ -131,6 +131,8 @@
 				"pkgconfig(gstreamer-video-1.0)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kamoso/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kamoso/index.docbook",
 				"/usr/share/doc/HTML/ca/kamoso/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kamoso/index.docbook",
 				"/usr/share/doc/HTML/de/kamoso/index.cache.bz2",
@@ -186,6 +188,6 @@
 		}
 	},
 	"source-name": "kamoso",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }
