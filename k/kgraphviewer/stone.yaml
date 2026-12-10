@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kgraphviewer
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kgraphviewer/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kgraphviewer-26.08.3.tar.xz : 04fea783ee146267dfeb14c44d125e98b30241ff776494255dc026b2344164e8
+    - https://download.kde.org/stable/release-service/26.12.0/src/kgraphviewer-26.12.0.tar.xz : b389625fa1a8097414cd60895533db9b2fdc250db7d069746ebb5f1f7724ac5e
 summary     : Graphviz dot graph file viewer
 description : |
     Graphviz dot graph file viewer.
