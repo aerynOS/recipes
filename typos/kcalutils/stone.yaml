@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kcalutils
+version     : "26.08.3"
+release     : 21
+homepage    : https://invent.kde.org/pim/kcalutils
+# upstreams   :
+#     - https://download.kde.org/stable/release-service/26.08.3/src/kcalutils-26.08.3.tar.xz : aa1f880da7c0ebdc24708ca94d5930348a709c6241f0ed2b31e2dab7b73e823d
+summary     : Dropped from KDE Gear 26.12
+description : |
+    Dropped from KDE Gear 26.12
+license     : LGPL-2.1-or-later
+install     : |
+    %install_dir %(installroot)%(docdir)/%(name)/
+    echo "DEPRECATED" > %(installroot)%(docdir)/%(name)/README

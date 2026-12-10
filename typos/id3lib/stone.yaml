@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : id3lib
+version     : "3.8.3"
+release     : 2
+homepage    : https://id3lib.sourceforge.net/
+# upstreams   :
+#     - https://downloads.sourceforge.net/id3lib/id3lib-3.8.3.tar.gz : 2749cc3c0cd7280b299518b1ddf5a5bcfe2d1100614519b68702230e26c7d079
+summary     : No longer used, kwave switched to taglib
+description : |
+    No longer used, kwave switched to taglib
+license     : LGPL-2.0-or-later
+install     : |
+    %install_dir %(installroot)%(docdir)/%(name)/
+    echo "DEPRECATED" > %(installroot)%(docdir)/%(name)/README

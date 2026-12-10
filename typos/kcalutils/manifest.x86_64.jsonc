@@ -1,0 +1,15 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"kcalutils": {
+			"files": [
+				"/usr/share/doc/kcalutils/README"
+			],
+			"name": "kcalutils"
+		}
+	},
+	"source-name": "kcalutils",
+	"source-release": "21",
+	"source-version": "26.08.3"
+}
