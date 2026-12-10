@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdesdk-thumbnailers
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/sdk/kdesdk-thumbnailers
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdesdk-thumbnailers-26.12.0.tar.xz : 8df5081f16da009e0389689a52b470663b096ea412de5d62f934744881c9294e
+summary     : Thumbnail generators for software development files
+description : |
+    Plugins for the KDE thumbnail system that generate previews of Gettext translation (.po) files.
+license     :
+    - GPL-2.0-only
+    - GPL-3.0-only
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6KIO)
+    - gettext-devel
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
