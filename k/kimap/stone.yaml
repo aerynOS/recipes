@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kimap
-version     : "26.08.3"
-release     : 21
+version     : "26.12.0"
+release     : 22
 homepage    : https://invent.kde.org/pim/kimap
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kimap-26.08.3.tar.xz : b3c74e3652f0b2ced6bb10c356472ddca48b17728d23c12598d1a0f7bc2f976a
+    - https://download.kde.org/stable/release-service/26.12.0/src/kimap-26.12.0.tar.xz : c6f40a0aaf10782e80c724068fca42a7199d265af1c730e5a3d6dc0f47808d15
 summary     : This library provides a job-based API for interacting with an IMAP4rev1 server
 description : |
     This library provides a job-based API for interacting with an IMAP4rev1 server. It manages connections, encryption and parameter quoting and encoding, but otherwise provides quite a low-level interface to the protocol.  This library does not implement an IMAP client; it merely makes it easier to do so.
