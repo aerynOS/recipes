@@ -161,7 +161,7 @@
 				"/usr/lib/signal/resources.pak",
 				"/usr/lib/signal/resources/app-update.yml",
 				"/usr/lib/signal/resources/app.asar",
-				"/usr/lib/signal/resources/app.asar.unpacked/node_modules/@signalapp/libsignal-client/prebuilds/linux-x64/@signalapp+libsignal-client.node",
+				"/usr/lib/signal/resources/app.asar.unpacked/node_modules/@signalapp/libsignal-client-linux/prebuilds/linux-x64/@signalapp+libsignal-client.node",
 				"/usr/lib/signal/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-x64.node",
 				"/usr/lib/signal/resources/app.asar.unpacked/node_modules/@signalapp/sqlcipher/prebuilds/linux-x64/@signalapp+sqlcipher.node",
 				"/usr/lib/signal/resources/app.asar.unpacked/node_modules/fs-xattr/build/Release/xattr.node",
@@ -195,6 +195,6 @@
 		}
 	},
 	"source-name": "signal-desktop",
-	"source-release": "36",
-	"source-version": "8.37.0"
+	"source-release": "37",
+	"source-version": "8.38.0"
 }
