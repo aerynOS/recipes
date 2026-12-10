@@ -34,15 +34,15 @@
 				"soname(libKF6IconThemes.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiWidgets.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementCore.so.6(x86_64))",
-				"soname(libKPim6MailCommon.so.6(x86_64))",
-				"soname(libKPim6MailImporter.so.6(x86_64))",
-				"soname(libKPim6MailImporterAkonadi.so.6(x86_64))",
-				"soname(libKPim6MailTransport.so.6(x86_64))",
-				"soname(libKPim6PimCommon.so.6(x86_64))",
-				"soname(libKPim6PimCommonAkonadi.so.6(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiWidgets.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementCore.so.6.9(x86_64))",
+				"soname(libKPim6MailCommon.so.6.9(x86_64))",
+				"soname(libKPim6MailImporter.so.6.9(x86_64))",
+				"soname(libKPim6MailImporterAkonadi.so.6.9(x86_64))",
+				"soname(libKPim6MailTransport.so.6.9(x86_64))",
+				"soname(libKPim6PimCommon.so.6.9(x86_64))",
+				"soname(libKPim6PimCommonAkonadi.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
@@ -55,7 +55,7 @@
 			"files": [
 				"/usr/bin/akonadiimportwizard",
 				"/usr/lib/libKPim6ImportWizard.so.6",
-				"/usr/lib/libKPim6ImportWizard.so.6.8.3",
+				"/usr/lib/libKPim6ImportWizard.so.6.9.0",
 				"/usr/lib/qt6/plugins/pim6/importwizard/balsaimporterplugin.so",
 				"/usr/lib/qt6/plugins/pim6/importwizard/clawsmailimporterplugin.so",
 				"/usr/lib/qt6/plugins/pim6/importwizard/evolutionv3importerplugin.so",
@@ -211,6 +211,8 @@
 				"cmake(Qt6Keychain)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/importwizard/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/importwizard/index.docbook",
 				"/usr/share/doc/HTML/ca/importwizard/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/importwizard/index.docbook",
 				"/usr/share/doc/HTML/ca/importwizard/manual-import.png",
@@ -250,6 +252,6 @@
 		}
 	},
 	"source-name": "akonadi-import-wizard",
-	"source-release": "19",
-	"source-version": "26.08.3"
+	"source-release": "20",
+	"source-version": "26.12.0"
 }
