@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : partitionmanager
-version     : "26.08.3"
-release     : 23
+version     : "26.12.0"
+release     : 24
 homepage    : https://apps.kde.org/partitionmanager/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/partitionmanager-26.08.3.tar.xz : bff04dafaf80dcfab349e84a85baf8daaeade86da05f108481df27c9f36dc3d9
+    - https://download.kde.org/stable/release-service/26.12.0/src/partitionmanager-26.12.0.tar.xz : 90f29cf091c38b344a63ad249ac67d1c37ecd50d554bce0e129e43c0c9dec1b6
 summary     : KDE utility to help you manage disk devices
 description : |
     KDE Partition Manager is a utility program to help you manage the disk devices, partitions and file systems on your computer. It allows you to easily create, copy, move, delete, resize without losing data, backup and restore partitions.
