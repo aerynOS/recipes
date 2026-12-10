@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kmail
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kmail2/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kmail-26.08.3.tar.xz : b67d3d47ab772a28916a1633302e0901ced65d36638a5806cf0c7134b6570436
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmail-26.12.0.tar.xz : 7e69ccdafa386724de90a6e2162dea247989f6bbbb3462869ce16a42a86a6a76
 summary     : Email client supporting POP3 and IMAP mailboxes
 description : |
     KMail is the email component of Kontact, the integrated personal information manager from KDE.
@@ -64,7 +64,6 @@ builddeps   :
     - cmake(KPim6AkonadiContactWidgets)
     - cmake(KPim6AkonadiMime)
     - cmake(KPim6AkonadiSearch)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6Gravatar)
     - cmake(KPim6IdentityManagementCore)
     - cmake(KPim6KSieveUi)
