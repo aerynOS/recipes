@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tokodon
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://apps.kde.org/tokodon/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/tokodon-26.08.3.tar.xz : 7acb526269d92aec26526aa182c18d2080188ddc8444addb0fff2606ff43c52c
+    - https://download.kde.org/stable/release-service/26.12.0/src/tokodon-26.12.0.tar.xz : 434e2076596c6e1c11219119929a62ec1c50609d706d044367f19f67e034189b
 summary     : Mastodon and Fediverse client
 description : |
     A modern client for Mastodon and other decentralized servers that implement its API (such as Pixelfed).
