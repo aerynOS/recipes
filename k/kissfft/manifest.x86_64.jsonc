@@ -1,0 +1,56 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"kissfft": {
+			"build-depends": [
+				"binary(python3)",
+				"pkgconfig(fftw3)",
+				"python(numpy)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libkissfft-float.so.131",
+				"/usr/lib/libkissfft-float.so.131.1.0"
+			],
+			"name": "kissfft",
+			"provides": [
+				"soname(libkissfft-float.so.131(x86_64))"
+			]
+		},
+		"kissfft-devel": {
+			"build-depends": [
+				"binary(python3)",
+				"pkgconfig(fftw3)",
+				"python(numpy)"
+			],
+			"depends": [
+				"kissfft"
+			],
+			"files": [
+				"/usr/include/kissfft/kiss_fft.h",
+				"/usr/include/kissfft/kiss_fftnd.h",
+				"/usr/include/kissfft/kiss_fftndr.h",
+				"/usr/include/kissfft/kiss_fftr.h",
+				"/usr/include/kissfft/kissfft.hh",
+				"/usr/lib/cmake/kissfft/kissfft-config-version.cmake",
+				"/usr/lib/cmake/kissfft/kissfft-config.cmake",
+				"/usr/lib/cmake/kissfft/kissfft-float-shared-targets-release.cmake",
+				"/usr/lib/cmake/kissfft/kissfft-float-shared-targets.cmake",
+				"/usr/lib/libkissfft-float.so",
+				"/usr/lib/pkgconfig/kissfft-float.pc"
+			],
+			"name": "kissfft-devel",
+			"provides": [
+				"cmake(kissfft)",
+				"pkgconfig(kissfft-float)"
+			]
+		}
+	},
+	"source-name": "kissfft",
+	"source-release": "1",
+	"source-version": "131.2.0"
+}

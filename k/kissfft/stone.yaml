@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kissfft
+version     : "131.2.0"
+release     : 1
+homepage    : https://github.com/mborgerding/kissfft
+upstreams   :
+    - https://github.com/mborgerding/kissfft/archive/refs/tags/131.2.0.tar.gz : 205a8f6a448ef12b091f8ac6a514b5091bb5f6b0b543431ed75f673116cf5cbf
+summary     : A Fast Fourier Transform library that tries to Keep it Simple, Stupid
+description : |
+    KISS FFT is a small, reasonably efficient, mixed-radix Fast Fourier Transform library
+    that supports both fixed-point and floating-point data types.
+license     :
+    - BSD-3-Clause
+    - Unlicense
+checkdeps   :
+    - binary(python3)
+    - pkgconfig(fftw3)
+    - python(numpy)
+setup       : |
+    # testkiss.py; Could not find executable TODO: remove in next update
+    # https://github.com/mborgerding/kissfft/pull/119
+    %patch %(pkgdir)/119.patch
+
+    %cmake \
+        -DKISSFFT_DATATYPE=float \
+        -DKISSFFT_STATIC=OFF \
+        -DKISSFFT_PKGCONFIG=ON \
+        -DKISSFFT_TEST=ON \
+        -DKISSFFT_TOOLS=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    %cmake_test
