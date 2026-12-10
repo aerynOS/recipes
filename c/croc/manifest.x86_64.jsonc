@@ -4,6 +4,7 @@
 	"packages": {
 		"croc": {
 			"build-depends": [
+				"binary(go)",
 				"binary(gzip)",
 				"binary(tar)",
 				"binary(unzip)"
@@ -27,6 +28,6 @@
 		}
 	},
 	"source-name": "croc",
-	"source-release": "16",
-	"source-version": "11.6.7"
+	"source-release": "17",
+	"source-version": "11.7.2"
 }

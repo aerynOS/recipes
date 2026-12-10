@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : croc
-version     : "11.6.7"
-release     : 16
+version     : "11.7.2"
+release     : 17
 homepage    : https://getcroc.com/
 upstreams   :
-    - https://github.com/schollz/croc/archive/refs/tags/v11.6.7.tar.gz : 2481acb7c027c89201979cfddf848826ff485512c36eed364e174c3b032c8748
+    - https://github.com/schollz/croc/releases/download/v11.7.2/croc_v11.7.2_src.tar.gz : 1335c58c1e8f76733a8797faac9d35b91fa233b1d7d8b797af353e5ae115b135
 summary     : Securely transfer files and folders between any two computers
 description : |
     croc is a tool that allows any two computers to simply and securely
@@ -15,15 +15,17 @@ description : |
     transfers, and can relay through a proxy without requiring port forwarding
     or a local server.
 license     : MIT
-networking  : true
+builddeps   :
+    - binary(go)
 checkdeps   :
     - binary(gzip)
     - binary(tar)
     - binary(unzip)
 rundeps     :
     - ca-certificates
-setup       : |
-    %go_mod
+tuning      :
+    - golang-modflags: false
+    - golang-ldflags: false
 build       : |
     %make
 
@@ -37,5 +39,8 @@ install     : |
     %install_file croc.fish %(installroot)%(fishcompletionsdir)/croc.fish
     %install_file croc.service -t %(installroot)%(libdir)/systemd/system/
 check       : |
+    # logger.go:142: error listening on 127.0.0.1:8381: listen tcp4 127.0.0.1:8381: bind: address already in use
+    echo '127.0.0.1 localhost' > /etc/hosts
     # Need a machine ID / a DNS resolver that rejects bogus servers; neither exists in the build container
-    go test ./... -skip 'TestPromptSenderAskForcesReceiverQuestion|TestRemoteLookupIPTimeout'
+    # TestPublicIP|TestLocalIP both want to ping 8.8.8.8, can be re-enabled whenever networking: true again
+    go test ./... -v -skip 'TestPromptSenderAskForcesReceiverQuestion|TestRemoteLookupIPTimeout|TestPublicIP|TestLocalIP'
