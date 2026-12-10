@@ -3,7 +3,7 @@
 
 name        : korganizer
 version     : "26.12.0"
-release     : 3
+release     : 4
 homepage    : https://apps.kde.org/korganizer/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/korganizer-26.12.0.tar.xz : ccaa3e4f85e5f0722521577d29c0522f933ea8d72c26001ef579a6bacbb3e1a2
@@ -49,7 +49,6 @@ builddeps   :
     - cmake(KPim6EventViews)
     - cmake(KPim6IncidenceEditor)
     - cmake(KPim6KontactInterface)
-    - cmake(KPim6LdapWidgets)
     - cmake(KPim6Libkdepim)
     - cmake(KPim6MailTransport)
     - cmake(KPim6PimCommonActivities)
