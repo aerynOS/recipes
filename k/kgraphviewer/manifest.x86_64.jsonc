@@ -12,7 +12,6 @@
 				"cmake(KF6Parts)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6XmlGui)",
-				"cmake(Qt6Core5Compat)",
 				"cmake(Qt6Svg)",
 				"pkgconfig(libgvc)"
 			],
@@ -126,7 +125,6 @@
 				"cmake(KF6Parts)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6XmlGui)",
-				"cmake(Qt6Core5Compat)",
 				"cmake(Qt6Svg)",
 				"pkgconfig(libgvc)"
 			],
@@ -155,7 +153,6 @@
 				"cmake(KF6Parts)",
 				"cmake(KF6WidgetsAddons)",
 				"cmake(KF6XmlGui)",
-				"cmake(Qt6Core5Compat)",
 				"cmake(Qt6Svg)",
 				"pkgconfig(libgvc)"
 			],
@@ -239,6 +236,6 @@
 		}
 	},
 	"source-name": "kgraphviewer",
-	"source-release": "3",
+	"source-release": "4",
 	"source-version": "26.12.0"
 }
