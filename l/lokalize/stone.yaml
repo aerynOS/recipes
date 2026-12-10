@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lokalize
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/lokalize/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/lokalize-26.08.3.tar.xz : 1fdcf516ce4b664faa29d1b676bdbee8b7fd45df156a733d40c1071c10228a2b
+    - https://download.kde.org/stable/release-service/26.12.0/src/lokalize-26.12.0.tar.xz : f2a0ea009c2f13209e2cb9186e8aae2c98f56e9b860b040b103101372b1db89d
 summary     : Computer-aided translation system
 description : |
     Lokalize is a computer-aided translation system focused on software translation, with support for translation memories, glossaries and project management.
