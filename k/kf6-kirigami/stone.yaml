@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kirigami
-version     : "6.32.0"
-release     : 38
+version     : "6.33.0"
+release     : 39
 homepage    : https://invent.kde.org/frameworks/kirigami
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kirigami-6.32.0.tar.xz : 1cb13ef3ad1885726c383bcd1a35c494db3e9c2cf87b49398ea34d63129cf6d7
+    - https://download.kde.org/stable/frameworks/6.33/kirigami-6.33.0.tar.xz : 2c92fcac6ba5361257920aa85b1395dac34b89932fffa3e471a546968d432e01
 summary     : QtQuick components for mobile and desktop UI development.
 description : |
     Kirigami is a set of QtQuick components for the creation of applications that look and feel great on mobile as well as desktop devices and follow the Kirigami Human Interface Guidelines.
