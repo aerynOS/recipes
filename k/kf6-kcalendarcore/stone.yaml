@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kcalendarcore
-version     : "6.32.0"
-release     : 28
+version     : "6.33.0"
+release     : 29
 homepage    : https://invent.kde.org/frameworks/kcalendarcore
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kcalendarcore-6.32.0.tar.xz : 65c7b0111140833a0a54cbbc303890e03d3d91469ace4e272e1b76aa2135dba7
+    - https://download.kde.org/stable/frameworks/6.33/kcalendarcore-6.33.0.tar.xz : 8fc76e645d7d6c3d678972b58051ddf5fa56acb40402e47e0760744e0740dd40
 summary     : Provides access to and handling of calendar data
 description : |
     This library provides access to and handling of calendar data. It supports the standard formats iCalendar and vCalendar and the group scheduling standard iTIP.
