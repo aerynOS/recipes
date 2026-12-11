@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-baloo
-version     : "6.32.0"
-release     : 35
+version     : "6.33.0"
+release     : 36
 homepage    : https://invent.kde.org/frameworks/baloo
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/baloo-6.32.0.tar.xz : 305c0e41dab070cac27d2e9530a81aab95157dd76c1c00ffe87d1ad08734dad7
+    - https://download.kde.org/stable/frameworks/6.33/baloo-6.33.0.tar.xz : 4d78d6336d73605688af0ec89325587d14d556bef7fc897f2aff48d1869a204e
 summary     : Baloo provides file searching and indexing
 description : |
     Baloo provides file searching and indexing
