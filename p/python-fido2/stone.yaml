@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-fido2
-version     : "2.2.1"
-release     : 5
+version     : "2.3.0"
+release     : 6
 homepage    : https://pypi.org/project/fido2
 upstreams   :
-    - https://pypi.debian.net/fido2/fido2-2.2.1.tar.gz : 85787428a94c3f8eaf72f0ff30afba983b559a1b1b795c93318c81b4ad4062c4
+    - https://pypi.debian.net/fido2/fido2-2.3.0.tar.gz : 59e49df81d8f471966648e694be02f21a7ca2e4eb2fac3a03da6db8c54aa56d8
 summary     : FIDO2/WebAuthn library for implementing clients and servers
 description : |
     Provides library functionality for communicating with a FIDO device over USB as well as verifying attestation and assertion signatures.
