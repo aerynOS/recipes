@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-discovery
-version     : "1.9.9"
-release     : 15
+version     : "1.9.11"
+release     : 16
 homepage    : https://github.com/tox-dev/python-discovery
 upstreams   :
-    - https://pypi.debian.net/python-discovery/python_discovery-1.9.9.tar.gz : 6dfa5a9d3bb478eaf4f4e6afe55dc8367ec4bcca61715c7f5542d3c5b2df51e8
+    - https://pypi.debian.net/python-discovery/python_discovery-1.9.11.tar.gz : 08c3b3f48ddd712f537bd7b85998529fadcc258102aaa859f2f9fcc8ee3d479e
 summary     : Python interpreter discovery
 description : |
     A library for discovering Python interpreters installed on your machine
