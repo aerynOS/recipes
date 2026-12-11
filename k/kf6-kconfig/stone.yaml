@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kconfig
-version     : "6.32.0"
-release     : 35
+version     : "6.33.0"
+release     : 36
 homepage    : https://invent.kde.org/frameworks/kconfig
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kconfig-6.32.0.tar.xz : 5ec91eeb6b02db8a8c2e31e3ffdd85165bfa815729a45ca11922369098fd3fcf
+    - https://download.kde.org/stable/frameworks/6.33/kconfig-6.33.0.tar.xz : d99d1d45b9bf21c50196eee6a0d57c16019941055c74a511d6bf5b63b6512cf4
 summary     : Persistent platform-independent application settings.
 description : |
     Persistent platform-independent application settings.
