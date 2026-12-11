@@ -23,7 +23,7 @@
 			"files": [
 				"/usr/bin/kbuildsycoca6",
 				"/usr/lib/libKF6Service.so.6",
-				"/usr/lib/libKF6Service.so.6.32.0",
+				"/usr/lib/libKF6Service.so.6.33.0",
 				"/usr/share/locale/af/LC_MESSAGES/kservice6.mo",
 				"/usr/share/locale/ar/LC_MESSAGES/kservice6.mo",
 				"/usr/share/locale/as/LC_MESSAGES/kservice6.mo",
@@ -126,6 +126,7 @@
 				"/usr/share/locale/zh_CN/LC_MESSAGES/kservice6.mo",
 				"/usr/share/locale/zh_HK/LC_MESSAGES/kservice6.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kservice6.mo",
+				"/usr/share/man/ar/man8/kbuildsycoca6.8",
 				"/usr/share/man/ca/man8/kbuildsycoca6.8",
 				"/usr/share/man/ca@valencia/man8/kbuildsycoca6.8",
 				"/usr/share/man/de/man8/kbuildsycoca6.8",
@@ -190,6 +191,6 @@
 		}
 	},
 	"source-name": "kf6-kservice",
-	"source-release": "26",
-	"source-version": "6.32.0"
+	"source-release": "27",
+	"source-version": "6.33.0"
 }
