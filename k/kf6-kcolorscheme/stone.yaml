@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kcolorscheme
-version     : "6.32.0"
-release     : 35
+version     : "6.33.0"
+release     : 36
 homepage    : https://invent.kde.org/frameworks/kcolorscheme
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kcolorscheme-6.32.0.tar.xz : 235c73afa46669c41cbe2e3a14c5a6ae1f8ad8cbb386b3f65261f65449d2b915
+    - https://download.kde.org/stable/frameworks/6.33/kcolorscheme-6.33.0.tar.xz : 211f14bba1a160ace047dbef59561fc230507b843daaa8403d2023c9e3c89f27
 summary     : Classes to read and interact with KColorScheme
 description : |
     Classes to read and interact with KColorScheme
