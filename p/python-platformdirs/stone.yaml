@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-platformdirs
-version     : "4.14.9"
-release     : 16
+version     : "4.14.10"
+release     : 17
 homepage    : https://platformdirs.readthedocs.io/en/latest/
 upstreams   :
-    - https://pypi.debian.net/platformdirs/platformdirs-4.14.9.tar.gz : c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d
+    - https://pypi.debian.net/platformdirs/platformdirs-4.14.10.tar.gz : 4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0
 summary     : A library to determine platform-specific system directories
 description : |
     A library to determine platform-specific system directories
