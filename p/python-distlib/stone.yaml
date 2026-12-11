@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-distlib
-version     : "0.4.4"
-release     : 5
+version     : "0.4.5"
+release     : 6
 homepage    : https://github.com/pypa/distlib
 upstreams   :
-  - https://pypi.debian.net/distlib/distlib-0.4.4.tar.gz: ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d
+  - https://pypi.debian.net/distlib/distlib-0.4.5.tar.gz: 0e40821787eb8831fad1a5a240bc1492f4b206dac47b2f6307576109a6539020
 license     : PSF-2.0
 summary     : Low-level components of distutils2/packaging
 description : |
