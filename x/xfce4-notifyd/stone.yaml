@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-notifyd
+version     : "0.9.7"
+release     : 1
+homepage    : https://docs.xfce.org/apps/notifyd/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/xfce4-notifyd/0.9/xfce4-notifyd-0.9.7.tar.bz2 : 170d18fd5f40cce823ffc7ae3d7e21644007c3f45808ab4835f0401d21b3516a
+summary     : Notification daemon for the Xfce desktop environment
+description : |
+    Notification daemon for the Xfce desktop environment
+license     : GPL-2.0-only
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(gtk-layer-shell-0)
+    - pkgconfig(libcanberra-gtk3)
+    - pkgconfig(libnotify)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(sqlite3)
+    - pkgconfig(systemd)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dwayland=enabled \
+      -Dsound=enabled \
+      -Dsystemd=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

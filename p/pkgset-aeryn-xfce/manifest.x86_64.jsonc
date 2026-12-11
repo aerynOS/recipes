@@ -1,0 +1,82 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"pkgset-aeryn-xfce-full": {
+			"depends": [
+				"pkgset-aeryn-xfce-recommended",
+				"thunar-media-tags-plugin",
+				"thunar-shares-plugin",
+				"thunar-vcs-plugin",
+				"xfce4-battery-plugin",
+				"xfce4-calculator-plugin",
+				"xfce4-dict",
+				"xfce4-timer-plugin"
+			],
+			"files": [
+				"/usr/share/doc/pkgset-aeryn-xfce-full/README"
+			],
+			"name": "pkgset-aeryn-xfce-full"
+		},
+		"pkgset-aeryn-xfce-minimal": {
+			"depends": [
+				"binary(bazaar)",
+				"binary(file-roller)",
+				"binary(nm-applet)",
+				"binary(pavucontrol)",
+				"binary(xdg-user-dirs-gtk-update)",
+				"blueman",
+				"gnome-keyring",
+				"gvfs",
+				"mousepad",
+				"pkgset-aeryn-base-desktop",
+				"polkit-gnome",
+				"ristretto",
+				"thunar",
+				"thunar-archive-plugin",
+				"thunar-volman",
+				"tumbler",
+				"xfce4-appfinder",
+				"xfce4-notifyd",
+				"xfce4-panel",
+				"xfce4-power-manager",
+				"xfce4-pulseaudio-plugin",
+				"xfce4-screenshooter",
+				"xfce4-session",
+				"xfce4-settings",
+				"xfce4-taskmanager",
+				"xfce4-terminal",
+				"xfce4-whiskermenu-plugin",
+				"xfdesktop",
+				"xfwl4"
+			],
+			"files": [
+				"/usr/share/doc/pkgset-aeryn-xfce-minimal/README"
+			],
+			"name": "pkgset-aeryn-xfce-minimal"
+		},
+		"pkgset-aeryn-xfce-recommended": {
+			"depends": [
+				"binary(baobab)",
+				"binary(gnome-calculator)",
+				"binary(gnome-disks)",
+				"binary(papers)",
+				"parole",
+				"pkgset-aeryn-xfce-minimal",
+				"xfce4-clipman-plugin",
+				"xfce4-docklike-plugin",
+				"xfce4-notes-plugin",
+				"xfce4-places-plugin",
+				"xfce4-systemload-plugin",
+				"xfce4-weather-plugin"
+			],
+			"files": [
+				"/usr/share/doc/pkgset-aeryn-xfce-recommended/README"
+			],
+			"name": "pkgset-aeryn-xfce-recommended"
+		}
+	},
+	"source-name": "pkgset-aeryn-xfce",
+	"source-release": "1",
+	"source-version": "2026.10"
+}

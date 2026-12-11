@@ -1,0 +1,35 @@
+From: Jared Cervantes <jared@jaredcervantes.com>
+Subject: [PATCH] Use aerynOS defaults
+
+---
+--- a/xfsettingsd/xsettings.xml
++++ b/xfsettingsd/xsettings.xml
+@@ -6,8 +6,8 @@
+ 
+ <channel name="xsettings" version="1.0">
+   <property name="Net" type="empty">
+-    <property name="ThemeName" type="string" value="Adwaita"/>
+-    <property name="IconThemeName" type="string" value="Adwaita"/>
++    <property name="ThemeName" type="string" value="Adwaita-dark"/>
++    <property name="IconThemeName" type="string" value="Papirus-Dark"/>
+     <property name="DoubleClickTime" type="int" value="400"/>
+     <property name="DoubleClickDistance" type="int" value="5"/>
+     <property name="DndDragThreshold" type="int" value="8"/>
+@@ -28,14 +28,14 @@
+     <property name="CanChangeAccels" type="bool" value="false"/>
+     <property name="ColorPalette" type="string" value="black:white:gray50:red:purple:blue:light blue:green:yellow:orange:lavender:brown:goldenrod4:dodger blue:pink:light green:gray10:gray30:gray75:gray90"/>
+     <property name="EnablePrimaryPaste" type="bool" value="true"/>
+-    <property name="FontName" type="string" value="Sans 10"/>
+-    <property name="MonospaceFontName" type="string" value="Monospace 10"/>
++    <property name="FontName" type="string" value="Noto Sans 10"/>
++    <property name="MonospaceFontName" type="string" value="Hack 10"/>
+     <property name="IconSizes" type="string" value=""/>
+     <property name="KeyThemeName" type="string" value=""/>
+     <property name="MenuImages" type="bool" value="true"/>
+     <property name="ButtonImages" type="bool" value="true"/>
+     <property name="MenuBarAccel" type="string" value="F10"/>
+-    <property name="CursorThemeName" type="string" value=""/>
++    <property name="CursorThemeName" type="string" value="Adwaita"/>
+     <property name="CursorThemeSize" type="int" value="0"/>
+     <property name="DecorationLayout" type="string" value="menu:minimize,maximize,close"/>
+     <property name="DialogsUseHeader" type="bool" value="false"/>

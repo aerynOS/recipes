@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : polkit-gnome
+version     : "0.105"
+release     : 1
+homepage    : https://gitlab.gnome.org/Archive/policykit-gnome
+upstreams   :
+    - https://download.gnome.org/sources/polkit-gnome/0.105/polkit-gnome-0.105.tar.xz : 1784494963b8bf9a00eedc6cd3a2868fb123b8a5e516e66c5eda48df17ab9369
+summary     : GTK authentication agent for polkit
+description : |
+    GTK authentication agent for polkit, used by desktops such as Xfce that do not ship their own.
+license     : LGPL-2.0-or-later
+builddeps   :
+    - binary(intltool-update)
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(polkit-agent-1)
+setup       : |
+    %configure \
+      --libexecdir=%(libdir)/polkit-gnome \
+      --disable-static
+build       : |
+    %make
+install     : |
+    %make_install
+    %install_file %(pkgdir)/polkit-gnome-authentication-agent-1.desktop %(installroot)%(datadir)/xdg/autostart/polkit-gnome-authentication-agent-1.desktop
