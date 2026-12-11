@@ -20,7 +20,7 @@
 			],
 			"files": [
 				"/usr/lib/libKF6Holidays.so.6",
-				"/usr/lib/libKF6Holidays.so.6.32.0",
+				"/usr/lib/libKF6Holidays.so.6.33.0",
 				"/usr/lib/qt6/qml/org/kde/kholidays/kde-qmlmodule.version",
 				"/usr/lib/qt6/qml/org/kde/kholidays/kholidaysdeclarativeplugin.qmltypes",
 				"/usr/lib/qt6/qml/org/kde/kholidays/libkholidaysdeclarativeplugin.so",
@@ -155,6 +155,6 @@
 		}
 	},
 	"source-name": "kf6-kholidays",
-	"source-release": "29",
-	"source-version": "6.32.0"
+	"source-release": "30",
+	"source-version": "6.33.0"
 }

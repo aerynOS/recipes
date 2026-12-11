@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kholidays
-version     : "6.32.0"
-release     : 29
+version     : "6.33.0"
+release     : 30
 homepage    : https://invent.kde.org/frameworks/kholidays
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kholidays-6.32.0.tar.xz : a6aeede0b1c5bba93f7e60d7c6fe84051cb32d90d3981202c4f90237b5fc17a7
+    - https://download.kde.org/stable/frameworks/6.33/kholidays-6.33.0.tar.xz : 5001dbe25113d409001c293d807f50c27bb6e698769d10037517ea88af2cbc79
 summary     : KDE library for regional holiday information
 description : |
     KDE library for regional holiday information
@@ -22,11 +22,8 @@ builddeps   :
     - cmake(ECM)
     - cmake(Qt6CorePrivate)
     - cmake(Qt6Qml)
-    # System FlexLexer.h for the generated scanner
     - pkgconfig(libfl)
 setup       : |
-    %patch %(pkgdir)/0001-Use-FlexLexer.h-of-the-installed-flex.patch
-
     %cmake_kf6
 build       : |
     %cmake_build
