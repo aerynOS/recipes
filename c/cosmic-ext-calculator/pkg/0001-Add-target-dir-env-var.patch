@@ -1,0 +1,31 @@
+From 0b3140f41e23c410fbfcff6d002c219fad4ab877 Mon Sep 17 00:00:00 2001
+From: AnonAlly <193170968+AnonAlly@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:48:34 +0100
+Subject: [PATCH] Add target dir env var
+
+---
+ justfile | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/justfile b/justfile
+index 7e80cfd..1d4d2ef 100644
+--- a/justfile
++++ b/justfile
+@@ -1,3 +1,5 @@
++cargo-target-dir := env('CARGO_TARGET_DIR', 'target')
++
+ name := 'cosmic-ext-calculator'
+ appid := 'dev.edfloreshz.Calculator'
+ 
+@@ -10,7 +12,7 @@ flatpak-base-dir := absolute_path(clean(rootdir / flatpak-prefix))
+ 
+ export INSTALL_DIR := base-dir / 'share'
+ 
+-bin-src := 'target' / 'release' / name
++bin-src := cargo-target-dir / 'release' / name
+ bin-dst := base-dir / 'bin' / name
+ flatpak-bin-dst := flatpak-base-dir / 'bin' / name
+ 
+-- 
+2.56.1
+
