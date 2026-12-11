@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : moss
-version     : "0.26.10~git.5e9a82b"
-release     : 147
+version     : "0.26.10~git.c364475"
+release     : 148
 homepage    : https://aerynos.com/tooling/moss/
 upstreams   :
     - git|https://github.com/aerynOS/os-tools.git :
-        ref : 5e9a82bbad81cf16bfcf2c483e3df0b07c799186
+        ref : c364475ed27aa3d8b975e27b3014457e258a10f9
 summary     : AerynOS package & system state manager
 description : |
     Advanced package & system state manager with atomic transactions, content deduplication and declarative system-model support.
