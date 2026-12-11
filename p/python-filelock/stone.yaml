@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-filelock
-version     : "4.3.2"
-release     : 14
+version     : "4.5.1"
+release     : 15
 homepage    : https://github.com/tox-dev/filelock
 upstreams   :
-    - https://pypi.debian.net/filelock/filelock-4.3.2.tar.gz : 4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3
+    - https://pypi.debian.net/filelock/filelock-4.5.1.tar.gz : 12898bdcbcf55f9e8aaca891edb9d8005cec14e6526e5f8e76d35046e168d405
 summary     : A platform independent file lock
 description : |
     A platform independent file lock
