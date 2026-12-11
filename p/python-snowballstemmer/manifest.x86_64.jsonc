@@ -10,11 +10,11 @@
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/snowballstemmer-3.1.1.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/snowballstemmer-3.1.1.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/snowballstemmer-3.1.1.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/snowballstemmer-3.1.1.dist-info/licenses/COPYING",
-				"/usr/lib/python3.14/site-packages/snowballstemmer-3.1.1.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/snowballstemmer-3.2.1.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/snowballstemmer-3.2.1.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/snowballstemmer-3.2.1.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/snowballstemmer-3.2.1.dist-info/licenses/COPYING",
+				"/usr/lib/python3.14/site-packages/snowballstemmer-3.2.1.dist-info/top_level.txt",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__init__.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/__init__.cpython-314.pyc",
@@ -38,6 +38,8 @@
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/dutch_porter_stemmer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/dutch_stemmer.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/dutch_stemmer.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/earlymodernenglish_stemmer.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/earlymodernenglish_stemmer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/english_stemmer.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/english_stemmer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/esperanto_stemmer.cpython-314.opt-1.pyc",
@@ -92,6 +94,8 @@
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/tamil_stemmer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/turkish_stemmer.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/turkish_stemmer.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/ukrainian_stemmer.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/ukrainian_stemmer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/yiddish_stemmer.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/__pycache__/yiddish_stemmer.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/among.py",
@@ -104,6 +108,7 @@
 				"/usr/lib/python3.14/site-packages/snowballstemmer/danish_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/dutch_porter_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/dutch_stemmer.py",
+				"/usr/lib/python3.14/site-packages/snowballstemmer/earlymodernenglish_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/english_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/esperanto_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/estonian_stemmer.py",
@@ -131,6 +136,7 @@
 				"/usr/lib/python3.14/site-packages/snowballstemmer/swedish_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/tamil_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/turkish_stemmer.py",
+				"/usr/lib/python3.14/site-packages/snowballstemmer/ukrainian_stemmer.py",
 				"/usr/lib/python3.14/site-packages/snowballstemmer/yiddish_stemmer.py"
 			],
 			"name": "python-snowballstemmer",
@@ -140,6 +146,6 @@
 		}
 	},
 	"source-name": "python-snowballstemmer",
-	"source-release": "5",
-	"source-version": "3.1.1"
+	"source-release": "6",
+	"source-version": "3.2.1"
 }
