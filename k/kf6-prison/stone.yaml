@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-prison
-version     : "6.32.0"
-release     : 31
+version     : "6.33.0"
+release     : 32
 homepage    : https://invent.kde.org/frameworks/prison
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/prison-6.32.0.tar.xz : 13d904f7514ffe32e49fe09a2b5e10125f825d42c26ee52294c15ce1bfab3970
+    - https://download.kde.org/stable/frameworks/6.33/prison-6.33.0.tar.xz : adac17d22a3cf040f5807552b5148ad7ebb47444e506380fd5fd54ed4933c45c
 summary     : Qt api to produce QRCode barcode
 description : |
     Qt api to produce QRCode barcode
