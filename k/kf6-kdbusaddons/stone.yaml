@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kdbusaddons
-version     : "6.32.0"
-release     : 33
+version     : "6.33.0"
+release     : 34
 homepage    : https://invent.kde.org/frameworks/kdbusaddons
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kdbusaddons-6.32.0.tar.xz : 84dd9e0775ccff18eb751f6a86ea909bf9eb4a95596baef097684b6646e33764
+    - https://download.kde.org/stable/frameworks/6.33/kdbusaddons-6.33.0.tar.xz : 6676bfec56e74b0136dd13a1c9f2fc14bfdf22292c3cf02ab59678e4e71a1660
 summary     : Convenience classes for DBus.
 description : |
     Convenience classes for DBus.

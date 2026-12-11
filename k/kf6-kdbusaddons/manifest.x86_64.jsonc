@@ -18,7 +18,7 @@
 			"files": [
 				"/usr/bin/kquitapp6",
 				"/usr/lib/libKF6DBusAddons.so.6",
-				"/usr/lib/libKF6DBusAddons.so.6.32.0",
+				"/usr/lib/libKF6DBusAddons.so.6.33.0",
 				"/usr/share/locale/ar/LC_MESSAGES/kdbusaddons6_qt.qm",
 				"/usr/share/locale/ast/LC_MESSAGES/kdbusaddons6_qt.qm",
 				"/usr/share/locale/az/LC_MESSAGES/kdbusaddons6_qt.qm",
@@ -120,6 +120,6 @@
 		}
 	},
 	"source-name": "kf6-kdbusaddons",
-	"source-release": "33",
-	"source-version": "6.32.0"
+	"source-release": "34",
+	"source-version": "6.33.0"
 }
