@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : boulder
-version     : "0.26.10~git.b697da2"
-release     : 173
+version     : "0.26.10~git.c364475"
+release     : 174
 summary     : Modern package building tool
 license     : MPL-2.0
 homepage    : https://github.com/AerynOS/os-tools
@@ -11,7 +11,7 @@ description : |
     Modern package building tool with containerized builds and intelligent package splitting
 upstreams   :
     - git|https://github.com/aerynOS/os-tools.git :
-        ref : b697da23a81e0cd1e6b7855e6addbfcb4573c072
+        ref : c364475ed27aa3d8b975e27b3014457e258a10f9
     - git|https://github.com/spdx/license-list-data.git :
         ref : d46e94e2c78ceede1cfc63cfa0396472d2798d4c # v3.27.0
 builddeps   :
