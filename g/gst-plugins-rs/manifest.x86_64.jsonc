@@ -209,6 +209,6 @@
 		}
 	},
 	"source-name": "gst-plugins-rs",
-	"source-release": "25",
-	"source-version": "1.28.9"
+	"source-release": "26",
+	"source-version": "1.28.10"
 }
