@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-snowballstemmer
-version     : "3.1.1"
-release     : 5
+version     : "3.2.1"
+release     : 6
 homepage    : https://snowballstem.org
 upstreams   :
-    - https://pypi.debian.net/snowballstemmer/snowballstemmer-3.1.1.tar.gz : e07bbc54a0d798fe6010a12398422e62a8bfbba95c394fd0956ef58cb4d3e260
+    - https://pypi.debian.net/snowballstemmer/snowballstemmer-3.2.1.tar.gz : 9fb598dd17dafe7b3679605b40aa54452dc5fad2fb67c860fffef05f67867fe7
 summary     : Snowball stemming library collection for Python
 description : |
     Snowball stemming library collection for Python
