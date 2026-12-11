@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kguiaddons
-version     : "6.32.0"
-release     : 36
+version     : "6.33.0"
+release     : 37
 homepage    : https://invent.kde.org/frameworks/kguiaddons
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kguiaddons-6.32.0.tar.xz : ea1bf879d181e498d1786451234a0e58827f35cfb4c667661412cd551741e81a
+    - https://download.kde.org/stable/frameworks/6.33/kguiaddons-6.33.0.tar.xz : 741ba03a63b8ae9f48aec5e32a1bd5cf4f7a29b040f75d7c863db1aca57124d9
 summary     : Utilities for graphical user interfaces.
 description : |
     Utilities for graphical user interfaces.
