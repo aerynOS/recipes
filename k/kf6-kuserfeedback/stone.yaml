@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kuserfeedback
-version     : "6.32.0"
-release     : 33
+version     : "6.33.0"
+release     : 34
 homepage    : https://invent.kde.org/frameworks/kuserfeedback
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kuserfeedback-6.32.0.tar.xz : 156cadff9de487538440a7f6cfce4a4f0240dc22ccbe4d48f37fb1bd84c75ee5
+    - https://download.kde.org/stable/frameworks/6.33/kuserfeedback-6.33.0.tar.xz : ed34efdf7c11d1d1d436648902ffbd822d2b8f550087a3842d9bd1bfb974432b
 summary     : Framework for collecting user feedback for applications via telemetry and surveys
 description : |
     Framework for collecting user feedback for applications via telemetry and surveys
