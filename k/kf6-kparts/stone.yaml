@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kparts
-version     : "6.32.0"
-release     : 24
+version     : "6.33.0"
+release     : 25
 homepage    : https://invent.kde.org/frameworks/kparts
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kparts-6.32.0.tar.xz : f2e437b038a0b0b3c40f0dfc81eb5689542c2d4e1f6025436a29e17f11caa79d
+    - https://download.kde.org/stable/frameworks/6.33/kparts-6.33.0.tar.xz : f274113cda71d16c598b53e8d0a0ab5cb0d88c6497719bb32b4182c4ceca9864
 summary     : Plugin framework for user interface components
 description : |
     Plugin framework for user interface components
