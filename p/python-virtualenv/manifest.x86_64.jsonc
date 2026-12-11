@@ -21,13 +21,13 @@
 			],
 			"files": [
 				"/usr/bin/virtualenv",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/licenses/THIRD-PARTY-NOTICES.md",
-				"/usr/lib/python3.14/site-packages/virtualenv-21.15.14.dist-info/sboms/virtualenv.cdx.json",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/licenses/THIRD-PARTY-NOTICES.md",
+				"/usr/lib/python3.14/site-packages/virtualenv-21.17.4.dist-info/sboms/virtualenv.cdx.json",
 				"/usr/lib/python3.14/site-packages/virtualenv/__init__.py",
 				"/usr/lib/python3.14/site-packages/virtualenv/__main__.py",
 				"/usr/lib/python3.14/site-packages/virtualenv/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -146,8 +146,6 @@
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/__init__.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/_venv_scripts.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/_venv_scripts.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/_virtualenv.cpython-314.opt-1.pyc",
-				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/_virtualenv.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/api.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/api.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/store.cpython-314.opt-1.pyc",
@@ -157,7 +155,6 @@
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/venv_copied.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/__pycache__/venv_copied.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/_venv_scripts.py",
-				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/_virtualenv.py",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/api.py",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/builtin/__init__.py",
 				"/usr/lib/python3.14/site-packages/virtualenv/create/via_global_ref/builtin/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -358,6 +355,6 @@
 		}
 	},
 	"source-name": "python-virtualenv",
-	"source-release": "17",
-	"source-version": "21.15.14"
+	"source-release": "18",
+	"source-version": "21.17.4"
 }
