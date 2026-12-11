@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-ktexttemplate
-version     : "6.32.0"
-release     : 18
+version     : "6.33.0"
+release     : 19
 homepage    : https://invent.kde.org/frameworks/ktexttemplate
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/ktexttemplate-6.32.0.tar.xz : 074a1616a41600b358e20c40cab16113906c2394600a4fdc62a22696cc3d4156
+    - https://download.kde.org/stable/frameworks/6.33/ktexttemplate-6.33.0.tar.xz : 8611cd8c63fa9ed3654f8d86c3c9952f28137eb6eca072011b2636a94cc1cada
 summary     : Separates the structure of documents from their data
 description : |
     The goal of KTextTemplate is to make it easier for application developers to separate the structure of documents from the data they contain, opening the door for theming and advanced generation of other text such as code.
