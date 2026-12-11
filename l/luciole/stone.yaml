@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : luciole
+version     : "1.1.0"
+release     : 1
+homepage    : https://noctalia.dev/luciole
+upstreams   :
+    - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.1.0.tar.gz : cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
+summary     : Native Wayland file manager using Noctalia rendering and controls
+description : |
+    A native Wayland file manager built to stay smooth: quick to start, fluid when scrolling through large folders, and previews that never block the window.
+
+    Luciole offers grid, list and Miller column views, tabs, split view and rich file previews. It also serves as the Open and Save file picker for other applications through xdg-desktop-portal and pairs naturally with Noctalia and Umbriel.
+license     : MIT
+builddeps   :
+    - binary(wayland-scanner)
+    - pkgconfig(cairo)
+    - pkgconfig(cairo-ft)
+    - pkgconfig(egl)
+    - pkgconfig(fontconfig)
+    - pkgconfig(freetype2)
+    - pkgconfig(gdk-pixbuf-2.0)
+    - pkgconfig(gio-2.0)
+    - pkgconfig(gio-unix-2.0)
+    - pkgconfig(glesv2)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(harfbuzz)
+    - pkgconfig(libacl)
+    - pkgconfig(libarchive)
+    - pkgconfig(libcurl)
+    - pkgconfig(liblzma)
+    - pkgconfig(libpng)
+    - pkgconfig(librsvg-2.0)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(nlohmann_json)
+    - pkgconfig(pango)
+    - pkgconfig(pangocairo)
+    - pkgconfig(pangoft2)
+    - pkgconfig(tomlplusplus)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-cursor)
+    - pkgconfig(wayland-egl)
+    - pkgconfig(wayland-protocols)
+    - pkgconfig(xkbcommon)
+    - stb
+checkdeps   :
+    - binary(7z)
+    - binary(dbus-daemon)
+    - binary(ffmpeg)
+    - binary(ffprobe)
+    - binary(glib-compile-schemas)
+    - binary(pdfinfo)
+    - binary(pdftoppm)
+    - binary(python3)
+    - pkgconfig(libwebp)
+    - pkgconfig(wayland-server)
+rundeps     :
+    - binary(7z)
+    - binary(bat)
+    - binary(bwrap)
+    - binary(dconf)
+    - binary(ffmpeg)
+    - binary(ffprobe)
+    - binary(pdfinfo)
+    - binary(pdftoppm)
+    - binary(pkexec)
+    # - binary(xdg-terminal-exec)
+    - glib-networking
+    - glycin-loaders
+    - gsettings-desktop-schemas
+    - gst-thumbnailers
+    - gvfs
+    - gvfs-afc
+    - gvfs-mtp
+    - gvfs-smb
+    - shared-mime-info
+    - xdg-desktop-portal
+setup       : |
+    %patch %(pkgdir)/patches/upstream/01-fix-password-archives-1.patch
+    %patch %(pkgdir)/patches/upstream/02-fix-thumbnail-test.patch
+    %patch %(pkgdir)/patches/upstream/03-fix-password-archives-2.patch
+
+    %meson \
+        -Dtests=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+check       : |
+    %meson_test
