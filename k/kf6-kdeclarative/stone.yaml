@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kdeclarative
-version     : "6.32.0"
-release     : 35
+version     : "6.33.0"
+release     : 36
 homepage    : https://invent.kde.org/frameworks/kdeclarative
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kdeclarative-6.32.0.tar.xz : 9e187056b3e1d49ecde29b30e4a4f5f2633639b622dd596369eac86c45c7f167
+    - https://download.kde.org/stable/frameworks/6.33/kdeclarative-6.33.0.tar.xz : c563595255ad2625d60f686c72b73c8b9c91eff6ff66c0b78f7fca4dfdb103b8
 summary     : Integration of QML and KDE work spaces
 description : |
     Integration of QML and KDE work spaces
