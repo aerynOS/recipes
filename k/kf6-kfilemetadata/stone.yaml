@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kfilemetadata
-version     : "6.32.0"
-release     : 27
+version     : "6.33.0"
+release     : 28
 homepage    : https://invent.kde.org/frameworks/kfilemetadata
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kfilemetadata-6.32.0.tar.xz : f74fcb857e52613095d9b264ac6e8ddf0eca326c884e8c83fd536e70b111241a
+    - https://download.kde.org/stable/frameworks/6.33/kfilemetadata-6.33.0.tar.xz : 39c4087d3f81be2864aa592a8a43309e1d0cc5c5795d0d4492ab89b9a35526b3
 summary     : Simple library for extracting the text and metadata
 description : |
     Simple library for extracting the text and metadata
