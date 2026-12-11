@@ -23,7 +23,7 @@
 			],
 			"files": [
 				"/usr/lib/libKF6CoreAddons.so.6",
-				"/usr/lib/libKF6CoreAddons.so.6.32.0",
+				"/usr/lib/libKF6CoreAddons.so.6.33.0",
 				"/usr/lib/qt6/qml/org/kde/coreaddons/kcoreaddonsplugin.qmltypes",
 				"/usr/lib/qt6/qml/org/kde/coreaddons/kde-qmlmodule.version",
 				"/usr/lib/qt6/qml/org/kde/coreaddons/libkcoreaddonsplugin.so",
@@ -172,6 +172,7 @@
 				"/usr/include/KF6/KCoreAddons/KCompositeJob",
 				"/usr/include/KF6/KCoreAddons/KCoreAddons",
 				"/usr/include/KF6/KCoreAddons/KDirWatch",
+				"/usr/include/KF6/KCoreAddons/KFileDescriptor",
 				"/usr/include/KF6/KCoreAddons/KFileSystemType",
 				"/usr/include/KF6/KCoreAddons/KFileUtils",
 				"/usr/include/KF6/KCoreAddons/KFormat",
@@ -184,6 +185,7 @@
 				"/usr/include/KF6/KCoreAddons/KListOpenFilesJob",
 				"/usr/include/KF6/KCoreAddons/KMacroExpander",
 				"/usr/include/KF6/KCoreAddons/KMemoryInfo",
+				"/usr/include/KF6/KCoreAddons/KNarrow",
 				"/usr/include/KF6/KCoreAddons/KNetworkMounts",
 				"/usr/include/KF6/KCoreAddons/KOSRelease",
 				"/usr/include/KF6/KCoreAddons/KPluginFactory",
@@ -210,6 +212,7 @@
 				"/usr/include/KF6/KCoreAddons/kcoreaddons_export.h",
 				"/usr/include/KF6/KCoreAddons/kcoreaddons_version.h",
 				"/usr/include/KF6/KCoreAddons/kdirwatch.h",
+				"/usr/include/KF6/KCoreAddons/kfiledescriptor.h",
 				"/usr/include/KF6/KCoreAddons/kfilesystemtype.h",
 				"/usr/include/KF6/KCoreAddons/kfileutils.h",
 				"/usr/include/KF6/KCoreAddons/kformat.h",
@@ -222,6 +225,7 @@
 				"/usr/include/KF6/KCoreAddons/klistopenfilesjob.h",
 				"/usr/include/KF6/KCoreAddons/kmacroexpander.h",
 				"/usr/include/KF6/KCoreAddons/kmemoryinfo.h",
+				"/usr/include/KF6/KCoreAddons/knarrow.h",
 				"/usr/include/KF6/KCoreAddons/knetworkmounts.h",
 				"/usr/include/KF6/KCoreAddons/kosrelease.h",
 				"/usr/include/KF6/KCoreAddons/kpluginfactory.h",
@@ -257,6 +261,6 @@
 		}
 	},
 	"source-name": "kf6-kcoreaddons",
-	"source-release": "34",
-	"source-version": "6.32.0"
+	"source-release": "35",
+	"source-version": "6.33.0"
 }
