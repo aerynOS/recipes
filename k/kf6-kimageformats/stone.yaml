@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kimageformats
-version     : "6.32.0"
-release     : 29
+version     : "6.33.0"
+release     : 30
 homepage    : https://invent.kde.org/frameworks/kimageformats
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kimageformats-6.32.0.tar.xz : 298069eab84d34b909fc271d818b0762c6c63cc8490f2d8b0fe48dc0d8804b5c
+    - https://download.kde.org/stable/frameworks/6.33/kimageformats-6.33.0.tar.xz : e6d25e98bf638b709671d1668daf117b6217ea653147f863954edef1f93a1f03
 summary     : Additional image formats for Qt6/KF6
 description : |
     Additional image formats for Qt6/KF6
