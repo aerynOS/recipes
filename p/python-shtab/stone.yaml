@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-shtab
-version     : "1.14.0"
-release     : 10
+version     : "1.14.2"
+release     : 11
 homepage    : https://github.com/iterative/shtab
 upstreams   :
-    - https://pypi.debian.net/shtab/shtab-1.14.0.tar.gz : ff101043cdee47828918062a1c56b047569d3592b856aa62638ffada5567c6eb
+    - https://pypi.debian.net/shtab/shtab-1.14.2.tar.gz : 6e08308e8506a01c94aae409315c3267db9a070c479c911f0f8b3c4eb4ffaa4d
 summary     : Automagic shell tab completion for Python CLI applications
 description : |
     Automagic shell tab completion for Python CLI applications
