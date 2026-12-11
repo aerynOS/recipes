@@ -44,7 +44,8 @@
 			"files": [
 				"/usr/bin/kfilemetadata_dump6",
 				"/usr/lib/libKF6FileMetaData.so.3",
-				"/usr/lib/libKF6FileMetaData.so.6.32.0",
+				"/usr/lib/libKF6FileMetaData.so.6.33.0",
+				"/usr/lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_csvextractor.so",
 				"/usr/lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_epubextractor.so",
 				"/usr/lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_exiv2extractor.so",
 				"/usr/lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_fb2extractor.so",
@@ -129,6 +130,7 @@
 			"provides": [
 				"binary(kfilemetadata_dump6)",
 				"soname(libKF6FileMetaData.so.3(x86_64))",
+				"soname(qt6/plugins/kf6/kfilemetadata/kfilemetadata_csvextractor.so(x86_64))",
 				"soname(qt6/plugins/kf6/kfilemetadata/kfilemetadata_epubextractor.so(x86_64))",
 				"soname(qt6/plugins/kf6/kfilemetadata/kfilemetadata_exiv2extractor.so(x86_64))",
 				"soname(qt6/plugins/kf6/kfilemetadata/kfilemetadata_fb2extractor.so(x86_64))",
@@ -216,6 +218,6 @@
 		}
 	},
 	"source-name": "kf6-kfilemetadata",
-	"source-release": "27",
-	"source-version": "6.32.0"
+	"source-release": "28",
+	"source-version": "6.33.0"
 }
