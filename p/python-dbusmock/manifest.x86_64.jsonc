@@ -88,11 +88,11 @@
 				"/usr/lib/python3.14/site-packages/dbusmock/templates/upower_power_profiles_daemon.py",
 				"/usr/lib/python3.14/site-packages/dbusmock/templates/urfkill.py",
 				"/usr/lib/python3.14/site-packages/dbusmock/testcase.py",
-				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.1.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.1.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.1.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.1.dist-info/licenses/COPYING",
-				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.1.dist-info/top_level.txt"
+				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.2.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.2.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.2.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.2.dist-info/licenses/COPYING",
+				"/usr/lib/python3.14/site-packages/python_dbusmock-0.38.2.dist-info/top_level.txt"
 			],
 			"name": "python-dbusmock",
 			"provides": [
@@ -101,6 +101,6 @@
 		}
 	},
 	"source-name": "python-dbusmock",
-	"source-release": "4",
-	"source-version": "0.38.1"
+	"source-release": "5",
+	"source-version": "0.38.2"
 }

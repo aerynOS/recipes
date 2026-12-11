@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-dbusmock
-version     : "0.38.1"
-release     : 4
+version     : "0.38.2"
+release     : 5
 homepage    : https://github.com/martinpitt/python-dbusmock
 upstreams   :
-    - https://files.pythonhosted.org/packages/source/p/python-dbusmock/python_dbusmock-0.38.1.tar.gz : 221b65e1c2e48de9fd11bf7e8c165adaf91648f49a11f390d086a498386f2984
+    - https://files.pythonhosted.org/packages/0d/0a/149f07748b20f0e88bb574ef8e2e95a1b001a6113038f76de7ee7b19eed5/python_dbusmock-0.38.2.tar.gz : f98644bd0fab8cc542156fdc45b7f72f6c32cd59df2df6ef7c2ea5cf503b400e
 summary     : Mock D-Bus objects for tests
 description : |
     With this program/Python library you can easily create mock objects on D-Bus. This is useful for writing tests for software which talks to D-Bus services such as upower, systemd, logind, gnome-session or others, and it is hard (or impossible without root privileges) to set the state of the real services to what you expect in your tests.
