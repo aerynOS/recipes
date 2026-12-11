@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kplotting
-version     : "6.32.0"
-release     : 2
+version     : "6.33.0"
+release     : 3
 homepage    : https://invent.kde.org/frameworks/kplotting
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kplotting-6.32.0.tar.xz : cc4ef616f4ef7384f7652771998447644789c0f99c507bca81d318443b54c31c
+    - https://download.kde.org/stable/frameworks/6.33/kplotting-6.33.0.tar.xz : e8f030c0f56ba9884a3e99f6aec4572e5ee874e877ef04fb567eaa14ce03e9d0
 summary     : Data plotting
 description : |
     KPlotting provides KPlotWidget, a QWidget-derived class that provides a virtual base class for easy data-plotting. The idea behind KPlotWidget is that you only have to specify information in "data units"; i.e., the natural units of the data being plotted. KPlotWidget automatically converts everything to screen pixel units.
