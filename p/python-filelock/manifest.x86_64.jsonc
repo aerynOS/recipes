@@ -13,11 +13,11 @@
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/filelock-4.3.2.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/filelock-4.3.2.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/filelock-4.3.2.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/filelock-4.3.2.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/filelock-4.3.2.dist-info/sboms/filelock.cdx.json",
+				"/usr/lib/python3.14/site-packages/filelock-4.5.1.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/filelock-4.5.1.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/filelock-4.5.1.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/filelock-4.5.1.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/filelock-4.5.1.dist-info/sboms/filelock.cdx.json",
 				"/usr/lib/python3.14/site-packages/filelock/__init__.py",
 				"/usr/lib/python3.14/site-packages/filelock/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/filelock/__pycache__/__init__.cpython-314.pyc",
@@ -237,6 +237,6 @@
 		}
 	},
 	"source-name": "python-filelock",
-	"source-release": "14",
-	"source-version": "4.3.2"
+	"source-release": "15",
+	"source-version": "4.5.1"
 }
