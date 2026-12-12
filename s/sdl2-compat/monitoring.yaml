@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 376380
   rss: https://github.com/libsdl-org/sdl2-compat/releases.atom
 security:
-  # last checked 2025/01/29
+  # No CPE found, last checked 2026-12-12
   cpe: ~
