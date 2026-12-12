@@ -146,6 +146,9 @@ NB: Each entry *must* contain all sub-packages created by the package!
 ### Not built as of Boost 1.89
 - boost-system
 
+### Not built as of Boost 1.93
+- boost-container
+
 ### Deprecated upstream
 - docker-scan
 - docker-scan-dbginfo
