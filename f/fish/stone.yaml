@@ -3,7 +3,7 @@
 
 name        : fish
 version     : "4.9.3"
-release     : 28
+release     : 29
 homepage    : https://fishshell.com/
 upstreams   :
     - https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.tar.xz : 20998a25f73217ddcc19f499055fd587e9912d1ad6e7109120fbcf2871f0b98c
@@ -21,6 +21,9 @@ builddeps   :
 #     - python
 setup       : |
     %patch %(pkgdir)/0001-downstream-Update-default-PATH.patch
+    %patch %(pkgdir)/ftbfs-cmake-4.5.patch
+
+    %csspgo_setup
 
     %cargo_fetch
     %cmake
