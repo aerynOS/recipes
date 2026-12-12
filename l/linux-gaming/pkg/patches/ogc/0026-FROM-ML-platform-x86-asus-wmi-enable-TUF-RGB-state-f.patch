@@ -1,7 +1,7 @@
-From ca9d17e865044bcbca35462f3d192c3b9b4256d8 Mon Sep 17 00:00:00 2001
+From b8631acd1e933eec979952a242c00a7eb0ecdbcc Mon Sep 17 00:00:00 2001
 From: Idotoho Reimon Simanjuntak <idotohors@gmail.com>
 Date: Thu, 3 Sep 2026 00:47:17 +0700
-Subject: [PATCH 026/218] [FROM-ML] platform/x86: asus-wmi: enable TUF RGB
+Subject: [PATCH 026/231] [FROM-ML] platform/x86: asus-wmi: enable TUF RGB
  state for FA401 via DMI quirk
 
 The FA401 (TUF Gaming A14) series does not expose the TUF RGB state

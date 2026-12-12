@@ -1,7 +1,7 @@
-From 1320336cc9a42e0492dc9a929296196390460654 Mon Sep 17 00:00:00 2001
+From 396714f8a8df8537d7ffae6c0ba1ed8bdf0200f7 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 27 Mar 2026 11:49:02 -0700
-Subject: [PATCH 021/218] [MAINTAINED-EXTERNALLY] hid-asus-ally: Separate
+Subject: [PATCH 021/231] [MAINTAINED-EXTERNALLY] hid-asus-ally: Separate
  trigger rumble from main rumble
 
 The driver copies main rumble values into additional rumble fields, which

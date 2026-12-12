@@ -1,0 +1,205 @@
+From aed19fce2c8af1208fcf103f9396cdbd2bbd2d38 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 19:08:41 -0800
+Subject: [PATCH 222/231] [FOR-UPSTREAM] HID: hid-msi: Drain in-flight MCU
+ traffic before suspend
+
+The commit that commit_store sends goes out with no reply timeout, so the
+MCU can still owe an ACK at any moment. Suspend only cancelled its work
+items. A store issued against the suspending interface armed a command,
+waited out the full reply timeout and returned -EBUSY, the same code a
+missing reply used. A profile sequence could be cut between two reports,
+leaving the MCU working copy and the driver cache describing different
+profiles.
+
+Gate commands on a suspended flag. Suspend and resume take rom_mutex
+with it, so a write sequence is indivisible with respect to the
+transition, and the delay the driver already documents for the MCU to
+come back is enforced. Commands fail until cfg_resume_fn opens the gate.
+A missing reply now reports -ETIMEDOUT, since -EBUSY means suspended.
+
+Drain cfg_resume before the gate closes, then set the gate before the
+remaining work items are cancelled, and release the locks before the
+cancels run. cfg_resume_fn reopens the gate, so cancelling it after the
+gate closes lets an in-flight resume undo it. commit_store holds rom_mutex
+across a commit, so cancelling first leaves a window where a store still
+reaches the MCU. claw_write_rgb_state() also holds rom_mutex, so the locks
+cannot be held across cancel_delayed_work_sync().
+
+A cfg_setup retry cut short by the closed gate leaves the resync pending
+instead of burning an attempt. Resume reschedules setup and the retry
+budget stays whole.
+
+Suspend waits out an outstanding orphan ACK so that no reply expectation
+is carried across the transition. That wait covers an ACK the MCU gives
+straight away. A device that answers a commit only once its flash write
+finishes runs past it.
+
+Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-msi.c | 62 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 60 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index 0ccfbe1322e6..dbc54340ba14 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -346,6 +346,7 @@ struct claw_drvdata {
+ 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
+ 	u8 waiting_cmd;
+ 	int cmd_status;
++	bool suspended;
+ 	u16 bcd_device;
+ 	bool resync; /* Re-read MCU state, set on resume after a device reset */
+ 	u8 resync_attempts;
+@@ -585,6 +586,9 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 
+ 	lockdep_assert_held(&drvdata->cfg_mutex);
+ 
++	if (drvdata->suspended)
++		return -EBUSY;
++
+ 	/* If expecting an orphan ack, hold next event until MCU has time to clear it */
+ 	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
+ 		orphaned = drvdata->orphan_ack_pending;
+@@ -638,7 +642,7 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 								msecs_to_jiffies(timeout));
+ 
+ 		dev_dbg(&hdev->dev, "Remaining timeout: %u\n", ret);
+-		ret = ret > 0 ? drvdata->cmd_status : ret ?: -EBUSY;
++		ret = ret > 0 ? drvdata->cmd_status : ret ?: -ETIMEDOUT;
+ 		if (ret)
+ 			goto err;
+ 	}
+@@ -892,6 +896,8 @@ static ssize_t commit_store(struct device *dev, struct device_attribute *attr,
+ 	flush_delayed_work(&drvdata->rgb_queue);
+ 
+ 	guard(mutex)(&drvdata->rom_mutex);
++	if (drvdata->suspended)
++		return -EBUSY;
+ 
+ 	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+ 	if (ret)
+@@ -963,6 +969,9 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
+ 
+ set_buttons:
+ 	scoped_guard(mutex, &drvdata->rom_mutex) {
++		if (drvdata->suspended)
++			return -EBUSY;
++
+ 		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
+ 					    (u8 *)&report, sizeof(report), 25);
+ 		if (ret)
+@@ -1092,6 +1101,9 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
+ 	report.intensity = val;
+ 
+ 	guard(mutex)(&drvdata->rom_mutex);
++	if (drvdata->suspended)
++		return -EBUSY;
++
+ 	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
+ 				    (u8 *)&report, sizeof(report), 25);
+ 	if (ret)
+@@ -1157,6 +1169,9 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
+ 	report.intensity = val;
+ 
+ 	guard(mutex)(&drvdata->rom_mutex);
++	if (drvdata->suspended)
++		return -EBUSY;
++
+ 	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
+ 				    (u8 *)&report, sizeof(report), 25);
+ 	if (ret)
+@@ -1310,6 +1325,9 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 	}
+ 
+ 	guard(mutex)(&drvdata->rom_mutex);
++	if (drvdata->suspended)
++		return -EBUSY;
++
+ 	/* Loop through (up to) 8 pages of RGB data */
+ 	for (f = 0; f < drvdata->rgb_frame_count; f++) {
+ 		scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
+@@ -1890,6 +1908,12 @@ static void cfg_setup_fn(struct work_struct *work)
+ update_kobjects:
+ 	/* Pairs with smp_store_release from cfg_resume_fn */
+ 	if (smp_load_acquire(&drvdata->resync)) {
++		/* Suspend cut this pass short; resume reschedules setup,
++		 * so do not burn a retry on -EBUSY.
++		 */
++		if (READ_ONCE(drvdata->suspended))
++			return;
++
+ 		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
+ 			drvdata->resync_attempts++;
+ 			schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(1000));
+@@ -1918,6 +1942,10 @@ static void cfg_resume_fn(struct work_struct *work)
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
+ 	bool gp_registered, rgb_registered, resync;
+ 
++	scoped_guard(mutex, &drvdata->rom_mutex)
++		scoped_guard(mutex, &drvdata->cfg_mutex)
++			drvdata->suspended = false;
++
+ 	/* Pairs with smp_store_release from claw_resume in process context */
+ 	resync = smp_load_acquire(&drvdata->resync);
+ 
+@@ -2130,7 +2158,7 @@ static int claw_resume(struct hid_device *hdev, bool resync)
+ 		smp_store_release(&drvdata->resync, true);
+ 	}
+ 
+-	/* MCU can take up to 500ms to be ready after resume */
++	/* Give the MCU time to come back, cfg_resume_fn clears the gate */
+ 	schedule_delayed_work(&drvdata->cfg_resume, msecs_to_jiffies(500));
+ 	return 0;
+ }
+@@ -2165,14 +2193,44 @@ static int msi_reset_resume(struct hid_device *hdev)
+ static int claw_suspend(struct hid_device *hdev)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
++	bool orphaned;
+ 
+ 	if (!drvdata)
+ 		return -ENODEV;
+ 
++	/* cfg_resume_fn reopens the gate and sends no MCU traffic, so
++	 * drain it before the close.
++	 */
+ 	cancel_delayed_work_sync(&drvdata->cfg_resume);
++
++	/* Close the gate before the remaining cancels.
++	 * claw_write_rgb_state() holds rom_mutex, so the locks must be
++	 * dropped before the cancels.
++	 */
++	{
++		guard(mutex)(&drvdata->rom_mutex);
++		guard(mutex)(&drvdata->cfg_mutex);
++		drvdata->suspended = true;
++	}
++
+ 	cancel_delayed_work_sync(&drvdata->cfg_setup);
+ 	cancel_delayed_work_sync(&drvdata->rgb_queue);
+ 
++	guard(mutex)(&drvdata->rom_mutex);
++	guard(mutex)(&drvdata->cfg_mutex);
++
++	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
++		orphaned = drvdata->orphan_ack_pending;
++
++	if (orphaned) {
++		if (!wait_for_completion_timeout(&drvdata->orphan_ack_complete,
++						 msecs_to_jiffies(25)))
++			dev_dbg(&hdev->dev, "Timed out waiting for orphan ACK\n");
++
++		scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
++			drvdata->orphan_ack_pending = false;
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.0
+

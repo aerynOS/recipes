@@ -1,0 +1,39 @@
+From 7414de0c4e0829c4de82924bf8059e85b7ada210 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 16:59:03 -0800
+Subject: [PATCH 226/231] [FOR-UPSTREAM] HID: hid-lenovo-go-s: Stop and close
+ device on probe failure
+
+If hid_gos_cfg_probe() fails, the HID device has already been started
+and opened. Probe failure does not trigger the driver's remove
+function, so the device is left open and running.
+
+Close and stop the device on this error path.
+
+Fixes: a23f3497bf208c59ad ("HID: hid-lenovo-go-s: Add Lenovo Legion Go S Series HID Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index 7102786ce124..2104be18d691 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -1749,8 +1749,11 @@ static int hid_gos_probe(struct hid_device *hdev,
+ 	}
+ 
+ 	ret = hid_gos_cfg_probe(hdev, id);
+-	if (ret)
++	if (ret) {
+ 		dev_err_probe(&hdev->dev, ret, "Failed to start configuration interface");
++		hid_hw_close(hdev);
++		hid_hw_stop(hdev);
++	}
+ 
+ 	dev_dbg(&hdev->dev, "Started interface %x as Go S configuration interface\n", ep);
+ 	return ret;
+-- 
+2.56.0
+

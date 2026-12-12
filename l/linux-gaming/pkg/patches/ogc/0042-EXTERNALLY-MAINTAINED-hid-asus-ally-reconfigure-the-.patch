@@ -1,7 +1,7 @@
-From 3f8f4afbc421123ce221abc6b723d0acd322b617 Mon Sep 17 00:00:00 2001
+From 44149cc4d2b189961f9e8702e282a0704e913d8a Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 18 Oct 2026 17:09:44 -0700
-Subject: [PATCH 042/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: reconfigure
+Subject: [PATCH 042/231] [EXTERNALLY-MAINTAINED] hid-asus-ally: reconfigure
  the MCU only once on resume
 
 ally_hid_resume() runs for every HID interface the driver binds, and the

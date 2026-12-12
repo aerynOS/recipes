@@ -1,0 +1,220 @@
+From 6be72de271a626f7079457cadbe6b4bcb81d0b6c Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 19:08:39 -0800
+Subject: [PATCH 220/231] [FOR-UPSTREAM] HID: hid-msi: Keep RGB state in driver
+ memory
+
+The RGB brightness handler ignores the value it is given. The frame
+composer reads led_cdev->brightness 50 ms later in the work item. That
+field belongs to the LED core, and led-core writes it without a lock the
+driver holds: led_set_brightness_nosleep() updates it from a timer when
+software blink is running. The frame sent to the MCU can carry a blink
+value instead of the value that was requested. The LED core can also
+hand over an unclamped value while stopping a software blink, so store
+the minimum of the request and max_brightness.
+
+Color has the same problem from the other side. claw_apply_monocolor()
+and claw_apply_breathe() read subled_info[] under frame_lock, while
+multi_intensity_store() writes those fields under led_cdev->led_access.
+
+Keep a copy of both values in the driver. claw_led_brightness_set() now
+stores the brightness it receives. claw_rgb_snapshot_color() copies
+subled_info[] under led_access in the worker before a frame is composed.
+claw_profile_event() records what the MCU reported in driver state
+instead of writing core fields. claw_rgb_seed_led_state() publishes the
+config read at probe to the LED class before the LED device is
+registered, so brightness_show() and multi_intensity_show() still report
+the device state.
+
+claw_remove() drains the work item before the LED device is
+unregistered. The worker now reads LED class state, so a work item still
+running after the unregister would read a device that no longer exists
+and keep writing to the MCU. Disable the work item while draining it:
+an LED core callback can pass the registration check just before
+teardown clears it, and a plain cancel would let that caller re-arm the
+timer after the drain, leaving a pending work item in freed memory.
+
+frame_lock may be taken under led_access, never the other way around.
+
+Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-msi.c | 73 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 56 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index 21f2c52407a8..afc6cc90b025 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -364,6 +364,8 @@ struct claw_drvdata {
+ 	/* RGB Variables */
+ 	struct rgb_frame rgb_frames[CLAW_RGB_MAX_FRAMES];
+ 	enum claw_rgb_effect_index rgb_effect;
++	struct rgb_zone rgb_color;
++	u8 rgb_brightness;
+ 	struct led_classdev_mc led_mc;
+ 	struct delayed_work rgb_queue;
+ 	spinlock_t frame_lock; /* Lock for RGB state read/write */
+@@ -457,10 +459,10 @@ static int claw_profile_event(struct claw_drvdata *drvdata, struct claw_command_
+ 				break;
+ 
+ 			drvdata->rgb_speed = frame->speed;
+-			drvdata->led_mc.led_cdev.brightness = frame->brightness;
+-			drvdata->led_mc.subled_info[0].intensity = frame->zone_data.zone[0].red;
+-			drvdata->led_mc.subled_info[1].intensity = frame->zone_data.zone[0].green;
+-			drvdata->led_mc.subled_info[2].intensity = frame->zone_data.zone[0].blue;
++			drvdata->rgb_brightness = frame->brightness;
++			drvdata->rgb_color.red = frame->zone_data.zone[0].red;
++			drvdata->rgb_color.green = frame->zone_data.zone[0].green;
++			drvdata->rgb_color.blue = frame->zone_data.zone[0].blue;
+ 		}
+ 
+ 		break;
+@@ -1291,7 +1293,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
+ 		report.speed = drvdata->rgb_speed;
+-		report.brightness = drvdata->led_mc.led_cdev.brightness;
++		report.brightness = drvdata->rgb_brightness;
+ 	}
+ 
+ 	guard(mutex)(&drvdata->rom_mutex);
+@@ -1341,11 +1343,9 @@ static int claw_apply_disabled(struct claw_drvdata *drvdata)
+ /* Apply solid effect (1 frame, all zones same color) */
+ static int claw_apply_monocolor(struct claw_drvdata *drvdata)
+ {
+-	struct mc_subled *subleds = drvdata->led_mc.subled_info;
+-	struct rgb_zone zone = { subleds[0].intensity, subleds[1].intensity,
+-				 subleds[2].intensity };
+-
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		struct rgb_zone zone = drvdata->rgb_color;
++
+ 		drvdata->rgb_frame_count = 1;
+ 		claw_frame_fill_solid(&drvdata->rgb_frames[0], zone);
+ 	}
+@@ -1356,12 +1356,11 @@ static int claw_apply_monocolor(struct claw_drvdata *drvdata)
+ /* Apply breathe effect (2 frames: color -> off) */
+ static int claw_apply_breathe(struct claw_drvdata *drvdata)
+ {
+-	struct mc_subled *subleds = drvdata->led_mc.subled_info;
+-	struct rgb_zone zone = { subleds[0].intensity, subleds[1].intensity,
+-				 subleds[2].intensity };
+ 	static const struct rgb_zone off = { 0, 0, 0 };
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		struct rgb_zone zone = drvdata->rgb_color;
++
+ 		drvdata->rgb_frame_count = 2;
+ 		claw_frame_fill_solid(&drvdata->rgb_frames[0], zone);
+ 		claw_frame_fill_solid(&drvdata->rgb_frames[1], off);
+@@ -1453,12 +1452,30 @@ static int claw_apply_frostfire(struct claw_drvdata *drvdata)
+ 	return claw_write_rgb_state(drvdata);
+ }
+ 
++/* multi_intensity_store() writes subled_info under led_access */
++static void claw_rgb_snapshot_color(struct claw_drvdata *drvdata)
++{
++	struct led_classdev *led_cdev = &drvdata->led_mc.led_cdev;
++	struct mc_subled *subleds = drvdata->led_mc.subled_info;
++	struct rgb_zone color;
++
++	guard(mutex)(&led_cdev->led_access);
++	color.red = subleds[0].intensity;
++	color.green = subleds[1].intensity;
++	color.blue = subleds[2].intensity;
++
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++		drvdata->rgb_color = color;
++}
++
+ /* Apply current state to device */
+ static int claw_apply_rgb_state(struct claw_drvdata *drvdata)
+ {
+ 	enum claw_rgb_effect_index effect;
+ 	bool enabled;
+ 
++	claw_rgb_snapshot_color(drvdata);
++
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
+ 		enabled = drvdata->rgb_enabled;
+ 		effect = drvdata->rgb_effect;
+@@ -1689,7 +1706,7 @@ static ssize_t speed_range_show(struct device *dev,
+ static DEVICE_ATTR_RO(speed_range);
+ 
+ static void claw_led_brightness_set(struct led_classdev *led_cdev,
+-				    enum led_brightness _brightness)
++				    enum led_brightness brightness)
+ {
+ 	struct led_classdev_mc *led_mc = container_of(led_cdev, struct led_classdev_mc, led_cdev);
+ 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
+@@ -1700,6 +1717,11 @@ static void claw_led_brightness_set(struct led_classdev *led_cdev,
+ 			return;
+ 	}
+ 
++	/* LED core blink teardown hands over an unclamped value */
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++		drvdata->rgb_brightness = min_t(unsigned int, brightness,
++						led_cdev->max_brightness);
++
+ 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+ }
+ 
+@@ -1732,6 +1754,19 @@ static struct mc_subled claw_rgb_subled_info[] = {
+ 	},
+ };
+ 
++/* So brightness and multi_intensity report the MCU state at registration */
++static void claw_rgb_seed_led_state(struct claw_drvdata *drvdata)
++{
++	struct mc_subled *subleds = drvdata->led_mc.subled_info;
++
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		drvdata->led_mc.led_cdev.brightness = drvdata->rgb_brightness;
++		subleds[0].intensity = drvdata->rgb_color.red;
++		subleds[1].intensity = drvdata->rgb_color.green;
++		subleds[2].intensity = drvdata->rgb_color.blue;
++	}
++}
++
+ static void cfg_setup_fn(struct work_struct *work)
+ {
+ 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+@@ -1785,6 +1820,8 @@ static void cfg_setup_fn(struct work_struct *work)
+ 		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+ 
+ 	if (!rgb_registered && rgb_ready) {
++		claw_rgb_seed_led_state(drvdata);
++
+ 		ret = led_classdev_multicolor_register(&drvdata->hdev->dev,
+ 						       &drvdata->led_mc);
+ 		if (ret) {
+@@ -1880,7 +1917,7 @@ static int claw_probe(struct hid_device *hdev, u8 ep)
+ 
+ 	/* Device is hardwired and name is guaranteed to be unique */
+ 	drvdata->led_mc.led_cdev.name = "go:rgb:joystick_rings";
+-	drvdata->led_mc.led_cdev.brightness = 0x50;
++	drvdata->rgb_brightness = 0x50;
+ 	drvdata->led_mc.led_cdev.max_brightness = 0x64;
+ 	drvdata->led_mc.led_cdev.color = LED_COLOR_ID_RGB;
+ 	drvdata->led_mc.led_cdev.brightness_set = claw_led_brightness_set;
+@@ -1982,11 +2019,13 @@ static void claw_remove(struct hid_device *hdev)
+ 	if (gp_registered)
+ 		device_remove_group(&hdev->dev, &claw_gamepad_attr_group);
+ 
+-	if (rgb_registered) {
++	if (rgb_registered)
+ 		device_remove_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
++
++	disable_delayed_work_sync(&drvdata->rgb_queue);
++
++	if (rgb_registered)
+ 		led_classdev_multicolor_unregister(&drvdata->led_mc);
+-	}
+-	cancel_delayed_work_sync(&drvdata->rgb_queue);
+ 
+ 	hid_hw_close(hdev);
+ }
+-- 
+2.56.0
+

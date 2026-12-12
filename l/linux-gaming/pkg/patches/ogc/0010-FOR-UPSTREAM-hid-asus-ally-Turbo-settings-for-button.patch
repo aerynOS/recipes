@@ -1,7 +1,7 @@
-From e1f9d02e7527abde16fd86857b48d4e0afb360b9 Mon Sep 17 00:00:00 2001
+From 064b204078d73b542673e78bc4f56f5852772ec9 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 15:40:09 +1300
-Subject: [PATCH 010/218] [FOR-UPSTREAM] hid-asus-ally: Turbo settings for
+Subject: [PATCH 010/231] [FOR-UPSTREAM] hid-asus-ally: Turbo settings for
  buttons
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>

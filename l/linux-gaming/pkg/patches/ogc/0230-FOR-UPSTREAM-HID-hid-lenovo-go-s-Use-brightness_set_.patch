@@ -1,0 +1,107 @@
+From 8816559173c5e9b2249663858671eadfbac005c7 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 16:59:07 -0800
+Subject: [PATCH 230/231] [FOR-UPSTREAM] HID: hid-lenovo-go-s: Use
+ brightness_set_blocking for the RGB LED
+
+The RGB LED is registered with brightness_set and the callback sleeps.
+It takes cfg_mutex, allocates with GFP_KERNEL and waits up to 5 ms for
+the MCU reply. include/linux/leds.h documents
+brightness_set as "Must not sleep", and led_set_brightness_nopm() calls
+that op directly in the caller's context.
+
+The core reaches the op from a context that must not sleep once the LED
+blinks. The driver has no blink_set, so led_blink_set() falls back to
+software blinking, and led_timer_function() then calls the op from
+timer softirq on every tick. That path sleeps in atomic context today.
+
+Register the callback as brightness_set_blocking so the core defers the
+call to led_cdev->set_brightness_work on led_cdev->wq, which runs in
+process context. A brightness write is no longer inline, so the sysfs
+store returns before the MCU reply arrives. The core updates
+led_cdev->brightness itself and logs a failed write, so the callback
+returns the error instead of logging it. The -ENODEV reply during a
+switch to IAP and the -ENOSYS reply during module removal are expected
+and are reported as success so the core stays quiet for them.
+
+Clear rgb_registered before the transport is closed. The LED is devm
+managed and unregisters after remove returns, so a queued write would hit
+a closed transport.
+
+Fixes: be6d7dbb368ba840d7f7624d90e93d0acb2a1e94 ("HID: hid-lenovo-go-s: Add RGB LED control interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index 1631dcab5071..eff1551a0d29 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -1256,8 +1256,8 @@ static ssize_t rgb_profile_range_show(struct device *dev,
+ 	return sysfs_emit(buf, "1-3\n");
+ }
+ 
+-static void hid_gos_brightness_set(struct led_classdev *led_cdev,
+-				   enum led_brightness brightness)
++static int hid_gos_brightness_set_blocking(struct led_classdev *led_cdev,
++					   enum led_brightness brightness)
+ {
+ 	struct led_classdev_mc *led_mc = lcdev_to_mccdev(led_cdev);
+ 	struct gos_cfg_drvdata *drvdata = container_of(led_mc, struct gos_cfg_drvdata, led_mc);
+@@ -1268,11 +1268,11 @@ static void hid_gos_brightness_set(struct led_classdev *led_cdev,
+ /* Pairs with smp_store_release from gos_cfg_setup */
+ 	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+ 	if (!rgb_registered)
+-		return;
++		return 0;
+ 
+ 	if (brightness > led_cdev->max_brightness) {
+ 		dev_err(led_cdev->dev, "Invalid argument\n");
+-		return;
++		return -EINVAL;
+ 	}
+ 
+ 	index = drvdata->rgb_profile + 2;
+@@ -1285,17 +1285,13 @@ static void hid_gos_brightness_set(struct led_classdev *led_cdev,
+ 
+ 	ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
+ 	switch (ret) {
+-	case 0:
+-		led_cdev->brightness = brightness;
+-		break;
+ 	case -ENODEV: /* during switch to IAP -ENODEV is expected */
+ 	case -ENOSYS: /* during rmmod -ENOSYS is expected */
+ 		dev_dbg(led_cdev->dev, "Failed to write RGB profile: %i\n",
+ 			ret);
+-		break;
++		return 0;
+ 	default:
+-		dev_err(led_cdev->dev, "Failed to write RGB profile: %i\n",
+-			ret);
++		return ret;
+ 	}
+ }
+ 
+@@ -1641,7 +1637,7 @@ static int hid_gos_cfg_probe(struct hid_device *hdev,
+ 	drvdata->led_mc.led_cdev.brightness = 0x50;
+ 	drvdata->led_mc.led_cdev.max_brightness = 0x64;
+ 	drvdata->led_mc.led_cdev.color = LED_COLOR_ID_RGB;
+-	drvdata->led_mc.led_cdev.brightness_set = hid_gos_brightness_set;
++	drvdata->led_mc.led_cdev.brightness_set_blocking = hid_gos_brightness_set_blocking;
+ 	drvdata->led_mc.num_colors = 3;
+ 	drvdata->led_mc.subled_info = devm_kmemdup(&hdev->dev, gos_rgb_subled_info,
+ 						   sizeof(gos_rgb_subled_info), GFP_KERNEL);
+@@ -1670,6 +1666,8 @@ static void hid_gos_cfg_remove(struct hid_device *hdev)
+ 
+ 	disable_delayed_work_sync(&drvdata->gos_cfg_setup);
+ 	sysfs_remove_groups(&hdev->dev.kobj, top_level_attr_groups);
++	/* Pairs with smp_load_acquire in hid_gos_brightness_set_blocking */
++	smp_store_release(&drvdata->rgb_registered, false);
+ 	hid_hw_close(hdev);
+ 	hid_hw_stop(hdev);
+ 	hid_set_drvdata(hdev, NULL);
+-- 
+2.56.0
+

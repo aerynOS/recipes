@@ -1,7 +1,7 @@
-From fca0fab99ca5eb6ada8b0c2d53a1cb837491d55e Mon Sep 17 00:00:00 2001
+From 18babfe4aa67573b400ddee67a527fea2badcc11 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 00:50:16 -0700
-Subject: [PATCH 039/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: remap QAM and
+Subject: [PATCH 039/231] [EXTERNALLY-MAINTAINED] hid-asus-ally: remap QAM and
  AC buttons on ROG Xbox Ally X20
 
 The ROG Xbox Ally X20 (RC74XA) uses the same 0b05:1b4c controller as the

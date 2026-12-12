@@ -1,0 +1,46 @@
+From 134a937c1611ab941c6511f39bcf5d71580dedc4 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 16:59:05 -0800
+Subject: [PATCH 228/231] [FOR-UPSTREAM] HID: hid-lenovo-go-s: Keep cfg_setup
+ re-queueable across suspend
+
+hid_gos_cfg_suspend() calls disable_delayed_work_sync() on
+gos_cfg_setup. That raises the work item's disable count and the driver
+never calls enable_delayed_work(), so the count stays non-zero for as
+long as the device is bound. The workqueue API documents that any
+attempt to queue a work item with a non-zero disable count fails and
+returns false, so every later schedule_delayed_work() returns false.
+
+That breaks hid_gos_cfg_reset_resume(). When setup had not finished
+before a suspend, the resume path tries to re-queue gos_cfg_setup, gets
+false back, logs "Failed to schedule startup delayed work" and fails the
+resume with -ENODEV. The configuration interface never registers its
+attributes or the RGB LED again.
+
+Cancel the work item instead of disabling it. Teardown in
+hid_gos_cfg_remove() keeps disable_delayed_work_sync() because that work
+item is never queued again.
+
+Fixes: e69b64d3d75eb10177f75d3d4947e032cb46eeb9 ("HID: hid-lenovo-go-s: Add suspend function and gate access under bool.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index 137164c3b271..37e7100f661b 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -1798,7 +1798,7 @@ static int hid_gos_cfg_suspend(struct hid_device *hdev)
+ 	if (!drvdata)
+ 		return -ENODEV;
+ 
+-	disable_delayed_work_sync(&drvdata->gos_cfg_setup);
++	cancel_delayed_work_sync(&drvdata->gos_cfg_setup);
+ 
+ 	return 0;
+ }
+-- 
+2.56.0
+

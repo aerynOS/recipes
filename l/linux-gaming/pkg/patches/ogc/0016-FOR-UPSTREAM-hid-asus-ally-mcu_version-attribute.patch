@@ -1,7 +1,7 @@
-From 144dc5b5a53daba6281821a8c548cfa4a4a3d464 Mon Sep 17 00:00:00 2001
+From ef28db344eb8fe3cd13b5167860e0363f46a14dc Mon Sep 17 00:00:00 2001
 From: Luke Jones <luke@ljones.dev>
 Date: Mon, 10 Feb 2025 17:15:01 +1300
-Subject: [PATCH 016/218] [FOR-UPSTREAM] hid-asus-ally: mcu_version attribute
+Subject: [PATCH 016/231] [FOR-UPSTREAM] hid-asus-ally: mcu_version attribute
 
 Add the mcu_version sysfs attribute so that userspace has a way to check
 the MCU FW version.

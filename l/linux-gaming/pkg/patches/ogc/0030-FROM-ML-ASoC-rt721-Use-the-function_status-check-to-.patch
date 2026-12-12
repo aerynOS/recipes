@@ -1,7 +1,7 @@
-From 9ce8209af3fb8daa028355ee12ac126835e35c3e Mon Sep 17 00:00:00 2001
+From 3a15b4e21200be5fcad78ee48925cf47e53aacd3 Mon Sep 17 00:00:00 2001
 From: Oder Chiou <oder_chiou@realtek.com>
 Date: Fri, 11 Sep 2026 16:45:46 +0800
-Subject: [PATCH 030/218] [FROM-ML] ASoC: rt721: Use the function_status check
+Subject: [PATCH 030/231] [FROM-ML] ASoC: rt721: Use the function_status check
  to avoid duplicate presets
 
 This patch adds the function_status check to avoid duplicate presets. The

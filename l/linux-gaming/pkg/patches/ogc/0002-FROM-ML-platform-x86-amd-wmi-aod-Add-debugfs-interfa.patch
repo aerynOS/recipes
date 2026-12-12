@@ -1,7 +1,7 @@
-From 4a6362fbc9191945d56640e7a38d5475d4cfa6e2 Mon Sep 17 00:00:00 2001
+From 296e883a5a3636b0b64be70461c92ba71d24dc28 Mon Sep 17 00:00:00 2001
 From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 Date: Sun, 11 Oct 2026 00:35:42 +0530
-Subject: [PATCH 002/218] [FROM-ML] platform/x86/amd/wmi: aod: Add debugfs
+Subject: [PATCH 002/231] [FROM-ML] platform/x86/amd/wmi: aod: Add debugfs
  interface for raw WMI access
 
 The AOD firmware supports many more commands than the ones exposed

@@ -1,7 +1,7 @@
-From eca2c2aeed61ed36d4347c5f5d6e7adbbc752a47 Mon Sep 17 00:00:00 2001
+From 385fc76e73976219ba75dbe72799c00508855a48 Mon Sep 17 00:00:00 2001
 From: Ahmed Yaseen <yaseen@ghoul.dev>
 Date: Fri, 28 Aug 2026 11:12:57 +0000
-Subject: [PATCH 024/218] [FROM-ML] platform/x86: asus-armoury: fix
+Subject: [PATCH 024/231] [FROM-ML] platform/x86: asus-armoury: fix
  pending_reboot for grouped attributes
 
 asus_bios_requires_reboot() matches attr->attr.name against

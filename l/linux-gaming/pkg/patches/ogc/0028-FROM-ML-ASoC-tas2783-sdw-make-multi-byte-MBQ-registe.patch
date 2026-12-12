@@ -1,7 +1,7 @@
-From 9523ddf63b03e74c753700c0dc32946a5864cb84 Mon Sep 17 00:00:00 2001
+From 04f2e910c10fa99b53eed496b6d3af792db0e2c8 Mon Sep 17 00:00:00 2001
 From: Andrey Golovko <andrey.golovko@gmail.com>
 Date: Sat, 15 Aug 2026 14:40:00 +0300
-Subject: [PATCH 028/218] [FROM-ML] ASoC: tas2783-sdw: make multi-byte MBQ
+Subject: [PATCH 028/231] [FROM-ML] ASoC: tas2783-sdw: make multi-byte MBQ
  registers reachable
 
 tas2783_sdca_mbq_size() declares registers of one, two and four bytes,

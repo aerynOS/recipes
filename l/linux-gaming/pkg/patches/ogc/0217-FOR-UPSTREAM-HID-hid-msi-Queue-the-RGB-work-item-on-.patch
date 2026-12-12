@@ -1,0 +1,264 @@
+From c9a5fb87ee9c1cf6e5994fa8045f98f510faf8f0 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 19:08:36 -0800
+Subject: [PATCH 217/231] [FOR-UPSTREAM] HID: hid-msi: Queue the RGB work item
+ on system_dfl_wq
+
+system_wq is deprecated. Queuing work on it warns:
+
+workqueue: work func claw_rgb_queue_fn [hid_msi] enqueued on deprecated
+workqueue. Use system_{percpu|dfl}_wq instead.
+
+The RGB work item writes up to eight HID reports to the MCU and blocks
+waiting for each reply, so move it to system_dfl_wq. That is the unbound
+system workqueue, and other HID drivers queue comparable MCU transactions
+there.
+
+The ordering comments name system_wq as the workqueue the paired stores
+run on. The configuration work is queued with schedule_delayed_work(),
+which now uses system_percpu_wq, so rename the workqueue to the one those
+pairs now run on.
+
+Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-msi.c | 54 +++++++++++++++++++++----------------------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
+
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index 6e18a338ddc6..90f5fdbcd804 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -691,7 +691,7 @@ static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *a
+ 	int i, ret = -EINVAL;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -720,7 +720,7 @@ static ssize_t gamepad_mode_show(struct device *dev,
+ 	int ret, i;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -766,7 +766,7 @@ static ssize_t mkeys_function_store(struct device *dev, struct device_attribute
+ 	int i, ret = -EINVAL;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -795,7 +795,7 @@ static ssize_t mkeys_function_show(struct device *dev, struct device_attribute *
+ 	int ret, i;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -838,7 +838,7 @@ static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
+ 	int ret;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -895,7 +895,7 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
+ 	int ret, key_count, i;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -945,7 +945,7 @@ static int claw_mkey_show(struct device *dev, char *buf, enum claw_key_index m_k
+ 	u8 *codes;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1040,7 +1040,7 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
+ 	int ret;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1083,7 +1083,7 @@ static ssize_t rumble_intensity_left_show(struct device *dev,
+ 	u8 val;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1114,7 +1114,7 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
+ 	int ret;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1157,7 +1157,7 @@ static ssize_t rumble_intensity_right_show(struct device *dev,
+ 	u8 val;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->gp_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1478,7 +1478,7 @@ static void claw_rgb_queue_fn(struct work_struct *work)
+ 		return;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return;
+ 	}
+@@ -1498,7 +1498,7 @@ static ssize_t effect_store(struct device *dev,
+ 	int ret;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1510,7 +1510,7 @@ static ssize_t effect_store(struct device *dev,
+ 	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+ 		drvdata->rgb_effect = ret;
+ 
+-	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+ 
+ 	return count;
+ }
+@@ -1523,7 +1523,7 @@ static ssize_t effect_show(struct device *dev,
+ 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1562,7 +1562,7 @@ static ssize_t enabled_store(struct device *dev,
+ 	int ret;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1574,7 +1574,7 @@ static ssize_t enabled_store(struct device *dev,
+ 	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+ 		drvdata->rgb_enabled = val;
+ 
+-	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+ 
+ 	return count;
+ }
+@@ -1587,7 +1587,7 @@ static ssize_t enabled_show(struct device *dev,
+ 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1613,7 +1613,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
+ 	int ret;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1631,7 +1631,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
+ 	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+ 		drvdata->rgb_speed = speed;
+ 
+-	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+ 
+ 	return count;
+ }
+@@ -1645,7 +1645,7 @@ static ssize_t speed_show(struct device *dev, struct device_attribute *attr,
+ 	u8 speed = 20 - drvdata->rgb_speed;
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return -ENODEV;
+ 	}
+@@ -1668,12 +1668,12 @@ static void claw_led_brightness_set(struct led_classdev *led_cdev,
+ 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 			return;
+ 	}
+ 
+-	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+ }
+ 
+ static struct attribute *claw_rgb_attrs[] = {
+@@ -1792,9 +1792,9 @@ static void cfg_resume_fn(struct work_struct *work)
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
+ 
+ 	guard(spinlock_irqsave)(&drvdata->registration_lock);
+-	    /* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 	if (!smp_load_acquire(&drvdata->gp_registered) ||
+-	    /* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 	    !smp_load_acquire(&drvdata->rgb_registered))
+ 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
+ }
+@@ -1942,11 +1942,11 @@ static void claw_remove(struct hid_device *hdev)
+ 	cancel_delayed_work_sync(&drvdata->cfg_setup);
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		gp_registered = smp_load_acquire(&drvdata->gp_registered);
+ 		/* Pairs with smp_load_acquire in attribute show/store functions */
+ 		smp_store_release(&drvdata->gp_registered, false);
+-		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+ 		/* Pairs with smp_load_acquire in attribute show/store functions */
+ 		smp_store_release(&drvdata->rgb_registered, false);
+-- 
+2.56.0
+

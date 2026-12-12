@@ -1,0 +1,281 @@
+From d25007792640bb6d397728ff59fa8e2421db53bd Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 19:08:40 -0800
+Subject: [PATCH 221/231] [FOR-UPSTREAM] HID: hid-msi: Re-init on reset during
+ resume
+
+A resume that resets the device goes to .reset_resume, which hid-msi
+does not currently implement. Reads query the MCU live, but the cached
+gamepad_mode and mkeys_function pair that claw_switch_mode() carries in
+one report, and the RGB attributes, keep the driver's pre-suspend view
+after a device reset.
+
+Register msi_reset_resume and mark that resume as a resync so cfg_setup
+re-reads the gamepad mode and the RGB profile. The flag clears only once
+both reads complete, so a re-read cut short by another suspend is
+retried. A re-read that fails is retried a bounded number of times, then
+reported and cleared so the attributes keep working against the last
+known state. Failed attempts stay quiet: KOBJ_CHANGE is emitted once the
+re-sync finishes, not on every retry.
+
+A reset reloads the RGB profile from ROM. rgb_enabled has no matching
+field in the MCU, so a resync restores the driver default instead of
+keeping a value that no longer describes the hardware. The refreshed
+profile is also published to the LED class so brightness and
+multi_intensity keep reporting the device state.
+
+A mode write sends both halves of the report at once, combining the
+requested value with the cached value of the other half. Refuse mode and
+RGB stores with -EAGAIN while a resync is pending, so new writes cannot
+race the re-read. claw_read_rgb_config() takes rom_mutex so a re-read
+cannot interleave with an RGB write, and clears the pending profile flag
+on failure so a late ACK cannot land in rgb_frames[] after rom_mutex is
+released.
+
+Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-msi.c | 106 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 96 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index afc6cc90b025..0ccfbe1322e6 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -36,6 +36,8 @@
+ 
+ #include "hid-ids.h"
+ 
++#define CLAW_RESYNC_MAX_ATTEMPTS	3
++
+ #define CLAW_OUTPUT_REPORT_ID	0x0f
+ #define CLAW_INPUT_REPORT_ID	0x10
+ 
+@@ -345,6 +347,8 @@ struct claw_drvdata {
+ 	u8 waiting_cmd;
+ 	int cmd_status;
+ 	u16 bcd_device;
++	bool resync; /* Re-read MCU state, set on resume after a device reset */
++	u8 resync_attempts;
+ 	u8 ep;
+ 
+ 	/* Gamepad Variables */
+@@ -666,6 +670,10 @@ static int claw_switch_mode(struct hid_device *hdev, enum claw_mode_field field,
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+ 	u8 data[2];
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	guard(mutex)(&drvdata->cfg_mutex);
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
+@@ -1260,7 +1268,8 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+ 	if (!drvdata->rgb_addr)
+ 		return -ENODEV;
+ 
+-	/* Loop through all 8 pages of RGB data */
++	/* rom_mutex keeps a concurrent commit from interleaving with these reads */
++	guard(mutex)(&drvdata->rom_mutex);
+ 	guard(mutex)(&drvdata->profile_mutex);
+ 	for (i = 0; i < CLAW_RGB_MAX_FRAMES; i++) {
+ 		scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+@@ -1268,8 +1277,12 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+ 		data[1] = (read_addr >> 8) & 0xff;
+ 		data[2] = read_addr & 0x00ff;
+ 		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_READ_PROFILE, data, len, 25);
+-		if (ret)
++		if (ret) {
++			/* A late ACK for a timed out read must not land in rgb_frames[] */
++			scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
++				drvdata->profile_pending = CLAW_NO_PENDING;
+ 			return ret;
++		}
+ 
+ 		read_addr += CLAW_RGB_FRAME_OFFSET;
+ 	}
+@@ -1536,6 +1549,10 @@ static ssize_t effect_store(struct device *dev,
+ 			return -ENODEV;
+ 	}
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	ret = sysfs_match_string(claw_rgb_effect_text, buf);
+ 	if (ret < 0)
+ 		return ret;
+@@ -1604,6 +1621,10 @@ static ssize_t enabled_store(struct device *dev,
+ 			return -ENODEV;
+ 	}
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	ret = kstrtobool(buf, &val);
+ 	if (ret)
+ 		return ret;
+@@ -1659,6 +1680,10 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
+ 			return -ENODEV;
+ 	}
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	ret = kstrtouint(buf, 10, &val);
+ 	if (ret)
+ 		return ret;
+@@ -1772,8 +1797,12 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
+ 	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
++	bool was_resync;
+ 	int ret;
+ 
++	/* Pairs with smp_store_release from claw_resume */
++	was_resync = smp_load_acquire(&drvdata->resync);
++
+ 	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
+ 				    NULL, 0, 25);
+ 	if (ret) {
+@@ -1794,6 +1823,21 @@ static void cfg_setup_fn(struct work_struct *work)
+ 
+ 	/* Add sysfs attributes after we get the device state */
+ try_gamepad:
++	if (gamepad_ready && (rgb_ready || !drvdata->rgb_addr)) {
++		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
++		if (smp_load_acquire(&drvdata->resync)) {
++			/* The MCU reloaded its ROM profile on reset. The enable flag is
++			 * driver side only, so restore the default here.
++			 */
++			scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++				drvdata->rgb_enabled = true;
++			drvdata->resync_attempts = 0;
++		}
++
++		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
++		smp_store_release(&drvdata->resync, false);
++	}
++
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+ 		/* Pairs with smp_store_release from below */
+ 		gp_registered = smp_load_acquire(&drvdata->gp_registered);
+@@ -1844,22 +1888,47 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	}
+ 
+ update_kobjects:
++	/* Pairs with smp_store_release from cfg_resume_fn */
++	if (smp_load_acquire(&drvdata->resync)) {
++		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
++			drvdata->resync_attempts++;
++			schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(1000));
++			return;
++		}
++		dev_err(&drvdata->hdev->dev, "Giving up on MCU state re-sync\n");
++		/* Pairs with smp_load_acquire from cfg_resume_fn */
++		smp_store_release(&drvdata->resync, false);
++	}
++
+ 	if (gp_registered)
+ 		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
+ 	if (rgb_registered)
+ 		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
++
++	if (was_resync && rgb_ready && rgb_registered) {
++		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
++		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
++		claw_rgb_seed_led_state(drvdata);
++	}
+ }
+ 
+ static void cfg_resume_fn(struct work_struct *work)
+ {
+ 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
++	bool gp_registered, rgb_registered, resync;
++
++	/* Pairs with smp_store_release from claw_resume in process context */
++	resync = smp_load_acquire(&drvdata->resync);
++
++	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		gp_registered = smp_load_acquire(&drvdata->gp_registered);
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
++	}
+ 
+-	guard(spinlock_irqsave)(&drvdata->registration_lock);
+-	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+-	if (!smp_load_acquire(&drvdata->gp_registered) ||
+-	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+-	    !smp_load_acquire(&drvdata->rgb_registered))
++	if (resync || !gp_registered || !rgb_registered)
+ 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
+ }
+ 
+@@ -2048,19 +2117,25 @@ static void msi_remove(struct hid_device *hdev)
+ 	hid_hw_stop(hdev);
+ }
+ 
+-static int claw_resume(struct hid_device *hdev)
++static int claw_resume(struct hid_device *hdev, bool resync)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+ 
+ 	if (!drvdata)
+ 		return -ENODEV;
+ 
++	if (resync) {
++		drvdata->resync_attempts = 0;
++		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
++		smp_store_release(&drvdata->resync, true);
++	}
++
+ 	/* MCU can take up to 500ms to be ready after resume */
+ 	schedule_delayed_work(&drvdata->cfg_resume, msecs_to_jiffies(500));
+ 	return 0;
+ }
+ 
+-static int msi_resume(struct hid_device *hdev)
++static int msi_resume_common(struct hid_device *hdev, bool resync)
+ {
+ 	int ret;
+ 	u8 ep;
+@@ -2072,11 +2147,21 @@ static int msi_resume(struct hid_device *hdev)
+ 
+ 	ep = ret;
+ 	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
+-		return claw_resume(hdev);
++		return claw_resume(hdev, resync);
+ 
+ 	return 0;
+ }
+ 
++static int msi_resume(struct hid_device *hdev)
++{
++	return msi_resume_common(hdev, false);
++}
++
++static int msi_reset_resume(struct hid_device *hdev)
++{
++	return msi_resume_common(hdev, true);
++}
++
+ static int claw_suspend(struct hid_device *hdev)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+@@ -2124,6 +2209,7 @@ static struct hid_driver msi_driver = {
+ 	.probe		= msi_probe,
+ 	.remove		= msi_remove,
+ 	.resume		= pm_ptr(msi_resume),
++	.reset_resume	= pm_ptr(msi_reset_resume),
+ 	.suspend	= pm_ptr(msi_suspend),
+ };
+ module_hid_driver(msi_driver);
+-- 
+2.56.0
+

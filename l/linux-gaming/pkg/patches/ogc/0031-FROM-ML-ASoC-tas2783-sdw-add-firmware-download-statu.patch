@@ -1,7 +1,7 @@
-From f62d8416c917530ba7e9bdecc2abe00651d416aa Mon Sep 17 00:00:00 2001
+From 716d3b05983a19159907689f51207d9a0b911a08 Mon Sep 17 00:00:00 2001
 From: Baojun Xu <baojun.xu@ti.com>
 Date: Mon, 21 Sep 2026 19:19:30 +0800
-Subject: [PATCH 031/218] [FROM-ML] ASoC: tas2783-sdw: add firmware download
+Subject: [PATCH 031/231] [FROM-ML] ASoC: tas2783-sdw: add firmware download
  status check
 
 Currently, firmware download during system resume from suspend introduces
