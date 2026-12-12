@@ -15,10 +15,10 @@ Last-Update: 2026-12-12
  1 file changed, 2 insertions(+)
 
 diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
-index e97f5c5..19123f2 100644
+index 06a563b..43cebd7 100644
 --- a/tests/thumbnail_test.cpp
 +++ b/tests/thumbnail_test.cpp
-@@ -1420,6 +1420,8 @@ namespace {
+@@ -1423,6 +1423,8 @@ namespace {
      overscan.clear();
      thumbnails.endFrame();
      pump.drain();
