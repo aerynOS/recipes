@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : boost
-version     : "1.92.0"
-release     : 13
+version     : "1.93.0"
+release     : 14
 homepage    : https://boost.org
 upstreams   :
-    - https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.gz: c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce
+    - https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz: 63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2
 summary     : Boost provides free peer-reviewed portable C++ source libraries.
 description : |
     The Boost organization and wider Boost community supports research and education into the best possible uses of C++ and libraries developed for it, particularly, but not exclusively those contained in the Boost Library.
@@ -49,12 +49,18 @@ install     : |
     echo "VIRTUAL" > %(installroot)%(docdir)/%(name)/README
 
     # Deprecated lib(s)
-    for i in %(name)-system; do
+    for i in %(name)-container %(name)-system; do
         %install_dir %(installroot)%(docdir)/${i}
         echo "DEPRECATED" > %(installroot)%(docdir)/${i}/README
     done
 packages    :
     - "%(name)-devel":
+        rundeps:
+            # Linked by the iostreams CMake config
+            - pkgconfig(bzip2)
+            - pkgconfig(liblzma)
+            - pkgconfig(libzstd)
+            - pkgconfig(zlib)
         paths:
             - /usr/share/boost_predef/
 
@@ -82,11 +88,12 @@ packages    :
         paths:
             - /usr/lib/libboost_chrono.so.*
 
+    # DEPRECATED
     - "%(name)-container":
-        summary: Run-time component of boost container library
-        description: Run-time component of boost container library
+        summary: Run-time component of boost container library (deprecated)
+        description: Run-time component of boost container library (deprecated)
         paths:
-            - /usr/lib/libboost_container.so.*
+            - /usr/share/doc/boost-container/
 
     - "%(name)-context":
         summary: Run-time component of boost context library
@@ -265,7 +272,6 @@ packages    :
             - "%(name)-atomic"
             - "%(name)-charconv"
             - "%(name)-chrono"
-            - "%(name)-container"
             - "%(name)-context"
             - "%(name)-contract"
             - "%(name)-coroutine"
