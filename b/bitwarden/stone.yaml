@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bitwarden
-version     : "2026.11.0"
-release     : 17
+version     : "2026.11.1"
+release     : 18
 homepage    : https://bitwarden.com/
 upstreams   :
-    - https://github.com/bitwarden/clients/archive/refs/tags/desktop-v2026.11.0.tar.gz: 3063af17647e0b153421586d2be2667dad0a388c76e3d4277754e3282a114a2c
+    - https://github.com/bitwarden/clients/archive/refs/tags/desktop-v2026.11.1.tar.gz: 308b4720051ac5787fe2223afecb217c8b62055df39ea0b2fd9af5d6e45a9001
 summary     : A secure and free password manager for all of your devices
 description : |
     A secure and free password manager for all of your devices
@@ -18,7 +18,6 @@ setup       : |
     %patch %(pkgdir)/patches/0001-Don-t-run-postinstall.patch
     %patch %(pkgdir)/patches/messaging.patch
     %patch %(pkgdir)/patches/native-messaging.patch
-    %patch %(pkgdir)/patches/nativelib.patch
     %patch %(pkgdir)/patches/sourcemaps.patch
     %patch %(pkgdir)/patches/unnecessary-deps.patch
 
@@ -35,7 +34,7 @@ build       : |
         --package desktop_proxy \
         --package process_isolation
 
-    mv %(cargo_target_dir)/libdesktop_napi.so napi/desktop_napi.node
+    mv %(cargo_target_dir)/libdesktop_napi.so napi/desktop_napi.linux-x64-gnu.node
     popd
 
     npm run build

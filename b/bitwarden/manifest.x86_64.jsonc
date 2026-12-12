@@ -54,8 +54,6 @@
 				"/usr/lib/bitwarden/chrome_crashpad_handler",
 				"/usr/lib/bitwarden/desktop_proxy",
 				"/usr/lib/bitwarden/icudtl.dat",
-				"/usr/lib/bitwarden/libEGL.so",
-				"/usr/lib/bitwarden/libGLESv2.so",
 				"/usr/lib/bitwarden/libffmpeg.so",
 				"/usr/lib/bitwarden/libprocess_isolation.so",
 				"/usr/lib/bitwarden/libvk_swiftshader.so",
@@ -118,7 +116,7 @@
 				"/usr/lib/bitwarden/resources.pak",
 				"/usr/lib/bitwarden/resources/app-update.yml",
 				"/usr/lib/bitwarden/resources/app.asar",
-				"/usr/lib/bitwarden/resources/app.asar.unpacked/node_modules/@bitwarden/desktop-napi/desktop_napi.node",
+				"/usr/lib/bitwarden/resources/app.asar.unpacked/node_modules/@bitwarden/desktop-napi/desktop_napi.linux-x64-gnu.node",
 				"/usr/lib/bitwarden/resources/app.asar.unpacked/node_modules/@bitwarden/desktop-napi/index.js",
 				"/usr/lib/bitwarden/snapshot_blob.bin",
 				"/usr/lib/bitwarden/v8_context_snapshot.bin",
@@ -136,8 +134,6 @@
 			"name": "bitwarden",
 			"provides": [
 				"binary(bitwarden-desktop)",
-				"soname(bitwarden/libEGL.so(x86_64))",
-				"soname(bitwarden/libGLESv2.so(x86_64))",
 				"soname(bitwarden/libffmpeg.so(x86_64))",
 				"soname(bitwarden/libprocess_isolation.so(x86_64))",
 				"soname(bitwarden/libvk_swiftshader.so(x86_64))",
@@ -146,6 +142,6 @@
 		}
 	},
 	"source-name": "bitwarden",
-	"source-release": "17",
-	"source-version": "2026.11.0"
+	"source-release": "18",
+	"source-version": "2026.11.1"
 }
