@@ -116,9 +116,9 @@
 				"soname(libZXing.so.4(x86_64))",
 				"soname(libabw-0.1.so.1(x86_64))",
 				"soname(libargon2.so.1(x86_64))",
-				"soname(libboost_filesystem.so.1.92.0(x86_64))",
-				"soname(libboost_iostreams.so.1.92.0(x86_64))",
-				"soname(libboost_locale.so.1.92.0(x86_64))",
+				"soname(libboost_filesystem.so.1.93.0(x86_64))",
+				"soname(libboost_iostreams.so.1.93.0(x86_64))",
+				"soname(libboost_locale.so.1.93.0(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcairo.so.2(x86_64))",
 				"soname(libcdr-0.1.so.1(x86_64))",
@@ -5146,6 +5146,6 @@
 		}
 	},
 	"source-name": "libreoffice",
-	"source-release": "11",
+	"source-release": "12",
 	"source-version": "26.8.3.1"
 }
