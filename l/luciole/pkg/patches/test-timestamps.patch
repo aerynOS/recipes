@@ -17,14 +17,14 @@ Origin: vendor
 Forwarded: not-needed
 Last-Update: 2026-12-12
 ---
- tests/archive_service_test.cpp  |  5 ++++
+ tests/archive_service_test.cpp  |  5 +++
  tests/create_service_test.cpp   |  3 ++
- tests/rename_service_test.cpp   |  2 ++
- tests/thumbnail_test.cpp        | 40 ++++++++++++++++++++++++++
- tests/timestamp_tick.h          | 51 +++++++++++++++++++++++++++++++++
- tests/transfer_service_test.cpp |  6 ++++
- tests/trash_service_test.cpp    |  2 ++
- 7 files changed, 109 insertions(+)
+ tests/rename_service_test.cpp   |  2 +
+ tests/thumbnail_test.cpp        | 40 +++++++++++++++++
+ tests/timestamp_tick.h          | 78 +++++++++++++++++++++++++++++++++
+ tests/transfer_service_test.cpp |  9 ++++
+ tests/trash_service_test.cpp    |  2 +
+ 7 files changed, 139 insertions(+)
  create mode 100644 tests/timestamp_tick.h
 
 diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
@@ -184,10 +184,10 @@ index 54073b9..06a563b 100644
      TEST_CHECK(!fs::exists(two) && fs::exists(three));
 diff --git a/tests/timestamp_tick.h b/tests/timestamp_tick.h
 new file mode 100644
-index 0000000..55cc2b7
+index 0000000..671aedc
 --- /dev/null
 +++ b/tests/timestamp_tick.h
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,78 @@
 +#pragma once
 +
 +#include <chrono>
@@ -195,17 +195,19 @@ index 0000000..55cc2b7
 +#include <filesystem>
 +#include <fstream>
 +#include <print>
++#include <string>
 +#include <sys/stat.h>
 +#include <unistd.h>
 +
 +namespace luciole::test {
++  inline long long stampNanos(const timespec& value) {
++    return static_cast<long long>(value.tv_sec) * 1'000'000'000LL + value.tv_nsec;
++  }
++
 +  // Some filesystems stamp mtime/ctime from a coarse clock, so a change made in the same tick as
 +  // the captured revision is invisible to the history guards. Touch a probe file until the
-+  // filesystem itself reports a later timestamp than the item's revision, then mutate the item.
++  // filesystem itself reports a later timestamp, then mutate the item.
 +  inline void waitForTimestampTick(const std::filesystem::path& path) {
-+    const auto nanos = [](const timespec& value) {
-+      return static_cast<long long>(value.tv_sec) * 1'000'000'000LL + value.tv_nsec;
-+    };
 +    struct stat before{};
 +    if (::stat(path.c_str(), &before) != 0) {
 +      std::println(stderr, "[diag] tick wait {}: stat failed", path.string());
@@ -219,7 +221,7 @@ index 0000000..55cc2b7
 +        std::ofstream(probe, std::ios::app) << 'x';
 +      }
 +      struct stat now{};
-+      if (::stat(probe.c_str(), &now) == 0 && nanos(now.st_ctim) > nanos(before.st_ctim)) {
++      if (::stat(probe.c_str(), &now) == 0 && stampNanos(now.st_ctim) > stampNanos(before.st_ctim)) {
 +        break;
 +      }
 +      ::usleep(1000);
@@ -228,19 +230,44 @@ index 0000000..55cc2b7
 +    std::filesystem::remove(probe, ignored);
 +    static int printed = 0;
 +    if (printed++ < 200) {
-+      const auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(
-+                               std::chrono::steady_clock::now() - started
-+      )
-+                               .count();
++      const auto elapsed =
++          std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - started).count();
 +      std::println(
 +          stderr, "[diag] tick wait {}: item ct={}.{:09} attempts={} elapsed={}us", path.string(),
 +          static_cast<long long>(before.st_ctim.tv_sec), static_cast<long>(before.st_ctim.tv_nsec), attempts, elapsed
 +      );
 +    }
 +  }
++
++  // Waits for one full filesystem tick relative to now, for callers that only know the operation
++  // finished and that the test is about to edit what it produced.
++  inline void waitForTimestampTick() {
++    std::error_code error;
++    const auto probe =
++        std::filesystem::temp_directory_path(error) / (".luciole-tick-" + std::to_string(::getpid()));
++    struct stat before{};
++    {
++      std::ofstream(probe, std::ios::app) << 'x';
++    }
++    if (::stat(probe.c_str(), &before) != 0) {
++      return;
++    }
++    for (int attempt = 0; attempt < 2000; ++attempt) {
++      {
++        std::ofstream(probe, std::ios::app) << 'x';
++      }
++      struct stat now{};
++      if (::stat(probe.c_str(), &now) == 0 && stampNanos(now.st_ctim) > stampNanos(before.st_ctim)) {
++        break;
++      }
++      ::usleep(1000);
++    }
++    std::filesystem::remove(probe, error);
++  }
 +} // namespace luciole::test
++
 diff --git a/tests/transfer_service_test.cpp b/tests/transfer_service_test.cpp
-index 3439f7e..b9e8a80 100644
+index 3439f7e..4a0708f 100644
 --- a/tests/transfer_service_test.cpp
 +++ b/tests/transfer_service_test.cpp
 @@ -12,6 +12,7 @@
@@ -251,7 +278,25 @@ index 3439f7e..b9e8a80 100644
  
  #include <algorithm>
  #include <chrono>
-@@ -1632,6 +1633,7 @@ namespace {
+@@ -127,14 +128,17 @@ namespace {
+         }
+         return !service.busy();
+       });
++      luciole::test::waitForTimestampTick();
+     }
+     void replay(luciole::TransferService& service, const std::shared_ptr<const luciole::MoveReceipt>& receipt) {
+       TEST_CHECK(receipt && service.replay(receipt));
+       until([&] { return !service.busy(); });
++      luciole::test::waitForTimestampTick();
+     }
+     void replayCopy(luciole::TransferService& service, const std::shared_ptr<const luciole::CopyReceipt>& receipt) {
+       TEST_CHECK(receipt && service.replayCopy(receipt));
+       until([&] { return !service.busy(); });
++      luciole::test::waitForTimestampTick();
+     }
+     void cleanup(luciole::TransferService& service) {
+       service.takeCopyReceipt().reset();
+@@ -1632,6 +1636,7 @@ namespace {
          receipt = service.copyReceipt();
          retained = *service.results()[1].destination->nativePath();
          if (scenario == 5) {
@@ -259,7 +304,7 @@ index 3439f7e..b9e8a80 100644
            write(retained / "sub/inside", "modified retained data");
          } else {
            fs::create_symlink("missing", f.destination("tree"));
-@@ -1640,6 +1642,7 @@ namespace {
+@@ -1640,6 +1645,7 @@ namespace {
          const auto path = scenario == 0 ? f.destination("a") : f.destination("tree/sub/inside");
          struct stat stamp{};
          TEST_CHECK(::stat(path.c_str(), &stamp) == 0);
@@ -267,7 +312,7 @@ index 3439f7e..b9e8a80 100644
          write(path, scenario == 0 ? "B" : "modified");
          const struct timespec times[]{stamp.st_atim, stamp.st_mtim};
          TEST_CHECK(::utimensat(AT_FDCWD, path.c_str(), times, 0) == 0);
-@@ -2883,6 +2886,7 @@ namespace {
+@@ -2883,6 +2889,7 @@ namespace {
            struct stat original{};
            TEST_CHECK(::lstat((f.root / "alias").c_str(), &original) == 0);
            if (change == 0) {
@@ -275,7 +320,7 @@ index 3439f7e..b9e8a80 100644
              write(f.root / "alias", "new");
              const struct timespec times[]{original.st_atim, original.st_mtim};
              TEST_CHECK(::utimensat(AT_FDCWD, (f.root / "alias").c_str(), times, 0) == 0);
-@@ -3252,6 +3256,7 @@ namespace {
+@@ -3252,6 +3259,7 @@ namespace {
          const auto tree = f.destination("tree");
          if (change == 0) {
            const auto stamp = luciole::transfer::info(AT_FDCWD, (tree / "sub/keep").native());
@@ -283,7 +328,7 @@ index 3439f7e..b9e8a80 100644
            write(tree / "sub/keep", "corrupted");
            const struct timespec times[]{stamp.st_atim, stamp.st_mtim};
            TEST_CHECK(::utimensat(AT_FDCWD, (tree / "sub/keep").c_str(), times, 0) == 0);
-@@ -4195,6 +4200,7 @@ namespace {
+@@ -4195,6 +4203,7 @@ namespace {
        } else if (scenario == 1) {
          struct stat stamp{};
          TEST_CHECK(::stat(f.destination("b").c_str(), &stamp) == 0);
