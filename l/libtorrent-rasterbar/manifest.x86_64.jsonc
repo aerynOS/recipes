@@ -355,7 +355,7 @@
 				"python(setuptools)"
 			],
 			"depends": [
-				"soname(libboost_python314.so.1.92.0(x86_64))",
+				"soname(libboost_python314.so.1.93.0(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcrypto.so.4(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
@@ -377,6 +377,6 @@
 		}
 	},
 	"source-name": "libtorrent-rasterbar",
-	"source-release": "13",
+	"source-release": "14",
 	"source-version": "2.1.3"
 }
