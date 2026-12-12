@@ -10,8 +10,8 @@ directory size is ignored, and the thumbnail cache prune cannot order two files
 written in one tick.
 
 Touch a probe file until the filesystem reports a later timestamp than the
-item's revision before mutating it, and age cached thumbnails so the
-oldest-first prune is deterministic.
+item's revision before mutating it, and age the cached thumbnails so the
+oldest-first prune has a defined order.
 
 Origin: vendor
 Forwarded: not-needed
@@ -20,11 +20,11 @@ Last-Update: 2026-12-12
  tests/archive_service_test.cpp  |  5 ++++
  tests/create_service_test.cpp   |  3 ++
  tests/rename_service_test.cpp   |  2 ++
- tests/thumbnail_test.cpp        | 16 +++++++++++
+ tests/thumbnail_test.cpp        | 23 +++++++++++++++
  tests/timestamp_tick.h          | 51 +++++++++++++++++++++++++++++++++
  tests/transfer_service_test.cpp |  6 ++++
  tests/trash_service_test.cpp    |  2 ++
- 7 files changed, 85 insertions(+)
+ 7 files changed, 92 insertions(+)
  create mode 100644 tests/timestamp_tick.h
 
 diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
@@ -120,10 +120,10 @@ index 5a3ffef..51ce653 100644
      write(fixture.root / "readable", "changed");
      fs::last_write_time(fixture.root / "readable", time);
 diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
-index 54073b9..032a52c 100644
+index 54073b9..a2e1774 100644
 --- a/tests/thumbnail_test.cpp
 +++ b/tests/thumbnail_test.cpp
-@@ -33,6 +33,15 @@
+@@ -33,6 +33,22 @@
  namespace {
    namespace fs = std::filesystem;
    using namespace std::chrono_literals;
@@ -136,14 +136,21 @@ index 54073b9..032a52c 100644
 +    times[1] = times[0];
 +    (void)::utimensat(AT_FDCWD, path.c_str(), times, 0);
 +  }
++  // Age every thumbnail already in the cache so the entry written next is unambiguously newest.
++  void ageCacheFiles(const fs::path& directory) {
++    std::error_code error;
++    for (const auto& entry : fs::directory_iterator(directory, error)) {
++      ageCacheFile(entry.path());
++    }
++  }
    using luciole::GioPtr;
    class Pump {
    public:
-@@ -583,11 +592,18 @@ namespace {
+@@ -583,11 +599,18 @@ namespace {
      );
      const auto one = store.root() / "normal" / luciole::ThumbnailStore::filename(first);
      const auto budget = fs::file_size(one) + 32;
-+    ageCacheFile(one);
++    ageCacheFiles(store.root() / "normal");
      store.write(make(second, "source-two"), 128, budget, cancel.get());
      const auto two = store.root() / "normal" / luciole::ThumbnailStore::filename(second);
 +    std::println(
@@ -154,7 +161,7 @@ index 54073b9..032a52c 100644
      TEST_CHECK(!fs::exists(one) && fs::exists(two) && fs::file_size(two) <= budget);
      // Same budget again: the size estimate must still trigger a rescan and prune when the write would exceed it.
      const auto third = luciole::Location::fromPath("/tmp/cache-three.png").uri();
-+    ageCacheFile(two);
++    ageCacheFiles(store.root() / "normal");
      store.write(make(third, "source-three"), 128, budget, cancel.get());
      const auto three = store.root() / "normal" / luciole::ThumbnailStore::filename(third);
      TEST_CHECK(!fs::exists(two) && fs::exists(three));
