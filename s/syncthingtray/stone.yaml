@@ -3,7 +3,7 @@
 
 name        : syncthingtray
 version     : "2.1.10"
-release     : 27
+release     : 28
 homepage    : https://martchus.github.io/syncthingtray/
 upstreams   :
     - https://github.com/Martchus/syncthingtray/archive/refs/tags/v2.1.10.tar.gz : ff5cabb5edf4057dc7cf59833fd272e2099ad2b6c53ee7abd03ba60b93caa882
