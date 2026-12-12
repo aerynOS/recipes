@@ -3,7 +3,7 @@
 
 name        : mkvtoolnix
 version     : "104.0"
-release     : 6
+release     : 7
 homepage    : https://codeberg.org/mbunkus/mkvtoolnix
 upstreams   :
     - https://codeberg.org/mbunkus/mkvtoolnix/archive/release-104.0.tar.gz : 45b39a8080306deb5136303904ff1c49a147f46257e28463500908f6a291a773
