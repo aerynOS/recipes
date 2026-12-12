@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : heaptrack
 version     : "1.5.0"
-release     : 3
+release     : 4
 homepage    : https://apps.kde.org/heaptrack/
 upstreams   :
     - https://invent.kde.org/sdk/heaptrack/-/archive/v1.5.0/heaptrack-v1.5.0.tar.gz : bd8e75238d871020cbe36038d6646b348f85e8b3fa25e6ef1a2400ee7d3d0315
