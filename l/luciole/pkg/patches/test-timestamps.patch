@@ -17,18 +17,18 @@ Origin: vendor
 Forwarded: not-needed
 Last-Update: 2026-12-12
 ---
- tests/archive_service_test.cpp  |  4 +++
- tests/create_service_test.cpp   |  2 ++
+ tests/archive_service_test.cpp  |  5 ++++
+ tests/create_service_test.cpp   |  3 ++
  tests/rename_service_test.cpp   |  2 ++
- tests/thumbnail_test.cpp        | 11 +++++++
+ tests/thumbnail_test.cpp        | 16 +++++++++++
  tests/timestamp_tick.h          | 51 +++++++++++++++++++++++++++++++++
- tests/transfer_service_test.cpp |  3 ++
+ tests/transfer_service_test.cpp |  6 ++++
  tests/trash_service_test.cpp    |  2 ++
- 7 files changed, 75 insertions(+)
+ 7 files changed, 85 insertions(+)
  create mode 100644 tests/timestamp_tick.h
 
 diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
-index b7d06bc..6d280cd 100644
+index b7d06bc..9702f88 100644
 --- a/tests/archive_service_test.cpp
 +++ b/tests/archive_service_test.cpp
 @@ -9,6 +9,7 @@
@@ -39,7 +39,15 @@ index b7d06bc..6d280cd 100644
  
  #include <algorithm>
  #include <archive.h>
-@@ -1856,6 +1857,7 @@ namespace {
+@@ -1648,6 +1649,7 @@ namespace {
+       wait(service, pump);
+       TEST_CHECK(!service.error() && service.catalog());
+       const auto known = service.catalog();
++      luciole::test::waitForTimestampTick(renamed);
+       write(renamed, original);
+       const auto destination = fixture.root / ("stale" + std::string(item.shortSuffix));
+       TEST_CHECK(service.extract(location(renamed), location(destination), {}, known));
+@@ -1856,6 +1858,7 @@ namespace {
        const auto opened = service.takeOpenedMember();
        TEST_CHECK(!service.error() && opened && digest(read(*opened->location.nativePath())) == reference.sha256);
        TEST_CHECK((fs::status(*opened->location.nativePath()).permissions() & fs::perms::owner_exec) == fs::perms::none);
@@ -47,7 +55,7 @@ index b7d06bc..6d280cd 100644
        write(source, bytes);
        const auto stale = fixture.root / ("rar-stale-" + std::string(reference.name));
        TEST_CHECK(service.extract(location(source), location(stale), {}, known));
-@@ -2759,6 +2761,7 @@ esac
+@@ -2759,6 +2762,7 @@ esac
            !service.error() && opened && read(*opened->location.nativePath()) == sevenZipPayload("second payload\n")
        );
        TEST_CHECK((fs::status(*opened->location.nativePath()).permissions() & fs::perms::owner_exec) == fs::perms::none);
@@ -55,7 +63,7 @@ index b7d06bc..6d280cd 100644
        write(source, bytes);
        const auto stale = fixture.root / ("sevenzip-stale-" + std::string(reference.name));
        TEST_CHECK(service.extract(location(source), location(stale), {}, known));
-@@ -2946,6 +2949,7 @@ esac
+@@ -2946,6 +2950,7 @@ esac
        TEST_CHECK(service.extract(location(source), location(selected), {"alias"}, known));
        wait(service, pump);
        TEST_CHECK(!service.error() && read(selected / "alias") == "XZ payload" && !fs::exists(selected / "file"));
@@ -64,7 +72,7 @@ index b7d06bc..6d280cd 100644
        const auto stale = fixture.root / ("xz-stale-" + std::to_string(variant));
        TEST_CHECK(service.extract(location(source), location(stale), {}, known));
 diff --git a/tests/create_service_test.cpp b/tests/create_service_test.cpp
-index a6caaf9..bfbfd61 100644
+index a6caaf9..8c3b59e 100644
 --- a/tests/create_service_test.cpp
 +++ b/tests/create_service_test.cpp
 @@ -3,6 +3,7 @@
@@ -83,6 +91,14 @@ index a6caaf9..bfbfd61 100644
        if (scenario == 0) {
          std::ofstream(created / "keep") << "new data";
        } else if (scenario == 1) {
+@@ -744,6 +746,7 @@ namespace {
+     TEST_CHECK(service.snapshot().status == S::Succeeded && contents(fixture.root / "output/created.txt") == data);
+     struct stat before{};
+     TEST_CHECK(::stat((fixture.root / "output/created.txt").c_str(), &before) == 0);
++    luciole::test::waitForTimestampTick(fixture.root / "output/created.txt");
+     std::ofstream(fixture.root / "output/created.txt") << std::string(data.size(), 'x');
+     const struct timespec times[] = {before.st_atim, before.st_mtim};
+     TEST_CHECK(::utimensat(AT_FDCWD, (fixture.root / "output/created.txt").c_str(), times, 0) == 0);
 diff --git a/tests/rename_service_test.cpp b/tests/rename_service_test.cpp
 index 5a3ffef..51ce653 100644
 --- a/tests/rename_service_test.cpp
@@ -104,7 +120,7 @@ index 5a3ffef..51ce653 100644
      write(fixture.root / "readable", "changed");
      fs::last_write_time(fixture.root / "readable", time);
 diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
-index 54073b9..a43c823 100644
+index 54073b9..032a52c 100644
 --- a/tests/thumbnail_test.cpp
 +++ b/tests/thumbnail_test.cpp
 @@ -33,6 +33,15 @@
@@ -123,13 +139,18 @@ index 54073b9..a43c823 100644
    using luciole::GioPtr;
    class Pump {
    public:
-@@ -583,11 +592,13 @@ namespace {
+@@ -583,11 +592,18 @@ namespace {
      );
      const auto one = store.root() / "normal" / luciole::ThumbnailStore::filename(first);
      const auto budget = fs::file_size(one) + 32;
 +    ageCacheFile(one);
      store.write(make(second, "source-two"), 128, budget, cancel.get());
      const auto two = store.root() / "normal" / luciole::ThumbnailStore::filename(second);
++    std::println(
++        stderr, "[diag] cache limit: one_exists={} two_exists={} one_size={} two_size={} budget={}", fs::exists(one),
++        fs::exists(two), fs::exists(one) ? static_cast<long long>(fs::file_size(one)) : -1LL,
++        fs::exists(two) ? static_cast<long long>(fs::file_size(two)) : -1LL, static_cast<long long>(budget)
++    );
      TEST_CHECK(!fs::exists(one) && fs::exists(two) && fs::file_size(two) <= budget);
      // Same budget again: the size estimate must still trigger a rescan and prune when the write would exceed it.
      const auto third = luciole::Location::fromPath("/tmp/cache-three.png").uri();
@@ -195,7 +216,7 @@ index 0000000..55cc2b7
 +  }
 +} // namespace luciole::test
 diff --git a/tests/transfer_service_test.cpp b/tests/transfer_service_test.cpp
-index 3439f7e..1842305 100644
+index 3439f7e..b9e8a80 100644
 --- a/tests/transfer_service_test.cpp
 +++ b/tests/transfer_service_test.cpp
 @@ -12,6 +12,7 @@
@@ -222,6 +243,30 @@ index 3439f7e..1842305 100644
          write(path, scenario == 0 ? "B" : "modified");
          const struct timespec times[]{stamp.st_atim, stamp.st_mtim};
          TEST_CHECK(::utimensat(AT_FDCWD, path.c_str(), times, 0) == 0);
+@@ -2883,6 +2886,7 @@ namespace {
+           struct stat original{};
+           TEST_CHECK(::lstat((f.root / "alias").c_str(), &original) == 0);
+           if (change == 0) {
++            luciole::test::waitForTimestampTick(f.root / "alias");
+             write(f.root / "alias", "new");
+             const struct timespec times[]{original.st_atim, original.st_mtim};
+             TEST_CHECK(::utimensat(AT_FDCWD, (f.root / "alias").c_str(), times, 0) == 0);
+@@ -3252,6 +3256,7 @@ namespace {
+         const auto tree = f.destination("tree");
+         if (change == 0) {
+           const auto stamp = luciole::transfer::info(AT_FDCWD, (tree / "sub/keep").native());
++          luciole::test::waitForTimestampTick(tree / "sub/keep");
+           write(tree / "sub/keep", "corrupted");
+           const struct timespec times[]{stamp.st_atim, stamp.st_mtim};
+           TEST_CHECK(::utimensat(AT_FDCWD, (tree / "sub/keep").c_str(), times, 0) == 0);
+@@ -4195,6 +4200,7 @@ namespace {
+       } else if (scenario == 1) {
+         struct stat stamp{};
+         TEST_CHECK(::stat(f.destination("b").c_str(), &stamp) == 0);
++        luciole::test::waitForTimestampTick(f.destination("b"));
+         write(f.destination("b"), "X");
+         const struct timespec times[]{stamp.st_atim, stamp.st_mtim};
+         TEST_CHECK(::utimensat(AT_FDCWD, f.destination("b").c_str(), times, 0) == 0);
 diff --git a/tests/trash_service_test.cpp b/tests/trash_service_test.cpp
 index ce30b32..c3cfa79 100644
 --- a/tests/trash_service_test.cpp
