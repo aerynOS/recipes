@@ -221,6 +221,6 @@
 		}
 	},
 	"source-name": "libglvnd",
-	"source-release": "12",
+	"source-release": "13",
 	"source-version": "1.7.0"
 }
