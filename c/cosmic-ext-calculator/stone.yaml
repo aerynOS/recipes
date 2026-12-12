@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cosmic-ext-calculator
+version     : "0.2.1"
+release     : 1
+homepage    : https://github.com/cosmic-ext-orbit/cosmic-ext-calculator
+upstreams   :
+    - https://github.com/cosmic-ext-orbit/cosmic-ext-calculator/archive/refs/tags/0.2.1.tar.gz : 3e9adc69fb0226b55a37231437ba8f73258f55bf55605edba67b5f84f014af47
+summary     : Calculator for the COSMIC desktop.
+description : |
+    A simple calculator for the COSMIC™ desktop
+license     : GPL-3.0-or-later
+builddeps   :
+    - binary(just)
+    - pkgconfig(xkbcommon)
+networking  : true
+setup       : |
+    %patch %(pkgdir)/0001-Add-target-dir-env-var.patch
+
+    %cargo_fetch
+build       : |
+    %cargo_build
+install     : |
+    CARGO_TARGET_DIR="target/%(target_triple)" just rootdir=%(installroot) install
