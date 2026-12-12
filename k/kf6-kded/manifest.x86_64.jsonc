@@ -32,6 +32,7 @@
 				"/usr/share/applications/org.kde.kded6.desktop",
 				"/usr/share/dbus-1/interfaces/org.kde.kded6.xml",
 				"/usr/share/dbus-1/services/org.kde.kded6.service",
+				"/usr/share/man/ar/man8/kded6.8",
 				"/usr/share/man/ca/man8/kded6.8",
 				"/usr/share/man/ca@valencia/man8/kded6.8",
 				"/usr/share/man/de/man8/kded6.8",
@@ -77,6 +78,6 @@
 		}
 	},
 	"source-name": "kf6-kded",
-	"source-release": "23",
-	"source-version": "6.32.0"
+	"source-release": "24",
+	"source-version": "6.33.0"
 }

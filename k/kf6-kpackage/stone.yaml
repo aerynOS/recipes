@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kpackage
-version     : "6.32.0"
-release     : 23
+version     : "6.33.0"
+release     : 24
 homepage    : https://invent.kde.org/frameworks/kpackage
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kpackage-6.32.0.tar.xz : f3959f4a5956a29ce9bd083410d7df63d4f93a1a4e451cb87c2ccf834995e3ca
+    - https://download.kde.org/stable/frameworks/6.33/kpackage-6.33.0.tar.xz : ccf924749aa2e1a16c003bd04a9739632259d38883e82b52a9d98fe79f13429e
 summary     : Installation and loading of additional content as packages
 description : |
     Installation and loading of additional content (scripts, images...) as packages.

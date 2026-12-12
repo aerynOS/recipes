@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-purpose
-version     : "6.32.0"
-release     : 30
+version     : "6.33.0"
+release     : 31
 homepage    : https://invent.kde.org/frameworks/purpose
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/purpose-6.32.0.tar.xz : 607b7cb63730a97d447454b17713b73ba7d237aa033b5580e247cc753dbf35e1
+    - https://download.kde.org/stable/frameworks/6.33/purpose-6.33.0.tar.xz : f43b68c81cc788fc660d0722f0027ab6ae5b1f67068477730dcfc3ebb108aa51
 summary     : Framework for providing abstractions to get the developer's purposes fulfilled
 description : |
     Framework for providing abstractions to get the developer's purposes fulfilled

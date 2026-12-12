@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-kdnssd
-version     : "6.32.0"
-release     : 19
+version     : "6.33.0"
+release     : 20
 homepage    : https://invent.kde.org/frameworks/kdnssd
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/kdnssd-6.32.0.tar.xz : 60f8de14e4a6026c5e843355a180dadd038d6efe41eb9c9a2444971915466b41
+    - https://download.kde.org/stable/frameworks/6.33/kdnssd-6.33.0.tar.xz : 2dc9a5e06b0cc8064be80540576f64460ece86b9e72a9deed226387da245b322
 summary     : Network service discovery using Zeroconf
 description : |
     Network service discovery using Zeroconf

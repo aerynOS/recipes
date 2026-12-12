@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-sonnet
-version     : "6.32.0"
-release     : 33
+version     : "6.33.0"
+release     : 34
 homepage    : https://invent.kde.org/frameworks/sonnet
 upstreams   :
-    - https://download.kde.org/stable/frameworks/6.32/sonnet-6.32.0.tar.xz : cae2686b18f41bde6494f353e1dccc5f045e9748b63175a9ff539b3bc93466f1
+    - https://download.kde.org/stable/frameworks/6.33/sonnet-6.33.0.tar.xz : d854349eda3b4197406f6c3619ba5d2dc5140eb56bc3ff0b40ab957d6ec0f015
 summary     : Multi-language spell checker
 description : |
     Multi-language spell checker
