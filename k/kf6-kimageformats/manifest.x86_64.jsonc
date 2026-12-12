@@ -11,6 +11,7 @@
 				"pkgconfig(libavif)",
 				"pkgconfig(libheif)",
 				"pkgconfig(libjxl)",
+				"pkgconfig(libjxr)",
 				"pkgconfig(libraw)"
 			],
 			"depends": [
@@ -29,6 +30,7 @@
 				"soname(libjxl.so.0.13(x86_64))",
 				"soname(libjxl_cms.so.0.13(x86_64))",
 				"soname(libjxl_threads.so.0.13(x86_64))",
+				"soname(libjxrglue.so(x86_64))",
 				"soname(libm.so.6(x86_64))",
 				"soname(libopenjp2.so.7(x86_64))",
 				"soname(libraw.so.25(x86_64))",
@@ -46,6 +48,7 @@
 				"/usr/lib/qt6/plugins/imageformats/kimg_iff.so",
 				"/usr/lib/qt6/plugins/imageformats/kimg_jp2.so",
 				"/usr/lib/qt6/plugins/imageformats/kimg_jxl.so",
+				"/usr/lib/qt6/plugins/imageformats/kimg_jxr.so",
 				"/usr/lib/qt6/plugins/imageformats/kimg_kra.so",
 				"/usr/lib/qt6/plugins/imageformats/kimg_pcx.so",
 				"/usr/lib/qt6/plugins/imageformats/kimg_pfm.so",
@@ -74,6 +77,7 @@
 				"soname(qt6/plugins/imageformats/kimg_iff.so(x86_64))",
 				"soname(qt6/plugins/imageformats/kimg_jp2.so(x86_64))",
 				"soname(qt6/plugins/imageformats/kimg_jxl.so(x86_64))",
+				"soname(qt6/plugins/imageformats/kimg_jxr.so(x86_64))",
 				"soname(qt6/plugins/imageformats/kimg_kra.so(x86_64))",
 				"soname(qt6/plugins/imageformats/kimg_pcx.so(x86_64))",
 				"soname(qt6/plugins/imageformats/kimg_pfm.so(x86_64))",
@@ -99,6 +103,7 @@
 				"pkgconfig(libavif)",
 				"pkgconfig(libheif)",
 				"pkgconfig(libjxl)",
+				"pkgconfig(libjxr)",
 				"pkgconfig(libraw)"
 			],
 			"depends": [
@@ -115,6 +120,6 @@
 		}
 	},
 	"source-name": "kf6-kimageformats",
-	"source-release": "30",
+	"source-release": "31",
 	"source-version": "6.33.0"
 }
