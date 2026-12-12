@@ -1,0 +1,209 @@
+diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
+index b7d06bc..6dde76e 100644
+--- a/tests/archive_service_test.cpp
++++ b/tests/archive_service_test.cpp
+@@ -1860,6 +1860,15 @@ namespace {
+       const auto stale = fixture.root / ("rar-stale-" + std::string(reference.name));
+       TEST_CHECK(service.extract(location(source), location(stale), {}, known));
+       wait(service, pump);
++      {
++        const auto failure = service.error();
++        std::println(
++            stderr, "[diag] archive stale guard {}: kind={} error={} stale_exists={}", stale.string(),
++            failure ? static_cast<int>(failure->kind) : -1, failure ? failure->message : std::string{"none"},
++            fs::exists(stale)
++        );
++        luciole::test::diagStamp("source", source.string());
++      }
+       TEST_CHECK(service.error() && service.error()->kind == luciole::FileErrorKind::Changed && !fs::exists(stale));
+       service.shutdown();
+       wait(service, pump);
+@@ -2763,6 +2772,15 @@ esac
+       const auto stale = fixture.root / ("sevenzip-stale-" + std::string(reference.name));
+       TEST_CHECK(service.extract(location(source), location(stale), {}, known));
+       wait(service, pump);
++      {
++        const auto failure = service.error();
++        std::println(
++            stderr, "[diag] archive stale guard {}: kind={} error={} stale_exists={}", stale.string(),
++            failure ? static_cast<int>(failure->kind) : -1, failure ? failure->message : std::string{"none"},
++            fs::exists(stale)
++        );
++        luciole::test::diagStamp("source", source.string());
++      }
+       TEST_CHECK(service.error() && service.error()->kind == luciole::FileErrorKind::Changed && !fs::exists(stale));
+       service.shutdown();
+       wait(service, pump);
+@@ -2950,6 +2968,15 @@ esac
+       const auto stale = fixture.root / ("xz-stale-" + std::to_string(variant));
+       TEST_CHECK(service.extract(location(source), location(stale), {}, known));
+       wait(service, pump);
++      {
++        const auto failure = service.error();
++        std::println(
++            stderr, "[diag] archive stale guard {}: kind={} error={} stale_exists={}", stale.string(),
++            failure ? static_cast<int>(failure->kind) : -1, failure ? failure->message : std::string{"none"},
++            fs::exists(stale)
++        );
++        luciole::test::diagStamp("source", source.string());
++      }
+       TEST_CHECK(service.error() && service.error()->kind == luciole::FileErrorKind::Changed && !fs::exists(stale));
+     }
+   }
+diff --git a/tests/create_service_test.cpp b/tests/create_service_test.cpp
+index a6caaf9..74bb43a 100644
+--- a/tests/create_service_test.cpp
++++ b/tests/create_service_test.cpp
+@@ -706,6 +706,17 @@ namespace {
+       }
+       TEST_CHECK(receipt && service.replay(receipt));
+       pump.until([&] { return !service.busy(); });
++      {
++        const auto observed = service.snapshot();
++        std::println(
++            stderr, "[diag] create history guard scenario {}: status={} kind={} error={} receipt={}", scenario,
++            static_cast<int>(observed.status),
++            observed.error ? static_cast<int>(observed.error->kind) : -1,
++            observed.error ? observed.error->message : std::string{"none"}, observed.receipt != nullptr
++        );
++        luciole::test::diagStamp("created", created.string());
++        luciole::test::diagStamp("parent", parent.string());
++      }
+       TEST_CHECK(service.snapshot().status == S::Error && service.snapshot().error->kind == E::Changed);
+       TEST_CHECK(!service.snapshot().receipt);
+       if (scenario == 0) {
+diff --git a/tests/rename_service_test.cpp b/tests/rename_service_test.cpp
+index 5a3ffef..b2148ad 100644
+--- a/tests/rename_service_test.cpp
++++ b/tests/rename_service_test.cpp
+@@ -282,6 +282,16 @@ namespace {
+     fs::last_write_time(fixture.root / "readable", time);
+     TEST_CHECK(service.replay(receipt));
+     pump.until([&] { return !service.busy(); });
++    {
++      const auto observed = service.snapshot();
++      std::println(
++          stderr, "[diag] rename change guard: status={} kind={} error={}", static_cast<int>(observed.status),
++          observed.error ? static_cast<int>(observed.error->kind) : -1,
++          observed.error ? observed.error->message : std::string{"none"}
++      );
++      luciole::test::diagStamp("readable", (fixture.root / "readable").string());
++      luciole::test::diagStamp("raw", (fixture.root / raw).string());
++    }
+     TEST_CHECK(
+         service.snapshot().status == luciole::RenameStatus::Error
+         && service.snapshot().error->kind == luciole::FileErrorKind::Changed
+diff --git a/tests/test_check.h b/tests/test_check.h
+index a28b410..b250122 100644
+--- a/tests/test_check.h
++++ b/tests/test_check.h
+@@ -1,10 +1,14 @@
+ #pragma once
+ 
+ #include <cmath>
++#include <cstdint>
+ #include <cstdlib>
+ #include <optional>
+ #include <print>
+ #include <source_location>
++#include <string>
++#include <string_view>
++#include <sys/stat.h>
+ #include <type_traits>
+ 
+ #ifdef NDEBUG
+@@ -57,6 +61,24 @@ namespace luciole::test {
+     }
+   }
+ 
++  // Packaging diagnostic: prints the revision fields a change-detection guard compares, so a
++  // failing guard shows what the filesystem reported for the entry it was handed.
++  inline void diagStamp(const std::string_view label, const std::string& path) {
++    struct stat value{};
++    if (::stat(path.c_str(), &value) != 0) {
++      std::println(stderr, "[diag] {} {}: stat failed", label, path);
++      return;
++    }
++    std::println(
++        stderr, "[diag] {} {}: size={} mode={:o} nlink={} uid={} gid={} mtime={}.{:09} ctime={}.{:09}", label, path,
++        static_cast<long long>(value.st_size), static_cast<unsigned>(value.st_mode),
++        static_cast<unsigned long>(value.st_nlink), static_cast<unsigned>(value.st_uid),
++        static_cast<unsigned>(value.st_gid), static_cast<long long>(value.st_mtim.tv_sec),
++        static_cast<long>(value.st_mtim.tv_nsec), static_cast<long long>(value.st_ctim.tv_sec),
++        static_cast<long>(value.st_ctim.tv_nsec)
++    );
++  }
++
+ } // namespace luciole::test
+ 
+ #define TEST_CHECK(expression) ::luciole::test::check(static_cast<bool>(expression), #expression)
+diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
+index 54073b9..e005ea4 100644
+--- a/tests/thumbnail_test.cpp
++++ b/tests/thumbnail_test.cpp
+@@ -585,6 +585,13 @@ namespace {
+     const auto budget = fs::file_size(one) + 32;
+     store.write(make(second, "source-two"), 128, budget, cancel.get());
+     const auto two = store.root() / "normal" / luciole::ThumbnailStore::filename(second);
++    {
++      std::println(
++          stderr, "[diag] thumbnail cache limit: one_exists={} two_exists={} one_size={} two_size={} budget={}",
++          fs::exists(one), fs::exists(two), fs::exists(one) ? static_cast<long long>(fs::file_size(one)) : -1LL,
++          fs::exists(two) ? static_cast<long long>(fs::file_size(two)) : -1LL, static_cast<long long>(budget)
++      );
++    }
+     TEST_CHECK(!fs::exists(one) && fs::exists(two) && fs::file_size(two) <= budget);
+     // Same budget again: the size estimate must still trigger a rescan and prune when the write would exceed it.
+     const auto third = luciole::Location::fromPath("/tmp/cache-three.png").uri();
+diff --git a/tests/transfer_service_test.cpp b/tests/transfer_service_test.cpp
+index 3439f7e..a8e516c 100644
+--- a/tests/transfer_service_test.cpp
++++ b/tests/transfer_service_test.cpp
+@@ -1653,6 +1653,25 @@ namespace {
+         fs::create_directory(f.root / "destination");
+       }
+       pump.replayCopy(service, receipt);
++      {
++        std::println(
++            stderr, "[diag] transfer reversal scenario {}: copyReceipt={} results={}", scenario,
++            static_cast<bool>(service.copyReceipt()), service.results().size()
++        );
++        for (const auto& result : service.results()) {
++          std::println(
++              stderr, "[diag]   outcome={} error={}", static_cast<int>(result.outcome),
++              result.error ? result.error->message : std::string{"none"}
++          );
++          for (const auto& child : result.children) {
++            std::println(
++                stderr, "[diag]     child outcome={} error={}", static_cast<int>(child.outcome),
++                child.error ? child.error->message : std::string{"none"}
++            );
++          }
++        }
++        luciole::test::diagStamp("destination/a", f.destination("a").string());
++      }
+       TEST_CHECK(!service.copyReceipt() && service.results().size() == 2);
+       TEST_CHECK(service.historyRetired() == (scenario != 6));
+       TEST_CHECK(std::ranges::all_of(service.results(), [](const auto& result) {
+diff --git a/tests/trash_service_test.cpp b/tests/trash_service_test.cpp
+index ce30b32..ec51f4e 100644
+--- a/tests/trash_service_test.cpp
++++ b/tests/trash_service_test.cpp
+@@ -235,6 +235,17 @@ namespace {
+     write(root / "first/match.txt", "changed since search");
+     TEST_CHECK(deletion.prepareDeletion(targets));
+     pump.until([&] { return !deletion.busy(); });
++    {
++      const auto observed = deletion.snapshot();
++      std::println(
++          stderr, "[diag] empty trash change guard: status={} kind={} error={} first={} second={}",
++          static_cast<int>(observed.status),
++          observed.error ? static_cast<int>(observed.error->kind) : -1,
++          observed.error ? observed.error->message : std::string{"none"}, read(root / "first/match.txt"),
++          read(root / "second/match.txt")
++      );
++      luciole::test::diagStamp("first/match.txt", (root / "first/match.txt").string());
++    }
+     TEST_CHECK(deletion.snapshot().status == luciole::EmptyTrashStatus::Error);
+     TEST_CHECK(deletion.snapshot().error && deletion.snapshot().error->kind == luciole::FileErrorKind::Changed);
+     TEST_CHECK(read(root / "second/match.txt") == "permanent second");

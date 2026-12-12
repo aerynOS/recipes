@@ -3,7 +3,7 @@
 
 name        : luciole
 version     : "1.1.0"
-release     : 1
+release     : 2
 homepage    : https://noctalia.dev/luciole
 upstreams   :
     - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.1.0.tar.gz : cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
@@ -80,6 +80,9 @@ setup       : |
     %patch %(pkgdir)/patches/upstream/01-fix-password-archives-1.patch
     %patch %(pkgdir)/patches/upstream/02-fix-thumbnail-test.patch
     %patch %(pkgdir)/patches/upstream/03-fix-password-archives-2.patch
+    # Temporary: prints the values behind the failing change-detection checks. Drop once the
+    # check-phase failures are understood.
+    %patch %(pkgdir)/patches/test-diagnostics.patch
 
     %meson \
         -Dtests=enabled
