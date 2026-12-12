@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-gaming
-version     : "7.3.8"
-release     : 57
+version     : "7.3.9"
+release     : 58
 homepage    : https://kernel.org/
 upstreams   :
-        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz : 92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec
+        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.9.tar.xz : 0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae
 summary     : The Linux Kernel for handheld systems
 description : |
     The Linux Kernel for gaming systems
@@ -151,6 +151,8 @@ install     : |
         popd
     done
     popd
+
+    # We need the depmod created before dracut runs
     /usr/sbin/depmod -b %(installroot)/usr ${kernelVersion} -a
 
     # 2025-07-29: Add vfio kernel modules to initrd as they need to be loaded very early in the boot process
@@ -226,6 +228,9 @@ install     : |
 
     # Compress modules with zstd
     find "%(installroot)%(libdir)/modules" -name '*.ko' -print -exec zstd {} \; -exec rm -v {} \;
+
+    # Regenerate after zstd compression
+    /usr/sbin/depmod -b %(installroot)/usr ${kernelVersion} -a
 
     # Ensure that amdgpu HDMI 2.1 Fixed Rate Link (FRL) support in the open-source AMDGPU display driver gets enabled.
     # AMD initially keeps FRL disabled by default, until Variable Refresh Rate (VRR) code is fully integrated.
