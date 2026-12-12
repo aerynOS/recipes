@@ -1,0 +1,171 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 14 Dec 2026 16:41:18 -0600
+Subject: [PATCH] kbuild: AutoFDO: support per-module profile directory
+
+Add a CLANG_AUTOFDO_PROFILE_DIR kbuild variable that selects per-object
+AutoFDO profiles: built-in code uses vmlinux.afdo and each module uses
+modules/<module>.afdo, leaving objects without a matching profile
+unprofiled. This allows AutoFDO builds to use profiles collected per
+module instead of one combined profile.
+
+The profile directory and vmlinux.afdo are validated after KBUILD_BUILTIN
+is finalized, so modules-only and external-module builds do not require
+vmlinux.afdo while builds that compile built-in code (including make
+modules with CONFIG_MODVERSIONS or CONFIG_DEBUG_INFO_BTF_MODULES) do.
+An existing profile path must be a readable regular file, and an existing
+modules/ path must be a readable directory.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-14
+---
+ Makefile                  | 17 +++++++++++++++++
+ scripts/Makefile.autofdo  | 22 ++++++++++++++++++++++
+ scripts/Makefile.lib      | 32 ++++++++++++++++++++++++++++++++--
+ scripts/Makefile.modfinal |  1 +
+ 4 files changed, 70 insertions(+), 2 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 40a6255..612cd4d 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1206,6 +1206,12 @@ KBUILD_RUSTFLAGS += --remap-path-prefix=$(srcroot)/= --remap-path-scope=macro
+ endif
+ endif
+ 
++ifneq ($(CONFIG_AUTOFDO_CLANG),y)
++ifdef CLANG_AUTOFDO_PROFILE_DIR
++$(error CLANG_AUTOFDO_PROFILE_DIR requires CONFIG_AUTOFDO_CLANG=y)
++endif
++endif
++
+ # include additional Makefiles when needed
+ include-y			:= scripts/Makefile.warn
+ include-$(CONFIG_DEBUG_INFO)	+= scripts/Makefile.debug
+@@ -2127,6 +2133,17 @@ endif
+ 
+ endif # KBUILD_EXTMOD
+ 
++# CLANG_AUTOFDO_PROFILE_DIR is resolved and KBUILD_BUILTIN is final here. A
++# build that compiles built-in code needs vmlinux.afdo; plain modules-only and
++# external-module builds do not.
++ifdef CLANG_AUTOFDO_PROFILE_DIR
++ifneq ($(KBUILD_BUILTIN),)
++ifeq ($(shell test -f "$(CLANG_AUTOFDO_PROFILE_DIR)/vmlinux.afdo" && test -r "$(CLANG_AUTOFDO_PROFILE_DIR)/vmlinux.afdo" && echo y),)
++$(error CLANG_AUTOFDO_PROFILE_DIR "$(CLANG_AUTOFDO_PROFILE_DIR)/vmlinux.afdo" is missing or unreadable)
++endif
++endif
++endif
++
+ # ---------------------------------------------------------------------------
+ # Modules
+ 
+diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
+index 32c18df..cafc35a 100644
+--- a/scripts/Makefile.autofdo
++++ b/scripts/Makefile.autofdo
+@@ -11,6 +11,9 @@ ifndef CONFIG_DEBUG_INFO
+ endif
+ 
+ ifdef CLANG_AUTOFDO_PROFILE
++  ifdef CLANG_AUTOFDO_PROFILE_DIR
++    $(error CLANG_AUTOFDO_PROFILE and CLANG_AUTOFDO_PROFILE_DIR are mutually exclusive)
++  endif
+   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
+   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
+   CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
+@@ -19,6 +22,23 @@ ifdef CLANG_AUTOFDO_PROFILE
+   RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-sample-profile-use-profi=false
+ endif
+ 
++ifdef CLANG_AUTOFDO_PROFILE_DIR
++  CLANG_AUTOFDO_PROFILE_DIR := $(abspath $(CLANG_AUTOFDO_PROFILE_DIR))
++  ifeq ($(shell test -d "$(CLANG_AUTOFDO_PROFILE_DIR)" && test -r "$(CLANG_AUTOFDO_PROFILE_DIR)" && echo y),)
++    $(error CLANG_AUTOFDO_PROFILE_DIR "$(CLANG_AUTOFDO_PROFILE_DIR)" is not a readable directory)
++  endif
++  ifneq ($(wildcard $(CLANG_AUTOFDO_PROFILE_DIR)/modules),)
++    ifeq ($(shell test -d "$(CLANG_AUTOFDO_PROFILE_DIR)/modules" && test -r "$(CLANG_AUTOFDO_PROFILE_DIR)/modules" && echo y),)
++      $(error CLANG_AUTOFDO_PROFILE_DIR "$(CLANG_AUTOFDO_PROFILE_DIR)/modules" is not a readable directory)
++    endif
++  endif
++
++  # Flags that can only be used together with a sample profile.
++  CFLAGS_AUTOFDO_PROFILE_CLANG := -ffunction-sections -fsplit-machine-functions
++  RUSTFLAGS_AUTOFDO_PROFILE_CLANG := -Zfunction-sections=y -Cllvm-args=-split-machine-functions
++  RUSTFLAGS_AUTOFDO_PROFILE_USE := $(if $(call rustc-min-version,110000),-Cprofile-sample-use,-Zprofile-sample-use)
++endif
++
+ ifdef CONFIG_LTO_CLANG_THIN
+   ifdef CLANG_AUTOFDO_PROFILE
+     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
+@@ -26,3 +46,5 @@ ifdef CONFIG_LTO_CLANG_THIN
+ endif
+ 
+ export CFLAGS_AUTOFDO_CLANG RUSTFLAGS_AUTOFDO_CLANG
++export CLANG_AUTOFDO_PROFILE_DIR CFLAGS_AUTOFDO_PROFILE_CLANG
++export RUSTFLAGS_AUTOFDO_PROFILE_CLANG RUSTFLAGS_AUTOFDO_PROFILE_USE
+diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+index 0a4fdd8..f6c58c3 100644
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -115,6 +115,34 @@ _c_flags += $(if $(patsubst n%,, \
+ 		$(CFLAGS_CONTEXT_ANALYSIS))
+ endif
+ 
++#
++# Resolve the AutoFDO profile for an object when CLANG_AUTOFDO_PROFILE_DIR is
++# in use. Built-in objects use vmlinux.afdo; modules use
++# modules/<module>.afdo, where <module> is normalized like KBUILD_MODNAME.
++# Modules without a profile file, and objects shared by multiple modules, are
++# left unprofiled (no profile-use flags). An existing profile path must be a
++# readable regular file, not a directory or an unreadable file.
++#
++autofdo_module_profile_path = $(CLANG_AUTOFDO_PROFILE_DIR)/modules/$(call name-fix-token,$(1)).afdo
++
++autofdo_module_profile = $(strip $(if $(and $(CLANG_AUTOFDO_PROFILE_DIR), \
++	$(filter 1,$(words $(subst :, ,$(1))))), \
++	$(if $(wildcard $(call autofdo_module_profile_path,$(1))), \
++		$(if $(shell f="$(call autofdo_module_profile_path,$(1))"; test -f "$$f" && test -r "$$f" && echo y), \
++			$(call autofdo_module_profile_path,$(1)), \
++			$(error AutoFDO profile $(call autofdo_module_profile_path,$(1)) is not a readable regular file)))))
++
++autofdo_profile_file = $(strip $(if $(CLANG_AUTOFDO_PROFILE_DIR), \
++	$(if $(part-of-module), \
++		$(call autofdo_module_profile,$(modname)), \
++		$(CLANG_AUTOFDO_PROFILE_DIR)/vmlinux.afdo)))
++
++autofdo_cflags = $(if $(autofdo_profile_file), \
++	-fprofile-sample-use=$(autofdo_profile_file) $(CFLAGS_AUTOFDO_PROFILE_CLANG))
++
++autofdo_rustflags = $(if $(autofdo_profile_file), \
++	$(RUSTFLAGS_AUTOFDO_PROFILE_USE)=$(autofdo_profile_file) $(RUSTFLAGS_AUTOFDO_PROFILE_CLANG))
++
+ #
+ # Enable AutoFDO build flags except some files or directories we don't want to
+ # enable (depends on variables AUTOFDO_PROFILE_obj.o and AUTOFDO_PROFILE).
+@@ -122,10 +150,10 @@ endif
+ ifeq ($(CONFIG_AUTOFDO_CLANG),y)
+ _c_flags += $(if $(patsubst n%,, \
+ 	$(AUTOFDO_PROFILE_$(target-stem).o)$(AUTOFDO_PROFILE)$(is-kernel-object)), \
+-	$(CFLAGS_AUTOFDO_CLANG))
++	$(CFLAGS_AUTOFDO_CLANG) $(autofdo_cflags))
+ _rust_flags += $(if $(patsubst n%,, \
+ 	$(AUTOFDO_PROFILE_$(target-stem).o)$(AUTOFDO_PROFILE)$(is-kernel-object)), \
+-	$(RUSTFLAGS_AUTOFDO_CLANG))
++	$(RUSTFLAGS_AUTOFDO_CLANG) $(autofdo_rustflags))
+ endif
+ 
+ #
+diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+index 01a37ec..9fc6bda 100644
+--- a/scripts/Makefile.modfinal
++++ b/scripts/Makefile.modfinal
+@@ -20,6 +20,7 @@ __modfinal: $(modules:%.o=%.ko)
+ modname = $(notdir $(@:.mod.o=))
+ part-of-module = y
+ GCOV_PROFILE := n
++AUTOFDO_PROFILE := n
+ ccflags-remove-y := $(CC_FLAGS_CFI)
+ 
+ %.mod.o: %.mod.c FORCE

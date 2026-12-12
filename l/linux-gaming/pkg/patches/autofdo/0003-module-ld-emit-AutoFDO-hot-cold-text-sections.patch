@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 14 Dec 2026 17:15:43 -0600
+Subject: [PATCH] module: ld: emit AutoFDO hot/cold text sections
+
+AutoFDO builds use -ffunction-sections with -fsplit-machine-functions,
+which makes clang emit .text.hot.<func>, .text.split.<func>, and
+.text.unlikely.<func> input sections. vmlinux groups these via
+TEXT_TEXT, but scripts/module.lds.S folded all .text.* input sections
+into a single .text output section. The module loader places all
+executable sections in MOD_TEXT in section-header order, so splitting
+them in the module linker script is enough to give modules the same
+hot/cold grouping.
+
+Emit .text.split, .text.unlikely, and .text.hot output sections before
+the .text catchall, in vmlinux order, while keeping the existing
+CONFIG_ARCH_WANTS_MODULES_TEXT_SECTIONS guard. Page-align .text.hot so
+hot text starts on a page boundary, matching vmlinux TEXT_TEXT. Only
+profiled modules that actually emit .text.hot pay the padding; with a
+few hundred modules loaded the extra text is bounded at roughly 1 MiB
+per machine. .init.text and .exit.text are still left as separate
+sections so the module loader keeps treating them as init/exit text,
+and any other .text.* input section still falls into .text.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-14
+---
+ scripts/module.lds.S |   18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/scripts/module.lds.S b/scripts/module.lds.S
+index d0f2004..25f2f70 100644
+--- a/scripts/module.lds.S
++++ b/scripts/module.lds.S
+@@ -36,6 +36,24 @@ SECTIONS {
+ #endif
+ 
+ #ifndef CONFIG_ARCH_WANTS_MODULES_TEXT_SECTIONS
++	/*
++	 * Keep the same order as the vmlinux text layout (TEXT_TEXT) so
++	 * profiled functions get split, unlikely, and hot sections before
++	 * plain text.  Start hot text on a page boundary like vmlinux; at
++	 * most one page of padding per profiled module that emits it.
++	 */
++	.text.split		0 : {
++		*(.text.split .text.split.[0-9a-zA-Z_]*)
++	}
++
++	.text.unlikely		0 : {
++		*(.text.unlikely .text.unlikely.*)
++	}
++
++	.text.hot		0 : ALIGN(4096) {
++		*(.text.hot .text.hot.*)
++	}
++
+ 	.text			0 : {
+ 		*(.text .text.[0-9a-zA-Z_]*)
+ 	}
