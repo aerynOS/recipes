@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-gaming
-version     : "7.3.8"
-release     : 57
+version     : "7.3.9"
+release     : 58
 homepage    : https://kernel.org/
 upstreams   :
-        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz : 92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec
+        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.9.tar.xz : 0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae
 summary     : The Linux Kernel for handheld systems
 description : |
     The Linux Kernel for gaming systems
