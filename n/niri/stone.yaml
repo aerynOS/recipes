@@ -3,7 +3,7 @@
 
 name        : niri
 version     : "26.04"
-release     : 20
+release     : 21
 summary     : Niri Desktop Compositor
 license     : GPL-3.0
 homepage    : https://github.com/YaLTeR/niri
@@ -56,6 +56,8 @@ setup       : |
     directory = "vendor"
     EOL
 build       : |
+    %csspgo_setup
+
     RUST_BACKTRACE=1 nice %cargo_build
 install     : |
     %cargo_install
