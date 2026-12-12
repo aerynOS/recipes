@@ -3,7 +3,7 @@
 
 name        : git
 version     : "2.56.1"
-release     : 28
+release     : 29
 homepage    : https://git-scm.com
 upstreams   :
     - https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.gz: fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761
@@ -32,6 +32,8 @@ environment : |
     # Use symlinks instead of hardlinks, don't install git-web
     MAKE_OPTS="INSTALL_SYMLINKS=1 NO_GITWEB=1"
 setup       : |
+    %csspgo_setup
+
     %reconfigure \
         --with-editor=/usr/bin/nano \
         --with-libpcre2
