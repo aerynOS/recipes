@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 2509
+  rss: https://pypi.org/rss/project/numpy/releases.xml
+security:
+  cpe:
+  - vendor: numpy
+    product: numpy

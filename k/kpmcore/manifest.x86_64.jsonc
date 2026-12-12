@@ -28,8 +28,8 @@
 			],
 			"files": [
 				"/usr/lib/kf6/kpmcore_externalcommand",
-				"/usr/lib/libkpmcore.so.13",
-				"/usr/lib/libkpmcore.so.26.08.3",
+				"/usr/lib/libkpmcore.so.14",
+				"/usr/lib/libkpmcore.so.26.12.0",
 				"/usr/lib/qt6/plugins/kpmcore/pmdummybackendplugin.so",
 				"/usr/lib/qt6/plugins/kpmcore/pmsfdiskbackendplugin.so",
 				"/usr/share/dbus-1/system-services/org.kde.kpmcore.helperinterface.service",
@@ -141,7 +141,7 @@
 			],
 			"name": "kpmcore",
 			"provides": [
-				"soname(libkpmcore.so.13(x86_64))",
+				"soname(libkpmcore.so.14(x86_64))",
 				"soname(qt6/plugins/kpmcore/pmdummybackendplugin.so(x86_64))",
 				"soname(qt6/plugins/kpmcore/pmsfdiskbackendplugin.so(x86_64))"
 			]
@@ -174,6 +174,8 @@
 				"/usr/include/kpmcore/core/partitionrole.h",
 				"/usr/include/kpmcore/core/partitiontable.h",
 				"/usr/include/kpmcore/core/smartattribute.h",
+				"/usr/include/kpmcore/core/smartdetails.h",
+				"/usr/include/kpmcore/core/smartnvmehealth.h",
 				"/usr/include/kpmcore/core/smartstatus.h",
 				"/usr/include/kpmcore/core/softwareraid.h",
 				"/usr/include/kpmcore/core/volumemanagerdevice.h",
@@ -191,6 +193,7 @@
 				"/usr/include/kpmcore/fs/fat32.h",
 				"/usr/include/kpmcore/fs/filesystem.h",
 				"/usr/include/kpmcore/fs/filesystemfactory.h",
+				"/usr/include/kpmcore/fs/filesystemproperty.h",
 				"/usr/include/kpmcore/fs/freebsdswap.h",
 				"/usr/include/kpmcore/fs/hfs.h",
 				"/usr/include/kpmcore/fs/hfsplus.h",
@@ -236,7 +239,9 @@
 				"/usr/include/kpmcore/ops/setpartflagsoperation.h",
 				"/usr/include/kpmcore/ops/setpartlabeloperation.h",
 				"/usr/include/kpmcore/ops/takeownershipoperation.h",
+				"/usr/include/kpmcore/ops/trimoperation.h",
 				"/usr/include/kpmcore/util/capacity.h",
+				"/usr/include/kpmcore/util/devicereadbenchmark.h",
 				"/usr/include/kpmcore/util/externalcommand.h",
 				"/usr/include/kpmcore/util/globallog.h",
 				"/usr/include/kpmcore/util/helpers.h",
@@ -256,6 +261,6 @@
 		}
 	},
 	"source-name": "kpmcore",
-	"source-release": "19",
-	"source-version": "26.08.3"
+	"source-release": "20",
+	"source-version": "26.12.0"
 }

@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : dragon-media-backend
+version     : "0.90.1"
+release     : 1
+homepage    : https://invent.kde.org/libraries/dragon-media-backend
+upstreams   :
+    - https://download.kde.org/unstable/dragon-media-backend/dragon-media-backend-0.90.1.tar.xz : accec83b29d0a55cf4f70de1bc32b3d7d876fe76c033fda94a376e9181c2d9a3
+summary     : KDE audio library using SDL3, FFmpeg and kissfft
+description : |
+    Dragon Media Backend is the audio engine used by KDE applications such as Elisa.
+    It provides decoding via FFmpeg, output via SDL3, PipeWire or PulseAudio, and
+    spectrum analysis via kissfft.
+license     :
+    - LGPL-2.1-only
+    - LGPL-3.0-only
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(QCoro6Core)
+    - cmake(QCoro6Network)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Network)
+    - cmake(Qt6Qml)
+    - cmake(Qt6QmlIntegration)
+    - cmake(SDL3)
+    - pkgconfig(kissfft-float)
+    - pkgconfig(libavcodec)
+    - pkgconfig(libavformat)
+    - pkgconfig(libavutil)
+    - pkgconfig(libcdio)
+    - pkgconfig(libpipewire-0.3)
+    - pkgconfig(libpulse)
+    - pkgconfig(libswresample)
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=OFF \
+        -DBUILD_EXAMPLES=OFF \
+        -DFetch=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

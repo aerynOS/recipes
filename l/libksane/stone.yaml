@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libksane
-version     : "26.08.3"
-release     : 16
+version     : "26.12.0"
+release     : 17
 homepage    : https://invent.kde.org/graphics/libksane
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libksane-26.08.3.tar.xz : 13c53abde69919006d7ab73ce5b3316a1c815031a1a008e76aac01cdea626472
+    - https://download.kde.org/stable/release-service/26.12.0/src/libksane-26.12.0.tar.xz : f90afdee5ea165c73814e8d93c6255c9282eee553f40b7febc423d3decc79fe6
 summary     : SANE Library interface for KDE
 description : |
     libKSane is an image scanning library that provides a QWidget containing all the logic needed to interface with a scanner.

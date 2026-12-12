@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pim-sieve-editor
-version     : "26.08.3"
-release     : 4
+version     : "26.12.0"
+release     : 5
 homepage    : https://invent.kde.org/pim/pim-sieve-editor
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/pim-sieve-editor-26.08.3.tar.xz : aa2c7b84da770799804e2dc80863af2017d92ff243cbccc0704c66bacd5810d8
+    - https://download.kde.org/stable/release-service/26.12.0/src/pim-sieve-editor-26.12.0.tar.xz : d41562977e1786b16b74aa5820ad5a46376e0b09d4bb574c347704a2ea14f721
 summary     : Editor for IMAP Sieve mail filters
 description : |
     An application to assist with editing IMAP Sieve filters, which sort incoming mail on the server.

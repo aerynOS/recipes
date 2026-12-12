@@ -78,6 +78,7 @@
 				"/usr/lib/qt6/plugins/krfb/framebuffer/xcb.so",
 				"/usr/share/applications/org.kde.krfb.desktop",
 				"/usr/share/applications/org.kde.krfb.virtualmonitor.desktop",
+				"/usr/share/config.kcfg/krfb.kcfg",
 				"/usr/share/icons/hicolor/48x48/apps/krfb.png",
 				"/usr/share/icons/hicolor/scalable/apps/krfb.svgz",
 				"/usr/share/krfb/krfb.notifyrc",
@@ -203,6 +204,8 @@
 				"pkgconfig(xtst)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/krfb/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/krfb/index.docbook",
 				"/usr/share/doc/HTML/ca/krfb/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/krfb/index.docbook",
 				"/usr/share/doc/HTML/de/krfb/configuration_network.png",
@@ -266,6 +269,6 @@
 		}
 	},
 	"source-name": "krfb",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

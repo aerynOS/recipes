@@ -61,14 +61,14 @@
 				"soname(libKF6UserFeedbackWidgets.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiMime.so.6(x86_64))",
-				"soname(libKPim6AkonadiWidgets.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementCore.so.6(x86_64))",
-				"soname(libKPim6MailCommon.so.6(x86_64))",
-				"soname(libKPim6MailTransport.so.6(x86_64))",
-				"soname(libKPim6PimCommon.so.6(x86_64))",
-				"soname(libKPim6PimCommonAkonadi.so.6(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiMime.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiWidgets.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementCore.so.6.9(x86_64))",
+				"soname(libKPim6MailCommon.so.6.9(x86_64))",
+				"soname(libKPim6MailTransport.so.6.9(x86_64))",
+				"soname(libKPim6PimCommon.so.6.9(x86_64))",
+				"soname(libKPim6PimCommonAkonadi.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
@@ -80,7 +80,7 @@
 				"/usr/bin/pimdataexporter",
 				"/usr/bin/pimdataexporterconsole",
 				"/usr/lib/libpimdataexporterprivate.so.6",
-				"/usr/lib/libpimdataexporterprivate.so.6.8.3",
+				"/usr/lib/libpimdataexporterprivate.so.6.9.0",
 				"/usr/share/applications/org.kde.pimdataexporter.desktop",
 				"/usr/share/config.kcfg/pimdataexporterglobalconfig.kcfg",
 				"/usr/share/locale/ar/LC_MESSAGES/pimdataexporter.mo",
@@ -183,6 +183,8 @@
 				"cmake(KPim6PimCommonAkonadi)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/pimdataexporter/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/pimdataexporter/index.docbook",
 				"/usr/share/doc/HTML/ca/pimdataexporter/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/pimdataexporter/index.docbook",
 				"/usr/share/doc/HTML/ca/pimdataexporter/selection-dialog.png",
@@ -216,6 +218,6 @@
 		}
 	},
 	"source-name": "pim-data-exporter",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

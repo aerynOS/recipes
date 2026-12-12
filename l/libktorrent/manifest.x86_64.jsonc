@@ -31,7 +31,7 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKTorrent6.so.26.08.3",
+				"/usr/lib/libKTorrent6.so.26.12.0",
 				"/usr/lib/libKTorrent6.so.6",
 				"/usr/share/locale/ar/LC_MESSAGES/libktorrent6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libktorrent6.mo",
@@ -153,6 +153,7 @@
 				"/usr/include/libktorrent/dht/node.h",
 				"/usr/include/libktorrent/dht/nodelookup.h",
 				"/usr/include/libktorrent/dht/pack.h",
+				"/usr/include/libktorrent/dht/packednodecontainer.h",
 				"/usr/include/libktorrent/dht/pingreq.h",
 				"/usr/include/libktorrent/dht/pingrsp.h",
 				"/usr/include/libktorrent/dht/rpccall.h",
@@ -278,6 +279,7 @@
 				"/usr/include/libktorrent/util/compressfilejob.h",
 				"/usr/include/libktorrent/util/constants.h",
 				"/usr/include/libktorrent/util/decompressfilejob.h",
+				"/usr/include/libktorrent/util/endian.h",
 				"/usr/include/libktorrent/util/error.h",
 				"/usr/include/libktorrent/util/extractfilejob.h",
 				"/usr/include/libktorrent/util/file.h",
@@ -294,7 +296,6 @@
 				"/usr/include/libktorrent/util/timer.h",
 				"/usr/include/libktorrent/util/urlencoder.h",
 				"/usr/include/libktorrent/util/waitjob.h",
-				"/usr/include/libktorrent/util/win32.h",
 				"/usr/include/libktorrent/utp/connection.h",
 				"/usr/include/libktorrent/utp/delaywindow.h",
 				"/usr/include/libktorrent/utp/localwindow.h",
@@ -322,6 +323,6 @@
 		}
 	},
 	"source-name": "libktorrent",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : baloo-widgets
-version     : "26.08.3"
-release     : 24
+version     : "26.12.0"
+release     : 25
 homepage    : https://invent.kde.org/libraries/baloo-widgets
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/baloo-widgets-26.08.3.tar.xz : 7274daae2ccfac64f79752443ee797d80e550f33beabebd5ed93bcc989a56f53
+    - https://download.kde.org/stable/release-service/26.12.0/src/baloo-widgets-26.12.0.tar.xz : 3f300afcdf28a365760449ddadc41551c6882d4df8ed2afe0ee6622468b66748
 summary     : Widgets for the Baloo search engine
 description : |
     Widgets for the Baloo search engine

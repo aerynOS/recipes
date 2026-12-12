@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kalarm
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://apps.kde.org/kalarm/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kalarm-26.08.3.tar.xz : c4d8b2314d260c67ecffddee305ad0d752ea9574a03ce1e438fc380d4383a764
+    - https://download.kde.org/stable/release-service/26.12.0/src/kalarm-26.12.0.tar.xz : fd03632277bdd3826ae27f9016656f4da11c070ff1eee3cfffd795a6bf536d64
 summary     : Personal alarm scheduler
 description : |
     KAlarm lets you schedule alarms, commands and emails to be triggered at a chosen time, with support for recurring alarms.
@@ -50,7 +50,6 @@ builddeps   :
     - cmake(KPim6Akonadi)
     - cmake(KPim6AkonadiContactWidgets)
     - cmake(KPim6AkonadiMime)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6IdentityManagementWidgets)
     - cmake(KPim6MailTransport)
     - cmake(KPim6Mime)

@@ -33,9 +33,9 @@
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6WindowSystem.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiWidgets.so.6(x86_64))",
-				"soname(libKPim6KontactInterface.so.6(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiWidgets.so.6.9(x86_64))",
+				"soname(libKPim6KontactInterface.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
@@ -114,6 +114,6 @@
 		}
 	},
 	"source-name": "zanshin",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

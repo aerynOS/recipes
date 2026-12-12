@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mbox-importer
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://invent.kde.org/pim/mbox-importer
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/mbox-importer-26.08.3.tar.xz : aed22826507e07d983afd526a910a19c5b51024a808f11dfbdccf082b69368de
+    - https://download.kde.org/stable/release-service/26.12.0/src/mbox-importer-26.12.0.tar.xz : 342edfc403d131e8698317332de575b4c2827358ef4974100df987e0de63f450
 summary     : Wizard to import mbox email archives into Akonadi
 description : |
     An assistant that imports mbox files into Akonadi for use with KDE PIM applications.

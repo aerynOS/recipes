@@ -27,11 +27,11 @@
 				"soname(libKF6I18n.so.6(x86_64))",
 				"soname(libKF6IconThemes.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementCore.so.6(x86_64))",
-				"soname(libKPim6MailCommon.so.6(x86_64))",
-				"soname(libKPim6MailImporter.so.6(x86_64))",
-				"soname(libKPim6MailImporterAkonadi.so.6(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementCore.so.6.9(x86_64))",
+				"soname(libKPim6MailCommon.so.6.9(x86_64))",
+				"soname(libKPim6MailImporter.so.6.9(x86_64))",
+				"soname(libKPim6MailImporterAkonadi.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
@@ -102,6 +102,6 @@
 		}
 	},
 	"source-name": "mbox-importer",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

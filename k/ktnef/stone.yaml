@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ktnef
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://invent.kde.org/pim/ktnef
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/ktnef-26.08.3.tar.xz : badb933874840b1fc2566297be4182b00f1ea2ecf0385d800a8537f7cd209fa1
+    - https://download.kde.org/stable/release-service/26.12.0/src/ktnef-26.12.0.tar.xz : c239670dd3ed9c8209553f10782ef1440c6a532b91cd5562d7c0c9fa2d57ff7e
 summary     : API for handling TNEF data
 description : |
     API for handling TNEF data.
@@ -16,7 +16,6 @@ builddeps   :
     - cmake(ECM)
     - cmake(KF6CalendarCore)
     - cmake(KF6Contacts)
-    - cmake(KPim6CalendarUtils)
 setup       : |
     %cmake_kf6
 build       : |

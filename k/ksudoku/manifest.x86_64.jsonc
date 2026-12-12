@@ -236,8 +236,7 @@
 				"/usr/share/locale/uk/LC_MESSAGES/ksudoku.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/ksudoku.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/ksudoku.mo",
-				"/usr/share/metainfo/org.kde.ksudoku.appdata.xml",
-				"/usr/share/xdg/ksudokurc"
+				"/usr/share/metainfo/org.kde.ksudoku.appdata.xml"
 			],
 			"name": "ksudoku",
 			"provides": [
@@ -265,6 +264,8 @@
 				"pkgconfig(gl)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/ksudoku/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/ksudoku/index.docbook",
 				"/usr/share/doc/HTML/ca/ksudoku/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/ksudoku/index.docbook",
 				"/usr/share/doc/HTML/de/ksudoku/index.cache.bz2",
@@ -300,6 +301,6 @@
 		}
 	},
 	"source-name": "ksudoku",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

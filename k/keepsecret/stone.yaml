@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : keepsecret
-version     : "26.08.3"
-release     : 1
+version     : "26.12.0"
+release     : 2
 homepage    : https://apps.kde.org/keepsecret/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/keepsecret-26.08.3.tar.xz : 49addd36539f7d283cd99c8faa31d0951d25d681ef1683b8bdf563e24cbca62f
+    - https://download.kde.org/stable/release-service/26.12.0/src/keepsecret-26.12.0.tar.xz : 833a46139e94f5385671922613029e73886f50e641f4a0e31874bbd3319587d5
 summary     : Password manager for Secret Service
 description : |
     KeepSecret is a password manager GUI for Secret Service compatible providers.

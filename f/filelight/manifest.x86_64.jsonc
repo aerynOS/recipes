@@ -131,6 +131,8 @@
 				"kf6-kirigami"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/filelight/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/filelight/index.docbook",
 				"/usr/share/doc/HTML/ca/filelight/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/filelight/index.docbook",
 				"/usr/share/doc/HTML/de/filelight/config_appear.png",
@@ -182,6 +184,6 @@
 		}
 	},
 	"source-name": "filelight",
-	"source-release": "19",
-	"source-version": "26.08.3"
+	"source-release": "20",
+	"source-version": "26.12.0"
 }

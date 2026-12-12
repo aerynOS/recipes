@@ -17,6 +17,7 @@
 				"cmake(KF6KIO)",
 				"cmake(KF6Kirigami)",
 				"cmake(KF6KirigamiAddons)",
+				"cmake(KF6KirigamiAppComponents)",
 				"cmake(KF6Notifications)",
 				"cmake(KF6Purpose)",
 				"cmake(KF6QQC2DesktopStyle)",
@@ -149,6 +150,7 @@
 				"/usr/share/locale/uk/LC_MESSAGES/neochat.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/neochat.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/neochat.mo",
+				"/usr/share/man/ar/man1/neochat.1",
 				"/usr/share/man/ca/man1/neochat.1",
 				"/usr/share/man/es/man1/neochat.1",
 				"/usr/share/man/it/man1/neochat.1",
@@ -171,6 +173,6 @@
 		}
 	},
 	"source-name": "neochat",
-	"source-release": "31",
-	"source-version": "26.08.3"
+	"source-release": "32",
+	"source-version": "26.12.0"
 }

@@ -22,8 +22,8 @@
 				"soname(libKF6KIOCore.so.6(x86_64))",
 				"soname(libKF6KIOWidgets.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
-				"soname(libKPim6GAPICore.so.6(x86_64))",
-				"soname(libKPim6SMTP.so.6(x86_64))",
+				"soname(libKPim6GAPICore.so.6.9(x86_64))",
+				"soname(libKPim6SMTP.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -34,8 +34,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6MailTransport.so.6",
-				"/usr/lib/libKPim6MailTransport.so.6.8.3",
+				"/usr/lib/libKPim6MailTransport.so.6.9",
+				"/usr/lib/libKPim6MailTransport.so.6.9.0",
 				"/usr/lib/qt6/plugins/pim6/mailtransport/mailtransport_smtpplugin.so",
 				"/usr/share/config.kcfg/mailtransport.kcfg",
 				"/usr/share/locale/ar/LC_MESSAGES/libmailtransport6.mo",
@@ -104,7 +104,7 @@
 			],
 			"name": "kmailtransport",
 			"provides": [
-				"soname(libKPim6MailTransport.so.6(x86_64))",
+				"soname(libKPim6MailTransport.so.6.9(x86_64))",
 				"soname(qt6/plugins/pim6/mailtransport/mailtransport_smtpplugin.so(x86_64))"
 			]
 		},
@@ -167,6 +167,6 @@
 		}
 	},
 	"source-name": "kmailtransport",
-	"source-release": "19",
-	"source-version": "26.08.3"
+	"source-release": "20",
+	"source-version": "26.12.0"
 }

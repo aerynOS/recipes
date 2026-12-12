@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kio-gdrive
-version     : "26.08.3"
-release     : 21
+version     : "26.12.0"
+release     : 22
 homepage    : https://apps.kde.org/kio_gdrive/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kio-gdrive-26.08.3.tar.xz : c8558cbbacc73d182833efe85d3b909607b6de2df43dd0cbaaac2de81fdaad42
+    - https://download.kde.org/stable/release-service/26.12.0/src/kio-gdrive-26.12.0.tar.xz : 4a673217eaf845c055fb00fd689d698e092af7632acda9f5067a6466f4724290
 summary     : KIO access for Google Drive
 description : |
     KIO GDrive enables KIO-aware applications (such as Dolphin, Kate or Gwenview) to access and edit Google Drive files on the cloud.

@@ -40,7 +40,8 @@
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libkpmcore.so.13(x86_64))",
+				"soname(libkpmcore.so.14(x86_64))",
+				"soname(libm.so.6(x86_64))",
 				"soname(libpolkit-qt6-core-1.so.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"sysbinary(mkfs.btrfs)",
@@ -142,6 +143,17 @@
 				"cmake(PolkitQt6-1)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/partitionmanager/copyhowto.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/credits.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/faq.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/glossary.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/partitionmanager/index.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/installoshowto.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/introduction.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/referencemanual.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/resizehowto.docbook",
+				"/usr/share/doc/HTML/ar/partitionmanager/usermanual.docbook",
 				"/usr/share/doc/HTML/ca/partitionmanager/copyhowto.docbook",
 				"/usr/share/doc/HTML/ca/partitionmanager/credits.docbook",
 				"/usr/share/doc/HTML/ca/partitionmanager/faq.docbook",
@@ -378,6 +390,6 @@
 		}
 	},
 	"source-name": "partitionmanager",
-	"source-release": "23",
-	"source-version": "26.08.3"
+	"source-release": "24",
+	"source-version": "26.12.0"
 }

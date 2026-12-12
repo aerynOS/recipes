@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdepim-addons
-version     : "26.08.3"
-release     : 21
+version     : "26.12.0"
+release     : 22
 homepage    : https://invent.kde.org/pim/kdepim-addons
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kdepim-addons-26.08.3.tar.xz : 42fa0193267cfdb57f1db43e3365fe42c4a90ba1bb0119d85beb1ef0d5152aa1
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdepim-addons-26.12.0.tar.xz : a05c4d2242a13051985c6b3492263f51ae0e4dbc2cdded9b37f03767a49ecff0
 summary     : Addons for KDE PIM applications
 description : |
     Addons for KDE PIM applications including akregator, kaddressbook, kmail and korganizer.
@@ -19,10 +19,12 @@ builddeps   :
     - cmake(ECM)
     - cmake(Gpgmepp)
     - cmake(KF6CalendarCore)
+    - cmake(KF6Codecs)
     - cmake(KF6ColorScheme)
     - cmake(KF6Config)
     - cmake(KF6ConfigWidgets)
     - cmake(KF6Contacts)
+    - cmake(KF6Crash)
     - cmake(KF6DBusAddons)
     - cmake(KF6Declarative)
     - cmake(KF6GuiAddons)
@@ -32,6 +34,7 @@ builddeps   :
     - cmake(KF6KCMUtils)
     - cmake(KF6KIO)
     - cmake(KF6Mime)
+    - cmake(KF6Notifications)
     - cmake(KF6Parts)
     - cmake(KF6Prison)
     - cmake(KF6SyntaxHighlighting)
@@ -48,7 +51,6 @@ builddeps   :
     - cmake(KPim6AkonadiCalendar)
     - cmake(KPim6AkonadiContactWidgets)
     - cmake(KPim6CalendarSupport)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6GrantleeTheme)
     - cmake(KPim6Gravatar)
     - cmake(KPim6IMAP)

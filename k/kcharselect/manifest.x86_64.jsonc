@@ -138,6 +138,8 @@
 				"cmake(KF6XmlGui)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kcharselect/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kcharselect/index.docbook",
 				"/usr/share/doc/HTML/ca/kcharselect/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kcharselect/index.docbook",
 				"/usr/share/doc/HTML/cs/kcharselect/index.cache.bz2",
@@ -192,6 +194,6 @@
 		}
 	},
 	"source-name": "kcharselect",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

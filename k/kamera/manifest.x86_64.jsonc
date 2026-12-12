@@ -185,6 +185,8 @@
 				"pkgconfig(libgphoto2)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kcontrol/kamera/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kcontrol/kamera/index.docbook",
 				"/usr/share/doc/HTML/ca/kcontrol/kamera/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kcontrol/kamera/index.docbook",
 				"/usr/share/doc/HTML/cs/kcontrol/kamera/index.cache.bz2",
@@ -226,6 +228,6 @@
 		}
 	},
 	"source-name": "kamera",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

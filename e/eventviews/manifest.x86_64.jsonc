@@ -19,7 +19,6 @@
 				"cmake(KGantt6)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6CalendarSupport)",
-				"cmake(KPim6CalendarUtils)",
 				"cmake(KPim6Libkdepim)"
 			],
 			"depends": [
@@ -39,12 +38,11 @@
 				"soname(libKF6ItemModels.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKGantt6.so.3(x86_64))",
-				"soname(libKPim6AkonadiCalendar.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiWidgets.so.6(x86_64))",
-				"soname(libKPim6CalendarSupport.so.6(x86_64))",
-				"soname(libKPim6CalendarUtils.so.6(x86_64))",
-				"soname(libKPim6Libkdepim.so.6(x86_64))",
+				"soname(libKPim6AkonadiCalendar.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiWidgets.so.6.9(x86_64))",
+				"soname(libKPim6CalendarSupport.so.6.9(x86_64))",
+				"soname(libKPim6Libkdepim.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
@@ -53,8 +51,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6EventViews.so.6",
-				"/usr/lib/libKPim6EventViews.so.6.8.3",
+				"/usr/lib/libKPim6EventViews.so.6.9",
+				"/usr/lib/libKPim6EventViews.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/libeventviews6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libeventviews6.mo",
 				"/usr/share/locale/bg/LC_MESSAGES/libeventviews6.mo",
@@ -110,7 +108,7 @@
 			],
 			"name": "eventviews",
 			"provides": [
-				"soname(libKPim6EventViews.so.6(x86_64))"
+				"soname(libKPim6EventViews.so.6.9(x86_64))"
 			]
 		},
 		"eventviews-devel": {
@@ -130,7 +128,6 @@
 				"cmake(KGantt6)",
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6CalendarSupport)",
-				"cmake(KPim6CalendarUtils)",
 				"cmake(KPim6Libkdepim)"
 			],
 			"depends": [
@@ -139,7 +136,6 @@
 				"cmake(KPim6Akonadi)",
 				"cmake(KPim6AkonadiCalendar)",
 				"cmake(KPim6CalendarSupport)",
-				"cmake(KPim6CalendarUtils)",
 				"eventviews"
 			],
 			"files": [
@@ -186,6 +182,6 @@
 		}
 	},
 	"source-name": "eventviews",
-	"source-release": "20",
-	"source-version": "26.08.3"
+	"source-release": "21",
+	"source-version": "26.12.0"
 }

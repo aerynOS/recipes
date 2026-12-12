@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kcharselect
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kcharselect/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kcharselect-26.08.3.tar.xz : b7295c2869507f5be79b988434533a390f110a1794380c63887612bcbd50a6e9
+    - https://download.kde.org/stable/release-service/26.12.0/src/kcharselect-26.12.0.tar.xz : ea16439ceb1c42860c7e4d3283705b82c2d26601ec5ec339a0402eb00614ee7d
 summary     : Character and Unicode selector
 description : |
     KCharSelect is a tool to select special characters from all installed fonts and copy them into the clipboard.

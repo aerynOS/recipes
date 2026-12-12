@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : krfb
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://apps.kde.org/krfb/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/krfb-26.08.3.tar.xz : 33d557b274684c3af8193a7ccd9a2096f5853ceef899f5ee2620b2030f32807b
+    - https://download.kde.org/stable/release-service/26.12.0/src/krfb-26.12.0.tar.xz : a3ed6b386ee164aaa76924c04498ec1527e28bc4c3492b0bde56192cc36f7d55
 summary     : Desktop sharing server
 description : |
     Krfb is a desktop sharing server that lets others view or control your desktop session over VNC.
