@@ -3,7 +3,7 @@
 
 name        : librime
 version     : "1.18.0"
-release     : 3
+release     : 4
 homepage    : https://rime.im/
 upstreams   :
     - https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz:
