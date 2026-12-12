@@ -1,0 +1,105 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 14 Dec 2026 16:41:18 -0600
+Subject: [PATCH] kbuild: AutoFDO: use per-target profiles at LTO link
+
+Pass each module's own AutoFDO profile to the ThinLTO link steps for
+multi-object modules, single-object modules, and final module links, and
+pass vmlinux.afdo when linking vmlinux.o. This keeps per-module profiles
+applied at link time as well as at compile time.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-14
+---
+ scripts/Makefile.autofdo   |    5 +++++
+ scripts/Makefile.build     |    2 +-
+ scripts/Makefile.lib       |    8 +++++++-
+ scripts/Makefile.modfinal  |    1 +
+ scripts/Makefile.vmlinux_o |    2 +-
+ 5 files changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
+index bd765ab..b17bd07 100644
+--- a/scripts/Makefile.autofdo
++++ b/scripts/Makefile.autofdo
+@@ -46,6 +46,10 @@ ifdef CONFIG_LTO_CLANG_THIN
+   ifdef CLANG_AUTOFDO_PROFILE
+     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
+   endif
++  ifdef CLANG_AUTOFDO_PROFILE_DIR
++    AUTOFDO_VMLINUX_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE_DIR)/vmlinux.afdo
++    LDFLAGS_vmlinux += $(AUTOFDO_VMLINUX_LDFLAGS)
++  endif
+   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
+   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
+ endif
+@@ -53,3 +57,4 @@ endif
+ export CFLAGS_AUTOFDO_CLANG RUSTFLAGS_AUTOFDO_CLANG
+ export CLANG_AUTOFDO_PROFILE_DIR CFLAGS_AUTOFDO_PROFILE_CLANG
+ export RUSTFLAGS_AUTOFDO_PROFILE_CLANG RUSTFLAGS_AUTOFDO_PROFILE_USE
++export AUTOFDO_VMLINUX_LDFLAGS
+diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+index 4349108..8e74d29 100644
+--- a/scripts/Makefile.build
++++ b/scripts/Makefile.build
+@@ -497,7 +497,7 @@ $(obj)/lib.a: $(lib-y) FORCE
+ 	$(call if_changed,ar)
+ 
+ quiet_cmd_ld_multi_m = LD [M]  $@
+-      cmd_ld_multi_m = $(LD) $(ld_flags) -r -o $@ @$< $(cmd_objtool)
++      cmd_ld_multi_m = $(LD) $(ld_flags) $(call autofdo_module_ldflags,$(notdir $(@:.o=))) -r -o $@ @$< $(cmd_objtool)
+ 
+ define rule_ld_multi_m
+ 	$(call cmd_and_savecmd,ld_multi_m)
+diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+index f51be1c..9383457 100644
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -137,6 +137,12 @@ autofdo_cflags = $(if $(autofdo_profile_file), \
+ autofdo_rustflags = $(if $(autofdo_profile_file), \
+ 	$(RUSTFLAGS_AUTOFDO_PROFILE_USE)=$(autofdo_profile_file) $(RUSTFLAGS_AUTOFDO_PROFILE_CLANG))
+ 
++# LTO sample profile flags for a module link; empty when the module has no
++# profile or when no profile directory is used.
++autofdo_module_ldflags = $(if $(and $(CONFIG_AUTOFDO_CLANG),$(CONFIG_LTO_CLANG_THIN)), \
++	$(if $(call autofdo_module_profile,$(1)), \
++		--lto-sample-profile=$(call autofdo_module_profile,$(1))))
++
+ #
+ # Enable AutoFDO build flags except some files or directories we don't want to
+ # enable (depends on variables AUTOFDO_PROFILE_obj.o and AUTOFDO_PROFILE).
+@@ -274,7 +280,7 @@ ifdef CONFIG_LTO_CLANG
+ # Run $(LD) here to convert LLVM IR to ELF in the following cases:
+ #  - when this object needs objtool processing, as objtool cannot process LLVM IR
+ #  - when this is a single-object module, as modpost cannot process LLVM IR
+-cmd_ld_single = $(if $(objtool-enabled)$(is-single-obj-m), ; $(LD) $(ld_flags) -r -o $(tmp-target) $@; mv $(tmp-target) $@)
++cmd_ld_single = $(if $(objtool-enabled)$(is-single-obj-m), ; $(LD) $(ld_flags) $(if $(part-of-module),$(call autofdo_module_ldflags,$(modname))) -r -o $(tmp-target) $@; mv $(tmp-target) $@)
+ endif
+ 
+ ifdef CONFIG_LTO_CLANG_THIN_DIST
+diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+index 9fc6bda..1836ba5 100644
+--- a/scripts/Makefile.modfinal
++++ b/scripts/Makefile.modfinal
+@@ -36,6 +36,7 @@ endif
+ quiet_cmd_ld_ko_o = LD [M]  $@
+       cmd_ld_ko_o =							\
+ 	$(LD) -r $(KBUILD_LDFLAGS)					\
++		$(call autofdo_module_ldflags,$(notdir $(@:.ko=)))	\
+ 		$(KBUILD_LDFLAGS_MODULE) $(LDFLAGS_MODULE)		\
+ 		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)
+ 
+diff --git a/scripts/Makefile.vmlinux_o b/scripts/Makefile.vmlinux_o
+index 0b37bd5..3009ce6 100644
+--- a/scripts/Makefile.vmlinux_o
++++ b/scripts/Makefile.vmlinux_o
+@@ -59,7 +59,7 @@ vmlinux-o-ld-args-$(CONFIG_BUILTIN_MODULE_RANGES)	+= -Map=$@.map
+ 
+ quiet_cmd_ld_vmlinux.o = LD      $@
+       cmd_ld_vmlinux.o = \
+-	$(LD) ${KBUILD_LDFLAGS} -r -o $@ \
++	$(LD) $(KBUILD_LDFLAGS) $(AUTOFDO_VMLINUX_LDFLAGS) -r -o $@ \
+ 	$(vmlinux-o-ld-args-y) \
+ 	$(addprefix -T , $(initcalls-lds)) \
+ 	--whole-archive vmlinux.a --no-whole-archive \
