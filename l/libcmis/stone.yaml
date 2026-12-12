@@ -3,7 +3,7 @@
 
 name        : libcmis
 version     : "0.6.3"
-release     : 1
+release     : 2
 upstreams   :
     - https://dev-www.libreoffice.org/src/libcmis-0.6.3.tar.xz : 5adb3781f374adf491103b2cb2dc290085150c9b7d097baf56d8ac35df84e792
 homepage    : https://github.com/tdf/libcmis
