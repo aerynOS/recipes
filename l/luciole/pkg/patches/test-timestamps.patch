@@ -20,11 +20,11 @@ Last-Update: 2026-12-12
  tests/archive_service_test.cpp  |  5 ++++
  tests/create_service_test.cpp   |  3 ++
  tests/rename_service_test.cpp   |  2 ++
- tests/thumbnail_test.cpp        | 23 +++++++++++++++
+ tests/thumbnail_test.cpp        | 37 ++++++++++++++++++++++++
  tests/timestamp_tick.h          | 51 +++++++++++++++++++++++++++++++++
  tests/transfer_service_test.cpp |  6 ++++
  tests/trash_service_test.cpp    |  2 ++
- 7 files changed, 92 insertions(+)
+ 7 files changed, 106 insertions(+)
  create mode 100644 tests/timestamp_tick.h
 
 diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
@@ -120,7 +120,7 @@ index 5a3ffef..51ce653 100644
      write(fixture.root / "readable", "changed");
      fs::last_write_time(fixture.root / "readable", time);
 diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
-index 54073b9..a2e1774 100644
+index 54073b9..e97f5c5 100644
 --- a/tests/thumbnail_test.cpp
 +++ b/tests/thumbnail_test.cpp
 @@ -33,6 +33,22 @@
@@ -146,7 +146,7 @@ index 54073b9..a2e1774 100644
    using luciole::GioPtr;
    class Pump {
    public:
-@@ -583,11 +599,18 @@ namespace {
+@@ -583,11 +599,32 @@ namespace {
      );
      const auto one = store.root() / "normal" / luciole::ThumbnailStore::filename(first);
      const auto budget = fs::file_size(one) + 32;
@@ -154,10 +154,24 @@ index 54073b9..a2e1774 100644
      store.write(make(second, "source-two"), 128, budget, cancel.get());
      const auto two = store.root() / "normal" / luciole::ThumbnailStore::filename(second);
 +    std::println(
-+        stderr, "[diag] cache limit: one_exists={} two_exists={} one_size={} two_size={} budget={}", fs::exists(one),
-+        fs::exists(two), fs::exists(one) ? static_cast<long long>(fs::file_size(one)) : -1LL,
-+        fs::exists(two) ? static_cast<long long>(fs::file_size(two)) : -1LL, static_cast<long long>(budget)
++        stderr, "[diag] cache limit: one_exists={} two_exists={} one_size={} two_size={} budget={} readable={}",
++        fs::exists(one), fs::exists(two),
++        fs::exists(one) ? static_cast<long long>(fs::file_size(one)) : -1LL,
++        fs::exists(two) ? static_cast<long long>(fs::file_size(two)) : -1LL, static_cast<long long>(budget),
++        store.read(second, 128, 123, 42, "source-two").has_value()
 +    );
++    for (const auto& entry : fs::directory_iterator(store.root())) {
++      for (const auto& item : fs::directory_iterator(entry.path())) {
++        struct stat listed{};
++        if (::stat(item.path().c_str(), &listed) == 0) {
++          std::println(
++              stderr, "[diag]   cached {}/{} bytes={} mtime={}.{:09}", entry.path().filename().string(),
++              item.path().filename().string(), static_cast<long long>(listed.st_size),
++              static_cast<long long>(listed.st_mtim.tv_sec), static_cast<long>(listed.st_mtim.tv_nsec)
++          );
++        }
++      }
++    }
      TEST_CHECK(!fs::exists(one) && fs::exists(two) && fs::file_size(two) <= budget);
      // Same budget again: the size estimate must still trigger a rescan and prune when the write would exceed it.
      const auto third = luciole::Location::fromPath("/tmp/cache-three.png").uri();

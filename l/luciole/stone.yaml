@@ -3,7 +3,7 @@
 
 name        : luciole
 version     : "1.1.0"
-release     : 7
+release     : 8
 homepage    : https://noctalia.dev/luciole
 upstreams   :
     - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.1.0.tar.gz : cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
