@@ -30,6 +30,8 @@
 				"/usr/lib/udev/rules.d/90-inputplumber-autostart.rules",
 				"/usr/lib/udev/rules.d/99-inputplumber-device-setup.rules",
 				"/usr/share/dbus-1/system.d/org.shadowblip.InputPlumber.conf",
+				"/usr/share/inputplumber/capability_maps/acer_atlas8_hid_type1.yaml",
+				"/usr/share/inputplumber/capability_maps/acer_atlas8_hid_type2.yaml",
 				"/usr/share/inputplumber/capability_maps/ally_type1.yaml",
 				"/usr/share/inputplumber/capability_maps/ally_type2.yaml",
 				"/usr/share/inputplumber/capability_maps/anbernic_type1.yaml",
@@ -52,6 +54,7 @@
 				"/usr/share/inputplumber/capability_maps/dinput_generic.yaml",
 				"/usr/share/inputplumber/capability_maps/flow_type1.yaml",
 				"/usr/share/inputplumber/capability_maps/flydigi_vader_4_pro.yaml",
+				"/usr/share/inputplumber/capability_maps/gpd_hid_type1.yaml",
 				"/usr/share/inputplumber/capability_maps/gpd_menu.yaml",
 				"/usr/share/inputplumber/capability_maps/gpd_type1.yaml",
 				"/usr/share/inputplumber/capability_maps/gpd_type2.yaml",
@@ -81,6 +84,7 @@
 				"/usr/share/inputplumber/capability_maps/zone_buttons.yaml",
 				"/usr/share/inputplumber/capability_maps/zone_type1.yaml",
 				"/usr/share/inputplumber/devices/10-ignore_unsupported.yaml",
+				"/usr/share/inputplumber/devices/50-acer_predator_atlas_8.yaml",
 				"/usr/share/inputplumber/devices/50-anbernic_win600.yaml",
 				"/usr/share/inputplumber/devices/50-aokzoe_a1.yaml",
 				"/usr/share/inputplumber/devices/50-ayaneo_2.yaml",
@@ -162,6 +166,7 @@
 				"/usr/share/inputplumber/devices/60-switch_pro.yaml",
 				"/usr/share/inputplumber/devices/60-xbox_360_gamepad.yaml",
 				"/usr/share/inputplumber/devices/60-xbox_gamepad.yaml",
+				"/usr/share/inputplumber/devices/60-xbox_one_bt_elite_gamepad.yaml",
 				"/usr/share/inputplumber/devices/60-xbox_one_bt_gamepad.yaml",
 				"/usr/share/inputplumber/devices/60-xbox_one_elite_gamepad.yaml",
 				"/usr/share/inputplumber/devices/60-xbox_one_gamepad.yaml",
@@ -185,6 +190,6 @@
 		}
 	},
 	"source-name": "inputplumber",
-	"source-release": "73",
-	"source-version": "0.85.0"
+	"source-release": "74",
+	"source-version": "0.86.0"
 }
