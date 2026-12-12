@@ -1,7 +1,7 @@
-From af7e584b601092a78d2648782837c06078fab289 Mon Sep 17 00:00:00 2001
+From 7ecf1f5bc0de37db82e71a41602d63c15c69517c Mon Sep 17 00:00:00 2001
 From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 Date: Sun, 11 Oct 2026 00:35:41 +0530
-Subject: [PATCH 001/218] [FROM-ML] platform/x86/amd/wmi: Add AMD Overclocking
+Subject: [PATCH 001/231] [FROM-ML] platform/x86/amd/wmi: Add AMD Overclocking
  (AOD) WMI driver
 
 AMD Ryzen platforms implement the AMD Overclocking (AOD) interface in the

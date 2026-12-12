@@ -1,7 +1,7 @@
-From 226a18eca32313b077b3cccfe52c9f1ae83d5a19 Mon Sep 17 00:00:00 2001
+From 382cfa43980f31ed9c2643e24a19417665670bcc Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 18 Oct 2026 17:17:21 -0700
-Subject: [PATCH 044/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: propagate
+Subject: [PATCH 044/231] [EXTERNALLY-MAINTAINED] hid-asus-ally: propagate
  ready check transport errors
 
 ally_gamepad_check_ready() overwrites the result of the GET_REPORT with

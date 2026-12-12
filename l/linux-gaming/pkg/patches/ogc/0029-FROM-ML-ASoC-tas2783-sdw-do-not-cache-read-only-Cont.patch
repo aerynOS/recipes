@@ -1,7 +1,7 @@
-From e06ce470c79b3b055fb3b02a4a110b1990481961 Mon Sep 17 00:00:00 2001
+From 9781bd15d560920da72d889d328d0179616aabcc Mon Sep 17 00:00:00 2001
 From: Andrey Golovko <andrey.golovko@gmail.com>
 Date: Sat, 15 Aug 2026 14:40:00 +0300
-Subject: [PATCH 029/218] [FROM-ML] ASoC: tas2783-sdw: do not cache read-only
+Subject: [PATCH 029/231] [FROM-ML] ASoC: tas2783-sdw: do not cache read-only
  Controls
 
 The read-only SDCA Controls are readings of device state, but the regmap

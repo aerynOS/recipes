@@ -1,0 +1,59 @@
+From 3635a8a51660276faab5bb3cb6adb24dbe484d80 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 16:59:04 -0800
+Subject: [PATCH 227/231] [FOR-UPSTREAM] HID: hid-lenovo-go-s: Mark an orphan
+ reply only when the wait expired
+
+mcu_property_out() marks an orphan reply whenever the command returns an
+error. A reply that arrives with an error status from the MCU has
+already been consumed. Marking it as an orphan makes the next command
+wait 25 ms for a reply that will never arrive.
+
+Mark an orphan only when the wait expired or was interrupted. That is
+the case where a reply can still land after the completion has been
+reinitialised.
+
+Fixes: 6224755416e627badf69b330afec9ac6b85e5098 ("HID: hid-lenovo-go-s: Bound stale reply window before reusing send_cmd_complete")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index 2104be18d691..137164c3b271 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -463,6 +463,7 @@ static int mcu_property_out(struct hid_device *hdev, u8 command, u8 index,
+ 	unsigned char *dmabuf __free(kfree) = NULL;
+ 	u8 header[] = { command, index };
+ 	size_t header_size = ARRAY_SIZE(header);
++	long t_remaining;
+ 	int timeout, ret;
+ 
+ 	if (!drvdata)
+@@ -506,14 +507,15 @@ static int mcu_property_out(struct hid_device *hdev, u8 command, u8 index,
+ 
+ 	/* PL_TEST commands can take longer because they go out to another device */
+ 	timeout = (command == GET_PL_TEST) ? 200 : 5;
+-	ret = wait_for_completion_interruptible_timeout(&drvdata->send_cmd_complete,
+-							msecs_to_jiffies(timeout));
+-	ret = ret > 0 ? drvdata->cmd_status : ret ?: -EBUSY;
++	t_remaining = wait_for_completion_interruptible_timeout(&drvdata->send_cmd_complete,
++								msecs_to_jiffies(timeout));
++	if (t_remaining > 0)
++		return drvdata->cmd_status;
+ 
+-	if (ret)
+-		drvdata->orphan_ack_pending = true;
++	/* A reply to this command may still be in flight. */
++	drvdata->orphan_ack_pending = true;
+ 
+-	return ret;
++	return t_remaining ?: -EBUSY;
+ }
+ 
+ static ssize_t gamepad_property_store(struct device *dev,
+-- 
+2.56.0
+

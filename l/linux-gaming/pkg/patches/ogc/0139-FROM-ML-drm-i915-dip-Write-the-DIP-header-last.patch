@@ -1,0 +1,48 @@
+From 2365af66b25f51f1840f5deed58a8412653f6399 Mon Sep 17 00:00:00 2001
+From: Kyle Gospodnetich <me@kylegospodneti.ch>
+Date: Sun, 6 Dec 2026 22:22:37 -0800
+Subject: [PATCH 139/231] [FROM-ML] drm/i915/dip: Write the DIP header last
+
+---
+ drivers/gpu/drm/i915/display/intel_hdmi.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
+index 8a019d3574df..62fdf5fae6af 100644
+--- a/drivers/gpu/drm/i915/display/intel_hdmi.c
++++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
+@@ -535,18 +535,27 @@ void hsw_write_infoframe(struct intel_encoder *encoder,
+ 	val &= ~hsw_infoframe_enable(type);
+ 	intel_de_write(display, ctl_reg, val);
+ 
+-	for (i = 0; i < len; i += 4) {
++	/* Program the payload first, the header (dword 0) is written last. */
++	for (i = 4; i < len; i += 4)
+ 		intel_de_write(display,
+ 			       hsw_dip_data_reg(display, cpu_transcoder, type, i >> 2),
+-			       *data);
+-		data++;
+-	}
++			       data[i >> 2]);
+ 	/* Write every possible data byte to force correct ECC calculation. */
+ 	for (; i < data_size; i += 4)
+ 		intel_de_write(display,
+ 			       hsw_dip_data_reg(display, cpu_transcoder, type, i >> 2),
+ 			       0);
+ 
++	/*
++	 * Packets double buffered in the transcoder clock domain are clock
++	 * crossed on the write of the header, so it has to come after the
++	 * payload. Packets double buffered in the core display clock domain
++	 * have no ordering requirement, so use the same order for all of them.
++	 */
++	intel_de_write(display,
++		       hsw_dip_data_reg(display, cpu_transcoder, type, 0),
++		       data[0]);
++
+ 	/* Wa_14013475917 */
+ 	if (!(IS_DISPLAY_VER(display, 13, 14) && crtc_state->has_psr &&
+ 	      !crtc_state->has_panel_replay && type == DP_SDP_VSC))
+-- 
+2.56.0
+

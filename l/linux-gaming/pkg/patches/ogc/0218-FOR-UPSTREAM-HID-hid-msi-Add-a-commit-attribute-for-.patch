@@ -1,0 +1,169 @@
+From 26c6d32c27e2ce28192451687f07f00832b6c78c Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 19:08:37 -0800
+Subject: [PATCH 218/231] [FOR-UPSTREAM] HID: hid-msi: Add a commit attribute
+ for MCU settings
+
+Four write paths end with SYNC_TO_ROM, the command that copies the MCU
+working copy to its internal flash. They are the M-key store behind
+button_m1 and button_m2, rumble_intensity_left/right and the RGB state
+write behind effect, speed and enabled.
+
+Changes to settings without SYNC_TO_ROM survive until the MCU is power
+cycled, so a write on every change adds unnecessary wear on the internal
+flash. Add a write-only attribute, commit, that issues SYNC_TO_ROM on
+demand and drop it from those four paths. The name matches the write-only
+commit attributes documented upstream, qat_svn/commit in 7.1 and
+/sys/bus/cxl/devices/regionZ/commit in v6.0.
+
+This changes how userspace interacts, though it isn't a critical
+difference. Users who want the changes to persist will need to do an
+additional step, but most users are using userspace tools that set the
+last configured state on startup already. Every store currently reaches
+the flash, causing excess wear, and the life of the chip outweighs
+userspace ABI stability in this case.
+
+Fixes: 93ff13ed1c4b ("HID: hid-msi: Add M-key mapping attributes")
+Fixes: 95547c53f1c6 ("HID: hid-msi: Add Rumble Intensity Attributes")
+Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-msi.c | 72 +++++++++++++++++++++++--------------------
+ 1 file changed, 38 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index 90f5fdbcd804..95cdbcb4a7b4 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -340,7 +340,7 @@ struct claw_drvdata {
+ 	struct hid_device *hdev;
+ 	bool orphan_ack_pending;
+ 	struct mutex cfg_mutex; /* mutex for synchronous data */
+-	struct mutex rom_mutex; /* mutex for SYNC_TO_ROM calls */
++	struct mutex rom_mutex; /* Serialises profile writes and the ROM commit */
+ 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
+ 	u8 waiting_cmd;
+ 	int cmd_status;
+@@ -858,6 +858,39 @@ static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
+ }
+ static DEVICE_ATTR_WO(reset);
+ 
++static ssize_t commit_store(struct device *dev, struct device_attribute *attr,
++			    const char *buf, size_t count)
++{
++	struct hid_device *hdev = to_hid_device(dev);
++	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
++	bool val;
++	int ret;
++
++	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		if (!smp_load_acquire(&drvdata->gp_registered))
++			return -ENODEV;
++	}
++
++	ret = kstrtobool(buf, &val);
++	if (ret)
++		return ret;
++
++	if (!val)
++		return -EINVAL;
++
++	flush_delayed_work(&drvdata->rgb_queue);
++
++	guard(mutex)(&drvdata->rom_mutex);
++
++	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
++	if (ret)
++		return ret;
++
++	return count;
++}
++static DEVICE_ATTR_WO(commit);
++
+ static int mkey_mapping_name_to_code(const char *name)
+ {
+ 	int i;
+@@ -924,12 +957,6 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
+ 					    (u8 *)&report, sizeof(report), 25);
+ 		if (ret)
+ 			return ret;
+-		/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-		 * immediately after and will hit the stale state machine, before the next
+-		 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-		 * for ACK that ill never come.
+-		 */
+-		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+ 	}
+ 
+ 	return ret;
+@@ -1060,15 +1087,6 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-	if (ret)
+-		return ret;
+-
+ 	return count;
+ }
+ 
+@@ -1134,15 +1152,6 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-	if (ret)
+-		return ret;
+-
+ 	return count;
+ }
+ 
+@@ -1202,7 +1211,8 @@ static umode_t claw_gamepad_attr_is_visible(struct kobject *kobj, struct attribu
+ 	    attr == &dev_attr_gamepad_mode_index.attr ||
+ 	    attr == &dev_attr_mkeys_function.attr ||
+ 	    attr == &dev_attr_mkeys_function_index.attr ||
+-	    attr == &dev_attr_reset.attr)
++	    attr == &dev_attr_reset.attr ||
++	    attr == &dev_attr_commit.attr)
+ 		return attr->mode;
+ 
+ 	/* Hide rumble attrs if not supported */
+@@ -1224,6 +1234,7 @@ static struct attribute *claw_gamepad_attrs[] = {
+ 	&dev_attr_mkeys_function.attr,
+ 	&dev_attr_mkeys_function_index.attr,
+ 	&dev_attr_reset.attr,
++	&dev_attr_commit.attr,
+ 	&dev_attr_rumble_intensity_left.attr,
+ 	&dev_attr_rumble_intensity_right.attr,
+ 	&dev_attr_rumble_intensity_range.attr,
+@@ -1298,14 +1309,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 		write_addr += CLAW_RGB_FRAME_OFFSET;
+ 	}
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-
+-	return ret;
++	return 0;
+ }
+ 
+ /* Fill all zones with the same color */
+-- 
+2.56.0
+

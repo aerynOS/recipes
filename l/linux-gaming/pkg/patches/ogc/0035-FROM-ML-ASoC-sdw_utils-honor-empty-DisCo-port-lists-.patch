@@ -1,7 +1,7 @@
-From 3e21af7d4411f1dd76fdedb037eac4bfb75d0b99 Mon Sep 17 00:00:00 2001
+From e63f1a986e1c95ced2e0a9719fd5649dc3f5d14e Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 15 Oct 2026 19:39:15 -0700
-Subject: [PATCH 035/218] [FROM-ML] ASoC: sdw_utils: honor empty DisCo port
+Subject: [PATCH 035/231] [FROM-ML] ASoC: sdw_utils: honor empty DisCo port
  lists when creating DAI links
 
 The codec_info tables give each DAI a fixed direction, so a TAS2783

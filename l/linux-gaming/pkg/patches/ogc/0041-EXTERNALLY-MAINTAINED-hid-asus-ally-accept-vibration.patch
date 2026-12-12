@@ -1,7 +1,7 @@
-From b6c5ba16df227430328113b3a885763cb6751d2e Mon Sep 17 00:00:00 2001
+From 737812f08fc8b28928626e922f040b3a0207272a Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Fri, 16 Oct 2026 18:15:16 -0700
-Subject: [PATCH 041/218] [EXTERNALLY-MAINTAINED] hid-asus-ally: accept
+Subject: [PATCH 041/231] [EXTERNALLY-MAINTAINED] hid-asus-ally: accept
  vibration intensity up to 100
 
 gamepad_vibration_intensity_store() rejects values above 64, but the

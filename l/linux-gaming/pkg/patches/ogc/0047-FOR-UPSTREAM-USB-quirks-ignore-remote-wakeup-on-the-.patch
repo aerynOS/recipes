@@ -1,0 +1,52 @@
+From a72170b2c2ef65c912e3ce4b603a5a1e287cbd00 Mon Sep 17 00:00:00 2001
+From: Aaron Torres <tcboox@gmail.com>
+Date: Thu, 12 Nov 2026 15:52:19 -0600
+Subject: [PATCH 047/231] [FOR-UPSTREAM] USB: quirks: ignore remote wakeup on
+ the ROG Xbox Ally X N-KEY
+
+The ROG Xbox Ally X's gamepad MCU (0b05:1b4c) wakes the system from
+s2idle when a stick or trigger moves, so the handheld wakes in the hand
+seconds after it is suspended.
+
+hid-asus-ally disables the device's wakeup in its config interface's
+probe, but all six of its interfaces report the boot keyboard subclass
+and protocol, so usbhid_start() re-enables wakeup for every interface
+started after that one. On this machine the gamepad interface starts
+29 ms later:
+
+  asus_rog_ally 0003:0B05:1B4C.0003: Disabled wakeup capability on 1-4
+  asus_rog_ally 0003:0B05:1B4C.0006: hidraw6: USB HID v1.10 Gamepad [...] input5
+
+Mark the device USB_QUIRK_IGNORE_REMOTE_WAKEUP, so it is never made
+wakeup-capable and the order of the interfaces' probes doesn't matter.
+The power button still wakes the system.
+
+Tested with usbcore.quirks=0b05:1b4c:j on a ROG Xbox Ally X: quirks reads
+0x200, power/wakeup is absent once all interfaces have started, and the
+handheld stays asleep with the controls moving.
+
+Assisted-by: LLM
+Signed-off-by: Aaron Torres <tcboox@gmail.com>
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+---
+ drivers/usb/core/quirks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
+index a4bcbe9c913c..8fcc86f977b5 100644
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -456,6 +456,10 @@ static const struct usb_device_id usb_quirk_list[] = {
+ 	/* ASUS TUF 4K PRO - BOS descriptor fetch hangs at SuperSpeed Plus */
+ 	{ USB_DEVICE(0x0b05, 0x1ab9), .driver_info = USB_QUIRK_NO_BOS },
+ 
++	/* ASUS ROG Xbox Ally X N-KEY gamepad MCU */
++	{ USB_DEVICE(0x0b05, 0x1b4c), .driver_info =
++			USB_QUIRK_IGNORE_REMOTE_WAKEUP },
++
+ 	/* Realtek Semiconductor Corp. Mass Storage Device (Multicard Reader)*/
+ 	{ USB_DEVICE(0x0bda, 0x0151), .driver_info = USB_QUIRK_CONFIG_INTF_STRINGS },
+ 
+-- 
+2.56.0
+

@@ -1,0 +1,137 @@
+From 29d50112f5c9285aed9e418bddd7bc254063aa8e Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 16:59:06 -0800
+Subject: [PATCH 229/231] [FOR-UPSTREAM] HID: hid-lenovo-go-s: Re-queue setup
+ on a resume without a reset
+
+The driver cancels gos_cfg_setup in .suspend but has no .resume
+callback. gos_cfg_setup is only re-queued from
+hid_gos_cfg_reset_resume(), and USB calls .reset_resume only when the
+interface was reset while resuming. On a suspend that keeps the bus
+powered, which includes s2idle and runtime autosuspend, the work item
+stays cancelled.
+
+A device that suspends before cfg_setup() finished then never completes
+registration. The gamepad configuration attributes and the RGB LED stay
+absent until the next reset or reconnect.
+
+Add a resume callback that re-queues gos_cfg_setup when either
+registration flag is still clear. When registration completed, the
+callback sends nothing to the MCU. A resume without a reset leaves the
+MCU configured, so restoring the OS mode remains a job for
+.reset_resume.
+
+hid_gos_cfg_reset_resume() opens with the same decision as
+hid_gos_cfg_resume(), so it calls it and then restores the OS mode. The
+registration check moves to cfg_registered() because both paths need
+it.
+
+Fixes: e69b64d3d75eb10177f75d3d4947e032cb46eeb9 ("HID: hid-lenovo-go-s: Add suspend function and gate access under bool.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 65 ++++++++++++++++++++++++++---------
+ 1 file changed, 49 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index 37e7100f661b..1631dcab5071 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -1675,31 +1675,49 @@ static void hid_gos_cfg_remove(struct hid_device *hdev)
+ 	hid_set_drvdata(hdev, NULL);
+ }
+ 
+-static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
++static bool cfg_registered(struct gos_cfg_drvdata *drvdata)
++{
++	/* Pairs with smp_store_release from gos_cfg_setup */
++	if (!smp_load_acquire(&drvdata->gp_registered))
++		return false;
++	/* Pairs with smp_store_release from gos_cfg_setup */
++	return smp_load_acquire(&drvdata->rgb_registered);
++}
++
++static int hid_gos_cfg_resume(struct hid_device *hdev)
+ {
+ 	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
+-	bool gp_registered, rgb_registered;
+-	u8 os_mode;
+-	int ret;
+ 
+ 	if (!drvdata)
+ 		return -ENODEV;
+ 
+-	os_mode = drvdata->os_mode;
+-/* Pairs with smp_store_release from gos_cfg_setup */
+-	gp_registered = smp_load_acquire(&drvdata->gp_registered);
+-/* Pairs with smp_store_release from gos_cfg_setup */
+-	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+-	if (!gp_registered || !rgb_registered) {
+-		ret = schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2));
+-		if (!ret) {
+-			dev_err(&hdev->dev, "Failed to schedule startup delayed work\n");
+-			return -ENODEV;
+-		}
+-
++	if (cfg_registered(drvdata))
+ 		return 0;
++
++	if (!schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2))) {
++		dev_err(&hdev->dev, "Failed to schedule startup delayed work\n");
++		return -ENODEV;
+ 	}
+ 
++	return 0;
++}
++
++static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
++{
++	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
++	u8 os_mode;
++	int ret;
++
++	ret = hid_gos_cfg_resume(hdev);
++	if (ret)
++		return ret;
++
++	/* The setup work was re-queued, so the MCU is not configured yet. */
++	if (!cfg_registered(drvdata))
++		return 0;
++
++	os_mode = drvdata->os_mode;
++
+ 	ret = mcu_property_out(drvdata->hdev, SET_GAMEPAD_CFG,
+ 			       FEATURE_OS_MODE, &os_mode, 1);
+ 	if (ret < 0)
+@@ -1791,6 +1809,20 @@ static int hid_gos_reset_resume(struct hid_device *hdev)
+ 	return 0;
+ }
+ 
++static int hid_gos_resume(struct hid_device *hdev)
++{
++	int ep = get_endpoint_address(hdev);
++
++	switch (ep) {
++	case GO_S_CFG_INTF_IN:
++		return hid_gos_cfg_resume(hdev);
++	default:
++		break;
++	}
++
++	return 0;
++}
++
+ static int hid_gos_cfg_suspend(struct hid_device *hdev)
+ {
+ 	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
+@@ -1835,6 +1867,7 @@ static struct hid_driver hid_lenovo_go_s = {
+ 	.probe = hid_gos_probe,
+ 	.remove = hid_gos_remove,
+ 	.raw_event = hid_gos_raw_event,
++	.resume = pm_ptr(hid_gos_resume),
+ 	.reset_resume = pm_ptr(hid_gos_reset_resume),
+ 	.suspend = pm_ptr(hid_gos_suspend),
+ };
+-- 
+2.56.0
+

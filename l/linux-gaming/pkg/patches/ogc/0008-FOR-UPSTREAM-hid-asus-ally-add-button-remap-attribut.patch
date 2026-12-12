@@ -1,7 +1,7 @@
-From caaa8b4b27a2041895bda31145db78d116f58720 Mon Sep 17 00:00:00 2001
+From 62ad9f9e916c5106077dba45664b59f1e8723da1 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 14:58:33 +1300
-Subject: [PATCH 008/218] [FOR-UPSTREAM] hid-asus-ally: add button remap
+Subject: [PATCH 008/231] [FOR-UPSTREAM] hid-asus-ally: add button remap
  attributes
 
 Add the full set of button remapping abilities for plain remap and macro

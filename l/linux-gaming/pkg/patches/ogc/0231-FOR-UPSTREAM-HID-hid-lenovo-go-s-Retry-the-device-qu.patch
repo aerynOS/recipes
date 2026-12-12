@@ -1,0 +1,152 @@
+From 69bf09c1c88449b1828f47b2d6af606fa2bf6b9d Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Thu, 10 Dec 2026 16:59:08 -0800
+Subject: [PATCH 231/231] [FOR-UPSTREAM] HID: hid-lenovo-go-s: Retry the device
+ query when setup fails
+
+cfg_setup() queries the MCU ID, the MCU version, the touchpad
+manufacturer, the touchpad firmware version, the IMU manufacturer and
+the OS mode. If any of them fails, the work item returns and
+registration never runs. The gamepad configuration attributes and the
+RGB LED then stay missing for as long as the device is bound.
+
+The MCU is not ready the moment probe ends. hid_gos_cfg_probe() defers
+the first query for that reason, and a query can still fail on the
+first attempt.
+
+Move the queries to cfg_query_device() so they return an error code and
+let cfg_setup() re-queue the work item up to GO_S_MAX_SETUP_RETRIES
+times with a growing delay, 75 ms multiplied by the attempt number. The
+existing per-query log names the query that failed on each attempt, and
+one more log reports that setup gave up. A successful sequence clears
+the count, and the count survives suspend, so a resume spends one more
+attempt on a dead MCU instead of a fresh set of five.
+
+Fixes: 8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after device query")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-lenovo-go-s.c | 52 ++++++++++++++++++++++++++---------
+ 1 file changed, 39 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index eff1551a0d29..01eb71c18143 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -32,6 +32,7 @@
+ 
+ #define GO_S_CFG_INTF_IN	0x84
+ #define GO_S_PACKET_SIZE	64
++#define GO_S_MAX_SETUP_RETRIES	5
+ 
+ struct gos_cfg_drvdata {
+ 	/* MCU General Variables */
+@@ -41,6 +42,7 @@ struct gos_cfg_drvdata {
+ 	bool orphan_ack_pending;
+ 	struct mutex cfg_mutex; /*ensure single synchronous output report*/
+ 	int cmd_status;
++	int setup_attempts;
+ 
+ 	/* Gamepad Variables */
+ 	u8 gp_auto_sleep_time;
+@@ -1515,50 +1517,43 @@ static struct mc_subled gos_rgb_subled_info[] = {
+ 	},
+ };
+ 
+-static void cfg_setup(struct work_struct *work)
++static int cfg_query_device(struct gos_cfg_drvdata *drvdata)
+ {
+-	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+-	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
+-						       gos_cfg_setup);
+-	bool gp_registered, rgb_registered;
+ 	int ret;
+ 
+-	if (!drvdata)
+-		return;
+-
+ 	/* MCU */
+ 	ret = mcu_property_out(drvdata->hdev, GET_MCU_ID, FEATURE_NONE, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU ID: %i\n",
+ 			ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_VERSION, FEATURE_NONE, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU Version: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_MFR, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve Touchpad Manufacturer: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_VER, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve Touchpad Firmware Version: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_IMU_MFR, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve IMU Manufacturer: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_GAMEPAD_CFG, FEATURE_OS_MODE,
+@@ -1566,9 +1561,40 @@ static void cfg_setup(struct work_struct *work)
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve OS Mode: %i\n", ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static void cfg_setup(struct work_struct *work)
++{
++	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
++	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
++						       gos_cfg_setup);
++	bool gp_registered, rgb_registered;
++	int ret;
++
++	if (!drvdata)
++		return;
++
++	ret = cfg_query_device(drvdata);
++	if (ret) {
++		/* The MCU may answer late right after enumeration. */
++		drvdata->setup_attempts++;
++		if (drvdata->setup_attempts < GO_S_MAX_SETUP_RETRIES) {
++			schedule_delayed_work(&drvdata->gos_cfg_setup,
++					      msecs_to_jiffies(75 * drvdata->setup_attempts));
++			return;
++		}
++
++		dev_err(&drvdata->hdev->dev, "Giving up on device setup after %d attempts\n",
++			drvdata->setup_attempts);
+ 		return;
+ 	}
+ 
++	drvdata->setup_attempts = 0;
++
+ /* Pairs with smp_store_release from below */
+ 	gp_registered = smp_load_acquire(&drvdata->gp_registered);
+ 	if (gp_registered)
+-- 
+2.56.0
+

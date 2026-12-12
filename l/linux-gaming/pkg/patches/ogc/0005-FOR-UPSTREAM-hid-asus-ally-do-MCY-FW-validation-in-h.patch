@@ -1,7 +1,7 @@
-From 2cf31cbdfcf11d1adccbeac3af31e7d34a7cf6f9 Mon Sep 17 00:00:00 2001
+From 5011d26f4252489f8b7c7a463f29a41d5b72f504 Mon Sep 17 00:00:00 2001
 From: Luke Jones <luke@ljones.dev>
 Date: Mon, 24 Mar 2025 15:41:05 +1300
-Subject: [PATCH 005/218] [FOR-UPSTREAM] hid-asus-ally: do MCY FW validation in
+Subject: [PATCH 005/231] [FOR-UPSTREAM] hid-asus-ally: do MCY FW validation in
  hid-asus-ally
 
 Export the validate_mcu_fw_version() symbol in namespace and use in
