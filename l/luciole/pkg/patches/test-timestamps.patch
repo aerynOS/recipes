@@ -1,0 +1,221 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 12 Dec 2026 12:00:00 -0600
+Subject: [PATCH] Wait for a timestamp tick before history-guard mutations
+
+The history guards compare mtime and ctime. Some filesystems stamp both from a
+coarse clock, so a write made in the same tick as the captured revision is
+invisible: a directory that gained an entry still compares equal because
+directory size is ignored, and the thumbnail cache prune cannot order two files
+written in one tick.
+
+Wait until the clock has passed the item's revision before mutating it, and age
+cached thumbnails so the oldest-first prune is deterministic.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-12
+---
+ tests/archive_service_test.cpp  |  4 ++++
+ tests/create_service_test.cpp   |  2 ++
+ tests/rename_service_test.cpp   |  2 ++
+ tests/thumbnail_test.cpp        | 11 +++++++++++
+ tests/timestamp_tick.h          | 29 +++++++++++++++++++++++++++++
+ tests/transfer_service_test.cpp |  3 +++
+ tests/trash_service_test.cpp    |  2 ++
+ 7 files changed, 53 insertions(+)
+ create mode 100644 tests/timestamp_tick.h
+
+diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
+index b7d06bc..6d280cd 100644
+--- a/tests/archive_service_test.cpp
++++ b/tests/archive_service_test.cpp
+@@ -9,6 +9,7 @@
+ #include "operations/archive_work.h"
+ #include "operations/archive_xz_input.h"
+ #include "test_check.h"
++#include "timestamp_tick.h"
+ 
+ #include <algorithm>
+ #include <archive.h>
+@@ -1856,6 +1857,7 @@ namespace {
+       const auto opened = service.takeOpenedMember();
+       TEST_CHECK(!service.error() && opened && digest(read(*opened->location.nativePath())) == reference.sha256);
+       TEST_CHECK((fs::status(*opened->location.nativePath()).permissions() & fs::perms::owner_exec) == fs::perms::none);
++      luciole::test::waitForTimestampTick(source);
+       write(source, bytes);
+       const auto stale = fixture.root / ("rar-stale-" + std::string(reference.name));
+       TEST_CHECK(service.extract(location(source), location(stale), {}, known));
+@@ -2759,6 +2761,7 @@ esac
+           !service.error() && opened && read(*opened->location.nativePath()) == sevenZipPayload("second payload\n")
+       );
+       TEST_CHECK((fs::status(*opened->location.nativePath()).permissions() & fs::perms::owner_exec) == fs::perms::none);
++      luciole::test::waitForTimestampTick(source);
+       write(source, bytes);
+       const auto stale = fixture.root / ("sevenzip-stale-" + std::string(reference.name));
+       TEST_CHECK(service.extract(location(source), location(stale), {}, known));
+@@ -2946,6 +2949,7 @@ esac
+       TEST_CHECK(service.extract(location(source), location(selected), {"alias"}, known));
+       wait(service, pump);
+       TEST_CHECK(!service.error() && read(selected / "alias") == "XZ payload" && !fs::exists(selected / "file"));
++      luciole::test::waitForTimestampTick(source);
+       write(source, bytes);
+       const auto stale = fixture.root / ("xz-stale-" + std::to_string(variant));
+       TEST_CHECK(service.extract(location(source), location(stale), {}, known));
+diff --git a/tests/create_service_test.cpp b/tests/create_service_test.cpp
+index a6caaf9..bfbfd61 100644
+--- a/tests/create_service_test.cpp
++++ b/tests/create_service_test.cpp
+@@ -3,6 +3,7 @@
+ #include "fs/gio_interop.h"
+ #include "operations/create_service.h"
+ #include "test_check.h"
++#include "timestamp_tick.h"
+ 
+ #include <algorithm>
+ #include <array>
+@@ -690,6 +691,7 @@ namespace {
+       pump.prepare(service, parent, scenario == 0 ? luciole::CreateKind::Folder : luciole::CreateKind::EmptyFile);
+       pump.create(service, "created");
+       const auto receipt = service.snapshot().receipt;
++      luciole::test::waitForTimestampTick(created);
+       if (scenario == 0) {
+         std::ofstream(created / "keep") << "new data";
+       } else if (scenario == 1) {
+diff --git a/tests/rename_service_test.cpp b/tests/rename_service_test.cpp
+index 5a3ffef..51ce653 100644
+--- a/tests/rename_service_test.cpp
++++ b/tests/rename_service_test.cpp
+@@ -3,6 +3,7 @@
+ #include "fs/filename.h"
+ #include "operations/rename_service.h"
+ #include "test_check.h"
++#include "timestamp_tick.h"
+ 
+ #include <algorithm>
+ #include <chrono>
+@@ -277,6 +278,7 @@ namespace {
+     pump.prepare(service, fixture.root / raw);
+     pump.rename(service, "readable");
+     receipt = service.snapshot().receipt;
++    luciole::test::waitForTimestampTick(fixture.root / "readable");
+     const auto time = fs::last_write_time(fixture.root / "readable");
+     write(fixture.root / "readable", "changed");
+     fs::last_write_time(fixture.root / "readable", time);
+diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
+index 54073b9..a43c823 100644
+--- a/tests/thumbnail_test.cpp
++++ b/tests/thumbnail_test.cpp
+@@ -33,6 +33,15 @@
+ namespace {
+   namespace fs = std::filesystem;
+   using namespace std::chrono_literals;
++  // The cache prunes oldest-first by modification time; quantized filesystem timestamps would
++  // otherwise leave the order undefined.
++  void ageCacheFile(const fs::path& path) {
++    struct timespec times[2]{};
++    ::clock_gettime(CLOCK_REALTIME, &times[0]);
++    times[0].tv_sec -= 60;
++    times[1] = times[0];
++    (void)::utimensat(AT_FDCWD, path.c_str(), times, 0);
++  }
+   using luciole::GioPtr;
+   class Pump {
+   public:
+@@ -583,11 +592,13 @@ namespace {
+     );
+     const auto one = store.root() / "normal" / luciole::ThumbnailStore::filename(first);
+     const auto budget = fs::file_size(one) + 32;
++    ageCacheFile(one);
+     store.write(make(second, "source-two"), 128, budget, cancel.get());
+     const auto two = store.root() / "normal" / luciole::ThumbnailStore::filename(second);
+     TEST_CHECK(!fs::exists(one) && fs::exists(two) && fs::file_size(two) <= budget);
+     // Same budget again: the size estimate must still trigger a rescan and prune when the write would exceed it.
+     const auto third = luciole::Location::fromPath("/tmp/cache-three.png").uri();
++    ageCacheFile(two);
+     store.write(make(third, "source-three"), 128, budget, cancel.get());
+     const auto three = store.root() / "normal" / luciole::ThumbnailStore::filename(third);
+     TEST_CHECK(!fs::exists(two) && fs::exists(three));
+diff --git a/tests/timestamp_tick.h b/tests/timestamp_tick.h
+new file mode 100644
+index 0000000..6d8f0a6
+--- /dev/null
++++ b/tests/timestamp_tick.h
+@@ -0,0 +1,29 @@
++#pragma once
++
++#include <ctime>
++#include <filesystem>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace luciole::test {
++  // Some filesystems stamp mtime/ctime from a coarse clock (observed: 4 ms ticks), so a change
++  // made in the same tick as the captured revision is invisible to the history guards. Wait until
++  // the clock has clearly passed the item's current revision before mutating it.
++  inline void waitForTimestampTick(const std::filesystem::path& path) {
++    struct stat before{};
++    if (::stat(path.c_str(), &before) != 0) {
++      return;
++    }
++    const auto beforeNanos =
++        static_cast<long long>(before.st_ctim.tv_sec) * 1'000'000'000LL + before.st_ctim.tv_nsec;
++    for (int attempt = 0; attempt < 200; ++attempt) {
++      struct timespec now{};
++      ::clock_gettime(CLOCK_REALTIME, &now);
++      const auto nowNanos = static_cast<long long>(now.tv_sec) * 1'000'000'000LL + now.tv_nsec;
++      if (nowNanos > beforeNanos + 5'000'000LL) {
++        return;
++      }
++      ::usleep(1000);
++    }
++  }
++} // namespace luciole::test
+diff --git a/tests/transfer_service_test.cpp b/tests/transfer_service_test.cpp
+index 3439f7e..1842305 100644
+--- a/tests/transfer_service_test.cpp
++++ b/tests/transfer_service_test.cpp
+@@ -12,6 +12,7 @@
+ #include "operations/transfer_service.h"
+ #include "operations/transfer_staging.h"
+ #include "test_check.h"
++#include "timestamp_tick.h"
+ 
+ #include <algorithm>
+ #include <chrono>
+@@ -1632,6 +1633,7 @@ namespace {
+         receipt = service.copyReceipt();
+         retained = *service.results()[1].destination->nativePath();
+         if (scenario == 5) {
++          luciole::test::waitForTimestampTick(retained / "sub/inside");
+           write(retained / "sub/inside", "modified retained data");
+         } else {
+           fs::create_symlink("missing", f.destination("tree"));
+@@ -1640,6 +1642,7 @@ namespace {
+         const auto path = scenario == 0 ? f.destination("a") : f.destination("tree/sub/inside");
+         struct stat stamp{};
+         TEST_CHECK(::stat(path.c_str(), &stamp) == 0);
++        luciole::test::waitForTimestampTick(path);
+         write(path, scenario == 0 ? "B" : "modified");
+         const struct timespec times[]{stamp.st_atim, stamp.st_mtim};
+         TEST_CHECK(::utimensat(AT_FDCWD, path.c_str(), times, 0) == 0);
+diff --git a/tests/trash_service_test.cpp b/tests/trash_service_test.cpp
+index ce30b32..c3cfa79 100644
+--- a/tests/trash_service_test.cpp
++++ b/tests/trash_service_test.cpp
+@@ -7,6 +7,7 @@
+ #include "operations/trash_receipt.h"
+ #include "operations/trash_service.h"
+ #include "test_check.h"
++#include "timestamp_tick.h"
+ 
+ #include <algorithm>
+ #include <chrono>
+@@ -232,6 +233,7 @@ namespace {
+     pump.until([&] { return !deletion.busy(); });
+     TEST_CHECK(deletion.canEmpty() && read(root / "first/match.txt") == "permanent first");
+     deletion.cancel();
++    luciole::test::waitForTimestampTick(root / "first/match.txt");
+     write(root / "first/match.txt", "changed since search");
+     TEST_CHECK(deletion.prepareDeletion(targets));
+     pump.until([&] { return !deletion.busy(); });

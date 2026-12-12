@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 12 Dec 2026 12:00:00 -0600
+Subject: [PATCH] Wait for thumbnail jobs to finish instead of a fixed drain
+
+The resident-budget check releases its oversized previews and then only pumps
+for 150 ms, so a loaded machine still has decodes in flight and the job counts
+are non-zero. Wait for the queue to drain.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-12
+---
+ tests/thumbnail_test.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/tests/thumbnail_test.cpp b/tests/thumbnail_test.cpp
+index a43c823..02741dd 100644
+--- a/tests/thumbnail_test.cpp
++++ b/tests/thumbnail_test.cpp
+@@ -1394,6 +1394,8 @@ namespace {
+     overscan.clear();
+     thumbnails.endFrame();
+     pump.drain();
++    // Decoding the oversized previews outlasts a fixed drain on a loaded machine.
++    pump.until([&] { return thumbnails.queuedJobs() == 0 && thumbnails.activeJobs() == 0; });
+     TEST_CHECK(thumbnails.queuedJobs() == 0 && thumbnails.activeJobs() == 0);
+     const auto uncached = fixture.root / "uncached.png";
+     write(uncached, png(picture()));

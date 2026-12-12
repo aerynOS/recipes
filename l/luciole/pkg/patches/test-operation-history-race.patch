@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 12 Dec 2026 12:00:00 -0600
+Subject: [PATCH] Answer each conflict once in operation-history
+
+The worker keeps an answered conflict visible until it consumes the choice, so
+the pump loop resolves the same question twice and the gate rejects the second
+answer. Remember the last answered job and id and answer each question once.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-12
+---
+ tests/operation_history_test.cpp | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/tests/operation_history_test.cpp b/tests/operation_history_test.cpp
+index fd98f3c..2f95a91 100644
+--- a/tests/operation_history_test.cpp
++++ b/tests/operation_history_test.cpp
+@@ -94,6 +94,8 @@ namespace {
+     Owner owner;
+     OperationHub hub{workspace};
+     bool merge = true;
++    OperationJob* answeredJob = nullptr;
++    std::uint64_t answeredId = 0;
+     Session() { hub.attach(page, owner); }
+     void wait() {
+       const auto deadline = g_get_monotonic_time() + 30000000;
+@@ -102,10 +104,16 @@ namespace {
+         }
+         if (auto* job = hub.oldest(page, [](const auto& item) { return item.conflict().has_value(); })) {
+           const auto conflict = job->conflict();
+-          TEST_CHECK(job->resolve(
+-              conflict->id,
+-              merge && conflict->canMerge ? TransferConflictChoice::Merge : TransferConflictChoice::Replace
+-          ));
++          // The worker keeps an answered conflict visible until it consumes the choice, so answer
++          // each question once instead of racing a second resolve into the same question.
++          if (job != answeredJob || conflict->id != answeredId) {
++            answeredJob = job;
++            answeredId = conflict->id;
++            TEST_CHECK(job->resolve(
++                conflict->id,
++                merge && conflict->canMerge ? TransferConflictChoice::Merge : TransferConflictChoice::Replace
++            ));
++          }
+         }
+         TEST_CHECK(g_get_monotonic_time() < deadline);
+         g_usleep(1000);

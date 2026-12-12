@@ -5,4 +5,5 @@ releases:
   id: 393710
   rss: https://github.com/noctalia-dev/luciole/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-12-09)
+  # No CPE found, last checked 2026-12-09
+  cpe: ~
