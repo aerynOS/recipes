@@ -6,6 +6,9 @@ hack-config-X86_NATIVE_CPU.patch
 # Enable x86_64-v2 build optimisations
 more-ISA-levels-and-uarches-for-kernel-6.16+.patch
 
+# https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=13781efe819fdb9a5f5b786f7711214566dde6f0
+0000-ath10-set-hw_restart_disconnect-for-qca6174-hw3.2.patch
+
 # MS Surface device patches
 # https://github.com/linux-surface/kernel/tree/v7.3-surface
 surface/0001-Revert-efi-x86-Set-the-PE-COFF-header-s-NX-compat-fl.patch
@@ -88,3 +91,9 @@ ogc/0030-FROM-ML-drm-amd-display-Accept-HDMI-2.2-FRL-rates-fr.patch
 ogc/0031-FROM-ML-drm-amd-display-refresh-cached-HDMI-FreeSync.patch
 ogc/0032-FROM-ML-drm-Add-passive_vrr-properties-for-passive-d.patch
 ogc/0033-FROM-ML-drm-amd-display-Keep-FreeSync-for-HF-VSDB-VR.patch
+
+# AutoFDO per-module profile directory support
+autofdo/0001-kbuild-AutoFDO-support-per-module-profile-directory.patch
+autofdo/0002-kbuild-AutoFDO-use-per-target-profiles-at-lto-link.patch
+autofdo/0003-module-ld-emit-AutoFDO-hot-cold-text-sections.patch
+autofdo/0004-Documentation-autofdo-document-per-module-profile-dir.patch
