@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : wireplumber
-version     : "0.5.20"
-release     : 21
+version     : "0.5.21"
+release     : 22
 homepage    : https://gitlab.freedesktop.org/pipewire/wireplumber/
 upstreams   :
-    - https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.20/wireplumber-0.5.20.tar.gz : 60382562b4968713d04d314c914db3b2f95f2151e7ca19635b4dd4eddd538cc4
+    - https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.21/wireplumber-0.5.21.tar.gz : 163f8e49725a1d442c7223799fad4764b1e07b18fd8218d6a4f9b2ac3096f844
 summary     : Session / policy manager implementation for PipeWire
 description : |
     Session / policy manager implementation for PipeWire
