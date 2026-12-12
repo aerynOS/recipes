@@ -9,21 +9,22 @@ invisible: a directory that gained an entry still compares equal because
 directory size is ignored, and the thumbnail cache prune cannot order two files
 written in one tick.
 
-Wait until the clock has passed the item's revision before mutating it, and age
-cached thumbnails so the oldest-first prune is deterministic.
+Touch a probe file until the filesystem reports a later timestamp than the
+item's revision before mutating it, and age cached thumbnails so the
+oldest-first prune is deterministic.
 
 Origin: vendor
 Forwarded: not-needed
 Last-Update: 2026-12-12
 ---
- tests/archive_service_test.cpp  |  4 ++++
+ tests/archive_service_test.cpp  |  4 +++
  tests/create_service_test.cpp   |  2 ++
  tests/rename_service_test.cpp   |  2 ++
- tests/thumbnail_test.cpp        | 11 +++++++++++
- tests/timestamp_tick.h          | 29 +++++++++++++++++++++++++++++
- tests/transfer_service_test.cpp |  3 +++
+ tests/thumbnail_test.cpp        | 11 +++++++
+ tests/timestamp_tick.h          | 51 +++++++++++++++++++++++++++++++++
+ tests/transfer_service_test.cpp |  3 ++
  tests/trash_service_test.cpp    |  2 ++
- 7 files changed, 53 insertions(+)
+ 7 files changed, 75 insertions(+)
  create mode 100644 tests/timestamp_tick.h
 
 diff --git a/tests/archive_service_test.cpp b/tests/archive_service_test.cpp
@@ -138,36 +139,58 @@ index 54073b9..a43c823 100644
      TEST_CHECK(!fs::exists(two) && fs::exists(three));
 diff --git a/tests/timestamp_tick.h b/tests/timestamp_tick.h
 new file mode 100644
-index 0000000..6d8f0a6
+index 0000000..55cc2b7
 --- /dev/null
 +++ b/tests/timestamp_tick.h
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,51 @@
 +#pragma once
 +
++#include <chrono>
 +#include <ctime>
 +#include <filesystem>
++#include <fstream>
++#include <print>
 +#include <sys/stat.h>
 +#include <unistd.h>
 +
 +namespace luciole::test {
-+  // Some filesystems stamp mtime/ctime from a coarse clock (observed: 4 ms ticks), so a change
-+  // made in the same tick as the captured revision is invisible to the history guards. Wait until
-+  // the clock has clearly passed the item's current revision before mutating it.
++  // Some filesystems stamp mtime/ctime from a coarse clock, so a change made in the same tick as
++  // the captured revision is invisible to the history guards. Touch a probe file until the
++  // filesystem itself reports a later timestamp than the item's revision, then mutate the item.
 +  inline void waitForTimestampTick(const std::filesystem::path& path) {
++    const auto nanos = [](const timespec& value) {
++      return static_cast<long long>(value.tv_sec) * 1'000'000'000LL + value.tv_nsec;
++    };
 +    struct stat before{};
 +    if (::stat(path.c_str(), &before) != 0) {
++      std::println(stderr, "[diag] tick wait {}: stat failed", path.string());
 +      return;
 +    }
-+    const auto beforeNanos =
-+        static_cast<long long>(before.st_ctim.tv_sec) * 1'000'000'000LL + before.st_ctim.tv_nsec;
-+    for (int attempt = 0; attempt < 200; ++attempt) {
-+      struct timespec now{};
-+      ::clock_gettime(CLOCK_REALTIME, &now);
-+      const auto nowNanos = static_cast<long long>(now.tv_sec) * 1'000'000'000LL + now.tv_nsec;
-+      if (nowNanos > beforeNanos + 5'000'000LL) {
-+        return;
++    const auto probe = path.parent_path() / (".luciole-tick-" + std::to_string(::getpid()));
++    const auto started = std::chrono::steady_clock::now();
++    int attempts = 0;
++    for (; attempts < 2000; ++attempts) {
++      {
++        std::ofstream(probe, std::ios::app) << 'x';
++      }
++      struct stat now{};
++      if (::stat(probe.c_str(), &now) == 0 && nanos(now.st_ctim) > nanos(before.st_ctim)) {
++        break;
 +      }
 +      ::usleep(1000);
++    }
++    std::error_code ignored;
++    std::filesystem::remove(probe, ignored);
++    static int printed = 0;
++    if (printed++ < 200) {
++      const auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(
++                               std::chrono::steady_clock::now() - started
++      )
++                               .count();
++      std::println(
++          stderr, "[diag] tick wait {}: item ct={}.{:09} attempts={} elapsed={}us", path.string(),
++          static_cast<long long>(before.st_ctim.tv_sec), static_cast<long>(before.st_ctim.tv_nsec), attempts, elapsed
++      );
 +    }
 +  }
 +} // namespace luciole::test
