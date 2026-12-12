@@ -3,7 +3,7 @@
 
 name        : pkgset-aeryn-cosmic
 version     : "2026.08" # I guess let's just match the OS version for now
-release     : 8
+release     : 9
 homepage    : https://aerynos.com/
 # No upstreams!
 summary     : pkgset virtual packages - COSMIC Desktop
@@ -55,6 +55,7 @@ packages    :
         description: |
             COSMIC Desktop plus recommended applications
         rundeps:
+            - binary(cosmic-ext-calculator)
             - binary(cosmic-monitor)
             - binary(cosmic-player)
             - cosmic-sound-theme
