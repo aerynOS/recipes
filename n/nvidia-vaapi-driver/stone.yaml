@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nvidia-vaapi-driver
-version     : "0.0.18"
-release     : 1
+version     : "0.0.19"
+release     : 2
 homepage    : https://github.com/elFarto/nvidia-vaapi-driver
 upstreams   :
-    - https://github.com/elFarto/nvidia-vaapi-driver/archive/refs/tags/v0.0.18.tar.gz : 7459205cd1719a5865ab9c8969723c27e9863add5e7229e8e56c5f8816017b2a
+    - https://github.com/elFarto/nvidia-vaapi-driver/archive/refs/tags/v0.0.19.tar.gz : 5decce34d4ebf2640aad6d694218e985f33af6b126b70ab8616c287192d5f677
 summary     : VA-API implementation using NVIDIA's NVDEC
 description : |
     A VA-API driver that translates VA-API decode calls into NVIDIA's NVDEC hardware decoder, allowing applications such as Firefox to use hardware video decoding on NVIDIA GPUs. Decode only; it does not provide VA-API encoding.
