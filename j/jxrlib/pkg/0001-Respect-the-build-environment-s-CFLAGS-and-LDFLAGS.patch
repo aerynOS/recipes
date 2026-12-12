@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 12 Dec 2026 10:55:41 -0600
+Subject: [PATCH] Respect the build environment's CFLAGS and LDFLAGS
+
+Pass the environment's CFLAGS through EXTRA_CFLAGS and use LDFLAGS when
+linking, so the distribution's compiler, optimisation and hardening flags
+are applied. Use python3, which is what the build environment provides.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-12
+---
+ Makefile | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index f8268af..f6a09c9 100644
+--- a/Makefile
++++ b/Makefile
+@@ -29,7 +29,7 @@
+ ##
+ build: all
+ 
+-CC=cc
++CC ?= cc
+ 
+ DIR_SRC=$(CURDIR)
+ DIR_SYS=image/sys
+@@ -73,7 +73,7 @@ endif
+ 
+ CD=cd
+ MK_DIR=mkdir -p
+-CFLAGS=-I. -Icommon/include -I$(DIR_SYS) $(ENDIANFLAG) -D__ANSI__ -DNDEBUG -DDISABLE_PERF_MEASUREMENT -w $(PICFLAG) -O
++CFLAGS=-I. -Icommon/include -I$(DIR_SYS) $(ENDIANFLAG) -D__ANSI__ -DNDEBUG -DDISABLE_PERF_MEASUREMENT -w $(PICFLAG) -O $(EXTRA_CFLAGS)
+ 
+ STATIC_LIBRARIES=$(DIR_BUILD)/libjxrglue.a $(DIR_BUILD)/libjpegxr.a
+ SHARED_LIBRARIES=$(DIR_BUILD)/libjxrglue.so $(DIR_BUILD)/libjpegxr.so
+@@ -133,7 +133,7 @@ $(DIR_BUILD)/libjpegxr.a: $(OBJ_ENC) $(OBJ_DEC) $(OBJ_SYS)
+ 
+ $(DIR_BUILD)/libjpegxr.so: $(OBJ_ENC) $(OBJ_DEC) $(OBJ_SYS)
+ 	$(MK_DIR) $(@D)
+-	$(CC) -shared $? -o $@
++	$(CC) -shared $(LDFLAGS) $? -o $@
+ 
+ ##--------------------------------
+ ##
+@@ -171,7 +171,7 @@ $(DIR_BUILD)/libjxrglue.a: $(OBJ_GLUE) $(OBJ_TEST)
+ 
+ $(DIR_BUILD)/libjxrglue.so: $(OBJ_GLUE) $(OBJ_TEST)
+ 	$(MK_DIR) $(@D)
+-	$(CC) -shared $? -o $@
++	$(CC) -shared $(LDFLAGS) $? -o $@
+ 
+ ##--------------------------------
+ ##
+@@ -181,7 +181,7 @@ ENCAPP=JxrEncApp
+ 
+ $(DIR_BUILD)/$(ENCAPP): $(DIR_SRC)/$(DIR_EXEC)/$(ENCAPP).c $(LIBRARIES)
+ 	$(MK_DIR) $(@D)
+-	$(CC) $< -o $@ $(CFLAGS) -I$(DIR_GLUE) -I$(DIR_TEST) $(LIBS)
++	$(CC) $(LDFLAGS) $< -o $@ $(CFLAGS) -I$(DIR_GLUE) -I$(DIR_TEST) $(LIBS)
+ 
+ ##--------------------------------
+ ##
+@@ -192,7 +192,7 @@ DECAPP=JxrDecApp
+ 
+ $(DIR_BUILD)/$(DECAPP): $(DIR_SRC)/$(DIR_EXEC)/$(DECAPP).c $(LIBRARIES)
+ 	$(MK_DIR) $(@D)
+-	$(CC) $< -o $@ $(CFLAGS) -I$(DIR_GLUE) -I$(DIR_TEST) $(LIBS)
++	$(CC) $(LDFLAGS) $< -o $@ $(CFLAGS) -I$(DIR_GLUE) -I$(DIR_TEST) $(LIBS)
+ 
+ ##--------------------------------
+ ##
+@@ -204,7 +204,7 @@ clean:
+ 	rm -rf $(DIR_BUILD)/*App $(DIR_BUILD)/*.o $(DIR_BUILD)/libj*.a $(DIR_BUILD)/libj*.so $(DIR_BUILD)/libjxr.pc
+ 
+ $(DIR_BUILD)/libjxr.pc: $(DIR_SRC)/libjxr.pc.in
+-	@python -c 'import os; d = { "DIR_INSTALL": "$(DIR_INSTALL)", "JXR_VERSION": "$(JXR_VERSION)", "JXR_ENDIAN": "$(ENDIANFLAG)" }; fin = open("$<", "r"); fout = open("$@", "w+"); fout.writelines( [ l % d for l in fin.readlines()])'
++	@python3 -c 'import os; d = { "DIR_INSTALL": "$(DIR_INSTALL)", "JXR_VERSION": "$(JXR_VERSION)", "JXR_ENDIAN": "$(ENDIANFLAG)" }; fin = open("$<", "r"); fout = open("$@", "w+"); fout.writelines( [ l % d for l in fin.readlines()])'
+ 
+ install: all $(DIR_BUILD)/libjxr.pc
+ 	install -d $(DIR_INSTALL)/lib/pkgconfig $(DIR_INSTALL)/bin $(DIR_INSTALL)/include/libjxr/common  $(DIR_INSTALL)/include/libjxr/image/x86 $(DIR_INSTALL)/include/libjxr/glue $(DIR_INSTALL)/include/libjxr/test $(DIR_INSTALL)/share/doc/jxr-$(JXR_VERSION)
+

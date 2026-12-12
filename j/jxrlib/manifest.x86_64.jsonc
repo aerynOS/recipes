@@ -1,0 +1,83 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"jxrlib": {
+			"build-depends": [
+				"binary(python3)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libjpegxr.so",
+				"/usr/lib/libjxrglue.so",
+				"/usr/share/licenses/jxrlib/LICENSE"
+			],
+			"name": "jxrlib",
+			"provides": [
+				"soname(libjpegxr.so(x86_64))",
+				"soname(libjxrglue.so(x86_64))"
+			]
+		},
+		"jxrlib-devel": {
+			"build-depends": [
+				"binary(python3)"
+			],
+			"depends": [
+				"jxrlib"
+			],
+			"files": [
+				"/usr/include/libjxr/common/guiddef.h",
+				"/usr/include/libjxr/common/wmsal.h",
+				"/usr/include/libjxr/common/wmspecstring.h",
+				"/usr/include/libjxr/common/wmspecstrings_adt.h",
+				"/usr/include/libjxr/common/wmspecstrings_strict.h",
+				"/usr/include/libjxr/common/wmspecstrings_undef.h",
+				"/usr/include/libjxr/glue/JXRGlue.h",
+				"/usr/include/libjxr/glue/JXRMeta.h",
+				"/usr/include/libjxr/glue/JXRVersion.h",
+				"/usr/include/libjxr/image/ansi.h",
+				"/usr/include/libjxr/image/common.h",
+				"/usr/include/libjxr/image/decode.h",
+				"/usr/include/libjxr/image/encode.h",
+				"/usr/include/libjxr/image/memory_lim.h",
+				"/usr/include/libjxr/image/perfTimer.h",
+				"/usr/include/libjxr/image/strTransform.h",
+				"/usr/include/libjxr/image/strcodec.h",
+				"/usr/include/libjxr/image/windowsmediaphoto.h",
+				"/usr/include/libjxr/image/x86/x86.h",
+				"/usr/include/libjxr/image/xplatform_image.h",
+				"/usr/include/libjxr/test/JXRTest.h",
+				"/usr/lib/pkgconfig/libjxr.pc"
+			],
+			"name": "jxrlib-devel",
+			"provides": [
+				"pkgconfig(libjxr)"
+			]
+		},
+		"jxrlib-tools": {
+			"build-depends": [
+				"binary(python3)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libjxrglue.so(x86_64))"
+			],
+			"files": [
+				"/usr/bin/JxrDecApp",
+				"/usr/bin/JxrEncApp"
+			],
+			"name": "jxrlib-tools",
+			"provides": [
+				"binary(JxrDecApp)",
+				"binary(JxrEncApp)"
+			]
+		}
+	},
+	"source-name": "jxrlib",
+	"source-release": "1",
+	"source-version": "1.4.8"
+}
