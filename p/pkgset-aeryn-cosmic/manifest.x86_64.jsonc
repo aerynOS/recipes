@@ -47,6 +47,7 @@
 		},
 		"pkgset-aeryn-cosmic-recommended": {
 			"depends": [
+				"binary(cosmic-ext-calculator)",
 				"binary(cosmic-monitor)",
 				"binary(cosmic-player)",
 				"cosmic-sound-theme",
@@ -60,6 +61,6 @@
 		}
 	},
 	"source-name": "pkgset-aeryn-cosmic",
-	"source-release": "8",
+	"source-release": "9",
 	"source-version": "2026.08"
 }
