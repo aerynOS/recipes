@@ -37,6 +37,7 @@
 			"files": [
 				"/usr/bin/localsend",
 				"/usr/bin/localsend-cli",
+				"/usr/lib/localsend/data",
 				"/usr/lib/localsend/libapp.so",
 				"/usr/lib/localsend/libdesktop_drop_plugin.so",
 				"/usr/lib/localsend/libdynamic_color_plugin.so",
@@ -53,6 +54,7 @@
 				"/usr/lib/localsend/liburl_launcher_linux_plugin.so",
 				"/usr/lib/localsend/libwindow_manager_plugin.so",
 				"/usr/lib/localsend/libyaru_window_linux_plugin.so",
+				"/usr/lib/localsend/localsend_app",
 				"/usr/lib/localsend/server",
 				"/usr/share/applications/org.localsend.localsend_app.desktop",
 				"/usr/share/icons/hicolor/512x512/apps/localsend.png",
@@ -113,6 +115,6 @@
 		}
 	},
 	"source-name": "localsend",
-	"source-release": "2",
-	"source-version": "1.19.0"
+	"source-release": "3",
+	"source-version": "1.19.1"
 }

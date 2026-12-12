@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : localsend
-version     : "1.19.0"
-release     : 2
+version     : "1.19.1"
+release     : 3
 homepage    : https://localsend.org/
 upstreams   :
-    - https://github.com/localsend/localsend/archive/refs/tags/v1.19.0.tar.gz:
-        hash: 2906534b592685b98692d934805dbedd8158d62eec9931874250a010bfffa79b
+    - https://github.com/localsend/localsend/archive/refs/tags/v1.19.1.tar.gz:
+        hash: cfcafb6d75f22bf204ecd91c25034addb3f893643600c9be1f8736a24dc41cad
         unpackdir: localsend
     # https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json
-    # Check .fvmrc for exact version when updating
+    # Check https://github.com/localsend/localsend/blob/v1.19.1/.fvmrc for exact version when updating
     - https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.41.9-stable.tar.xz:
         hash: cf2631dde02570733921a530f47a96abe896b5e334682d2743c29530ea88bb2e
         unpackdir: localsend/flutter
@@ -34,7 +34,6 @@ environment : |
 setup       : |
     %patch %(pkgdir)/cargokit-system-rust.patch
     %patch %(pkgdir)/set-flutter-paths.patch
-    %patch %(pkgdir)/tray-icon.patch
 
     %cargo_fetch
 
@@ -59,10 +58,18 @@ install     : |
 
     %cargo_install %(name)-cli
     %install_exe %(cargo_target_dir)/server -t %(installroot)%(libdir)/%(name)/
-    %install_exe ${_build_folder}/%(name)_app %(installroot)%(bindir)/%(name)
+
+    # Move the real executable next to bundled libs, this lets us keep a
+    # symlink to %(datadir) so when localsend looks up the assets folder
+    # by appending "data" to the binary path location, it would look up
+    # /usr/lib/localsend/data leading to -> /usr/share/localsend
+    # this is a fix for version information needing a lookup in the assets folder
+    %install_exe ${_build_folder}/%(name)_app -t %(installroot)%(libdir)/%(name)
+    ln -srv %(installroot)%(libdir)/%(name)/%(name)_app %(installroot)%(bindir)/%(name)
+    ln -srv %(installroot)%(datadir)/%(name) %(installroot)%(libdir)/%(name)/data
 
     # keep an rpath pointing at the bundled libs
-    patchelf --set-rpath "%(libdir)/%(name)" %(installroot)%(bindir)/%(name)
+    patchelf --set-rpath '$ORIGIN' %(installroot)%(libdir)/%(name)/%(name)_app
     for lib in %(installroot)%(libdir)/%(name)/*.so; do
         patchelf --set-rpath '$ORIGIN' "${lib}"
     done
