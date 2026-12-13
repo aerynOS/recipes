@@ -1,0 +1,21 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"perl-role-tiny": {
+			"depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/share/man/man3/Role::Tiny.3",
+				"/usr/share/man/man3/Role::Tiny::With.3",
+				"/usr/share/perl5/vendor_perl/Role/Tiny.pm",
+				"/usr/share/perl5/vendor_perl/Role/Tiny/With.pm"
+			],
+			"name": "perl-role-tiny"
+		}
+	},
+	"source-name": "perl-role-tiny",
+	"source-release": "1",
+	"source-version": "2.002005"
+}
