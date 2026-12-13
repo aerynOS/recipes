@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-automat
+version     : "25.4.16"
+release     : 1
+homepage    : https://pypi.org/project/automat
+upstreams   :
+    - https://pypi.debian.net/automat/automat-25.4.16.tar.gz : 0017591a5477066e90d26b0e696ddc143baafd87b588cfac8100bc6be9634de0
+summary     : Self-service finite-state machines for the programmer on the go
+description : |
+    Automat is a library for concise, idiomatic Python expression of finite-state automata (particularly deterministic finite-state transducers).
+license     : MIT
+builddeps   :
+    - python(hatch-vcs)
+    - python(setuptools)
+    - python(setuptools-scm)
+    - python(wheel)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install

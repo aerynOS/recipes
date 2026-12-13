@@ -1,0 +1,80 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"python-automat": {
+			"build-depends": [
+				"python(hatch-vcs)",
+				"python(setuptools)",
+				"python(setuptools-scm)",
+				"python(wheel)"
+			],
+			"depends": [
+				"python-libs"
+			],
+			"files": [
+				"/usr/bin/automat-visualize",
+				"/usr/lib/python3.14/site-packages/automat-25.4.16.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/automat-25.4.16.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/automat-25.4.16.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/automat-25.4.16.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/automat-25.4.16.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/automat-25.4.16.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/automat/__init__.py",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/__init__.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/__init__.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_core.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_core.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_discover.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_discover.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_introspection.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_introspection.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_methodical.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_methodical.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_runtimeproto.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_runtimeproto.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_typed.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_typed.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_visualize.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/__pycache__/_visualize.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_core.py",
+				"/usr/lib/python3.14/site-packages/automat/_discover.py",
+				"/usr/lib/python3.14/site-packages/automat/_introspection.py",
+				"/usr/lib/python3.14/site-packages/automat/_methodical.py",
+				"/usr/lib/python3.14/site-packages/automat/_runtimeproto.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/__init__.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/__init__.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/__init__.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_core.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_core.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_discover.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_discover.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_methodical.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_methodical.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_trace.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_trace.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_type_based.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_type_based.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_visualize.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/__pycache__/test_visualize.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/automat/_test/test_core.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/test_discover.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/test_methodical.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/test_trace.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/test_type_based.py",
+				"/usr/lib/python3.14/site-packages/automat/_test/test_visualize.py",
+				"/usr/lib/python3.14/site-packages/automat/_typed.py",
+				"/usr/lib/python3.14/site-packages/automat/_visualize.py",
+				"/usr/lib/python3.14/site-packages/automat/py.typed"
+			],
+			"name": "python-automat",
+			"provides": [
+				"binary(automat-visualize)",
+				"python(automat)"
+			]
+		}
+	},
+	"source-name": "python-automat",
+	"source-release": "1",
+	"source-version": "25.4.16"
+}
