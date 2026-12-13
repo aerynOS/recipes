@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libwpg
+version     : "0.3.5"
+release     : 1
+homepage    : https://libwpg.sourceforge.net/
+upstreams   :
+    - https://downloads.sourceforge.net/sourceforge/libwpg/libwpg-0.3.5.tar.xz : c877a89043fd8b7683e16debc78f53bf6bb0a8995575ac0d9e59cd134de44ddb
+summary     : Library for importing WordPerfect Graphics images
+description : |
+    libwpg is a library for parsing graphics in the WPG (WordPerfect Graphics) format,
+    the format used among others in Corel software such as WordPerfect and Presentations.
+license     : LGPL-2.1-or-later OR MPL-2.0
+builddeps   :
+    - cmake(Boost)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-generators-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+    - pkgconfig(libwpd-0.10)
+setup       : |
+    %configure \
+        --disable-static \
+        --disable-werror \
+        --without-docs
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    - "%(name)-tools":
+        summary: Tools to transform WordPerfect Graphics images into other formats
+        description: Tools to transform WordPerfect Graphics images into other formats
+        paths:
+            - /usr/bin/
