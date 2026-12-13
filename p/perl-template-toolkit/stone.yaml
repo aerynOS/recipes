@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-template-toolkit
+version     : "3.106"
+release     : 1
+homepage    : https://metacpan.org/pod/Template
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz : c7474050be80201f1fb55f0a569b9c0ab6c1c3f0cebbd7e601bda9b4046eec85
+summary     : Template processing system
+description : |
+    The Template Toolkit is a fast, flexible and highly extensible template processing system.
+license     : Artistic-1.0-Perl
+builddeps   :
+    - perl-appconfig
+    - perl-devel
+rundeps     :
+    - binary(perl)
+    - perl-appconfig
+setup       : |
+    %perl_setup TT_ACCEPT=y
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3
