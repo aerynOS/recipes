@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libcamera
+version     : "0.8.0"
+release     : 1
+homepage    : https://libcamera.org
+upstreams   :
+    - https://gitlab.freedesktop.org/camera/libcamera/-/archive/v0.8.0/libcamera-v0.8.0.tar.gz : 89a7b743ac8660d9b53f58e4647be1d96c0b572f8a4bb0625806b5673ff493a5
+summary     : A complex camera support library for Linux
+description : |
+    libcamera is an open source camera stack and framework for Linux. It handles the complex image
+    processing pipelines of modern cameras (ISPs, sensors and 3A algorithms) and exposes them through a
+    single C++ API, along with the cam utility and a V4L2 compatibility layer.
+license     :
+    - Apache-2.0
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC-BY-4.0
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+    - MIT
+builddeps   :
+    - binary(openssl)
+    - pkgconfig(egl)
+    - pkgconfig(glesv2)
+    - pkgconfig(libcrypto)
+    - pkgconfig(libdrm)
+    - pkgconfig(libdw)
+    - pkgconfig(libevent_pthreads)
+    - pkgconfig(libjpeg)
+    - pkgconfig(libtiff-4)
+    - pkgconfig(libudev)
+    - pkgconfig(libunwind)
+    - pkgconfig(yaml-0.1)
+    - python(jinja2)
+    - python(ply)
+    - python(pyyaml)
+    # libyuv ships no pkg-config file; libcamera falls back to cxx.find_library()
+    - libyuv-devel
+setup       : |
+    %meson \
+        -Dpipelines=ipu3,simple,uvcvideo,virtual \
+        -Ddocumentation=disabled \
+        -Dgstreamer=disabled \
+        -Dlc-compliance=disabled \
+        -Dpycamera=disabled \
+        -Dqcam=disabled \
+        -Dtest=false \
+        -Dtracing=disabled \
+        -Dv4l2=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+packages    :
+    # IPA modules and the V4L2 compatibility layer are runtime plugins, not development files
+    - "%(name)":
+        paths:
+            - /usr/lib/libcamera/ipa/*.so
+            - /usr/lib/libcamera/libcamera/v4l2-compat.so
