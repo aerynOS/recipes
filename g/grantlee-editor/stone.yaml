@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : grantlee-editor
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/pim/grantlee-editor
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/grantlee-editor-26.12.0.tar.xz : 6848f54035e213151b485e45630721a95a31b77761372a0baddc08af7e8a4b1e
+summary     : Theme editors for KDE PIM
+description : |
+    Editors for the themes used by KDE PIM: contact themes, contact print themes and KMail message header themes.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - MIT
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Mime)
+    - cmake(KF6SyntaxHighlighting)
+    - cmake(KF6TextCustomEditor)
+    - cmake(KF6XmlGui)
+    - cmake(KPim6AkonadiContactWidgets)
+    - cmake(KPim6GrantleeTheme)
+    - cmake(KPim6IMAP)
+    - cmake(KPim6MessageViewer)
+    - cmake(KPim6PimCommon)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
