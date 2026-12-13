@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : maven
-version     : "3.10.2"
-release     : 7
+version     : "3.10.3"
+release     : 8
 homepage    : https://maven.apache.org
 upstreams   :
-    - https://dlcdn.apache.org/maven/maven-3/3.10.2/source/apache-maven-3.10.2-src.tar.gz:
-        hash: 40351e9095938b69a391ff47018530491926be9cd4692cef394c27f26c28982b
+    - https://dlcdn.apache.org/maven/maven-3/3.10.3/source/apache-maven-3.10.3-src.tar.gz:
+        hash: cf71a9ef4510d09054a8e1d7f44f5d3ba75afc333554c09483882e11817cf895
         unpackdir: "maven"
 
     # Comment out this section if bootstrapping isn't necessary
