@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cantor
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/cantor/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/cantor-26.12.0.tar.xz : e35d573ee74a3d9a80cb22603cf85a277287659f56ce2d274d56b3dc6df909f7
+summary     : Frontend to mathematical software
+description : |
+    Cantor is a front-end to powerful mathematics and statistics packages. It provides a worksheet-based graphical
+    user interface and supports backends for KAlgebra, Lua, Maxima, Octave, Python, Qalculate, Sage and Scilab.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+builddeps   :
+    - binary(update-mime-database)
+    - cmake(Analitza6)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Parts)
+    - cmake(KF6SyntaxHighlighting)
+    - cmake(KF6TextEditor)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Help)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6WebEngineCore)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(libqalculate)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(libxslt)
+    - pkgconfig(luajit)
+    - pkgconfig(poppler-qt6)
+    - pkgconfig(python3)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and maxima, octave, sage or scilab, otherwise nearly every test is skipped
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
