@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kirigami-gallery
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kirigami2.gallery/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kirigami-gallery-26.12.0.tar.xz : 8f8af269f1b1c55baf84e30e1cc0c48eeaa3b0a8dd092be4a4974bfe5df7d086
+summary     : Shows examples of Kirigami components and allows you to play with them
+description : |
+    Example application which uses all features from Kirigami, including links to the source code, tips on
+    how to use the components and links to the corresponding HIG pages and code examples.
+license     : LGPL-2.0-or-later
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6ItemModels)
+    - cmake(KF6Kirigami)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
