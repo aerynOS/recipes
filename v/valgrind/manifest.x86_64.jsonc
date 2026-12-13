@@ -151,6 +151,7 @@
 				"/usr/lib/valgrind/valgrind/s390x-vx-linux.xml",
 				"/usr/lib/valgrind/valgrind/valgrind-monitor-def.py",
 				"/usr/lib/valgrind/valgrind/valgrind-monitor.py",
+				"/usr/lib/valgrind/valgrind/valgrind-vgdb.py",
 				"/usr/lib/valgrind/valgrind/vgpreload_core-amd64-linux.so",
 				"/usr/lib/valgrind/valgrind/vgpreload_dhat-amd64-linux.so",
 				"/usr/lib/valgrind/valgrind/vgpreload_drd-amd64-linux.so",
@@ -395,6 +396,6 @@
 		}
 	},
 	"source-name": "valgrind",
-	"source-release": "14",
-	"source-version": "3.28.0"
+	"source-release": "15",
+	"source-version": "3.28.1"
 }
