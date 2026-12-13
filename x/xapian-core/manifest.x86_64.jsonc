@@ -627,7 +627,7 @@
 			],
 			"files": [
 				"/usr/lib/libxapian.so.45",
-				"/usr/lib/libxapian.so.45.2.0"
+				"/usr/lib/libxapian.so.45.2.1"
 			],
 			"name": "xapian-core-libs",
 			"provides": [
@@ -636,6 +636,6 @@
 		}
 	},
 	"source-name": "xapian-core",
-	"source-release": "7",
-	"source-version": "2.2.0"
+	"source-release": "8",
+	"source-version": "2.2.1"
 }
