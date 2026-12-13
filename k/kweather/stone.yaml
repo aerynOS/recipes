@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kweather
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kweather/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kweather-26.12.0.tar.xz : 7e7c9a42076f41d104c4e64cf21f84d68e8344c3e6317c7c74f7fac33561848f
+summary     : View real-time weather forecasts
+description : |
+    A convergent weather application for Plasma. Has flat and dynamic/animated views for showing forecasts and
+    other information.
+license     :
+    - Apache-2.0
+    - BSD-3-Clause
+    - CC-BY-4.0
+    - CC0-1.0
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6Holidays)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6Notifications)
+    - cmake(KF6Runner)
+    - cmake(KWeatherCore)
+    - cmake(Plasma)
+    - cmake(Qt6Charts)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6OpenGL)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
