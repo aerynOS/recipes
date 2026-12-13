@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cdrdao
+version     : 1.3.0
+release     : 1
+homepage    : https://cdrdao.sourceforge.net/
+upstreams   :
+    - https://github.com/cdrdao/cdrdao/releases/download/rel_1_3_0/cdrdao-1.3.0.tar.bz2 : b759f90e471311b2fc1e18cf8e872f300a8504ffa9fd8cd15d5f44b68c1cc092
+summary     : Records audio/data CD-Rs in disk-at-once mode
+description : |
+    cdrdao records audio and data CD-Rs in disk-at-once (DAO) mode based on a textual description of the
+    CD contents (a TOC file). It also provides tools to read discs into TOC/image files, and to convert
+    between TOC and CUE files.
+license     : GPL-2.0-or-later
+builddeps   :
+    - pkgconfig(ao)
+    - pkgconfig(flac++)
+    - pkgconfig(lame)
+    - pkgconfig(mad)
+    - pkgconfig(samplerate)
+    - pkgconfig(vorbisfile)
+setup       : |
+    # gcdmaster (the GTK frontend) is not wanted
+    %configure \
+        --with-flac-support \
+        --with-lame \
+        --with-mp3-support \
+        --with-ogg-support \
+        --without-gcdmaster
+build       : |
+    %make
+install     : |
+    %make_install
+# check       : |
+#     # Needs perl
+#     pushd testtocs
+#     perl ./test | tee test.log
+#     grep -q FAIL test.log && exit 1
+#     popd

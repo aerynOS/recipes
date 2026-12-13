@@ -1,0 +1,54 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"cdrdao": {
+			"build-depends": [
+				"pkgconfig(ao)",
+				"pkgconfig(flac++)",
+				"pkgconfig(lame)",
+				"pkgconfig(mad)",
+				"pkgconfig(samplerate)",
+				"pkgconfig(vorbisfile)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libFLAC++.so.11(x86_64))",
+				"soname(libao.so.4(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libmad.so.0(x86_64))",
+				"soname(libmp3lame.so.0(x86_64))",
+				"soname(libsamplerate.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libvorbisfile.so.3(x86_64))"
+			],
+			"files": [
+				"/usr/bin/cdrdao",
+				"/usr/bin/cue2toc",
+				"/usr/bin/toc2cddb",
+				"/usr/bin/toc2cdt",
+				"/usr/bin/toc2cue",
+				"/usr/bin/toc2mp3",
+				"/usr/share/cdrdao/drivers",
+				"/usr/share/man/man1/cdrdao.1",
+				"/usr/share/man/man1/cue2toc.1",
+				"/usr/share/man/man1/toc2cddb.1",
+				"/usr/share/man/man1/toc2cdt.1",
+				"/usr/share/man/man1/toc2cue.1"
+			],
+			"name": "cdrdao",
+			"provides": [
+				"binary(cdrdao)",
+				"binary(cue2toc)",
+				"binary(toc2cddb)",
+				"binary(toc2cdt)",
+				"binary(toc2cue)",
+				"binary(toc2mp3)"
+			]
+		}
+	},
+	"source-name": "cdrdao",
+	"source-release": "1",
+	"source-version": "1.3.0"
+}
