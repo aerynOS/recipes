@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : step
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/step/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/step-26.12.0.tar.xz : 3fd5a430b7822d7748fd3aa547cb0620d403598e7dc38e0e2e90025ae2bf8e08
+summary     : Interactive physical simulator
+description : |
+    Step is an interactive physical simulator. You place bodies on the scene, add forces such as gravity or
+    springs, then click Simulate and Step shows you how the scene evolves according to the laws of physics. Every
+    property of the bodies and forces can be changed, even during the simulation.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-3.0-only
+builddeps   :
+    - binary(python3)
+    - binary(update-mime-database)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Eigen3)
+    - cmake(KF6Config)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Plotting)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6OpenGLWidgets)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Xml)
+    - pkgconfig(gsl)
+    - pkgconfig(libqalculate)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
