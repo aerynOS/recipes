@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-appconfig
+version     : "1.71"
+release     : 1
+homepage    : https://metacpan.org/pod/AppConfig
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/N/NE/NEILB/AppConfig-1.71.tar.gz : 1177027025ecb09ee64d9f9f255615c04db5e14f7536c344af632032eb887b0f
+summary     : Perl module for reading configuration files and parsing command line arguments
+description : |
+    AppConfig is a bundle of Perl modules for reading configuration files and parsing command line arguments.
+license     : Artistic-1.0-Perl
+rundeps     :
+    - binary(perl)
+setup       : |
+    %perl_setup
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make test
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3
