@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cosmic-ext-calendar
+version     : "0.2.1"
+release     : 1
+homepage    : https://github.com/cosmic-ext-orbit/cosmic-ext-calendar
+upstreams   :
+    - https://github.com/cosmic-ext-orbit/cosmic-ext-calendar/archive/refs/tags/0.2.1.tar.gz : 60544e6c38e3b9011b23616a111b273db9e8c3cee1f2327dd947f6dfc7d73a64
+summary     : A calendar application for the COSMIC™ desktop
+description : |
+    A calendar application for the COSMIC™ desktop
+license     : GPL-3.0-or-later
+networking  : true
+builddeps   :
+    - binary(just)
+    - pkgconfig(libssl)
+    - pkgconfig(xkbcommon)
+setup       : |
+    %patch %(pkgdir)/0001-Add-target-dir-env-var.patch
+
+    %cargo_fetch
+build       : |
+    %cargo_build
+install     : |
+    CARGO_TARGET_DIR="target/%(target_triple)" just rootdir=%(installroot) install
