@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-moo
+version     : "2.005005"
+release     : 1
+homepage    : https://metacpan.org/pod/Moo
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/H/HA/HAARG/Moo-2.005005.tar.gz : fb5a2952649faed07373f220b78004a9c6aba387739133740c1770e9b1f4b108
+summary     : Minimalist Object Orientation (with Moose compatibility)
+description : |
+    Moo is an extremely light-weight Object Orientation system. It allows one to concisely define objects and roles with a convenient syntax that avoids the details of Perl's object system.
+license     : Artistic-1.0-Perl
+builddeps   :
+    - perl-class-method-modifiers
+    - perl-role-tiny
+    - perl-sub-quote
+rundeps     :
+    - binary(perl)
+    - perl-class-method-modifiers
+    - perl-role-tiny
+    - perl-sub-quote
+setup       : |
+    %perl_setup
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make test
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3
