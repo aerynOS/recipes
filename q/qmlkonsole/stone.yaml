@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : qmlkonsole
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/qmlkonsole/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/qmlkonsole-26.12.0.tar.xz : a5afd56dd4c2a7644a889f1e1914571862ead6a609e225bf2d6ce636645bbb86
+summary     : Mobile terminal application
+description : |
+    Terminal application offering additional keyboard buttons useful on touch devices.
+license     :
+    - CC0-1.0
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6Pty)
+    - cmake(KF6WindowSystem)
+    - cmake(Qt6Core)
+    - cmake(Qt6Core5Compat)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-qqc2-desktop-style
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
