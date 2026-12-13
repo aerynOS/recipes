@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vorbis-tools
 version     : "1.4.3"
-release     : 2
+release     : 3
 upstreams   :
     - https://ftp.osuosl.org/pub/xiph/releases/vorbis/vorbis-tools-1.4.3.tar.gz : a1fe3ddc6777bdcebf6b797e7edfe0437954b24756ffcc8c6b816b63e0460dde
 homepage    : https://www.xiph.org/vorbis/
@@ -14,13 +14,12 @@ description : |
 builddeps   :
     - binary(bison)
     - binary(msgfmt)
+    - pkgconfig(ao)
     - pkgconfig(flac)
     - pkgconfig(libcurl)
     - pkgconfig(ogg)
     - pkgconfig(speex)
     - pkgconfig(vorbis)
-    # ogg123
-    # libao
     # libkate
 setup       : |
     %configure
@@ -28,3 +27,5 @@ build       : |
     %make
 install     : |
     %make_install
+check       : |
+    %make check
