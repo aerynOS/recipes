@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cdparanoia
+version     : "10.2"
+release     : 1
+homepage    : https://www.xiph.org/paranoia/
+upstreams   :
+    - https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-10.2.src.tgz : 005db45ef4ee017f5c32ec124f913a0546e77014266c6a1c50df902a55fe64df
+summary     : Compact Disc Digital Audio extraction tool
+description : |
+    cdparanoia reads audio from the CDROM directly as data, with no analog step between, and writes the
+    data to a file or pipe as WAV, AIFC or raw 16 bit linear PCM. It performs extra error detection and
+    correction to produce accurate rips even from scratched discs or imperfect drives.
+
+    This package also provides the libcdda_interface and libcdda_paranoia libraries.
+license     :
+    - GPL-2.0-or-later
+    - LGPL-2.1-only
+setup       : |
+    # Only runs AC_PROG_CC when $CC is unset, which leaves configure unable to run any compile test
+    sed -i '/^if test -z "$CC"; then$/,/^fi$/c AC_PROG_CC' configure.in
+    %reconfigure \
+        --includedir=%(includedir)/cdda
+build       : |
+    # The build system is not parallel safe
+    %make -j1
+install     : |
+    # The Makefile doesn't support DESTDIR
+    %make -j1 install \
+        BINDIR=%(installroot)%(bindir) \
+        MANDIR=%(installroot)%(mandir) \
+        INCLUDEDIR=%(installroot)%(includedir)/cdda \
+        LIBDIR=%(installroot)%(libdir)
+    rm -v %(installroot)%(libdir)/*.a
+    chmod 0755 %(installroot)%(libdir)/*.so.*
