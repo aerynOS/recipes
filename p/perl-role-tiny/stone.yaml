@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-role-tiny
+version     : "2.002005"
+release     : 1
+homepage    : https://metacpan.org/pod/Role::Tiny
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/H/HA/HAARG/Role-Tiny-2.002005.tar.gz : 4618ec524618c104dc28a8cc86af129a00cad282aea7f4c75060ba05d4c8f4d7
+summary     : Roles, like a nouvelle cuisine portion size slice of Moose
+description : |
+    Role::Tiny is a minimalist role composition tool.
+license     : Artistic-1.0-Perl
+rundeps     :
+    - binary(perl)
+setup       : |
+    %perl_setup
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make test
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3
