@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : itinerary
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/itinerary/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/itinerary-26.12.0.tar.xz : 1b0d7cdd74f6193b4680ad1484d8f12ea933e3d10f5ad74f6735ab8935b502c2
+summary     : Digital travel assistant
+description : |
+    KDE Itinerary is a digital travel assistant with a priority on protecting your privacy. It provides a
+    timeline of your travel itinerary with automatic trip grouping, boarding pass and ticket management,
+    local booking data extraction, real-time delay and platform information for trains, weather forecasts,
+    and local public transport navigation between the elements of your trip.
+license     :
+    - Apache-2.0
+    - BSD-3-Clause
+    - CC0-1.0
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CalendarCore)
+    - cmake(KF6Contacts)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6FileMetaData)
+    - cmake(KF6Holidays)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6Mime)
+    - cmake(KF6Notifications)
+    - cmake(KF6QQC2DesktopStyle)
+    - cmake(KF6Solid)
+    - cmake(KF6UnitConversion)
+    - cmake(KF6WindowSystem)
+    - cmake(KHealthCertificate)
+    - cmake(KOSMIndoorMap)
+    - cmake(KPim6Itinerary)
+    - cmake(KPim6PkPass)
+    - cmake(KPublicTransport)
+    - cmake(QCoro6)
+    - cmake(QCoro6Network)
+    - cmake(Qt6CorePrivate)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Keychain)
+    - cmake(Qt6Positioning)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - cmake(QuotientQt6)
+    - pkgconfig(shared-mime-info)
+    - pkgconfig(zlib)
+rundeps     :
+    # QML modules imported by the UI
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kitemmodels
+    - kf6-prison
+    - kf6-qqc2-desktop-style
+    - kopeninghours
+    - kosmindoormap
+    - qt6-location
+    - qt6-multimedia
+    - qt6-positioning
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and iso-codes, the tests look up country data
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
