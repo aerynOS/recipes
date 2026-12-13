@@ -1,56 +1,65 @@
-# SPDX-FileCopyrightText: © 2025- AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : yubico-authenticator
-version     : "7.4.2"
-release     : 4
+version     : "7.5.1"
+release     : 5
 homepage    : https://developers.yubico.com/yubioath-flutter/
 upstreams   :
-    - https://github.com/Yubico/yubioath-flutter/archive/refs/tags/7.4.2.tar.gz :
-        hash: 7a666a843d17594f8d282099015f906e9a42cc6c79e516ce6f4c2e6026be41bf
+    - https://github.com/Yubico/yubioath-flutter/archive/refs/tags/7.5.1.tar.gz :
+        hash: 1039dea6d407561cf49cc9923d501c291a1e99ae255a4d3c2c40d123477a42f6
         unpackdir: yubioath
-    - https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.44.4-stable.tar.xz :
-        hash: c853cda0312a162854c481fe6a1bc286d84fbb74bfab7037c39750061dc9b466
+    - https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.8-stable.tar.xz :
+        hash: baf7dcc5a3dbba60fe863bf493a6cf203195621f7786eaa5a1bba02cd0d87dd2
         unpackdir: yubioath/flutter
+    # git submodule "yubikey-manager" (not included in the GitHub tarball)
+    - https://github.com/Yubico/yubikey-manager/archive/f59e6fedb4f7a75da551ba4dea5d0c7863c8a2b4.tar.gz :
+        hash: fa1788f5a581ddedd6168d2a01d3c8996d0bf113a5343445ba8fec89abaf1998
+        unpackdir: yubioath/yubikey-manager
 summary     : Yubico Authenticator for Desktop (Windows, macOS and Linux) and Android
 description : |
     Manage your YubiKey and access one-time passwords with this full-featured companion app to the YubiKey.
 license     : Apache-2.0
-builddeps  :
+networking  : true
+builddeps   :
+    - binary(cargo)
     - binary(cmake)
     - binary(ninja)
+    - binary(patchelf)
     - binary(which)
     - pkgconfig(ayatana-appindicator3-0.1)
     - pkgconfig(gtk+-3.0)
     - pkgconfig(libnotify)
-    - python(poetry-core)
-rundeps    :
+    - pkgconfig(libpcsclite)
+    - pkgconfig(libudev)
+rundeps     :
     - ccid
-networking : true
-environment: |
+    - pcsclite
+environment : |
     # Flutter
     export PATH="$PATH:${PWD}/flutter/bin"
-setup      : |
-    %patch %(pkgdir)/0001-fix-don-t-install-bundled-helper-use-system-python-h.patch
-    %patch %(pkgdir)/0002-fix-execute-authenticator-helper-on-init.patch
+setup       : |
     %patch %(pkgdir)/0003-fix-Modify-desktop-file.patch
-build       : |
+
     pushd helper
-    %pyproject_build
+    %cargo_fetch
     popd
 
-    # Then, build the Flutter GUI
     flutter pub get
-    flutter build linux --release
+build       : |
+    pushd helper
+    %cargo_build
+    popd
+    %install_exe helper/%(cargo_target_dir)/authenticator-helper build/linux/helper/authenticator-helper
+
+    # cargo-about is not packaged: ship an empty helper license file, loaded by the app
+    mkdir -p assets/licenses
+    touch assets/licenses/helper.txt
+
+    flutter build linux --release --verbose --no-pub
 install     : |
     _yubico_authenticator_root=%(libdir)/yubico-authenticator
     _yubico_authenticator_install=%(installroot)/$_yubico_authenticator_root
-
-    pushd helper
-    %pyproject_install
-    popd
-
-    %install_exe helper/authenticator-helper.py %(installroot)%(bindir)/authenticator-helper
 
     %install_dir ${_yubico_authenticator_install}
     cp -R build/linux/x64/release/bundle/* ${_yubico_authenticator_install}
@@ -58,6 +67,11 @@ install     : |
     %install_file ${_yubico_authenticator_install}/linux_support/com.yubico.yubioath.desktop %(installroot)/%(datadir)/applications/com.yubico.yubioath.desktop
     %install_file ${_yubico_authenticator_install}/linux_support/com.yubico.yubioath.png %(installroot)/%(datadir)/icons/hicolor/128x128/apps/com.yubico.yubioath.png
 
+    for lib in ${_yubico_authenticator_install}/lib/*.so; do
+      patchelf --set-rpath '$ORIGIN' "${lib}"
+    done
+
+    %install_dir %(installroot)%(bindir)
     ln -srvf ${_yubico_authenticator_install}/authenticator %(installroot)%(bindir)/yubico-authenticator
 
     rm -frv ${_yubico_authenticator_install}/linux_support
