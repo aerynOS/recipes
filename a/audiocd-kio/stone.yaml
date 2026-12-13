@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : audiocd-kio
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/multimedia/audiocd-kio
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/audiocd-kio-26.12.0.tar.xz : 9ede0c67b3b1b6bd117a11b1c928739cfe525826d56fa3954cc9e2fb36f871e0
+summary     : Integration of audio CDs with KDE applications
+description : |
+    KIO AudioCD is a KIO worker that enables KIO-aware applications (such as Dolphin or K3b) to access audio
+    and CD text data on audio compact discs. It allows transparent drag and drop conversion of audio data
+    into popular formats and has a configuration module available in System Settings.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KCddb6)
+    - cmake(KF6Config)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6Solid)
+    - cmake(KF6WidgetsAddons)
+    - cmake(Qt6Core)
+    - cmake(Qt6Widgets)
+    - pkgconfig(flac)
+    - pkgconfig(vorbisenc)
+    - cdparanoia-devel
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
