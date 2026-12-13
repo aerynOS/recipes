@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 13756
+  rss: https://github.com/Emmanuel-PLF/facile/releases.atom
+security:
+  # No known CPE, last checked 2026-12-13
+  cpe: ~
