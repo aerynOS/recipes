@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libwps
+version     : "0.4.15"
+release     : 1
+homepage    : https://sourceforge.net/projects/libwps/
+upstreams   :
+    - https://downloads.sourceforge.net/sourceforge/libwps/libwps-0.4.15.tar.xz : 5b29f1ccd5a0f0737d0f8ff49a1f1c01f5988833c028e7882525136c40674ccc
+summary     : Library for importing Microsoft Works documents
+description : |
+    libwps is a library for importing Microsoft Works word processor and spreadsheet
+    documents, along with Lotus 1-2-3, Quattro Pro and other legacy DOS/Windows formats.
+license     : LGPL-2.1-or-later OR MPL-2.0
+builddeps   :
+    - cmake(Boost)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-generators-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+setup       : |
+    %configure \
+        --disable-static \
+        --disable-werror \
+        --without-docs
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    - "%(name)-tools":
+        summary: Tools to transform Microsoft Works documents into other formats
+        description: Tools to transform Microsoft Works documents into other formats
+        paths:
+            - /usr/bin/

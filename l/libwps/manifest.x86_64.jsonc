@@ -1,0 +1,89 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libwps": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libwps-0.4.so.4",
+				"/usr/lib/libwps-0.4.so.4.0.15"
+			],
+			"name": "libwps",
+			"provides": [
+				"soname(libwps-0.4.so.4(x86_64))"
+			]
+		},
+		"libwps-devel": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)"
+			],
+			"depends": [
+				"libwps",
+				"pkgconfig(librevenge-0.0)"
+			],
+			"files": [
+				"/usr/include/libwps-0.4/libwps/WPSDocument.h",
+				"/usr/include/libwps-0.4/libwps/libwps.h",
+				"/usr/lib/libwps-0.4.so",
+				"/usr/lib/pkgconfig/libwps-0.4.pc"
+			],
+			"name": "libwps-devel",
+			"provides": [
+				"pkgconfig(libwps-0.4)"
+			]
+		},
+		"libwps-tools": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(librevenge-generators-0.0.so.0(x86_64))",
+				"soname(librevenge-stream-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libwps-0.4.so.4(x86_64))"
+			],
+			"files": [
+				"/usr/bin/wks2csv",
+				"/usr/bin/wks2raw",
+				"/usr/bin/wks2text",
+				"/usr/bin/wps2html",
+				"/usr/bin/wps2raw",
+				"/usr/bin/wps2text"
+			],
+			"name": "libwps-tools",
+			"provides": [
+				"binary(wks2csv)",
+				"binary(wks2raw)",
+				"binary(wks2text)",
+				"binary(wps2html)",
+				"binary(wps2raw)",
+				"binary(wps2text)"
+			]
+		}
+	},
+	"source-name": "libwps",
+	"source-release": "1",
+	"source-version": "0.4.15"
+}
