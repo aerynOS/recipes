@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : yt-dlp
-version     : "2026.12.06"
-release     : 8
+version     : "2026.12.12"
+release     : 9
 homepage    : https://github.com/yt-dlp/yt-dlp
 upstreams   :
-    - https://github.com/yt-dlp/yt-dlp/archive/refs/tags/2026.12.06.tar.gz : 65825784796e262e1d9e00b84918808df0d0df9653db62164856b634a0cf66e5
+    - https://github.com/yt-dlp/yt-dlp/archive/refs/tags/2026.12.12.tar.gz : 9f25064286484d81800b326fce0487eff004a2442fef15b353beb1bcdbcb4fec
 summary     : yt-dlp is a feature-rich command-line audio/video downloader with support for thousands of sites
 description : |
     yt-dlp is a feature-rich command-line audio/video downloader with support for thousands of sites. The project is a fork of youtube-dl based on the now inactive youtube-dlc.
