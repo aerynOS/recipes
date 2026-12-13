@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : poxml
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/sdk/poxml
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/poxml-26.12.0.tar.xz : 841f8d34cfead8429a83b8830dd8e092b6529a3493c6537550e39a063ca37bdb
+summary     : Translates DocBook XML files using gettext po files
+description : |
+    Tools to translate DocBook XML files using gettext po files: xml2pot extracts messages into a template,
+    po2xml merges translations back into DocBook, and split2po and swappo help maintain translations.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6DocTools)
+    - cmake(Qt6Core)
+    - cmake(Qt6Xml)
+    - gettext-devel
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
