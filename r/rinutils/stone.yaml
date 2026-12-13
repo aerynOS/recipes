@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : rinutils
+version     : "0.10.3"
+release     : 1
+homepage    : https://github.com/shlomif/rinutils
+upstreams   :
+    - https://github.com/shlomif/rinutils/releases/download/0.10.3/rinutils-0.10.3.tar.xz : f9e527d37a6cc8c7b8870ada63caa24f32ab0d29fd1116df3ebb686583030955
+summary     : C11 utility headers
+description : |
+    A set of C headers containing macros and static functions that have been extracted from Shlomi Fish's projects, such as Freecell Solver.
+license     : MIT
+builddeps   :
+    - binary(perl)
+setup       : |
+    %cmake
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    # Header-only library, so ship everything in the main package
+    - "%(name)":
+        paths:
+            - /usr/include/
+            - /usr/lib/cmake/
+            - /usr/lib/pkgconfig/

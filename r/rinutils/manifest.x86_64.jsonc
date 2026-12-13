@@ -1,0 +1,38 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"rinutils": {
+			"build-depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/include/rinutils/alloc_wrap.h",
+				"/usr/include/rinutils/bit_rw.h",
+				"/usr/include/rinutils/count.h",
+				"/usr/include/rinutils/dllexport.h",
+				"/usr/include/rinutils/exit_error.h",
+				"/usr/include/rinutils/likely.h",
+				"/usr/include/rinutils/longlong.h",
+				"/usr/include/rinutils/min_and_max.h",
+				"/usr/include/rinutils/portable_time.h",
+				"/usr/include/rinutils/rin_cmocka.h",
+				"/usr/include/rinutils/rinutils.h",
+				"/usr/include/rinutils/str_utils.h",
+				"/usr/include/rinutils/typeof_wrap.h",
+				"/usr/include/rinutils/unused.h",
+				"/usr/lib/cmake/Rinutils/RinutilsConfig.cmake",
+				"/usr/lib/cmake/Rinutils/RinutilsConfigVersion.cmake",
+				"/usr/lib/pkgconfig/librinutils.pc"
+			],
+			"name": "rinutils",
+			"provides": [
+				"cmake(Rinutils)",
+				"pkgconfig(librinutils)"
+			]
+		}
+	},
+	"source-name": "rinutils",
+	"source-release": "1",
+	"source-version": "0.10.3"
+}
