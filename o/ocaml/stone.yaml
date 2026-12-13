@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ocaml
+version     : "5.5.2"
+release     : 1
+homepage    : https://ocaml.org/
+upstreams   :
+    - https://github.com/ocaml/ocaml/releases/download/5.5.2/ocaml-5.5.2.tar.gz : bb3ffef5e4fce4f04915b9f254f570663311e1f227fd669aa87a5ef7de9a1523
+summary     : OCaml compiler and runtime system
+description : |
+    OCaml is a general-purpose, industrial-strength programming language with an emphasis on
+    expressiveness and safety. This package provides the bytecode and native-code compilers,
+    the runtime system, the standard library and the core tools (ocamllex, ocamlyacc, ocamldep, ...).
+license     : LGPL-2.1-only WITH OCaml-LGPL-linking-exception
+builddeps   :
+    - binary(as)
+rundeps     :
+    # ocamlopt invokes the assembler and C compiler/linker
+    - binary(as)
+    - binary(clang)
+tuning      :
+    # The runtime archives are linked by ocamlopt and by C/C++ programs embedding OCaml
+    - lto: false
+setup       : |
+    ./configure \
+        --prefix=%(prefix) \
+        --libdir=%(libdir)/ocaml \
+        --mandir=%(mandir) \
+        --disable-ocamltest \
+        --disable-warn-error
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    # ocamlopt needs the runtime and stdlib archives to link anything, keep the toolchain whole
+    - "%(name)":
+        paths:
+            - /usr/lib/ocaml
+            - /usr/share/man/man3
