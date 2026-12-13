@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : freecell-solver
+version     : "6.16.0"
+release     : 1
+homepage    : https://fc-solve.shlomifish.org/
+upstreams   :
+    - https://fc-solve.shlomifish.org/downloads/fc-solve/freecell-solver-6.16.0.tar.xz : 71b8882e68f1be62529069018d0c732b75078669077c96348279575849f34313
+summary     : Solver for Freecell and similar solitaire games
+description : |
+    Freecell Solver is a program that automatically solves layouts of Freecell and similar variants of card solitaire such as Baker's Game, Seahaven Towers, Forecell, Simple Simon and Eight Off, provided as a command line application and a C library.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - LGPL-3.0-or-later
+    - MIT
+builddeps   :
+    - binary(gperf)
+    - binary(perl)
+    - binary(python3)
+    - cmake(Rinutils)
+    - perl-moo
+    - perl-path-tiny
+    - perl-template-toolkit
+setup       : |
+    # The Python module checks are only needed to generate test boards
+    sed -i '/ASSERT_PYTHON3_MODULE_PRESENCE("/d' CMakeLists.txt
+
+    %cmake \
+        -DBUILD_STATIC_LIBRARY=OFF \
+        -DFCS_WITH_TEST_SUITE=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
