@@ -1,0 +1,57 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"python-incremental": {
+			"build-depends": [
+				"python(hatchling)",
+				"python(packaging)"
+			],
+			"depends": [
+				"python(packaging)",
+				"python-libs"
+			],
+			"files": [
+				"/usr/bin/incremental",
+				"/usr/lib/python3.14/site-packages/incremental-24.11.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/incremental-24.11.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/incremental-24.11.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/incremental-24.11.0.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/incremental-24.11.0.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/incremental/__init__.py",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/__init__.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/__init__.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/_hatch.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/_hatch.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/_version.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/_version.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/update.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/__pycache__/update.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/_hatch.py",
+				"/usr/lib/python3.14/site-packages/incremental/_version.py",
+				"/usr/lib/python3.14/site-packages/incremental/py.typed",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__init__.py",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/__init__.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/__init__.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/test_pyproject.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/test_pyproject.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/test_update.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/test_update.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/test_version.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/__pycache__/test_version.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/incremental/tests/test_pyproject.py",
+				"/usr/lib/python3.14/site-packages/incremental/tests/test_update.py",
+				"/usr/lib/python3.14/site-packages/incremental/tests/test_version.py",
+				"/usr/lib/python3.14/site-packages/incremental/update.py"
+			],
+			"name": "python-incremental",
+			"provides": [
+				"binary(incremental)",
+				"python(incremental)"
+			]
+		}
+	},
+	"source-name": "python-incremental",
+	"source-release": "1",
+	"source-version": "24.11.0"
+}
