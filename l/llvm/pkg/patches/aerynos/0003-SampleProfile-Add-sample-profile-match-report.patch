@@ -1,0 +1,364 @@
+From 52f78fdb30cae778b2f7cccb204dcd509c9ab475 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 12 Dec 2026 15:08:30 -0600
+Subject: [PATCH 2/2] [SampleProfile] Add -sample-profile-match-report
+
+Add a hidden -sample-profile-match-report=<directory> option that writes a
+JSON Lines report describing how the sample profile applied to a module. Each
+function line carries the mangled IR name, the source location, records and
+samples used versus available (the numbers the coverage diagnostics compute),
+the total samples of the profile record, and, for pseudo-probe profiles,
+whether the function's checksum mismatched. A header and a summary line
+bracket the per-function rows.
+
+Each module writes one uniquely named file, created with
+sys::fs::createUniqueFile(), so parallel compilations can share a directory
+without overwriting each other. Creating the file is wrapped in
+sys::sandbox::scopedDisable(), following the driver's treatment of non-formal
+outputs, because tools built with assertions enable the IO sandbox. The option
+is off by default and does not change code generation.
+
+The report is aimed at external profile-quality scoring. It deliberately omits
+information that does not exist at the write site, such as the stale profile
+matcher's per-function callsite recovery counts.
+---
+ llvm/lib/Transforms/IPO/SampleProfile.cpp     | 204 +++++++++++++++++-
+ .../sample-profile-match-report.ll            |  63 ++++++
+ 2 files changed, 265 insertions(+), 2 deletions(-)
+ create mode 100644 llvm/test/Transforms/SampleProfile/sample-profile-match-report.ll
+
+diff --git a/llvm/lib/Transforms/IPO/SampleProfile.cpp b/llvm/lib/Transforms/IPO/SampleProfile.cpp
+index 4234e05430db..519a88ba2cec 100644
+--- a/llvm/lib/Transforms/IPO/SampleProfile.cpp
++++ b/llvm/lib/Transforms/IPO/SampleProfile.cpp
+@@ -65,6 +65,10 @@
+ #include "llvm/Support/CommandLine.h"
+ #include "llvm/Support/Debug.h"
+ #include "llvm/Support/ErrorOr.h"
++#include "llvm/Support/FileSystem.h"
++#include "llvm/Support/IOSandbox.h"
++#include "llvm/Support/JSON.h"
++#include "llvm/Support/Path.h"
+ #include "llvm/Support/VirtualFileSystem.h"
+ #include "llvm/Support/raw_ostream.h"
+ #include "llvm/Transforms/IPO.h"
+@@ -147,6 +151,13 @@ cl::opt<bool> PersistProfileStaleness(
+     cl::desc("Compute stale profile statistical metrics and write it into the "
+              "native object file(.llvm_stats section)."));
+ 
++static cl::opt<std::string> SampleProfileMatchReport(
++    "sample-profile-match-report", cl::Hidden, cl::init(""),
++    cl::value_desc("directory"),
++    cl::desc("Write a JSON Lines report of per-function profile matching into "
++             "the given directory. One uniquely named file is created per "
++             "module, so parallel compilations do not overwrite each other."));
++
+ static cl::opt<bool> ProfileSampleAccurate(
+     "profile-sample-accurate", cl::Hidden, cl::init(false),
+     cl::desc("If the sample profile is accurate, we will mark all un-sampled "
+@@ -456,6 +467,156 @@ using CandidateQueue =
+     PriorityQueue<InlineCandidate, std::vector<InlineCandidate>,
+                   CandidateComparer>;
+ 
++/// Write a JSON Lines report of how a sample profile applied to one module.
++///
++/// The flag is -sample-profile-match-report=<directory>. Each module writes a
++/// uniquely named file into that directory (created if needed), so a parallel
++/// build shares one directory without translation units clobbering each
++/// other. The first line describes the module, every following line describes
++/// one function, and the last line aggregates the module.
++///
++/// Fields are only emitted when the loader actually has the information. In
++/// particular, checksum_mismatch is only present for pseudo-probe profiles
++/// where a probe descriptor exists for the function.
++class SampleProfileMatchReporter {
++public:
++  SampleProfileMatchReporter(Module &M, StringRef ProfileName) {
++    if (SampleProfileMatchReport.empty())
++      return;
++
++    // The report is an intentional side output, not a formal compiler output,
++    // so opt into file creation like the driver does for its own side files.
++    // (Tools built with assertions enable the IO sandbox.)
++    auto BypassSandbox = sys::sandbox::scopedDisable();
++
++    std::string Dir = SampleProfileMatchReport;
++    if (std::error_code EC = sys::fs::create_directories(Dir)) {
++      M.getContext().diagnose(DiagnosticInfoSampleProfile(
++          M.getModuleIdentifier(),
++          "cannot create sample profile match report directory '" + Dir +
++              "': " + EC.message(),
++          DS_Warning));
++      return;
++    }
++
++    SmallString<128> Model(Dir);
++    sys::path::append(Model, "profile-match-%%%%%%%%%%.jsonl");
++    int FD = -1;
++    SmallString<128> Path;
++    if (std::error_code EC = sys::fs::createUniqueFile(Model, FD, Path)) {
++      M.getContext().diagnose(DiagnosticInfoSampleProfile(
++          M.getModuleIdentifier(),
++          "cannot create sample profile match report file in '" + Dir +
++              "': " + EC.message(),
++          DS_Warning));
++      return;
++    }
++
++    OS = std::make_unique<raw_fd_ostream>(FD, /*shouldClose=*/true);
++    json::OStream JOS(*OS);
++    JOS.object([&] {
++      JOS.attribute("schema", "llvm-sample-profile-match-report");
++      JOS.attribute("version", 1);
++      JOS.attribute("module", M.getModuleIdentifier());
++      JOS.attribute("profile", ProfileName);
++      JOS.attribute("profile_kind", getProfileKind());
++      JOS.attribute("triple", M.getTargetTriple().str());
++    });
++    // json::OStream does not terminate a compact top-level value; JSON Lines
++    // needs one newline per object.
++    *OS << '\n';
++  }
++
++  ~SampleProfileMatchReporter() { finish(); }
++
++  bool isEnabled() const { return (bool)OS; }
++
++  void writeFunction(const Function &F, const FunctionSamples *Samples,
++                     uint64_t RecordsUsed, uint64_t RecordsAvailable,
++                     uint64_t SamplesUsed, uint64_t SamplesAvailable,
++                     std::optional<bool> ChecksumMismatch) {
++    if (!OS)
++      return;
++
++    ++NumFunctions;
++    if (Samples)
++      ++NumProfiledFunctions;
++    TotalRecordsUsed += RecordsUsed;
++    TotalRecordsAvailable += RecordsAvailable;
++    TotalSamplesUsed += SamplesUsed;
++    TotalSamplesAvailable += SamplesAvailable;
++    if (ChecksumMismatch) {
++      ++NumChecksumChecked;
++      NumChecksumMismatches += *ChecksumMismatch;
++    }
++
++    // json::OStream allows exactly one top-level value per stream, so every
++    // JSONL line gets its own stream.
++    json::OStream JOS(*OS);
++    JOS.object([&] {
++      JOS.attribute("kind", "function");
++      // Use the mangled IR name: it is what object files and other profile
++      // reports key on.
++      JOS.attribute("name", F.getName());
++      if (const DISubprogram *SP = F.getSubprogram()) {
++        // Cheap: both are already available from the function's debug info.
++        JOS.attribute("file", SP->getFilename());
++        JOS.attribute("line", SP->getLine());
++      }
++      JOS.attribute("profile_present", Samples != nullptr);
++      if (!Samples)
++        return;
++      JOS.attribute("records_used", RecordsUsed);
++      JOS.attribute("records_available", RecordsAvailable);
++      JOS.attribute("samples_used", SamplesUsed);
++      JOS.attribute("samples_available", SamplesAvailable);
++      JOS.attribute("profile_total_samples", Samples->getTotalSamples());
++      if (ChecksumMismatch)
++        JOS.attribute("checksum_mismatch", *ChecksumMismatch);
++    });
++    *OS << '\n';
++  }
++
++  void finish() {
++    if (!OS)
++      return;
++    json::OStream JOS(*OS);
++    JOS.object([&] {
++      JOS.attribute("kind", "summary");
++      JOS.attribute("functions", NumFunctions);
++      JOS.attribute("profiled_functions", NumProfiledFunctions);
++      JOS.attribute("records_used", TotalRecordsUsed);
++      JOS.attribute("records_available", TotalRecordsAvailable);
++      JOS.attribute("samples_used", TotalSamplesUsed);
++      JOS.attribute("samples_available", TotalSamplesAvailable);
++      if (NumChecksumChecked) {
++        JOS.attribute("checksum_checked_functions", NumChecksumChecked);
++        JOS.attribute("checksum_mismatches", NumChecksumMismatches);
++      }
++    });
++    JOS.flush();
++    *OS << '\n';
++    OS.reset();
++  }
++
++private:
++  static StringRef getProfileKind() {
++    if (FunctionSamples::ProfileIsProbeBased)
++      return FunctionSamples::ProfileIsCS ? "csspgo" : "pseudo-probe";
++    return FunctionSamples::ProfileIsCS ? "cs-sample" : "sample";
++  }
++
++  std::unique_ptr<raw_fd_ostream> OS;
++  uint64_t NumFunctions = 0;
++  uint64_t NumProfiledFunctions = 0;
++  uint64_t TotalRecordsUsed = 0;
++  uint64_t TotalRecordsAvailable = 0;
++  uint64_t TotalSamplesUsed = 0;
++  uint64_t TotalSamplesAvailable = 0;
++  uint64_t NumChecksumChecked = 0;
++  uint64_t NumChecksumMismatches = 0;
++};
++
+ /// Sample profile pass.
+ ///
+ /// This pass reads profile data from the file specified by
+@@ -490,6 +651,7 @@ public:
+ protected:
+   bool runOnFunction(Function &F, ModuleAnalysisManager &AM);
+   bool emitAnnotations(Function &F);
++  void writeMatchReportRow(Function &F);
+   ErrorOr<uint64_t> getInstWeight(const Instruction &I) override;
+   const FunctionSamples *findCalleeFunctionSamples(const CallBase &I) const;
+   const FunctionSamples *
+@@ -599,6 +761,10 @@ protected:
+   // A helper to implement the sample profile matching algorithm.
+   std::unique_ptr<SampleProfileMatcher> MatchingManager;
+ 
++  // Per-module report of how the profile applied. Null unless
++  // -sample-profile-match-report was given.
++  std::unique_ptr<SampleProfileMatchReporter> MatchReporter;
++
+ private:
+   const char *getAnnotatedRemarkPassName() const {
+     return AnnotatedPassName.c_str();
+@@ -2217,11 +2383,15 @@ bool SampleProfileLoader::runOnModule(Module &M, ModuleAnalysisManager &AM,
+          "not enabled");
+ 
+   bool retval = false;
++  if (!SampleProfileMatchReport.empty())
++    MatchReporter = std::make_unique<SampleProfileMatchReporter>(M, Filename);
+   for (auto *F : buildFunctionOrder(M, CG)) {
+     assert(!F->isDeclaration());
+     clearFunctionData();
+     retval |= runOnFunction(*F, AM);
+   }
++  if (MatchReporter)
++    MatchReporter->finish();
+ 
+   // Account for cold calls not inlined....
+   if (!FunctionSamples::ProfileIsCS)
+@@ -2316,9 +2486,39 @@ bool SampleProfileLoader::runOnFunction(Function &F,
+     }
+   }
+ 
++  bool Changed = false;
+   if (Samples && !Samples->empty())
+-    return emitAnnotations(F);
+-  return false;
++    Changed = emitAnnotations(F);
++  writeMatchReportRow(F);
++  return Changed;
++}
++
++void SampleProfileLoader::writeMatchReportRow(Function &F) {
++  if (!MatchReporter || !MatchReporter->isEnabled())
++    return;
++
++  // These are the same numbers -sample-profile-check-record-coverage and
++  // -sample-profile-check-sample-coverage report, computed from the coverage
++  // tracker of the function that was just annotated.
++  uint64_t RecordsUsed = 0, RecordsAvailable = 0;
++  uint64_t SamplesUsed = 0, SamplesAvailable = 0;
++  if (Samples) {
++    RecordsUsed = CoverageTracker.countUsedRecords(Samples, PSI);
++    RecordsAvailable = CoverageTracker.countBodyRecords(Samples, PSI);
++    SamplesUsed = CoverageTracker.getTotalUsedSamples();
++    SamplesAvailable = CoverageTracker.countBodySamples(Samples, PSI);
++  }
++
++  // The checksum is only meaningful for pseudo-probe profiles, and only a
++  // function with a probe descriptor has one to compare against.
++  std::optional<bool> ChecksumMismatch;
++  if (ProbeManager && Samples)
++    if (const auto *Desc = ProbeManager->getDesc(Samples->getGUID()))
++      ChecksumMismatch =
++          ProbeManager->profileIsHashMismatched(*Desc, *Samples);
++
++  MatchReporter->writeFunction(F, Samples, RecordsUsed, RecordsAvailable,
++                               SamplesUsed, SamplesAvailable, ChecksumMismatch);
+ }
+ SampleProfileLoaderPass::SampleProfileLoaderPass(
+     std::string File, std::string RemappingFile, ThinOrFullLTOPhase LTOPhase,
+diff --git a/llvm/test/Transforms/SampleProfile/sample-profile-match-report.ll b/llvm/test/Transforms/SampleProfile/sample-profile-match-report.ll
+new file mode 100644
+index 000000000000..d63a13552a0b
+--- /dev/null
++++ b/llvm/test/Transforms/SampleProfile/sample-profile-match-report.ll
+@@ -0,0 +1,63 @@
++; The match report is a JSON Lines file per module, written only when
++; -sample-profile-match-report=<dir> is given. Functions without a profile
++; record still get a row, without the coverage fields.
++;
++; RUN: opt < %s -passes=sample-profile -sample-profile-file=%S/Inputs/coverage-warning.prof -sample-profile-match-report=%t.dir -o /dev/null
++; RUN: cat %t.dir/*.jsonl | FileCheck %s
++
++; CHECK: {"schema":"llvm-sample-profile-match-report","version":1,
++; The profile has samples for line locations that are no longer present, so
++; only 2 of 3 records and 29000 of 30700 samples are used.
++; CHECK: {"kind":"function","name":"foo","file":"coverage-warning.c","line":1,"profile_present":true,"records_used":2,"records_available":3,"samples_used":29000,"samples_available":30700,"profile_total_samples":30000}
++; CHECK: {"kind":"function","name":"bar","file":"coverage-warning.c","line":7,"profile_present":false}
++; CHECK: {"kind":"summary","functions":2,"profiled_functions":1,"records_used":2,"records_available":3,"samples_used":29000,"samples_available":30700}
++
++define i32 @foo(i32 %i) #0 !dbg !4 {
++entry:
++  %retval = alloca i32, align 4
++  %i.addr = alloca i32, align 4
++  store i32 %i, ptr %i.addr, align 4
++  %0 = load i32, ptr %i.addr, align 4, !dbg !9
++  %cmp = icmp sgt i32 %0, 1000, !dbg !10
++  br i1 %cmp, label %if.then, label %if.end, !dbg !9
++
++if.then:                                          ; preds = %entry
++  store i32 30, ptr %retval, align 4, !dbg !11
++  br label %return, !dbg !11
++
++if.end:                                           ; preds = %entry
++  store i32 3, ptr %retval, align 4, !dbg !12
++  br label %return, !dbg !12
++
++return:                                           ; preds = %if.end, %if.then
++  %1 = load i32, ptr %retval, align 4, !dbg !13
++  ret i32 %1, !dbg !13
++}
++
++define i32 @bar(i32 %i) #0 !dbg !20 {
++entry:
++  %r = add i32 %i, 1, !dbg !21
++  ret i32 %r, !dbg !21
++}
++
++attributes #0 = {"use-sample-profile"}
++
++!llvm.dbg.cu = !{!0}
++!llvm.module.flags = !{!6, !7}
++!llvm.ident = !{!8}
++
++!0 = distinct !DICompileUnit(language: DW_LANG_C99, file: !1, producer: "clang version 3.8.0 (trunk 251524) (llvm/trunk 251531)", isOptimized: false, runtimeVersion: 0, emissionKind: LineTablesOnly, enums: !2)
++!1 = !DIFile(filename: "coverage-warning.c", directory: ".")
++!2 = !{}
++!4 = distinct !DISubprogram(name: "foo", scope: !1, file: !1, line: 1, type: !5, isLocal: false, isDefinition: true, scopeLine: 1, flags: DIFlagPrototyped, isOptimized: false, unit: !0, retainedNodes: !2)
++!5 = !DISubroutineType(types: !2)
++!6 = !{i32 2, !"Dwarf Version", i32 4}
++!7 = !{i32 2, !"Debug Info Version", i32 3}
++!8 = !{!"clang version 3.8.0 (trunk 251524) (llvm/trunk 251531)"}
++!9 = !DILocation(line: 2, column: 7, scope: !4)
++!10 = !DILocation(line: 2, column: 9, scope: !4)
++!11 = !DILocation(line: 3, column: 5, scope: !4)
++!12 = !DILocation(line: 4, column: 3, scope: !4)
++!13 = !DILocation(line: 5, column: 1, scope: !4)
++!20 = distinct !DISubprogram(name: "bar", scope: !1, file: !1, line: 7, type: !5, isLocal: false, isDefinition: true, scopeLine: 7, flags: DIFlagPrototyped, isOptimized: false, unit: !0, retainedNodes: !2)
++!21 = !DILocation(line: 8, column: 3, scope: !20)
+-- 
+2.56.1
+

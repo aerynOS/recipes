@@ -1,0 +1,69 @@
+From 83e38616c5ed51cca8be5354e8e9364838f7caee Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 12 Dec 2026 15:08:30 -0600
+Subject: [PATCH 1/2] [SampleProfile] Fix staleness counters for
+ context-sensitive profiles
+
+computeAndReportProfileStaleness() looks up each function's profile with
+SampleProfileReader::getSamplesFor(), which keys records by function name.
+Context-sensitive (CSSPGO) profiles are stored under sample context hashes, so
+that lookup misses every function and all staleness counters stay zero:
+-report-profile-staleness always printed "(0/0)" and
+-persist-profile-staleness wrote zeros for CSSPGO builds.
+
+Fall back to getFlattenedSamplesFor() for context-sensitive profiles. The
+flattened profile is already built at the start of runOnModule() and merges all
+contexts into a record keyed by the (canonical) function name. Restrict the
+fallback to CS profiles so flat profiles keep their previous counters,
+including for inlinee-only records that have no top-level entry.
+
+Extend profile-mismatch.ll with a RUN line over the existing
+Inputs/profile-mismatch-cs.prof. Before this change that run printed (0/0); it
+now reports (3/4) of callsites and (20/65) of samples as mismatched.
+---
+ llvm/lib/Transforms/IPO/SampleProfileMatcher.cpp       | 9 +++++++++
+ llvm/test/Transforms/SampleProfile/profile-mismatch.ll | 6 ++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/llvm/lib/Transforms/IPO/SampleProfileMatcher.cpp b/llvm/lib/Transforms/IPO/SampleProfileMatcher.cpp
+index d3aec9d7c363..cae1807fb87e 100644
+--- a/llvm/lib/Transforms/IPO/SampleProfileMatcher.cpp
++++ b/llvm/lib/Transforms/IPO/SampleProfileMatcher.cpp
+@@ -689,6 +689,15 @@ void SampleProfileMatcher::computeAndReportProfileStaleness() {
+     if (GlobalValue::isAvailableExternallyLinkage(F.getLinkage()))
+       continue;
+     const auto *FS = Reader.getSamplesFor(F);
++    if (!FS && FunctionSamples::ProfileIsCS) {
++      // A context-sensitive profile is stored under sample context hashes, so
++      // the name-based lookup above misses every record. Use the flattened
++      // profile, which merges all contexts into a record keyed by the
++      // (canonical) function name. Restrict this to CS profiles so that flat
++      // profiles keep their previous per-function counters (a flat profile can
++      // contain inlinee-only records that have no top-level entry).
++      FS = getFlattenedSamplesFor(F);
++    }
+     if (!FS)
+       continue;
+     TotalProfiledFunc++;
+diff --git a/llvm/test/Transforms/SampleProfile/profile-mismatch.ll b/llvm/test/Transforms/SampleProfile/profile-mismatch.ll
+index 0a1b8960bf97..33de9aa79ce5 100644
+--- a/llvm/test/Transforms/SampleProfile/profile-mismatch.ll
++++ b/llvm/test/Transforms/SampleProfile/profile-mismatch.ll
+@@ -5,8 +5,14 @@
+ ; RUN: llc < %t.ll -filetype=obj -o %t.obj
+ ; RUN: llvm-objdump --section-headers %t.obj | FileCheck %s --check-prefix=CHECK-OBJ
+ ; RUN: llc < %t.ll -filetype=asm -o - | FileCheck %s --check-prefix=CHECK-ASM
++; A context-sensitive profile is stored under sample-context hashes, so the
++; name-based lookup in the staleness report used to count nothing and print
++; (0/0). The flattened-profile fallback must produce non-zero counters.
++; RUN: opt < %s -passes=sample-profile -sample-profile-file=%S/Inputs/profile-mismatch-cs.prof -report-profile-staleness -o /dev/null 2>%t.cs
++; RUN: FileCheck %s --input-file %t.cs -check-prefix=CHECK-CS
+ 
+ ; CHECK: (1/3) of callsites' profile are invalid and (15/50) of samples are discarded due to callsite location mismatch.
++; CHECK-CS: (3/4) of callsites' profile are invalid and (20/65) of samples are discarded due to callsite location mismatch.
+ 
+ ; CHECK-MD: ![[#]] = !{!"NumMismatchedCallsites", i64 1, !"NumRecoveredCallsites", i64 0, !"TotalProfiledCallsites", i64 3, !"MismatchedCallsiteSamples", i64 15, !"RecoveredCallsiteSamples", i64 0}
+ 
+-- 
+2.56.1
+

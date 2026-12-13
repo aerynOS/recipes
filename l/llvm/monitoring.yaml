@@ -6,8 +6,9 @@ releases:
   ignore:
     # Not yet ready for LLVM 15
   - 15.*
-  rss: ~
+  rss: https://github.com/llvm/llvm-project/tags.atom
 security:
+  # Last checked 2026-12-04
   cpe:
   - vendor: llvm
     product: llvm

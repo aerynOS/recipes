@@ -3,7 +3,7 @@
 
 name        : llvm
 version     : "23.1.7"
-release     : 71
+release     : 72
 homepage    : https://www.llvm.org
 upstreams   :
     - https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz : dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c
@@ -66,11 +66,9 @@ environment : |
         _TARGET_ARCH=x86
         _IS_64BIT_BUILD="OFF"
 
-        # We really only care about 32bit LLVM in the context of Mesa which doesn't need anything besides libLLVM
-        # Additionally it's possible that we really only need it to support the AMDGPU target but that is untested.
-        # 2025-05: Add SPIRV just in case that's ever needed (seems possible in a graphics context)
-        # TODO: Test that. Low priority since the 32bit build is already relatively short
-        _BUILD_TARGETS="AMDGPU;SPIRV;X86"
+        # Only 32-bit Mesa uses this: AMDGPU for radeonsi/radv, X86 for the gallivm JIT
+        # (llvmpipe/lavapipe). SPIRV is only used by clc, which is 64-bit only.
+        _BUILD_TARGETS="AMDGPU;X86"
         _PROJECTS="llvm"
         _RUNTIMES="libcxx;libcxxabi;libunwind"
 
@@ -124,6 +122,10 @@ environment : |
         %patch %(pkgdir)/patches/upstream/219861.patch
         %patch %(pkgdir)/patches/upstream/add-option-merge-text-sections.patch
         %patch %(pkgdir)/patches/upstream/avoid-large-caps-in-dso-layout.patch
+
+        # Both of these are required for proper reporting of sampled PGO in boulder
+        %patch %(pkgdir)/patches/aerynos/0002-SampleProfile-Fix-staleness-counters-for-CS-profiles.patch
+        %patch %(pkgdir)/patches/aerynos/0003-SampleProfile-Add-sample-profile-match-report.patch
     }
 
     function cmake_llvm_configure() {
