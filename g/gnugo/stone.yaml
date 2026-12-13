@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : gnugo
+version     : "3.8"
+release     : 1
+homepage    : https://www.gnu.org/software/gnugo/
+upstreams   :
+    - https://ftp.gnu.org/gnu/gnugo/gnugo-3.8.tar.gz : da68d7a65f44dcf6ce6e4e630b6f6dd9897249d34425920bfdd4e07ff1866a72
+summary     : Program that plays the game of Go
+description : |
+    GNU Go is a free program that plays the game of Go. It can be played directly from a terminal, or used as an engine by graphical clients through the Go Text Protocol (GTP).
+license     :
+    - GPL-3.0-or-later
+    - X11
+builddeps   :
+    - pkgconfig(ncurses)
+    - pkgconfig(readline)
+setup       : |
+    # Pre-C99 code base, relies on tentative definitions being merged
+    export CFLAGS+=" -std=gnu89 -fcommon"
+    %configure \
+        --with-readline
+build       : |
+    %make AR=%(ar)
+install     : |
+    %make_install
