@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libodfgen
+version     : "0.1.9"
+release     : 1
+homepage    : https://sourceforge.net/p/libwpd/wiki/libodfgen/
+upstreams   :
+    - https://downloads.sourceforge.net/sourceforge/libwpd/libodfgen-0.1.9.tar.xz : b68ec10c23b8ac7abed8dfeb181b8592714c1e5bd33997ced0ee8bd6c4612bc5
+summary     : Library for generating documents in Open Document Format
+description : |
+    libodfgen is a library for generating documents in Open Document Format (ODF).
+    It provides generator implementations for all document interfaces supported
+    by librevenge.
+license     : LGPL-2.1-or-later OR MPL-2.0
+builddeps   :
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+    - pkgconfig(libxml-2.0)
+setup       : |
+    %configure \
+        --disable-static \
+        --disable-werror \
+        --without-docs
+build       : |
+    %make
+install     : |
+    %make_install
