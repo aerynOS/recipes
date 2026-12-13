@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : fluidsynth
+version     : 2.6.4
+release     : 1
+homepage    : https://www.fluidsynth.org/
+upstreams   :
+    - https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.6.4.tar.gz : ee31ce876b17ab2d0e65f8f53269e99994e9b0621bf870dfdd1d2da750a10f9f
+    # Header-only math library, normally a git submodule. Keep in sync with GCEM_REVISION in cmake_admin/FindGCEM.cmake
+    - https://github.com/kthohr/gcem/archive/refs/tags/v1.18.0.tar.gz :
+        hash: 8e71a9f5b62956da6c409dda44b483f98c4a98ae72184f3aa4659ae5b3462e61
+        rename: gcem-1.18.0.tar.gz
+        unpack: false
+summary     : Real-time software synthesizer based on the SoundFont 2 specifications
+description : |
+    FluidSynth is a real-time software synthesizer based on the SoundFont 2 specifications. It can be used to
+    play MIDI files or as a library for applications that need software MIDI synthesis.
+license     :
+    - Apache-2.0
+    - LGPL-2.1-or-later
+builddeps   :
+    - pkgconfig(alsa)
+    - pkgconfig(dbus-1)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(jack)
+    - pkgconfig(libpipewire-0.3)
+    - pkgconfig(libpulse)
+    - pkgconfig(libsystemd)
+    - pkgconfig(readline)
+    - pkgconfig(sndfile)
+setup       : |
+    mkdir -p gcem
+    bsdtar-static -xf %(sourcedir)/gcem-1.18.0.tar.gz -C gcem --strip-components 1
+    %cmake -Denable-signalsmith=OFF \
+           -Denable-oss=OFF \
+           -Denable-midishare=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
