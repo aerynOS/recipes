@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ktrip
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/ktrip/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/ktrip-26.12.0.tar.xz : 821aaf11850589362897415d02a53d74e2512f6c411cad5f2469ba6711634437
+summary     : Public transport navigator
+description : |
+    KTrip helps you navigate in public transport. It allows you to find journeys between specified locations,
+    departures for a specific station and shows real-time delay and disruption information.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - LGPL-2.0-or-later
+    - LicenseRef-KDE-Accepted-GPL
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6QQC2DesktopStyle)
+    - cmake(KPublicTransport)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-qqc2-desktop-style
+    - kpublictransport
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
