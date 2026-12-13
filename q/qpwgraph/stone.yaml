@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : qpwgraph
-version     : "1.0.5"
-release     : 13
+version     : "1.1.0"
+release     : 14
 upstreams   :
-    - https://gitlab.freedesktop.org/rncbc/qpwgraph/-/archive/v1.0.5/qpwgraph-v1.0.5.tar.gz : d2008454c38d0d3e609d9a8d495837f1f4e4629d2053d4a476337cf7d68d1b45
+    - https://gitlab.freedesktop.org/rncbc/qpwgraph/-/archive/v1.1.0/qpwgraph-v1.1.0.tar.gz : 273ecd5f1aa7340206e10c4be76fcaa51d778b2227a1a6ae8f4346f879972aa9
 homepage    : https://gitlab.freedesktop.org/rncbc/qpwgraph
 license     : GPL-2.0-or-later
 summary     : PipeWire Graph Qt GUI Interface
