@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ghostscript
-version     : "10.08.0"
-release     : 13
+version     : "10.08.1"
+release     : 14
 homepage    : https://www.ghostscript.com/
 upstreams   :
-    - https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz : caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d
+    - https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.gz : a5e504299d3a605b86d7306d73f8be37a4531a492de2bccc22f4c3ff3b1c6594
 summary     : PostScript and PDF interpreter
 description : |
     Ghostscript is a suite of software based on an interpreter for Adobe Systems' PostScript and Portable Document Format (PDF) page description languages. Its main purposes are the rasterization or rendering of such page description language files, for the display or printing of document pages, and the conversion between PostScript and PDF files.
