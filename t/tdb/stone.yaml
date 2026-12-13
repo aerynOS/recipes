@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tdb
-version     : "1.4.15"
-release     : 6
+version     : "1.4.16"
+release     : 7
 homepage    : https://tdb.samba.org
 upstreams   :
-    - https://www.samba.org/ftp/tdb/tdb-1.4.15.tar.gz : fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2
+    - https://www.samba.org/ftp/tdb/tdb-1.4.16.tar.gz : 2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8
 summary     : Simple database API for Samba.
 description : |
     This is a simple database API. It was inspired by the realisation that in Samba we have several ad-hoc bits of code that essentially implement small databases for sharing structures between parts of Samba. The interface is based on gdbm. gdbm couldn't be use as we needed to be able to have multiple writers to the databases at one time.
