@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : k3b
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/k3b/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/k3b-26.12.0.tar.xz : 99ee3f13cc16af402380c3dca0e91f403e09607d4b1b924c859dc074a9382114
+summary     : Disk Burning
+description : |
+    K3b is a feature-rich and easy to handle CD, DVD and Blu-ray burning application. Projects are created
+    from the file menu and then filled with data to burn, the tools menu offers tools such as disc copying
+    or DVD formatting, and context sensitive media actions allow further actions such as ripping audio CDs.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KCddb6)
+    - cmake(KF6Archive)
+    - cmake(KF6Auth)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6FileMetaData)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6JobWidgets)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Notifications)
+    - cmake(KF6NotifyConfig)
+    - cmake(KF6Solid)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6WebEngineWidgets)
+    - pkgconfig(dvdread)
+    - pkgconfig(flac)
+    - pkgconfig(flac++)
+    - pkgconfig(lame)
+    - pkgconfig(libavcodec)
+    - pkgconfig(libavformat)
+    - pkgconfig(libavutil)
+    - pkgconfig(mad)
+    - pkgconfig(samplerate)
+    - pkgconfig(shared-mime-info)
+    - pkgconfig(sndfile)
+    - pkgconfig(taglib)
+    - pkgconfig(vorbisenc)
+    - pkgconfig(vorbisfile)
+    - musepack-devel
+rundeps     :
+    # External programs K3b runs to burn and image discs
+    - cdrdao
+    - cdrtools
+    - dvd+rw-tools
+    # libk3b dlopen()s libcdio_cdda/libcdio_paranoia for CD ripping
+    - libcdio-paranoia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
