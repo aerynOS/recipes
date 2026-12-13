@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : jxrlib
-version     : "1.4.8"
-release     : 1
+version     : "1.4.9"
+release     : 2
 homepage    : https://github.com/mircomir/jxrlib
 upstreams   :
-    - https://github.com/mircomir/jxrlib/archive/refs/tags/1.4.8.tar.gz : b0b0c5bee24ff1edacf4ae60e359fdae08cd68b25b997b251b4364e516eca661
+    - https://github.com/mircomir/jxrlib/archive/refs/tags/1.4.9.tar.gz : b6d0e3d030f0f386eb7a01e70316e77522158b8ccb23a867d33fc1cc400a0f85
 summary     : Open source implementation of JPEG XR
 description : |
     An open source implementation of the JPEG XR image format standard.
