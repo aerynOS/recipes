@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : artikulate
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/artikulate/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/artikulate-26.12.0.tar.xz : 493bc52906a6cde0b2ee0cfed2bf797a6bd0c68c37afb039c25bf8dcb1ced1d3
+summary     : Pronunciation trainer
+description : |
+    Artikulate is a pronunciation trainer that helps improve and perfect a learner's pronunciation skills for a
+    foreign language. It provides courses with native speaker recordings; the learner records their own voice
+    speaking the phrases and compares the results to the native speaker's recordings.
+license     :
+    - BSD-2-Clause
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-2.1-or-later
+    - LGPL-3.0-only
+    - LGPL-3.0-or-later
+    - MIT
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Config)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6ItemModels)
+    - cmake(KF6Kirigami)
+    - cmake(KF6NewStuff)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Test)
+    - cmake(Qt6Xml)
+    - pkgconfig(libxml-2.0)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-knewstuff
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
