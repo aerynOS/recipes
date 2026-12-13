@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdev-python
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/kdevelop/kdev-python
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdev-python-26.12.0.tar.xz : 1d3c7f82f29e949397391111738e99470acfd6f4493699c747bc95704434f711
+summary     : Python language support for KDevelop
+description : |
+    Adds Python support to KDevelop. Includes adding integration with code highlighting, code completion,
+    build system support, documentation linking and debugging support.
+license     :
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+    - LicenseRef-KDE-Accepted-GPL
+    - MIT
+builddeps   :
+    - binary(bzip2)
+    - binary(python3)
+    - binary(tar)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDevPlatform)
+    - cmake(KDevelop)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Parts)
+    - cmake(KF6Service)
+    - cmake(KF6TextEditor)
+    - cmake(KF6ThreadWeaver)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Core5Compat)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - pkgconfig(python3-embed)
+rundeps     :
+    # The parser and debugger use the system Python at runtime
+    - binary(bzip2)
+    - binary(python3)
+    - binary(tar)
+    - kdevelop
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and kdevelop's test library, which is only built with its tests
+#     dbus-run-session env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # Unversioned runtime libraries loaded by the plugins, not devel symlinks
+    - "%(name)":
+        paths:
+            - /usr/lib/libkdevpythoncompletion.so
+            - /usr/lib/libkdevpythonduchain.so
+            - /usr/lib/libkdevpythonparser.so
