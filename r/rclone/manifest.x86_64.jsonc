@@ -3,6 +3,10 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"rclone": {
+			"build-depends": [
+				"binary(go)",
+				"pkgconfig(fuse)"
+			],
 			"depends": [
 				"ca-certificates",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -26,6 +30,6 @@
 		}
 	},
 	"source-name": "rclone",
-	"source-release": "9",
-	"source-version": "1.76.0"
+	"source-release": "10",
+	"source-version": "1.76.1"
 }

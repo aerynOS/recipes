@@ -2,22 +2,29 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : rclone
-version     : "1.76.0"
-release     : 9
+version     : "1.76.1"
+release     : 10
 homepage    : https://rclone.org/
 upstreams   :
-    - https://github.com/rclone/rclone/archive/refs/tags/v1.76.0.tar.gz : 8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b
+    - https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1.tar.gz:
+        hash: 94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2
+        unpackdir: rclone
+    - https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-vendor.tar.gz:
+        hash: ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e
+        unpackdir: rclone/vendor
 summary     : Sync files to and from many cloud storage providers
 description : |
     Rclone is a command line program to manage files on cloud storage. It is a feature-rich alternative to cloud vendors' web storage interfaces and supports more than 70 cloud storage products including S3 object stores, business & consumer file storage services, as well as standard transfer protocols.
 license     : MIT
-networking  : true
+builddeps   :
+    - binary(go)
+    - pkgconfig(fuse)
 rundeps     :
     - ca-certificates
-setup       : |
-    %go_mod
+tuning      :
+    - golang-modflags: false
 build       : |
-    %make TAG=v%(version) GOTAGS=noselfupdate
+    %make TAG=v%(version) GOTAGS=cmount,noselfupdate
 
     ./rclone genautocomplete bash rclone.bash_completion
     ./rclone genautocomplete zsh rclone.zsh_completion
