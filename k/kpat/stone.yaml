@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kpat
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kpat/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kpat-26.12.0.tar.xz : e19a9fa2e8ddb35b3277725bfaba6c6f4b025f4f6917e3180ece8cc892ce2476
+summary     : Solitaire card game
+description : |
+    KPatience is a relaxing card sorting game. It offers a selection of solitaire card games such as Klondike, FreeCell, Spider, Golf and Yukon, with solvers that tell you whether a game is still winnable.
+license     :
+    - BSD-2-Clause
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - binary(gzip)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(libblack-hole-solver)
+    - pkgconfig(libfreecell-solver)
+    - pkgconfig(shared-mime-info)
+rundeps     :
+    - libkdegames-carddecks
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # Private, unversioned library used by kpat itself
+    - "%(name)":
+        paths:
+            - /usr/lib/libkcardgame.so
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
