@@ -1,0 +1,57 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"black-hole-solver": {
+			"build-depends": [
+				"binary(perl)",
+				"binary(python3)",
+				"cmake(Rinutils)",
+				"perl-path-tiny",
+				"pkgconfig(libxxhash)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libxxhash.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/black-hole-solve",
+				"/usr/lib/libblack_hole_solver.so.1",
+				"/usr/lib/libblack_hole_solver.so.1.0.2",
+				"/usr/share/man/man6/black-hole-solve.6"
+			],
+			"name": "black-hole-solver",
+			"provides": [
+				"binary(black-hole-solve)",
+				"soname(libblack_hole_solver.so.1(x86_64))"
+			]
+		},
+		"black-hole-solver-devel": {
+			"build-depends": [
+				"binary(perl)",
+				"binary(python3)",
+				"cmake(Rinutils)",
+				"perl-path-tiny",
+				"pkgconfig(libxxhash)"
+			],
+			"depends": [
+				"black-hole-solver"
+			],
+			"files": [
+				"/usr/include/black-hole-solver/black_hole_solver.h",
+				"/usr/include/black-hole-solver/bool.h",
+				"/usr/include/black-hole-solver/fcs_dllexport.h",
+				"/usr/lib/libblack_hole_solver.so",
+				"/usr/lib/pkgconfig/libblack-hole-solver.pc"
+			],
+			"name": "black-hole-solver-devel",
+			"provides": [
+				"pkgconfig(libblack-hole-solver)"
+			]
+		}
+	},
+	"source-name": "black-hole-solver",
+	"source-release": "1",
+	"source-version": "1.14.0"
+}

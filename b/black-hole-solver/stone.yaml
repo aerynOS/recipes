@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : black-hole-solver
+version     : "1.14.0"
+release     : 1
+homepage    : https://www.shlomifish.org/open-source/projects/black-hole-solitaire-solver/
+upstreams   :
+    - https://fc-solve.shlomifish.org/downloads/fc-solve/black-hole-solver-1.14.0.tar.xz : 5c47bd093dbb160f4b090fd670ab7c12b4371d39b17b3bbd8c6c4a12975557c0
+summary     : Solver for Black Hole and Golf solitaire games
+description : |
+    A solver for the solitaire card games "Golf" (3 variants), "Black Hole" and "All in a Row", provided as a command line application and a C library.
+license     : MIT
+builddeps   :
+    - binary(perl)
+    - binary(python3)
+    - cmake(Rinutils)
+    - pkgconfig(libxxhash)
+    - perl-path-tiny
+setup       : |
+    %cmake \
+        -DFCS_WITH_TEST_SUITE=OFF \
+        -DUSE_SYSTEM_XXHASH=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
