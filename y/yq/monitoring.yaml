@@ -5,4 +5,5 @@ releases:
   id: 303696
   rss: https://github.com/mikefarah/yq/releases.atom
 security:
-  cpe: ~ # No known CPE. Last checked 20230403
+  # No CPE found, last checked 2026-12-13
+  cpe: ~

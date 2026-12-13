@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : yq
-version     : "4.54.3"
-release     : 20
+version     : "4.55.1"
+release     : 21
 homepage    : https://mikefarah.gitbook.io/yq/
 upstreams   :
-    - https://github.com/mikefarah/yq/archive/refs/tags/v4.54.3.tar.gz : 93143d49b2a3bd6cb723477f585366b29f70c636af4653191d61b49b0c47de7f
+    - https://github.com/mikefarah/yq/archive/refs/tags/v4.55.1.tar.gz : 5b1d6a76c9e2f86dc7b8440605de6416701fcfcd0749ddf98aef5dbd9dd16678
 summary     : yq is a lightweight command-line YAML processor
 description : |
     A lightweight and portable command-line YAML processor. yq uses jq like syntax but works with yaml files as well as json. It doesn't yet support everything jq does - but it does support the most common operations and functions, and more is being added continuously.
