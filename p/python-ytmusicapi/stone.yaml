@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-ytmusicapi
+version     : "1.12.4"
+release     : 1
+homepage    : https://github.com/sigma67/ytmusicapi
+upstreams   :
+    - https://pypi.debian.net/ytmusicapi/ytmusicapi-1.12.4.tar.gz : bb9e827aba9f9dac956583c9c9bb6de738a810721d449ab9fd4bb58457fd6d59
+summary     : Unofficial API for YouTube Music
+description : |
+    ytmusicapi is a Python library to send requests to the YouTube Music API. It emulates YouTube Music
+    web client requests using the user's cookie data for authentication.
+license     : MIT
+builddeps   :
+    - python(setuptools)
+    - python(setuptools-scm)
+rundeps     :
+    - python(requests)
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install
