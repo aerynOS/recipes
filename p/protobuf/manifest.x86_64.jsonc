@@ -96,6 +96,7 @@
 				"pkgconfig(absl_time)",
 				"pkgconfig(absl_utility)",
 				"protobuf",
+				"protobuf-staticlib",
 				"soname(libabsl_cord.so.2608.0.0(x86_64))",
 				"soname(libabsl_hash.so.2608.0.0(x86_64))",
 				"soname(libabsl_log_initialize.so.2608.0.0(x86_64))",
@@ -488,9 +489,6 @@
 				"pkgconfig(python3)",
 				"pkgconfig(zlib)"
 			],
-			"depends": [
-				"protobuf-devel"
-			],
 			"files": [
 				"/usr/lib/libupb.a"
 			],
@@ -699,6 +697,6 @@
 		}
 	},
 	"source-name": "protobuf",
-	"source-release": "21",
+	"source-release": "22",
 	"source-version": "37.1"
 }
