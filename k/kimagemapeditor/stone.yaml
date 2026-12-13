@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kimagemapeditor
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kimagemapeditor/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kimagemapeditor-26.12.0.tar.xz : 3836f9e483b4b5a2c833a93799ee6f1c630a47911025ddb8c6e62b12f6a23acc
+summary     : HTML Image Map Editor
+description : |
+    KImageMapEditor is an editor of image maps embedded inside HTML files, based on the <map> tag.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Parts)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Gui)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
