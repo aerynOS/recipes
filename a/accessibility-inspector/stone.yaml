@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : accessibility-inspector
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/accessibilityinspector/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/accessibility-inspector-26.12.0.tar.xz : 1c5c992c2ec33a818534aee668e8afa4e63103537273172e841795b1dcbc7b23
+summary     : Inspect your application accessibility tree
+description : |
+    Accessibility Inspector is as the name suggests an inspector for your application accessibility tree.
+    It lets you check all the items exposed via AT-SPI, too.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC0-1.0
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-3.0-only
+    - LGPL-3.0-or-later
+    - LicenseRef-KDE-Accepted-LGPL
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6XmlGui)
+    - cmake(QAccessibilityClient6)
+    - cmake(Qt6Core)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
