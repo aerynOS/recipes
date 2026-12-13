@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : qt6-scxml
+version     : "6.12.1"
+release     : 1
+homepage    : https://doc.qt.io/qt-6/qtscxml-index.html
+upstreams   :
+    - https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz : d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5
+summary     : Qt6 SCXML and State Machine modules
+description : |
+    Provides the Qt SCXML module, for creating state machines from SCXML files, and the Qt State Machine module, for creating and executing state graphs.
+license     :
+    - BSD-3-Clause
+    - GFDL-1.3-no-invariants-only
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - LGPL-3.0-only
+builddeps   :
+    - cmake(Qt6CorePrivate)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Widgets)
+setup       : |
+    %cmake_qt6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+
+    # Empty directory that conflicts with qt6-declarative-devel
+    rmdir -v %(installroot)%(libdir)/cmake/Qt6
