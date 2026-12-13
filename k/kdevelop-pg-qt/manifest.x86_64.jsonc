@@ -1,0 +1,64 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"kdevelop-pg-qt": {
+			"build-depends": [
+				"binary(bison)",
+				"binary(flex)",
+				"cmake(ECM)",
+				"cmake(Qt6Core)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/kdev-pg-qt"
+			],
+			"name": "kdevelop-pg-qt",
+			"provides": [
+				"binary(kdev-pg-qt)"
+			]
+		},
+		"kdevelop-pg-qt-devel": {
+			"build-depends": [
+				"binary(bison)",
+				"binary(flex)",
+				"cmake(ECM)",
+				"cmake(Qt6Core)"
+			],
+			"depends": [
+				"cmake(Qt6Core)",
+				"kdevelop-pg-qt"
+			],
+			"files": [
+				"/usr/include/KDevelopPGQt/kdev-pg-allocator.h",
+				"/usr/include/KDevelopPGQt/kdev-pg-char-sets.h",
+				"/usr/include/KDevelopPGQt/kdev-pg-list.h",
+				"/usr/include/KDevelopPGQt/kdev-pg-location-table.h",
+				"/usr/include/KDevelopPGQt/kdev-pg-memory-pool.h",
+				"/usr/include/KDevelopPGQt/kdev-pg-token-stream.h",
+				"/usr/include/KDevelopPGQt/kdevelop-pg-qt_version.h",
+				"/usr/lib/cmake/KDevelop-PG-Qt/KDevelop-PG-QtConfig.cmake",
+				"/usr/lib/cmake/KDevelop-PG-Qt/KDevelop-PG-QtConfigVersion.cmake",
+				"/usr/lib/cmake/KDevelopPGQt/KDevelopPGQtConfig.cmake",
+				"/usr/lib/cmake/KDevelopPGQt/KDevelopPGQtConfigVersion.cmake",
+				"/usr/lib/cmake/KDevelopPGQt/KDevelopPGQtMacros.cmake",
+				"/usr/lib/cmake/KDevelopPGQt/KDevelopPGQtTargets-release.cmake",
+				"/usr/lib/cmake/KDevelopPGQt/KDevelopPGQtTargets.cmake"
+			],
+			"name": "kdevelop-pg-qt-devel",
+			"provides": [
+				"cmake(KDevelop-PG-Qt)",
+				"cmake(KDevelopPGQt)"
+			]
+		}
+	},
+	"source-name": "kdevelop-pg-qt",
+	"source-release": "1",
+	"source-version": "2.4.0"
+}
