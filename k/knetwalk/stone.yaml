@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : knetwalk
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/knetwalk/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/knetwalk-26.12.0.tar.xz : 6252fe996a06942599fa057313de7bb8bcec2d8d4507d9f2e59f656f77976016
+summary     : Network construction puzzle game
+description : |
+    KNetWalk is a single player logic game. Construct the network, connecting all the terminals to the server in the fewest turns possible.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - binary(gzip)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
