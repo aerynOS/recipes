@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : plasma-camera
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/plasma.camera/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/plasma-camera-26.12.0.tar.xz : 66b789e68d50abdb049cf23b9addc2bfa66bea0a4cb17ec0f42e98332a7a6a90
+summary     : Take photos and videos
+description : |
+    Camera application for Plasma Mobile. It supports different resolutions, different white balance modes and
+    switching between different camera devices.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.1-or-later
+    - LGPL-3.0-only
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Sensors)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - pkgconfig(exiv2)
+    - pkgconfig(libcamera)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-qqc2-desktop-style
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
