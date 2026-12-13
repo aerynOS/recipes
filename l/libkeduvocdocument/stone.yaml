@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libkeduvocdocument
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/education/libkeduvocdocument
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/libkeduvocdocument-26.12.0.tar.xz : 2aed58f3fbd0e9421041b957792cc7efc0aa3e686ed9dfd19ca59912d1db4423
+summary     : Library for reading and writing vocabulary files
+description : |
+    libKEduVocDocument is a library for reading and writing vocabulary files (KVTML and others) used by Parley,
+    Kanagram, KHangman and KWordQuiz.
+license     :
+    - BSD-1-Clause
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(Qt6Xml)
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
