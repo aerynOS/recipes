@@ -1,0 +1,19 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"perl-class-method-modifiers": {
+			"depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/share/man/man3/Class::Method::Modifiers.3",
+				"/usr/share/perl5/vendor_perl/Class/Method/Modifiers.pm"
+			],
+			"name": "perl-class-method-modifiers"
+		}
+	},
+	"source-name": "perl-class-method-modifiers",
+	"source-release": "1",
+	"source-version": "2.15"
+}
