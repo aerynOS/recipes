@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zxing-cpp
-version     : "3.2.0"
-release     : 9
+version     : "3.2.2"
+release     : 10
 upstreams   :
-    - https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.0/zxing-cpp-3.2.0.tar.gz : eacc2495f452be751d9dd453f4d6cccd0e9a40131e002bcf54d2580ce5c19ad8
+    - https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.2/zxing-cpp-3.2.2.tar.gz : b862b3207e482f9259be0f9bde70c009e632969d0caf35807143c80153182dfb
 homepage    : https://github.com/zxing-cpp/zxing-cpp
 license     : Apache-2.0
 summary     : ZXing-C++ ("zebra crossing") is an open-source, multi-format linear/matrix barcode image processing library implemented in C++
