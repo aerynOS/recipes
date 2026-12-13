@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 10437
+  rss: https://github.com/FluidSynth/fluidsynth/releases.atom
+security:
+  # Last checked 2026-12-13
+  cpe:
+  - vendor: fluidsynth
+    product: fluidsynth
