@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ktouch
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/ktouch/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/ktouch-26.12.0.tar.xz : 56aba923b2935c6bc7082650a99c6a963707b3da8e7d1161152ba7b691da97c9
+summary     : Touch typing tutor
+description : |
+    KTouch is a typewriter trainer for learning to touch type. It provides text to train on, adjusts to your skill
+    level, and displays your keyboard to indicate which key to press next and which finger to use. It ships with
+    many courses in different languages, a course editor and keyboard layout editor, and collects statistics to
+    help analyze your progress.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6ItemViews)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6WindowSystem)
+    - cmake(KF6XmlGui)
+    - cmake(KQtQuickCharts)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6GuiPrivate)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(x11)
+    - pkgconfig(xcb)
+    - pkgconfig(xcb-xkb)
+    - pkgconfig(xkbfile)
+rundeps     :
+    - kf6-kirigami
+    - kqtquickcharts
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
