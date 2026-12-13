@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kajongg
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kajongg/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kajongg-26.12.0.tar.xz : 8cb80338fe332d01b50f2aa268904a5b3e87e65ed3ef3b901d54c536e46434a4
+summary     : Mahjong tile game from China
+description : |
+    Kajongg is the ancient Chinese board game for 4 players. It can be used to score a manual game, or to play against any combination of other human players or computer players.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-only
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KMahjongglib6)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Svg)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6Widgets)
+    - python(twisted)
+rundeps     :
+    - binary(ogg123)
+    - python(pyqt6)
+    - python(qtpy)
+    - python(twisted)
+    - libkmahjongg
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
