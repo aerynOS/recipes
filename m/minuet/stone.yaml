@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : minuet
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/minuet/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/minuet-26.12.0.tar.xz : 28e8ddfdaba086e96f51b697ccabbc2b8123afe66c2fc9f795534cc14089df2e
+summary     : Music education software
+description : |
+    Minuet is an application for music education. It features a set of ear training exercises regarding intervals,
+    chords, scales and more.
+license     :
+    - BSD-2-Clause
+    - CC0-1.0
+    - GFDL-1.3-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6ColorScheme)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6QQC2DesktopStyle)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6QuickEffects)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - pkgconfig(aubio)
+    - pkgconfig(fluidsynth)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-qqc2-desktop-style
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
