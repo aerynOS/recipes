@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dua-cli
-version     : "3.1.1"
-release     : 17
+version     : "3.2.0"
+release     : 18
 homepage    : https://github.com/Byron/dua-cli
 upstreams   :
-    - https://github.com/Byron/dua-cli/archive/refs/tags/v3.1.1.tar.gz : 772c589e0c7b016446b2261849d4b9d629197bd37193d2ca62935f145a54143a
+    - https://github.com/Byron/dua-cli/archive/refs/tags/v3.2.0.tar.gz : d7ad7bb2c70ce81ec4758e1076c27a33fce0ceaf3cc03278f821572cd2763c34
 summary     : A tool to conveniently learn about the disk usage of directories
 description : |
     dua (Disk Usage Analyzer) is a tool to conveniently learn about the disk usage of directories, fast! It offers a terminal user interface for interactive exploration and supports parallel directory traversal for improved performance.
