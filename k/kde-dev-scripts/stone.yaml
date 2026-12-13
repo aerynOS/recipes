@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kde-dev-scripts
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/sdk/kde-dev-scripts
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kde-dev-scripts-26.12.0.tar.xz : 192f0a33d9d47006d15e99315e193c99d6b453baa4d70b49377406b77f2bd9b0
+summary     : Scripts and setting files useful during development of KDE software
+description : |
+    A collection of scripts and settings files useful during development of KDE software, covering debugging
+    support, source code maintenance, build helpers and version control helpers.
+license     :
+    - BSD-2-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6DocTools)
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
