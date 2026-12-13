@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : recastnavigation
+version     : "1.6.0"
+release     : 1
+homepage    : https://recastnav.com/
+upstreams   :
+    - https://github.com/recastnavigation/recastnavigation/archive/refs/tags/v1.6.0.tar.gz : d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074
+summary     : Navigation mesh construction and pathfinding toolset
+description : |
+    Recast is a navigation mesh construction toolset, and Detour is a path-finding and spatial reasoning toolkit for those navigation meshes, including crowd simulation (DetourCrowd) and tiled mesh caching (DetourTileCache).
+license     : Zlib
+setup       : |
+    %cmake \
+        -DBUILD_SHARED_LIBS=ON \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+        -DRECASTNAVIGATION_DEMO=OFF \
+        -DRECASTNAVIGATION_EXAMPLES=OFF \
+        -DRECASTNAVIGATION_TESTS=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

@@ -1,0 +1,84 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"recastnavigation": {
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libDebugUtils.so.1",
+				"/usr/lib/libDebugUtils.so.1.6.0",
+				"/usr/lib/libDetour.so.1",
+				"/usr/lib/libDetour.so.1.6.0",
+				"/usr/lib/libDetourCrowd.so.1",
+				"/usr/lib/libDetourCrowd.so.1.6.0",
+				"/usr/lib/libDetourTileCache.so.1",
+				"/usr/lib/libDetourTileCache.so.1.6.0",
+				"/usr/lib/libRecast.so.1",
+				"/usr/lib/libRecast.so.1.6.0"
+			],
+			"name": "recastnavigation",
+			"provides": [
+				"soname(libDebugUtils.so.1(x86_64))",
+				"soname(libDetour.so.1(x86_64))",
+				"soname(libDetourCrowd.so.1(x86_64))",
+				"soname(libDetourTileCache.so.1(x86_64))",
+				"soname(libRecast.so.1(x86_64))"
+			]
+		},
+		"recastnavigation-devel": {
+			"depends": [
+				"recastnavigation"
+			],
+			"files": [
+				"/usr/include/recastnavigation/DebugDraw.h",
+				"/usr/include/recastnavigation/DetourAlloc.h",
+				"/usr/include/recastnavigation/DetourAssert.h",
+				"/usr/include/recastnavigation/DetourCommon.h",
+				"/usr/include/recastnavigation/DetourCrowd.h",
+				"/usr/include/recastnavigation/DetourDebugDraw.h",
+				"/usr/include/recastnavigation/DetourLocalBoundary.h",
+				"/usr/include/recastnavigation/DetourMath.h",
+				"/usr/include/recastnavigation/DetourNavMesh.h",
+				"/usr/include/recastnavigation/DetourNavMeshBuilder.h",
+				"/usr/include/recastnavigation/DetourNavMeshQuery.h",
+				"/usr/include/recastnavigation/DetourNode.h",
+				"/usr/include/recastnavigation/DetourObstacleAvoidance.h",
+				"/usr/include/recastnavigation/DetourPathCorridor.h",
+				"/usr/include/recastnavigation/DetourPathQueue.h",
+				"/usr/include/recastnavigation/DetourProximityGrid.h",
+				"/usr/include/recastnavigation/DetourStatus.h",
+				"/usr/include/recastnavigation/DetourTileCache.h",
+				"/usr/include/recastnavigation/DetourTileCacheBuilder.h",
+				"/usr/include/recastnavigation/Recast.h",
+				"/usr/include/recastnavigation/RecastAlloc.h",
+				"/usr/include/recastnavigation/RecastAssert.h",
+				"/usr/include/recastnavigation/RecastDebugDraw.h",
+				"/usr/include/recastnavigation/RecastDump.h",
+				"/usr/include/recastnavigation/version.h",
+				"/usr/lib/cmake/recastnavigation/recastnavigation-config-version.cmake",
+				"/usr/lib/cmake/recastnavigation/recastnavigation-config.cmake",
+				"/usr/lib/cmake/recastnavigation/recastnavigation-targets-release.cmake",
+				"/usr/lib/cmake/recastnavigation/recastnavigation-targets.cmake",
+				"/usr/lib/libDebugUtils.so",
+				"/usr/lib/libDetour.so",
+				"/usr/lib/libDetourCrowd.so",
+				"/usr/lib/libDetourTileCache.so",
+				"/usr/lib/libRecast.so",
+				"/usr/lib/pkgconfig/recastnavigation.pc"
+			],
+			"name": "recastnavigation-devel",
+			"provides": [
+				"cmake(recastnavigation)",
+				"pkgconfig(recastnavigation)"
+			]
+		}
+	},
+	"source-name": "recastnavigation",
+	"source-release": "1",
+	"source-version": "1.6.0"
+}
