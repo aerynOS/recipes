@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libkcddb
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/multimedia/libkcddb
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/libkcddb-26.12.0.tar.xz : 64b05d782567ed3d16776f5cb04c1f1db20d0772af32a883328c91c49a88e150
+summary     : KDE CDDB library
+description : |
+    KCDDB is a library for retrieving and submitting audio CD metadata (track and album information) via CDDB
+    and freedb compatible servers. It also provides a settings module for configuring CDDB lookups.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6WidgetsAddons)
+    - cmake(Qt6Network)
+    - cmake(Qt6Widgets)
+    - pkgconfig(libmusicbrainz5)
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    # The lookup tests query gnudb and MusicBrainz, which needs networking
+    env QT_QPA_PLATFORM=offscreen %cmake_test -E "(lookuptest|musicbrainztest|utf8test)"
+packages    :
+    # KCddb6Config.cmake find_dependency()s this, so consumers need it present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(KF6Config)
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
