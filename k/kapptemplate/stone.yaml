@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kapptemplate
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kapptemplate/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kapptemplate-26.12.0.tar.xz : b819f6d6bdc97babfd167133c266735cdf9e207669c0360ddc44940e66f91ee9
+summary     : App Code Template Generator
+description : |
+    KAppTemplate is an application to start development quickly using existing templates providing basic
+    repeatedly written code and a proper structure. It ships templates for C++, Python and other languages,
+    for different build systems and frameworks, and for KDE development such as Plasma, QtQuick and KRunner plugins.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6KirigamiAddons)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON, XDG_DATA_DIRS=%(datadir) in build and kf6-kirigami-devel for its app template
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
