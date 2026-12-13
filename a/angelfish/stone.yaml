@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : angelfish
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/angelfish/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/angelfish-26.12.0.tar.xz : 721046c01ede7683ac07227e6782321de762202c69eeb91b483e65b0b3a1607d
+summary     : Webbrowser for mobile devices
+description : |
+    Angelfish is a modern mobile web browser based on QtWebEngine. It supports typical browser features, such as
+    bookmarks, history and tabs, and works on both mobile devices and desktops.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-3.0-only
+    - LicenseRef-KDE-Accepted-GPL
+    - LicenseRef-KDE-Accepted-LGPL
+    - MIT
+builddeps   :
+    - cmake(Corrosion)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(FutureSQL6)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6Notifications)
+    - cmake(KF6Purpose)
+    - cmake(KF6QQC2DesktopStyle)
+    - cmake(KF6WindowSystem)
+    - cmake(QCoro6)
+    - cmake(QCoro6Qml)
+    - cmake(QCoro6Quick)
+    - cmake(Qt6Core)
+    - cmake(Qt6CorePrivate)
+    - cmake(Qt6Gui)
+    - cmake(Qt6QmlPrivate)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6WebEngineCore)
+    - cmake(Qt6WebEngineQuick)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-purpose
+    - kf6-qqc2-desktop-style
+    - qt6-wayland
+    - qt6-webengine
+networking  : true # Rust deps
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    # self-test launches the app, which needs a session bus and its runtime QML modules
+    env QT_QPA_PLATFORM=offscreen %cmake_test -E self-test
