@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 2539
+  rss: https://github.com/openbabel/openbabel/releases.atom
+security:
+  cpe:
+  - vendor: openbabel
+    product: open_babel

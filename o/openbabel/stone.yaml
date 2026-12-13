@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : openbabel
+version     : "3.2.1"
+release     : 1
+homepage    : https://openbabel.org/
+upstreams   :
+    - https://github.com/openbabel/openbabel/archive/refs/tags/openbabel-3-2-1.tar.gz : e140c25480fe1678d00b9a52462368fa4e7805fba67b12ee496784437f3e239e
+summary     : Chemical toolbox for converting and analyzing molecular data
+description : |
+    Open Babel is a chemical toolbox designed to speak the many languages of chemical data. It can read,
+    write and convert over 110 chemical file formats, and provides a library and command-line tools for
+    filtering, searching, analyzing and generating 3D coordinates for molecular modeling data.
+license     :
+    - GPL-2.0-only
+    - MIT
+builddeps   :
+    - binary(perl)
+    - cmake(Boost)
+    - cmake(Eigen3)
+    - cmake(RapidJSON)
+    - cmake(boost_filesystem)
+    - cmake(boost_iostreams)
+    - cmake(boost_program_options)
+    - pkgconfig(cairo)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(zlib)
+setup       : |
+    # Maeparser and Coordgen would be downloaded at configure time
+    %cmake \
+        -DBUILD_GUI=OFF \
+        -DENABLE_TESTS=OFF \
+        -DOPENBABEL_USE_SYSTEM_RAPIDJSON=ON \
+        -DWITH_COORDGEN=OFF \
+        -DWITH_MAEPARSER=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
