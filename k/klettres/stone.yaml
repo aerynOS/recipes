@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : klettres
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/klettres/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/klettres-26.12.0.tar.xz : d89e368dfd02bcfcd12a7e11c782708641168ca347d51b344ab51b94155d6164
+summary     : Learn the alphabet
+description : |
+    KLettres helps the user to learn an alphabet in a new language and then to learn to read simple syllables. The
+    user can be a young child or an adult who wants to learn the basics of a foreign language. Many languages are
+    available, and a special interface and themes are provided for younger users.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-only
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6NewStuff)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Network)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
