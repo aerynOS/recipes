@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kmplot
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kmplot/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmplot-26.12.0.tar.xz : 1e9a4c7134402c6f4918e67d9b0edd891ca85a77cc8f897625b7ed49b5182bc0
+summary     : Mathematical function plotter
+description : |
+    KmPlot is a program to plot graphs of functions, their integrals or derivatives. It features a powerful
+    mathematical parser, different plot types (cartesian, parametric, polar, implicit, differential), simple tools
+    such as finding the maximum or minimum of a function, and plots can be exported as pictures or printed.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6JobWidgets)
+    - cmake(KF6KIO)
+    - cmake(KF6Parts)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6WidgetsAddons)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
