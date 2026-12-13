@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : calindori
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/calindori/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/calindori-26.12.0.tar.xz : a8be5dfc112be681b59261c07a9b4122c51f14278d7f3ec5d8e73504e873cbfb
+summary     : Calendar application
+description : |
+    Calindori is a touch friendly calendar application. It has been designed for mobile devices but it can also
+    run on desktop environments. Users of Calindori are able to check previous and future dates and manage tasks
+    and events.
+license     :
+    - BSD-2-Clause
+    - CC-BY-4.0
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-2.0-or-later
+    - GPL-3.0-or-later
+    - LGPL-2.0-or-later
+    - LGPL-3.0-or-later
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CalendarCore)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6Notifications)
+    - cmake(KF6People)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Network)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kpeople
+    - kf6-qqc2-desktop-style
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
