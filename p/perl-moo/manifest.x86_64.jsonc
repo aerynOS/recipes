@@ -1,0 +1,41 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"perl-moo": {
+			"build-depends": [
+				"perl-class-method-modifiers",
+				"perl-role-tiny",
+				"perl-sub-quote"
+			],
+			"depends": [
+				"binary(perl)",
+				"perl-class-method-modifiers",
+				"perl-role-tiny",
+				"perl-sub-quote"
+			],
+			"files": [
+				"/usr/share/man/man3/Moo.3",
+				"/usr/share/man/man3/Moo::Role.3",
+				"/usr/share/man/man3/oo.3",
+				"/usr/share/perl5/vendor_perl/Method/Generate/Accessor.pm",
+				"/usr/share/perl5/vendor_perl/Method/Generate/BuildAll.pm",
+				"/usr/share/perl5/vendor_perl/Method/Generate/Constructor.pm",
+				"/usr/share/perl5/vendor_perl/Method/Generate/DemolishAll.pm",
+				"/usr/share/perl5/vendor_perl/Moo.pm",
+				"/usr/share/perl5/vendor_perl/Moo/HandleMoose.pm",
+				"/usr/share/perl5/vendor_perl/Moo/HandleMoose/FakeMetaClass.pm",
+				"/usr/share/perl5/vendor_perl/Moo/HandleMoose/_TypeMap.pm",
+				"/usr/share/perl5/vendor_perl/Moo/Object.pm",
+				"/usr/share/perl5/vendor_perl/Moo/Role.pm",
+				"/usr/share/perl5/vendor_perl/Moo/_Utils.pm",
+				"/usr/share/perl5/vendor_perl/Moo/sification.pm",
+				"/usr/share/perl5/vendor_perl/oo.pm"
+			],
+			"name": "perl-moo"
+		}
+	},
+	"source-name": "perl-moo",
+	"source-release": "1",
+	"source-version": "2.005005"
+}
