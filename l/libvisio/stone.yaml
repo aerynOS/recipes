@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libvisio
+version     : "0.1.12"
+release     : 1
+homepage    : https://wiki.documentfoundation.org/DLP/Libraries/libvisio
+upstreams   :
+    - https://dev-www.libreoffice.org/src/libvisio/libvisio-0.1.12.tar.xz : f59fa2e3baf95475256fe84ea0aa1214f43940bae94424f4026b2d633933df01
+summary     : Library for parsing Microsoft Visio diagrams
+description : |
+    libvisio is a library and a set of tools for reading and converting
+    Microsoft Visio diagrams.
+license     : MPL-2.0
+builddeps   :
+    - binary(gperf)
+    - binary(perl)
+    - cmake(Boost)
+    - pkgconfig(cppunit)
+    - pkgconfig(icu-uc)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-generators-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+    - pkgconfig(libxml-2.0)
+setup       : |
+    %configure \
+        --disable-static \
+        --disable-werror \
+        --without-docs
+build       : |
+    %make
+check       : |
+    %make check
+install     : |
+    %make_install
+packages    :
+    - "%(name)-tools":
+        summary: Tools to transform Microsoft Visio diagrams into other formats
+        description: Tools to transform Microsoft Visio diagrams into other formats
+        paths:
+            - /usr/bin/

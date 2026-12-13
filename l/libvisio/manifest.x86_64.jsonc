@@ -1,0 +1,108 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libvisio": {
+			"build-depends": [
+				"binary(gperf)",
+				"binary(perl)",
+				"cmake(Boost)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(icu-uc)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libxml-2.0)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libicuuc.so.79(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libxml2.so.16(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libvisio-0.1.so.1",
+				"/usr/lib/libvisio-0.1.so.1.0.12"
+			],
+			"name": "libvisio",
+			"provides": [
+				"soname(libvisio-0.1.so.1(x86_64))"
+			]
+		},
+		"libvisio-devel": {
+			"build-depends": [
+				"binary(gperf)",
+				"binary(perl)",
+				"cmake(Boost)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(icu-uc)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libxml-2.0)"
+			],
+			"depends": [
+				"libvisio",
+				"pkgconfig(icu-i18n)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(libxml-2.0)"
+			],
+			"files": [
+				"/usr/include/libvisio-0.1/libvisio/VisioDocument.h",
+				"/usr/include/libvisio-0.1/libvisio/libvisio.h",
+				"/usr/lib/libvisio-0.1.so",
+				"/usr/lib/pkgconfig/libvisio-0.1.pc"
+			],
+			"name": "libvisio-devel",
+			"provides": [
+				"pkgconfig(libvisio-0.1)"
+			]
+		},
+		"libvisio-tools": {
+			"build-depends": [
+				"binary(gperf)",
+				"binary(perl)",
+				"cmake(Boost)",
+				"pkgconfig(cppunit)",
+				"pkgconfig(icu-uc)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libxml-2.0)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(librevenge-generators-0.0.so.0(x86_64))",
+				"soname(librevenge-stream-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libvisio-0.1.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/vsd2raw",
+				"/usr/bin/vsd2text",
+				"/usr/bin/vsd2xhtml",
+				"/usr/bin/vss2raw",
+				"/usr/bin/vss2text",
+				"/usr/bin/vss2xhtml"
+			],
+			"name": "libvisio-tools",
+			"provides": [
+				"binary(vsd2raw)",
+				"binary(vsd2text)",
+				"binary(vsd2xhtml)",
+				"binary(vss2raw)",
+				"binary(vss2text)",
+				"binary(vss2xhtml)"
+			]
+		}
+	},
+	"source-name": "libvisio",
+	"source-release": "1",
+	"source-version": "0.1.12"
+}
