@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : futuresql
+version     : "0.1.1"
+release     : 1
+homepage    : https://invent.kde.org/libraries/futuresql
+upstreams   :
+    - https://download.kde.org/stable/futuresql/futuresql-0.1.1.tar.xz : e44ed8d5a9618b3ca7ba2983ed9c5f7572e6e0a5b199f94868834b71ccbebd43
+summary     : Non-blocking database framework for Qt
+description : |
+    FutureSQL is a non-blocking database framework for Qt. It provides a higher level of abstraction than QtSql,
+    including non-blocking database access by default, relatively boilerplate-free queries, automatic database
+    migrations and simple mapping to objects.
+license     :
+    - BSD-2-Clause
+    - LGPL-2.1-only
+    - LGPL-3.0-only
+    - LicenseRef-KDE-Accepted-LGPL
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Qt6Core)
+    - cmake(Qt6Sql)
+setup       : |
+    %cmake_kf6 -DQT_MAJOR_VERSION=6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and qcoro
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # FutureSQL6Config.cmake find_dependency()s these, so consumers need them present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Qt6Core)
+            - cmake(Qt6Sql)
