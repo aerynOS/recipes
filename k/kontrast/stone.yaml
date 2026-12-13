@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kontrast
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kontrast/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kontrast-26.12.0.tar.xz : a4232267ea9c3f3cfb609945bff0e3bb6bb00674816f915dc7997b6977b48e78
+summary     : Check color contrast
+description : |
+    Kontrast is a color contrast checker and tells you if your color combinations are distinct enough to be
+    readable and accessible.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-3.0-or-later
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(FutureSQL6)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(QCoro6)
+    - cmake(QCoro6Core)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Qml)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
