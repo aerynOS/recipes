@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kturtle
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kturtle/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kturtle-26.12.0.tar.xz : 4cc3cac867ecdadfa65170fcfe0fa4df81a535e267babee89dc609821543320d
+summary     : Educational programming environment
+description : |
+    KTurtle is an educational programming environment for learning how to program. It uses TurtleScript, a
+    language loosely based on Logo whose commands and messages are translated into the user's language, and
+    features syntax highlighting, simple error messages, an integrated canvas for drawings, slow-motion and step
+    execution.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Svg)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
