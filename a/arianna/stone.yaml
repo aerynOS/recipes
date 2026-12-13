@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : arianna
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/arianna/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/arianna-26.12.0.tar.xz : 3e539d16b1dede64f0c1a1a2971f4c7e4d799e28f41393d9c8d683e1d61cd211
+summary     : EBook reader
+description : |
+    An ebook reader and library management app supporting EPUB, PDF, CBZ, FictionBook, MOBI and Kindle AZW3 files.
+    Arianna discovers your books automatically, and sorts them by categories, genres and authors.
+license     :
+    - Apache-2.0
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-2.1-or-later
+    - LGPL-3.0-only
+    - LGPL-3.0-or-later
+    - LicenseRef-KDE-Accepted-GPL
+    - LicenseRef-KDE-Accepted-LGPL
+    - MIT
+    - OFL-1.1
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Baloo)
+    - cmake(KF6ColorScheme)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6FileMetaData)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6QQC2DesktopStyle)
+    - cmake(KF6QuickCharts)
+    - cmake(KF6WindowSystem)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6HttpServer)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6WebChannel)
+    - cmake(Qt6WebEngineQuick)
+    - cmake(Qt6WebSockets)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kitemmodels
+    - kf6-kquickcharts
+    - kf6-qqc2-desktop-style
+    - qt6-wayland
+    - qt6-webchannel
+    - qt6-webengine
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
