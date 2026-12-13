@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : qrtfreader
+version     : "1.0.0"
+release     : 1
+homepage    : https://invent.kde.org/libraries/qrtfreader
+upstreams   :
+    - https://download.kde.org/stable/qrtfreader/qrtfreader-1.0.0.tar.xz : 274e6fbe882c9ee8eeffac1581b1b4aea7cd26c27b241eec0bea52266fe96f25
+summary     : Library for reading RTF documents
+description : |
+    QRtfReader is a Qt library for reading Rich Text Format (RTF) documents.
+license     :
+    - BSD-2-Clause
+    - CC0-1.0
+    - CC-BY-SA-4.0
+    - LGPL-2.1-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Test)
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
