@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 41587
+  rss: https://github.com/twisted/twisted/releases.atom
+security:
+  # Last checked 2026-12-13
+  cpe:
+  - vendor: twisted
+    product: twisted
+  - vendor: twistedmatrix
+    product: twisted
