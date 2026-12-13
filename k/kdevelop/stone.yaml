@@ -1,0 +1,111 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdevelop
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kdevelop/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdevelop-26.12.0.tar.xz : 843b13098b8bf23dbeab7108bebb289b03f4cf73b63c6de5cf13912e8a9389cf
+summary     : Featureful, plugin-extensible IDE for C/C++ and other programming languages
+description : |
+    KDevelop is a Free and Open Source integrated development environment (IDE). It provides editing, navigation
+    and debugging features for several programming languages, as well as integration with multiple build systems
+    and version-control systems, using a plugin-based architecture.
+    KDevelop has parser backends for C, C++ and Javascript/QML, with further external plugins supporting e.g.
+    PHP or Python.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-2.1-or-later
+    - LGPL-3.0-only
+    - LicenseRef-KDE-Accepted-GPL
+    - LicenseRef-KDE-Accepted-LGPL
+    - LicenseRef-MIT-KDevelop-Ideal
+    - LicenseRef-Qt-Commercial
+    - LicenseRef-Qt-LGPL-exception-1.0
+    - MIT
+    - Qt-GPL-exception-1.0
+builddeps   :
+    - binary(apr-1-config)
+    - binary(apu-1-config)
+    - binary(bzip2)
+    - binary(python3)
+    - binary(tar)
+    - binary(update-mime-database)
+    - cmake(Boost)
+    - cmake(Clang)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDevelopPGQt)
+    - cmake(KF6Archive)
+    - cmake(KF6Config)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6ItemModels)
+    - cmake(KF6ItemViews)
+    - cmake(KF6JobWidgets)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Notifications)
+    - cmake(KF6NotifyConfig)
+    - cmake(KF6Parts)
+    - cmake(KF6Purpose)
+    - cmake(KF6Runner)
+    - cmake(KF6Service)
+    - cmake(KF6Sonnet)
+    - cmake(KF6TextEditor)
+    - cmake(KF6TextTemplate)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6ThreadWeaver)
+    - cmake(KF6WindowSystem)
+    - cmake(KF6XmlGui)
+    - cmake(KSysGuard)
+    - cmake(KompareDiff2)
+    - cmake(Plasma)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core5Compat)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Help)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+    - pkgconfig(libsvn_client)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON, gdb, make and a complete gcc, and it installs a test library
+#     dbus-run-session env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # Unversioned runtime library used by the Plasma applet and KRunner plugin, not a devel symlink
+    - "%(name)":
+        paths:
+            - /usr/lib/libKDevelopSessionsWatch.so
+    # KDevPlatformConfig.cmake find_dependency()s these, so plugins building against it need them present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(KF6TextEditor)
+            - cmake(KF6ThreadWeaver)
+            - cmake(Qt6Core5Compat)
+            - cmake(Qt6WebEngineWidgets)
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
