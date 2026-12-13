@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : frei0r-plugins
+version     : 3.9.1
+release     : 1
+homepage    : https://frei0r.dyne.org/
+upstreams   :
+    - https://github.com/dyne/frei0r/archive/refs/tags/v3.9.1.tar.gz : 8bc246393b7b59136bc92abf9ead368ee0a964369ef88d99bb95cddfab07ffd1
+summary     : Collection of video effect plugins
+description : |
+    frei0r is a minimalistic plugin API for video effects, and a collection of more than 100 filter, source
+    and mixer plugins built on it. The plugins are used by video applications such as MLT, FFmpeg and
+    GStreamer to add effects like color correction, blurring and distortion.
+license     : GPL-2.0-or-later
+builddeps   :
+    - cmake(OpenCV)
+    - pkgconfig(cairo)
+    - pkgconfig(egl)
+    - pkgconfig(gl)
+setup       : |
+    # gavl isn't packaged, it's only used by a few plugins
+    %cmake \
+        -DBUILD_TESTING=OFF \
+        -DWITHOUT_GAVL=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
