@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : lskat
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/lskat/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/lskat-26.12.0.tar.xz : 0d85b7851b5726c9d0dba94d64e515496aa4fa64d7ddea5c53bc4a5be1097686
+summary     : German card game Skat for two players
+description : |
+    Lieutenant Skat (from German "Offiziersskat") is a fun and engaging card game for two players, where the second player is either a live opponent, or a built in artificial intelligence.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+builddeps   :
+    - binary(gzip)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - libkdegames-carddecks
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
