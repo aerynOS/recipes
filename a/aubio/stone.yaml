@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : aubio
+version     : 0.4.9
+release     : 1
+homepage    : https://aubio.org/
+upstreams   :
+    - https://aubio.org/pub/aubio-0.4.9.tar.bz2 : d48282ae4dab83b3dc94c16cf011bcb63835c1c02b515490e1883049c3d1f3da
+summary     : Library for audio and music analysis
+description : |
+    aubio is a library to label music and sounds. It listens to audio signals and attempts to detect events,
+    such as when a drum is hit, at which frequency is a note, or at what tempo is a rhythmic melody.
+license     : GPL-3.0-or-later
+builddeps   :
+    - binary(python3)
+    - pkgconfig(fftw3f)
+    - pkgconfig(jack)
+    - pkgconfig(samplerate)
+    - pkgconfig(sndfile)
+setup       : |
+    # The bundled waf predates Python 3.11/3.12: drop the removed 'rU' file mode and imp module
+    sed -i "s/'rU'/'r'/g" waflib/ConfigSet.py waflib/Context.py
+    sed -i -e 's/^import os,re,imp,sys$/import os,re,types,sys/' -e 's/imp\.new_module/types.ModuleType/' waflib/Context.py
+    python3 ./waf configure \
+        --prefix=%(prefix) \
+        --libdir=%(libdir) \
+        --enable-fftw3f \
+        --disable-avcodec \
+        --disable-docs \
+        --disable-tests \
+        --disable-examples
+build       : |
+    python3 ./waf build -j%(jobs) -v
+install     : |
+    python3 ./waf install --destdir=%(installroot)

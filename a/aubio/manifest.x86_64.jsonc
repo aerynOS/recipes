@@ -1,0 +1,121 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"aubio": {
+			"build-depends": [
+				"binary(python3)",
+				"pkgconfig(fftw3f)",
+				"pkgconfig(jack)",
+				"pkgconfig(samplerate)",
+				"pkgconfig(sndfile)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libfftw3f.so.3(x86_64))",
+				"soname(libjack.so.0(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libsamplerate.so.0(x86_64))",
+				"soname(libsndfile.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/aubiomfcc",
+				"/usr/bin/aubionotes",
+				"/usr/bin/aubioonset",
+				"/usr/bin/aubiopitch",
+				"/usr/bin/aubioquiet",
+				"/usr/bin/aubiotrack",
+				"/usr/lib/libaubio.so.5",
+				"/usr/lib/libaubio.so.5.4.8"
+			],
+			"name": "aubio",
+			"provides": [
+				"binary(aubiomfcc)",
+				"binary(aubionotes)",
+				"binary(aubioonset)",
+				"binary(aubiopitch)",
+				"binary(aubioquiet)",
+				"binary(aubiotrack)",
+				"soname(libaubio.so.5(x86_64))"
+			]
+		},
+		"aubio-devel": {
+			"build-depends": [
+				"binary(python3)",
+				"pkgconfig(fftw3f)",
+				"pkgconfig(jack)",
+				"pkgconfig(samplerate)",
+				"pkgconfig(sndfile)"
+			],
+			"depends": [
+				"aubio"
+			],
+			"files": [
+				"/usr/include/aubio/aubio.h",
+				"/usr/include/aubio/cvec.h",
+				"/usr/include/aubio/fmat.h",
+				"/usr/include/aubio/fvec.h",
+				"/usr/include/aubio/io/audio_unit.h",
+				"/usr/include/aubio/io/ioutils.h",
+				"/usr/include/aubio/io/sink.h",
+				"/usr/include/aubio/io/sink_apple_audio.h",
+				"/usr/include/aubio/io/sink_sndfile.h",
+				"/usr/include/aubio/io/sink_wavwrite.h",
+				"/usr/include/aubio/io/source.h",
+				"/usr/include/aubio/io/source_apple_audio.h",
+				"/usr/include/aubio/io/source_avcodec.h",
+				"/usr/include/aubio/io/source_sndfile.h",
+				"/usr/include/aubio/io/source_wavread.h",
+				"/usr/include/aubio/lvec.h",
+				"/usr/include/aubio/mathutils.h",
+				"/usr/include/aubio/musicutils.h",
+				"/usr/include/aubio/notes/notes.h",
+				"/usr/include/aubio/onset/onset.h",
+				"/usr/include/aubio/onset/peakpicker.h",
+				"/usr/include/aubio/pitch/pitch.h",
+				"/usr/include/aubio/pitch/pitchfcomb.h",
+				"/usr/include/aubio/pitch/pitchmcomb.h",
+				"/usr/include/aubio/pitch/pitchschmitt.h",
+				"/usr/include/aubio/pitch/pitchspecacf.h",
+				"/usr/include/aubio/pitch/pitchyin.h",
+				"/usr/include/aubio/pitch/pitchyinfast.h",
+				"/usr/include/aubio/pitch/pitchyinfft.h",
+				"/usr/include/aubio/spectral/awhitening.h",
+				"/usr/include/aubio/spectral/dct.h",
+				"/usr/include/aubio/spectral/fft.h",
+				"/usr/include/aubio/spectral/filterbank.h",
+				"/usr/include/aubio/spectral/filterbank_mel.h",
+				"/usr/include/aubio/spectral/mfcc.h",
+				"/usr/include/aubio/spectral/phasevoc.h",
+				"/usr/include/aubio/spectral/specdesc.h",
+				"/usr/include/aubio/spectral/tss.h",
+				"/usr/include/aubio/synth/sampler.h",
+				"/usr/include/aubio/synth/wavetable.h",
+				"/usr/include/aubio/tempo/beattracking.h",
+				"/usr/include/aubio/tempo/tempo.h",
+				"/usr/include/aubio/temporal/a_weighting.h",
+				"/usr/include/aubio/temporal/biquad.h",
+				"/usr/include/aubio/temporal/c_weighting.h",
+				"/usr/include/aubio/temporal/filter.h",
+				"/usr/include/aubio/temporal/resampler.h",
+				"/usr/include/aubio/types.h",
+				"/usr/include/aubio/utils/hist.h",
+				"/usr/include/aubio/utils/log.h",
+				"/usr/include/aubio/utils/parameter.h",
+				"/usr/include/aubio/utils/scale.h",
+				"/usr/include/aubio/vecutils.h",
+				"/usr/lib/libaubio.a",
+				"/usr/lib/libaubio.so",
+				"/usr/lib/pkgconfig/aubio.pc"
+			],
+			"name": "aubio-devel",
+			"provides": [
+				"pkgconfig(aubio)"
+			]
+		}
+	},
+	"source-name": "aubio",
+	"source-release": "1",
+	"source-version": "0.4.9"
+}
