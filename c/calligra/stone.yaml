@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : calligra
+version     : "26.12.0"
+release     : 1
+homepage    : https://calligra.org/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/calligra-26.12.0.tar.xz : 72390c0ed63a0c59cc836d3eaf7eb1aaee960812d73d514e3d10513777f6c7c9
+summary     : Office and graphic art suite
+description : |
+    Calligra Suite is a collection of office applications linked together by a common base, so that they
+    work together and share a common look and feel. It includes Words (word processor), Sheets
+    (spreadsheet), Stage (presentations) and Karbon (vector graphics), plus Okular plugins for office
+    documents.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - BSL-1.0
+    - CPL-1.0
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-2.1-or-later
+    - MIT
+    - MPL-2.0
+builddeps   :
+    - binary(perl)
+    - cmake(Boost)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Eigen3)
+    - cmake(Imath)
+    - cmake(KChart6)
+    - cmake(KF6Archive)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6ItemViews)
+    - cmake(KF6JobWidgets)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6Notifications)
+    - cmake(KF6NotifyConfig)
+    - cmake(KF6Sonnet)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6WindowSystem)
+    - cmake(KF6XmlGui)
+    - cmake(Okular6)
+    - cmake(Phonon4Qt6)
+    - cmake(Qca-qt6)
+    - cmake(QRtfReader)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Keychain)
+    - cmake(Qt6Network)
+    - cmake(Qt6OpenGL)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(fontconfig)
+    - pkgconfig(freetype2)
+    - pkgconfig(gsl)
+    - pkgconfig(lcms2)
+    - pkgconfig(libetonyek-0.1)
+    - pkgconfig(libodfgen-0.1)
+    - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-stream-0.0)
+    - pkgconfig(libvisio-0.1)
+    - pkgconfig(libwpd-0.10)
+    - pkgconfig(libwpg-0.3)
+    - pkgconfig(libwps-0.4)
+    - pkgconfig(openssl)
+    - pkgconfig(poppler-qt6)
+    - pkgconfig(shared-mime-info)
+    - pkgconfig(zlib)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    # RELEASE_BUILD leaves out unmaintained products such as Braindump (Gemini is disabled upstream)
+    %cmake_kf6 \
+        -DBUILD_TESTING=OFF \
+        -DRELEASE_BUILD=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and cmake(KF6ThreadWeaver)
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
