@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : khangman
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/khangman/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/khangman-26.12.0.tar.xz : 36ca3937ee33e7cc6cbbd3456b5a150abb4c092f22bc4a993aebf6dd59708f94
+summary     : Hangman game
+description : |
+    KHangMan is a game based on the well-known hangman game, aimed at children aged six and over. A word is
+    picked at random from one of several categories and difficulty levels, the letters are hidden, and you must
+    guess the word by trying one letter after another before the hangman is drawn.
+license     :
+    - BSD-2-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Notifications)
+    - cmake(LibKEduVocDocument)
+    - cmake(Qt6Core)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6Svg)
+rundeps     :
+    - kdeedu-data
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
