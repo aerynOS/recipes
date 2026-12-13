@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : avogadrolibs
+version     : "2.1.0"
+release     : 1
+homepage    : https://two.avogadro.cc/
+upstreams   :
+    - https://github.com/OpenChemistry/avogadrolibs/archive/2.1.0/avogadrolibs-2.1.0.tar.gz:
+        hash: feeebf815f39400c2a9bc8d0cf9466840f38c736c0aa88850b8657599b0cf216
+        unpackdir: avogadrolibs
+    # Data repositories installed by the fragment/template plugins, expected next to the source tree
+    - https://github.com/OpenChemistry/crystals/archive/2.1.0/crystals-2.1.0.tar.gz:
+        hash: 8b74b28bbddf4b888790566c5ddd10e1cbe526652410663e4486300f7a0e6488
+        unpackdir: crystals
+    - https://github.com/OpenChemistry/fragments/archive/2.1.0/fragments-2.1.0.tar.gz:
+        hash: 5147ef33a6641574e9a20741eca2295f64c721ace8b3c292a012e019ce83be42
+        unpackdir: fragments
+    - https://github.com/OpenChemistry/molecules/archive/2.1.0/molecules-2.1.0.tar.gz:
+        hash: 0f529091d830e731630a40111f55b003a34dafbfd2c524c6a46a2224ebe3d15c
+        unpackdir: molecules
+summary     : Libraries providing 3D molecular editing and visualization
+description : |
+    Avogadro libraries provide 3D rendering, visualization, analysis and data processing useful in
+    computational chemistry, molecular modeling, bioinformatics, materials science, and related areas.
+    They are the core of the Avogadro 2 molecular editor and are used by other applications such as Kalzium.
+license     :
+    - Apache-2.0
+    - BSD-3-Clause
+    - BSL-1.0
+    - MIT
+    - Unlicense
+builddeps   :
+    - cmake(Eigen3)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Network)
+    - cmake(Qt6OpenGL)
+    - cmake(Qt6OpenGLWidgets)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+    - pkgconfig(gl)
+    - pkgconfig(glew)
+    - pkgconfig(libarchive)
+    - pkgconfig(zlib)
+rundeps     :
+    # Used at runtime by the Open Babel plugin and force fields
+    - binary(obabel)
+setup       : |
+    # Optional features kept off: HDF5, libmsym, spglib, JKQTPlotter (would also download
+    # genXrdPattern), Python and the GPL plugins
+    %cmake \
+        -DBUILD_GPL_PLUGINS=OFF \
+        -DENABLE_TESTING=OFF \
+        -DUSE_HDF5=OFF \
+        -DUSE_LIBARCHIVE=ON \
+        -DUSE_LIBMSYM=OFF \
+        -DUSE_MMTF=OFF \
+        -DUSE_PLOTTER=OFF \
+        -DUSE_PYTHON=OFF \
+        -DUSE_SPGLIB=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    # AvogadroLibsConfig.cmake find_dependency()s the Qt modules and the exported targets use Eigen3::Eigen
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Eigen3)
+            - cmake(Qt6Concurrent)
+            - cmake(Qt6Core)
+            - cmake(Qt6Gui)
+            - cmake(Qt6Network)
+            - cmake(Qt6OpenGLWidgets)
+            - cmake(Qt6Widgets)
