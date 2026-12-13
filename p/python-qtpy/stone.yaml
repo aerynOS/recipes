@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-qtpy
+version     : "2.4.3"
+release     : 1
+homepage    : https://pypi.org/project/qtpy
+upstreams   :
+    - https://pypi.debian.net/qtpy/qtpy-2.4.3.tar.gz : db744f7832e6d3da90568ba6ccbca3ee2b3b4a890c3d6fbbc63142f6e4cdf5bb
+summary     : Abstraction layer on top of PyQt and PySide
+description : |
+    QtPy is a small abstraction layer that lets you write applications using a single API call to either PyQt or PySide.
+license     : MIT
+builddeps   :
+    - python(packaging)
+    - python(setuptools)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install
