@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : plasma-settings
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/plasma-mobile/plasma-settings
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/plasma-settings-26.12.0.tar.xz : af36de926caf9e5ac15c24cee9fe90bc02af982620b118db3e549e9adeeb69ed
+summary     : Configuration tools for your phone
+description : |
+    Plasma Settings allows you to configure and tweak your KDE Plasma Mobile to make it better meet your needs.
+license     :
+    - BSD-2-Clause
+    - CC-BY-4.0
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LicenseRef-KDE-Accepted-GPL
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6ItemModels)
+    - cmake(KF6ItemViews)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6Service)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kcmutils
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-qqc2-desktop-style
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and kf6-qqc2-desktop-style, the self-test launches the app
+#     dbus-run-session env QT_QPA_PLATFORM=offscreen %cmake_test
