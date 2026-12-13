@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kalgebra
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kalgebra/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kalgebra-26.12.0.tar.xz : 860f13b8751c858fc4e22e7958ecd035e980c189e619e24afb06cd48efce02e0
+summary     : Graph calculator
+description : |
+    KAlgebra is an application that can replace your graphing calculator. It has numerical, logical, symbolic, and
+    analysis features that let you calculate mathematical expressions on the console and graphically plot the
+    results in 2D or 3D. It also ships a mobile interface and a Plasma widget.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - cmake(Analitza6)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Kirigami)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Plasma)
+    - cmake(Qt6OpenGLWidgets)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(ncursesw)
+    - pkgconfig(readline)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
