@@ -1,0 +1,146 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"qt6-httpserver": {
+			"build-depends": [
+				"cmake(Qt6Concurrent)",
+				"cmake(Qt6CorePrivate)",
+				"cmake(Qt6Network)",
+				"cmake(Qt6WebSockets)"
+			],
+			"depends": [
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6Network.so.6(x86_64))",
+				"soname(libQt6WebSockets.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libQt6HttpServer.so.6",
+				"/usr/lib/libQt6HttpServer.so.6.12.1"
+			],
+			"name": "qt6-httpserver",
+			"provides": [
+				"soname(libQt6HttpServer.so.6(x86_64))"
+			]
+		},
+		"qt6-httpserver-demos": {
+			"build-depends": [
+				"cmake(Qt6Concurrent)",
+				"cmake(Qt6CorePrivate)",
+				"cmake(Qt6Network)",
+				"cmake(Qt6WebSockets)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6HttpServer.so.6(x86_64))",
+				"soname(libQt6Network.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/qt6/examples/httpserver/colorpalette/colorpaletteserver",
+				"/usr/lib/qt6/examples/httpserver/simple/simple"
+			],
+			"name": "qt6-httpserver-demos"
+		},
+		"qt6-httpserver-devel": {
+			"build-depends": [
+				"cmake(Qt6Concurrent)",
+				"cmake(Qt6CorePrivate)",
+				"cmake(Qt6Network)",
+				"cmake(Qt6WebSockets)"
+			],
+			"depends": [
+				"pkgconfig(Qt6Core)",
+				"pkgconfig(Qt6Network)",
+				"pkgconfig(Qt6WebSockets)",
+				"qt6-httpserver"
+			],
+			"files": [
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qabstracthttpserver_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserver_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverhttp1protocolhandler_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverhttp2protocolhandler_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverliterals_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverparser_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverrequest_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverrequestfilter_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverresponder_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverresponse_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverrouter_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverrouterrule_p.h",
+				"/usr/include/qt6/QtHttpServer/6.12.1/QtHttpServer/private/qhttpserverstream_p.h",
+				"/usr/include/qt6/QtHttpServer/QAbstractHttpServer",
+				"/usr/include/qt6/QtHttpServer/QHttpServer",
+				"/usr/include/qt6/QtHttpServer/QHttpServerConfiguration",
+				"/usr/include/qt6/QtHttpServer/QHttpServerRequest",
+				"/usr/include/qt6/QtHttpServer/QHttpServerResponder",
+				"/usr/include/qt6/QtHttpServer/QHttpServerResponse",
+				"/usr/include/qt6/QtHttpServer/QHttpServerRouter",
+				"/usr/include/qt6/QtHttpServer/QHttpServerRouterRule",
+				"/usr/include/qt6/QtHttpServer/QHttpServerRouterViewTraits",
+				"/usr/include/qt6/QtHttpServer/QHttpServerWebSocketUpgradeResponse",
+				"/usr/include/qt6/QtHttpServer/QtHttpServer",
+				"/usr/include/qt6/QtHttpServer/QtHttpServerDepends",
+				"/usr/include/qt6/QtHttpServer/QtHttpServerVersion",
+				"/usr/include/qt6/QtHttpServer/qabstracthttpserver.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserver.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverconfiguration.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverrequest.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverresponder.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverresponse.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverrouter.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverrouterrule.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverrouterviewtraits.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverviewtraits_impl.h",
+				"/usr/include/qt6/QtHttpServer/qhttpserverwebsocketupgraderesponse.h",
+				"/usr/include/qt6/QtHttpServer/qthttpserverexports.h",
+				"/usr/include/qt6/QtHttpServer/qthttpserverglobal.h",
+				"/usr/include/qt6/QtHttpServer/qthttpserverversion.h",
+				"/usr/lib/cmake/Qt6BuildInternals/StandaloneTests/QtHttpServerTestsConfig.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerAdditionalTargetInfo.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerConfig.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerConfigVersion.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerConfigVersionImpl.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerDependencies.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerTargets-release.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerTargets.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerTargetsPrecheck.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerVersionlessAliasTargets.cmake",
+				"/usr/lib/cmake/Qt6HttpServer/Qt6HttpServerVersionlessTargets.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateAdditionalTargetInfo.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateConfig.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateConfigVersion.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateConfigVersionImpl.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateDependencies.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateTargets.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateTargetsPrecheck.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateVersionlessAliasTargets.cmake",
+				"/usr/lib/cmake/Qt6HttpServerPrivate/Qt6HttpServerPrivateVersionlessTargets.cmake",
+				"/usr/lib/libQt6HttpServer.prl",
+				"/usr/lib/libQt6HttpServer.so",
+				"/usr/lib/pkgconfig/Qt6HttpServer.pc",
+				"/usr/lib/qt6/metatypes/qt6httpserver_metatypes.json",
+				"/usr/lib/qt6/mkspecs/modules/qt_lib_httpserver.pri",
+				"/usr/lib/qt6/mkspecs/modules/qt_lib_httpserver_private.pri",
+				"/usr/lib/qt6/modules/HttpServer.json",
+				"/usr/lib/qt6/sbom/qthttpserver-6.12.1.spdx"
+			],
+			"name": "qt6-httpserver-devel",
+			"provides": [
+				"cmake(Qt6HttpServer)",
+				"cmake(Qt6HttpServerPrivate)",
+				"cmake(QtHttpServerTests)",
+				"pkgconfig(Qt6HttpServer)"
+			]
+		}
+	},
+	"source-name": "qt6-httpserver",
+	"source-release": "1",
+	"source-version": "6.12.1"
+}
