@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : plasma-phonebook
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/phonebook/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/plasma-phonebook-26.12.0.tar.xz : 29ffa305b2c3e0765d5c91c0db3d032929a565162f8dc0c727ecb973535c6eb4
+summary     : View and edit contacts
+description : |
+    Convergent contact management application for both desktop and mobile devices. It provides a central place for
+    starting conversations. Depending on the information available about a contact, respective actions are
+    displayed.
+license     :
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.0-or-later
+    - LicenseRef-KDE-Accepted-GPL
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6Contacts)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6People)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kcontacts
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kpeople
+    - kf6-qqc2-desktop-style
+    - qt6-5compat
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
