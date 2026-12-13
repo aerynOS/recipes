@@ -1,0 +1,19 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"perl-path-tiny": {
+			"depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/share/man/man3/Path::Tiny.3",
+				"/usr/share/perl5/vendor_perl/Path/Tiny.pm"
+			],
+			"name": "perl-path-tiny"
+		}
+	},
+	"source-name": "perl-path-tiny",
+	"source-release": "1",
+	"source-version": "0.150"
+}
