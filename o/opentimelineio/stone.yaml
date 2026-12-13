@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : opentimelineio
+version     : 0.18.1
+release     : 1
+homepage    : https://opentimeline.io/
+upstreams   :
+    - https://github.com/AcademySoftwareFoundation/OpenTimelineIO/archive/refs/tags/v0.18.1.tar.gz:
+        hash: bcb516a43a962dac0cde3e1f9da634c1fd409915d499ff8f3ce6f738a4637d72
+        unpackdir: opentimelineio
+summary     : Interchange format and API for editorial cut information
+description : |
+    OpenTimelineIO is an interchange format and API for editorial cut information. It is a modern Edit
+    Decision List, containing information about the order and length of cuts and references to external
+    media. This package provides the C++ libraries.
+license     :
+    - Apache-2.0
+    - MIT
+builddeps   :
+    - cmake(Imath)
+    - cmake(RapidJSON)
+setup       : |
+    # The release tarball has no git submodules: use the system Imath and RapidJSON
+    %cmake \
+        -DOTIO_AUTOMATIC_SUBMODULES=OFF \
+        -DOTIO_DEPENDENCIES_INSTALL=OFF \
+        -DOTIO_FIND_IMATH=ON \
+        -DOTIO_FIND_RAPIDJSON=ON \
+        -DOTIO_PYTHON_INSTALL=OFF \
+        -DOTIO_SHARED_LIBS=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    # OpenTimelineIOConfig.cmake find_dependency()s Imath, so consumers need it present
+    - "%(name)-devel":
+        paths:
+            # Upstream installs its CMake config files to /usr/share
+            - /usr/share/opentime
+            - /usr/share/opentimelineio
+        rundeps:
+            - cmake(Imath)
