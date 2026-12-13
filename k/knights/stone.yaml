@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : knights
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/knights/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/knights-26.12.0.tar.xz : a9f76a81b26f3427d8e2c6883c96b18e2ae975fee7b1eb56f2f7bdcd1734e76e
+summary     : Chess game
+description : |
+    KNights is a chess game. As a player, your goal is to defeat your opponent by checkmating their king. It supports local play, play against chess engines and online play on chess servers.
+license     :
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LicenseRef-KDE-Accepted-GPL
+builddeps   :
+    - binary(gzip)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Plotting)
+    - cmake(KF6Svg)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6Wallet)
+    - cmake(KF6XmlGui)
+    - cmake(Plasma)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Svg)
+    - cmake(Qt6TextToSpeech)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
