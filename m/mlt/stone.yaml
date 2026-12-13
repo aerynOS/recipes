@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : mlt
+version     : 7.42.0
+release     : 1
+homepage    : https://www.mltframework.org/
+upstreams   :
+    - https://github.com/mltframework/mlt/releases/download/v7.42.0/mlt-7.42.0.tar.gz : 8800e343f43aaa885bd5d9d23553030fa220aa3e2f0c94d9fd6a936d41638cdd
+summary     : Multimedia framework designed for video editing
+description : |
+    MLT is an open source multimedia framework, designed and developed for television broadcasting. It
+    provides a toolkit for broadcasters, video editors, media players, transcoders, web streamers and many
+    more types of applications. The functionality of the system is provided via an assortment of ready to
+    use tools, XML authoring components, and an extensible plug-in based API.
+license     :
+    - GPL-2.0-or-later
+    - GPL-3.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6Xml)
+    - cmake(SDL2)
+    - pkgconfig(alsa)
+    - pkgconfig(fftw3)
+    - pkgconfig(fontconfig)
+    - pkgconfig(frei0r)
+    - pkgconfig(gdk-pixbuf-2.0)
+    - pkgconfig(gl)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(jack)
+    - pkgconfig(libavcodec)
+    - pkgconfig(libavdevice)
+    - pkgconfig(libavfilter)
+    - pkgconfig(libavformat)
+    - pkgconfig(libavutil)
+    - pkgconfig(libebur128)
+    - pkgconfig(libexif)
+    - pkgconfig(libplacebo)
+    - pkgconfig(libpulse-simple)
+    - pkgconfig(libswresample)
+    - pkgconfig(libswscale)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(lilv-0)
+    - pkgconfig(movit)
+    - pkgconfig(pango)
+    - pkgconfig(pangoft2)
+    - pkgconfig(rnnoise)
+    - pkgconfig(rubberband)
+    - pkgconfig(samplerate)
+    - pkgconfig(sox)
+    - pkgconfig(vidstab)
+    - pkgconfig(vorbis)
+    - pkgconfig(vorbisfile)
+    - pkgconfig(x11)
+    - ladspa-devel
+rundeps     :
+    # The frei0r module loads the effect plugins at runtime
+    - frei0r-plugins
+setup       : |
+    %cmake \
+        -DCLANG_FORMAT=OFF
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
