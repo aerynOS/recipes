@@ -1,0 +1,43 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"cdparanoia": {
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/cdparanoia",
+				"/usr/lib/libcdda_interface.so.0",
+				"/usr/lib/libcdda_interface.so.0.10.2",
+				"/usr/lib/libcdda_paranoia.so.0",
+				"/usr/lib/libcdda_paranoia.so.0.10.2",
+				"/usr/share/man/man1/cdparanoia.1"
+			],
+			"name": "cdparanoia",
+			"provides": [
+				"binary(cdparanoia)",
+				"soname(libcdda_interface.so.0(x86_64))",
+				"soname(libcdda_paranoia.so.0(x86_64))"
+			]
+		},
+		"cdparanoia-devel": {
+			"depends": [
+				"cdparanoia"
+			],
+			"files": [
+				"/usr/include/cdda/cdda_interface.h",
+				"/usr/include/cdda/cdda_paranoia.h",
+				"/usr/include/cdda/utils.h",
+				"/usr/lib/libcdda_interface.so",
+				"/usr/lib/libcdda_paranoia.so"
+			],
+			"name": "cdparanoia-devel"
+		}
+	},
+	"source-name": "cdparanoia",
+	"source-release": "1",
+	"source-version": "10.2"
+}
