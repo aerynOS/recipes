@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : krecorder
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/krecorder/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/krecorder-26.12.0.tar.xz : 30dcb972cb47cdea4b96e6b935faed3e2c36ade8fd7321a7abbcc7d326494d34
+summary     : Audio recorder
+description : |
+    Recorder is a simple, cross-platform audio recording application.
+license     :
+    - BSD-3-Clause
+    - CC-BY-4.0
+    - CC0-1.0
+    - GPL-3.0-or-later
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Kirigami2)
+    - cmake(KF6KirigamiAddons)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Qml)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
