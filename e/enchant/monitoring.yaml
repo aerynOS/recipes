@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 6601
-# last checked 2024/09/24
-  rss: ~
+  rss: https://github.com/rrthomas/enchant/tags.atom
 security:
+  # No CPE found, last checked 2026-12-13
   cpe: ~

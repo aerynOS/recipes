@@ -27,7 +27,7 @@
 				"/usr/bin/enchant-lsmod-2",
 				"/usr/lib/enchant-2/enchant_hunspell.so",
 				"/usr/lib/libenchant-2.so.2",
-				"/usr/lib/libenchant-2.so.2.8.21",
+				"/usr/lib/libenchant-2.so.2.8.22",
 				"/usr/share/doc/enchant/enchant-2.html",
 				"/usr/share/doc/enchant/enchant-lsmod-2.html",
 				"/usr/share/doc/enchant/enchant.html",
@@ -70,6 +70,6 @@
 		}
 	},
 	"source-name": "enchant",
-	"source-release": "13",
-	"source-version": "2.8.21"
+	"source-release": "14",
+	"source-version": "2.8.22"
 }

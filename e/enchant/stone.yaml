@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : enchant
-version     : "2.8.21"
-release     : 13
+version     : "2.8.22"
+release     : 14
 homepage    : https://rrthomas.github.io/enchant/
 upstreams   :
-    - https://github.com/rrthomas/enchant/releases/download/v2.8.21/enchant-2.8.21.tar.gz : dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0
+    - https://github.com/rrthomas/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz : f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d
 summary     : Generic spell checking library
 description : |
     Enchant is a library (and command-line program) that wraps a number of different spelling libraries and programs with a consistent interface. By using Enchant, you can use a wide range of spelling libraries, including some specialised for particular languages, without needing to program to each library's interface. If it's not convenient to call a C library, you can access most of Enchant's functionality via the enchant program, which communicates over a pipe, like Ispell, and is indeed Ispell-compatible.
