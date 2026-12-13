@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdev-php
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/kdevelop/kdev-php
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdev-php-26.12.0.tar.xz : c9942b9309d87055d7cd9695a441203019b17b74137f7f7a1ea664f855af0d45
+summary     : PHP language support for KDevelop
+description : |
+    Adds PHP support to KDevelop. Includes adding integration with code highlighting, code completion and
+    documentation links.
+license     :
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+    - LicenseRef-KDE-Accepted-GPL
+builddeps   :
+    - binary(bzip2)
+    - binary(python3)
+    - binary(tar)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDevPlatform)
+    - cmake(KDevelopPGQt)
+    - cmake(KF6I18n)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6TextEditor)
+    - cmake(KF6ThreadWeaver)
+    - cmake(Qt6Core)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kdevelop
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and kdevelop's test library, which is only built with its tests
+#     dbus-run-session env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # Unversioned runtime libraries loaded by the plugins, not devel symlinks
+    - "%(name)":
+        paths:
+            - /usr/lib/libkdevphpcompletion.so
+            - /usr/lib/libkdevphpduchain.so
+            - /usr/lib/libkdevphpparser.so
