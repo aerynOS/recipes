@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kddockwidgets
+version     : 2.5.1
+release     : 1
+homepage    : https://github.com/KDAB/KDDockWidgets
+upstreams   :
+    - https://github.com/KDAB/KDDockWidgets/releases/download/v2.5.1/kddockwidgets-2.5.1.tar.gz : d86c86c7a186a16400e08f78da2c6d0ac792d45822ced5cba29e3537edee952a
+summary     : KDAB's dock widget framework for Qt
+description : |
+    KDDockWidgets is a Qt dock widget library written by KDAB, suitable for replacing QDockWidget and
+    implementing advanced functionalities missing in Qt, with support for both QtWidgets and QtQuick.
+license     :
+    - BSD-3-Clause
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - MIT
+builddeps   :
+    - cmake(Qt6GuiPrivate)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6QuickPrivate)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6WidgetsPrivate)
+    - cmake(nlohmann_json)
+setup       : |
+    %cmake \
+        -DKDDockWidgets_EXAMPLES=OFF \
+        -DKDDockWidgets_FRONTENDS="qtwidgets;qtquick" \
+        -DKDDockWidgets_NO_SPDLOG=ON \
+        -DKDDockWidgets_QT6=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    # KDDockWidgets-qt6Config.cmake find_dependency()s these, so consumers need them present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Qt6GuiPrivate)
+            - cmake(Qt6Quick)
+            - cmake(Qt6QuickControls2)
+            - cmake(Qt6QuickPrivate)
+            - cmake(Qt6Widgets)
+            - cmake(Qt6WidgetsPrivate)
