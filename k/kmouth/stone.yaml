@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kmouth
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kmouth/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmouth-26.12.0.tar.xz : ca4051c68d943ee9312725ef1d712470eac029cec09bfe62099fc701ead3248c
+summary     : Speech Synthesizer Frontend
+description : |
+    KMouth is a program which enables persons that cannot speak to let their computer speak, e.g. mute people or
+    people who have lost their voice. It has a text input field and speaks the sentences that you enter. It also
+    has support for user defined phrasebooks.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6TextToSpeech)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
