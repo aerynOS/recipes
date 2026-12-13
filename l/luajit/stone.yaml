@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : luajit
-version     : "2.1-20260606"
-release     : 8
+version     : "2.1-20261117"
+release     : 9
 homepage    : https://luajit.org/
 upstreams   :
-    - https://github.com/openresty/luajit2/archive/refs/tags/v2.1-20260606.tar.gz : 8f075a15bfdd2bfefc6f54fec0d35eedccb9b7fbc6ed5dba8ccb03da1f157c5c
+    - https://github.com/openresty/luajit2/archive/refs/tags/v2.1-20261117.tar.gz : dcc413a1bef46447cbd9172a38c02618c2bb9cb6b193c91d28ae197a347b693c
 summary     : Just-in-time compiler and drop-in replacement for Lua 5.1
 description : |
     LuaJIT is a Just-In-Time (JIT) compiler for the Lua programming language.
