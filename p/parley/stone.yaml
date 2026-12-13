@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : parley
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/parley/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/parley-26.12.0.tar.xz : f0afc6860d5d81104033fda7495103c2674345d3af9b84d2c35e01237ecf3f2f
+summary     : Vocabulary trainer
+description : |
+    Parley is a vocabulary trainer that helps you memorize vocabulary, for example when learning a foreign
+    language. It supports many language specific features and uses the spaced repetition learning method.
+    Vocabulary collections can be downloaded via Get Hot New Stuff or created with the built-in editor.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.1-or-later
+    - MIT
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Notifications)
+    - cmake(KF6Sonnet)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6XmlGui)
+    - cmake(LibKEduVocDocument)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6WebEngineWidgets)
+    - pkgconfig(libxml-2.0)
+    - pkgconfig(libxslt)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
