@@ -1,0 +1,149 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"freecell-solver": {
+			"build-depends": [
+				"binary(gperf)",
+				"binary(perl)",
+				"binary(python3)",
+				"cmake(Rinutils)",
+				"perl-moo",
+				"perl-path-tiny",
+				"perl-template-toolkit"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/dbm-fc-solver",
+				"/usr/bin/depth-dbm-fc-solver",
+				"/usr/bin/fc-solve",
+				"/usr/bin/fc_solve_find_index_s2ints.py",
+				"/usr/bin/find-freecell-deal-index.py",
+				"/usr/bin/freecell-solver-fc-pro-range-solve",
+				"/usr/bin/freecell-solver-multi-thread-solve",
+				"/usr/bin/freecell-solver-range-parallel-solve",
+				"/usr/bin/gen-multiple-pysol-layouts",
+				"/usr/bin/make_pysol_freecell_board.py",
+				"/usr/bin/pi-make-microsoft-freecell-board",
+				"/usr/bin/transpose-freecell-board.py",
+				"/usr/lib/libfreecell-solver.so.0",
+				"/usr/lib/libfreecell-solver.so.0.7.0",
+				"/usr/share/freecell-solver/presetrc",
+				"/usr/share/freecell-solver/presets/abra-kadabra.sh",
+				"/usr/share/freecell-solver/presets/amateur-star.sh",
+				"/usr/share/freecell-solver/presets/blue-yonder.sh",
+				"/usr/share/freecell-solver/presets/children-playing-ball.sh",
+				"/usr/share/freecell-solver/presets/conspiracy-theory.sh",
+				"/usr/share/freecell-solver/presets/cookie-monster.sh",
+				"/usr/share/freecell-solver/presets/cool-jives.sh",
+				"/usr/share/freecell-solver/presets/crooked-nose.sh",
+				"/usr/share/freecell-solver/presets/enlightened-ostrich.sh",
+				"/usr/share/freecell-solver/presets/fools-gold.sh",
+				"/usr/share/freecell-solver/presets/foss-nessy.sh",
+				"/usr/share/freecell-solver/presets/gooey-unknown-thing.sh",
+				"/usr/share/freecell-solver/presets/hello-world.sh",
+				"/usr/share/freecell-solver/presets/john_galt_line-500.sh",
+				"/usr/share/freecell-solver/presets/looking-glass.sh",
+				"/usr/share/freecell-solver/presets/maliciously-obscure.sh",
+				"/usr/share/freecell-solver/presets/micro-finance-improved.sh",
+				"/usr/share/freecell-solver/presets/micro-finance.sh",
+				"/usr/share/freecell-solver/presets/one-big-family.sh",
+				"/usr/share/freecell-solver/presets/qualified-seed.sh",
+				"/usr/share/freecell-solver/presets/rin-tin-tin.sh",
+				"/usr/share/freecell-solver/presets/sand-stone.sh",
+				"/usr/share/freecell-solver/presets/sentient-pearls.sh",
+				"/usr/share/freecell-solver/presets/tea-for-two.sh",
+				"/usr/share/freecell-solver/presets/the-iglu-cabal.sh",
+				"/usr/share/freecell-solver/presets/three-eighty.sh",
+				"/usr/share/freecell-solver/presets/toons-for-twenty-somethings.sh",
+				"/usr/share/freecell-solver/presets/video-editing.sh",
+				"/usr/share/freecell-solver/presets/yellow-brick-road.sh",
+				"/usr/share/man/man6/dbm-fc-solver.6",
+				"/usr/share/man/man6/fc-solve-board_gen.6",
+				"/usr/share/man/man6/fc-solve.6",
+				"/usr/share/man/man6/freecell-solver-range-parallel-solve.6",
+				"/usr/share/man/man6/gen-multiple-pysol-layouts.6",
+				"/usr/share/man/man6/make_pysol_freecell_board.py.6",
+				"/usr/share/man/man6/pi-make-microsoft-freecell-board.6",
+				"/usr/share/man/man6/transpose-freecell-board.py.6"
+			],
+			"name": "freecell-solver",
+			"provides": [
+				"binary(dbm-fc-solver)",
+				"binary(depth-dbm-fc-solver)",
+				"binary(fc-solve)",
+				"binary(fc_solve_find_index_s2ints.py)",
+				"binary(find-freecell-deal-index.py)",
+				"binary(freecell-solver-fc-pro-range-solve)",
+				"binary(freecell-solver-multi-thread-solve)",
+				"binary(freecell-solver-range-parallel-solve)",
+				"binary(gen-multiple-pysol-layouts)",
+				"binary(make_pysol_freecell_board.py)",
+				"binary(pi-make-microsoft-freecell-board)",
+				"binary(transpose-freecell-board.py)",
+				"soname(libfreecell-solver.so.0(x86_64))"
+			]
+		},
+		"freecell-solver-devel": {
+			"build-depends": [
+				"binary(gperf)",
+				"binary(perl)",
+				"binary(python3)",
+				"cmake(Rinutils)",
+				"perl-moo",
+				"perl-path-tiny",
+				"perl-template-toolkit"
+			],
+			"depends": [
+				"freecell-solver"
+			],
+			"files": [
+				"/usr/include/freecell-solver/config.h",
+				"/usr/include/freecell-solver/fcs_back_compat.h",
+				"/usr/include/freecell-solver/fcs_cl.h",
+				"/usr/include/freecell-solver/fcs_conf.h",
+				"/usr/include/freecell-solver/fcs_dllexport.h",
+				"/usr/include/freecell-solver/fcs_enums.h",
+				"/usr/include/freecell-solver/fcs_limit.h",
+				"/usr/include/freecell-solver/fcs_move.h",
+				"/usr/include/freecell-solver/fcs_pats_xy_param.h",
+				"/usr/include/freecell-solver/fcs_user.h",
+				"/usr/lib/libfreecell-solver.so",
+				"/usr/lib/pkgconfig/libfreecell-solver.pc"
+			],
+			"name": "freecell-solver-devel",
+			"provides": [
+				"pkgconfig(libfreecell-solver)"
+			]
+		},
+		"freecell-solver-docs": {
+			"build-depends": [
+				"binary(gperf)",
+				"binary(perl)",
+				"binary(python3)",
+				"cmake(Rinutils)",
+				"perl-moo",
+				"perl-path-tiny",
+				"perl-template-toolkit"
+			],
+			"files": [
+				"/usr/share/doc/freecell-solver/AUTHORS",
+				"/usr/share/doc/freecell-solver/COPYING",
+				"/usr/share/doc/freecell-solver/HACKING",
+				"/usr/share/doc/freecell-solver/INSTALL",
+				"/usr/share/doc/freecell-solver/NEWS",
+				"/usr/share/doc/freecell-solver/README",
+				"/usr/share/doc/freecell-solver/TODO",
+				"/usr/share/doc/freecell-solver/USAGE"
+			],
+			"name": "freecell-solver-docs"
+		}
+	},
+	"source-name": "freecell-solver",
+	"source-release": "1",
+	"source-version": "6.16.0"
+}
