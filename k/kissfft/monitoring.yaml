@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 328415
+  rss: https://github.com/mborgerding/kissfft/releases.atom
+security:
+  # No known CPE, last checked 2026-12-10
+  cpe: ~

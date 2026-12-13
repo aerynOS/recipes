@@ -1,0 +1,15 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"id3lib": {
+			"files": [
+				"/usr/share/doc/id3lib/README"
+			],
+			"name": "id3lib"
+		}
+	},
+	"source-name": "id3lib",
+	"source-release": "2",
+	"source-version": "3.8.3"
+}

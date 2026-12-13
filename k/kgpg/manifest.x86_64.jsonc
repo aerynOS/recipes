@@ -47,9 +47,9 @@
 				"soname(libKF6TextWidgets.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiContactCore.so.6(x86_64))",
-				"soname(libKPim6AkonadiContactWidgets.so.6(x86_64))",
-				"soname(libKPim6AkonadiCore.so.6(x86_64))",
+				"soname(libKPim6AkonadiContactCore.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiContactWidgets.so.6.9(x86_64))",
+				"soname(libKPim6AkonadiCore.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -181,7 +181,7 @@
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kgpg.mo",
 				"/usr/share/metainfo/org.kde.kgpg.appdata.xml",
 				"/usr/share/qlogging-categories6/kgpg.categories",
-				"/usr/share/xdg/autostart/org.kde.kgpg.desktop"
+				"/usr/share/xdg/autostart/kgpg.autostart.desktop"
 			],
 			"name": "kgpg",
 			"provides": [
@@ -212,6 +212,8 @@
 				"pkgconfig(gpgme)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kgpg/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kgpg/index.docbook",
 				"/usr/share/doc/HTML/ca/kgpg/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kgpg/index.docbook",
 				"/usr/share/doc/HTML/de/kgpg/editor.png",
@@ -306,6 +308,6 @@
 		}
 	},
 	"source-name": "kgpg",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

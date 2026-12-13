@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kjournald
-version     : "26.08.3"
-release     : 24
+version     : "26.12.0"
+release     : 25
 homepage    : https://apps.kde.org/kjournaldbrowser/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kjournald-26.08.3.tar.xz : 8796104c0ce9b3b15c2612d28cf5d1f148502cc87fedcb3f84ae82739e23b04f
+    - https://download.kde.org/stable/release-service/26.12.0/src/kjournald-26.12.0.tar.xz : 4e37a0dc384bb828681fa20be50f46185c565e707b12ac7900826f907610a904
 summary     : Framework for interacting with systemd-journald
 description : |
     Framework for interacting with systemd-journald

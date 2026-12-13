@@ -51,11 +51,11 @@
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6WindowSystem.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6AkonadiMime.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementCore.so.6(x86_64))",
-				"soname(libKPim6Libkleo.so.6(x86_64))",
-				"soname(libKPim6MailTransport.so.6(x86_64))",
-				"soname(libKPim6MimeTreeParserWidgets.so.6(x86_64))",
+				"soname(libKPim6AkonadiMime.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementCore.so.6.9(x86_64))",
+				"soname(libKPim6Libkleo.so.6.9(x86_64))",
+				"soname(libKPim6MailTransport.so.6.9(x86_64))",
+				"soname(libKPim6MimeTreeParserWidgets.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -279,6 +279,10 @@
 				"pkgconfig(libassuan)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kleopatra/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kleopatra/index.docbook",
+				"/usr/share/doc/HTML/ar/kwatchgnupg/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kwatchgnupg/index.docbook",
 				"/usr/share/doc/HTML/ca/kleopatra/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kleopatra/index.docbook",
 				"/usr/share/doc/HTML/ca/kwatchgnupg/index.cache.bz2",
@@ -340,6 +344,6 @@
 		}
 	},
 	"source-name": "kleopatra",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

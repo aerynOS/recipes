@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : calendarsupport
-version     : "26.08.3"
-release     : 20
+version     : "26.12.0"
+release     : 21
 homepage    : https://invent.kde.org/pim/calendarsupport
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/calendarsupport-26.08.3.tar.xz : a7d811f14c84a1a736cdfe7dbd9c18a14cd4a44c4a8cfcf72ff84dfbb476706f
+    - https://download.kde.org/stable/release-service/26.12.0/src/calendarsupport-26.12.0.tar.xz : be7b54353f7df5e96da344d88b50f1889c8a75a7fbbeddf9c46ec6a49e5d8dab
 summary     : Calendar Support library provides helper utilities for calendaring applications
 description : |
     Calendar Support library provides helper utilities for calendaring applications.
@@ -21,12 +21,14 @@ builddeps   :
     - cmake(KF6GuiAddons)
     - cmake(KF6Holidays)
     - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
     - cmake(KF6KIO)
     - cmake(KF6Mime)
     - cmake(KF6TextCustomEditor)
+    - cmake(KF6TextTemplate)
     - cmake(KPim6Akonadi)
     - cmake(KPim6AkonadiCalendar)
-    - cmake(KPim6CalendarUtils)
+    - cmake(KPim6GrantleeTheme)
     - cmake(KPim6IdentityManagementCore)
 setup       : |
     %cmake_kf6

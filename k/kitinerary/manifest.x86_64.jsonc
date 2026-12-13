@@ -29,7 +29,7 @@
 				"soname(libKF6I18n.so.6(x86_64))",
 				"soname(libKF6I18nLocaleData.so.6(x86_64))",
 				"soname(libKF6Mime.so.6(x86_64))",
-				"soname(libKPim6PkPass.so.6(x86_64))",
+				"soname(libKPim6PkPass.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libQt6Network.so.6(x86_64))",
@@ -47,8 +47,8 @@
 			],
 			"files": [
 				"/usr/lib/kf6/kitinerary-extractor",
-				"/usr/lib/libKPim6Itinerary.so.6",
-				"/usr/lib/libKPim6Itinerary.so.6.8.3",
+				"/usr/lib/libKPim6Itinerary.so.6.9",
+				"/usr/lib/libKPim6Itinerary.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/kitinerary6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/kitinerary6.mo",
 				"/usr/share/locale/ca/LC_MESSAGES/kitinerary6.mo",
@@ -95,7 +95,7 @@
 			],
 			"name": "kitinerary",
 			"provides": [
-				"soname(libKPim6Itinerary.so.6(x86_64))"
+				"soname(libKPim6Itinerary.so.6.9(x86_64))"
 			]
 		},
 		"kitinerary-devel": {
@@ -283,6 +283,6 @@
 		}
 	},
 	"source-name": "kitinerary",
-	"source-release": "39",
-	"source-version": "26.08.3"
+	"source-release": "40",
+	"source-version": "26.12.0"
 }

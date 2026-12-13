@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : filelight
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://apps.kde.org/filelight/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/filelight-26.08.3.tar.xz : aaf6f9d1cc91e40b37498da1dee238fd2dd0b7f4304ad8ea9a354f8760fdef44
+    - https://download.kde.org/stable/release-service/26.12.0/src/filelight-26.12.0.tar.xz : b420576bb7c03bf5cda17f97b0e6cf5486c8e36b4924aa872972b78f0b53c0bf
 summary     : Graphical representation of your filesystem
 description : |
     Filelight allows you to quickly understand exactly where your diskspace is being used by graphically representing your file system.

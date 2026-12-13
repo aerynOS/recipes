@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kget
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kget/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kget-26.08.3.tar.xz : 63803251d8915de653c73eb177c66b786369cf7bbc8cfe80f4f96bcc21f941a3
+    - https://download.kde.org/stable/release-service/26.12.0/src/kget-26.12.0.tar.xz : c0de25ca301194812854270a35afe70321d68c4c8790583fa54c094870beae7e
 summary     : Download manager
 description : |
     KGet is a versatile and user-friendly download manager.

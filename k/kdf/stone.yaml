@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdf
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kdf/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kdf-26.08.3.tar.xz : 7a72a2a79d57d6aa75cae58548db10a54f0bf46ea08b5dea2c9a7edfc8ff7d6f
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdf-26.12.0.tar.xz : a0b3cb18af4b88f6970c3c89ba27b5acb3d4e9438ddaa3f8eb2b6c9fb38b4c17
 summary     : Disk usage viewer
 description : |
     KDF displays the usage of the mounted file systems and other storage devices, and lets you unmount or eject them.

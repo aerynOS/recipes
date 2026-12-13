@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kleopatra
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kleopatra/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kleopatra-26.08.3.tar.xz : 6900d058f29fb395ea6e637f8d60557036bdad7e3dc387b39a80bfeab9ac38b4
+    - https://download.kde.org/stable/release-service/26.12.0/src/kleopatra-26.12.0.tar.xz : cbfed0c4b9bdbb3751a5449f61ef16c72f69a2718f6a427e3d4fa62de87ac405
 summary     : Certificate manager and GUI for GnuPG
 description : |
     Kleopatra is a certificate manager and GUI for GnuPG. It needs a working GnuPG setup.

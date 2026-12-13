@@ -219,6 +219,19 @@
 				"pkgconfig(libxml-2.0)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/fundamentals/config.docbook",
+				"/usr/share/doc/HTML/ar/fundamentals/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/fundamentals/index.docbook",
+				"/usr/share/doc/HTML/ar/fundamentals/install.docbook",
+				"/usr/share/doc/HTML/ar/fundamentals/tasks.docbook",
+				"/usr/share/doc/HTML/ar/fundamentals/ui.docbook",
+				"/usr/share/doc/HTML/ar/khelpcenter/glossary/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/khelpcenter/glossary/index.docbook",
+				"/usr/share/doc/HTML/ar/khelpcenter/glossary/kdeprintingglossary.docbook",
+				"/usr/share/doc/HTML/ar/khelpcenter/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/khelpcenter/index.docbook",
+				"/usr/share/doc/HTML/ar/onlinehelp/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/onlinehelp/index.docbook",
 				"/usr/share/doc/HTML/ca/fundamentals/colors.png",
 				"/usr/share/doc/HTML/ca/fundamentals/config.docbook",
 				"/usr/share/doc/HTML/ca/fundamentals/files-locationbar-breadcrumb.png",
@@ -607,6 +620,6 @@
 		}
 	},
 	"source-name": "khelpcenter",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

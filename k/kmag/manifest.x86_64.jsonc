@@ -115,6 +115,7 @@
 				"/usr/share/locale/vi/LC_MESSAGES/kmag.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/kmag.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kmag.mo",
+				"/usr/share/man/ar/man1/kmag.1",
 				"/usr/share/man/ca/man1/kmag.1",
 				"/usr/share/man/de/man1/kmag.1",
 				"/usr/share/man/es/man1/kmag.1",
@@ -147,6 +148,8 @@
 				"cmake(QAccessibilityClient6)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kmag/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kmag/index.docbook",
 				"/usr/share/doc/HTML/ca/kmag/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kmag/index.docbook",
 				"/usr/share/doc/HTML/ca/kmag/screenshot.png",
@@ -189,6 +192,6 @@
 		}
 	},
 	"source-name": "kmag",
-	"source-release": "16",
-	"source-version": "26.08.3"
+	"source-release": "17",
+	"source-version": "26.12.0"
 }

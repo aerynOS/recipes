@@ -30,8 +30,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6GrantleeTheme.so.6",
-				"/usr/lib/libKPim6GrantleeTheme.so.6.8.3",
+				"/usr/lib/libKPim6GrantleeTheme.so.6.9",
+				"/usr/lib/libKPim6GrantleeTheme.so.6.9.0",
 				"/usr/lib/qt6/plugins/kf6/ktexttemplate/kde_grantlee_plugin.so",
 				"/usr/share/locale/ar/LC_MESSAGES/libgrantleetheme6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libgrantleetheme6.mo",
@@ -91,7 +91,7 @@
 			],
 			"name": "grantleetheme",
 			"provides": [
-				"soname(libKPim6GrantleeTheme.so.6(x86_64))",
+				"soname(libKPim6GrantleeTheme.so.6.9(x86_64))",
 				"soname(qt6/plugins/kf6/ktexttemplate/kde_grantlee_plugin.so(x86_64))"
 			]
 		},
@@ -115,20 +115,17 @@
 				"/usr/include/KPim6/GrantleeTheme/GrantleeTheme/GrantleeTheme",
 				"/usr/include/KPim6/GrantleeTheme/GrantleeTheme/GrantleeThemeEngine",
 				"/usr/include/KPim6/GrantleeTheme/GrantleeTheme/GrantleeThemeManager",
-				"/usr/include/KPim6/GrantleeTheme/GrantleeTheme/QtResourceTemplateLoader",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/GenericFormatter",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/GrantleeKi18nLocalizer",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/GrantleeTheme",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/GrantleeThemeEngine",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/GrantleeThemeManager",
-				"/usr/include/KPim6/GrantleeTheme/grantleetheme/QtResourceTemplateLoader",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/genericformatter.h",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/grantleeki18nlocalizer.h",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/grantleetheme.h",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/grantleetheme_export.h",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/grantleethemeengine.h",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme/grantleethememanager.h",
-				"/usr/include/KPim6/GrantleeTheme/grantleetheme/qtresourcetemplateloader.h",
 				"/usr/include/KPim6/GrantleeTheme/grantleetheme_version.h",
 				"/usr/lib/cmake/KPim6GrantleeTheme/KPim6GrantleeThemeConfig.cmake",
 				"/usr/lib/cmake/KPim6GrantleeTheme/KPim6GrantleeThemeConfigVersion.cmake",
@@ -143,6 +140,6 @@
 		}
 	},
 	"source-name": "grantleetheme",
-	"source-release": "20",
-	"source-version": "26.08.3"
+	"source-release": "21",
+	"source-version": "26.12.0"
 }

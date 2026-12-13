@@ -155,6 +155,9 @@
 				"pkgconfig(mpfr)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kcalc/commands.docbook",
+				"/usr/share/doc/HTML/ar/kcalc/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kcalc/index.docbook",
 				"/usr/share/doc/HTML/ca/kcalc/commands.docbook",
 				"/usr/share/doc/HTML/ca/kcalc/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kcalc/index.docbook",
@@ -214,6 +217,6 @@
 		}
 	},
 	"source-name": "kcalc",
-	"source-release": "20",
-	"source-version": "26.08.3"
+	"source-release": "21",
+	"source-version": "26.12.0"
 }

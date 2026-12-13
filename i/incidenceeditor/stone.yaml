@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : incidenceeditor
-version     : "26.08.3"
-release     : 20
+version     : "26.12.0"
+release     : 21
 homepage    : https://invent.kde.org/pim/incidenceeditor
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/incidenceeditor-26.08.3.tar.xz : 931517a43e6f908baafc67502ed63de6ca33e9e731d5ac497b1019be4893ce93
+    - https://download.kde.org/stable/release-service/26.12.0/src/incidenceeditor-26.12.0.tar.xz : c4ab364638fca8d239943ed446928002e1cbf33a87022b9fc296aa7db39e5ed4
 summary     : KDE PIM incidence editor
 description : |
     KDE PIM incidence editor.
@@ -29,9 +29,9 @@ builddeps   :
     - cmake(KPim6AkonadiCalendar)
     - cmake(KPim6AkonadiMime)
     - cmake(KPim6CalendarSupport)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6EventViews)
     - cmake(KPim6IdentityManagementCore)
+    - cmake(KPim6LdapCore)
     - cmake(KPim6LdapWidgets)
     - cmake(KPim6Libkdepim)
     - cmake(KPim6PimCommonAkonadi)
@@ -49,5 +49,4 @@ packages    :
             - cmake(KF6Mime)
             - cmake(KPim6AkonadiMime)
             - cmake(KPim6CalendarSupport)
-            - cmake(KPim6CalendarUtils)
             - cmake(KPim6EventViews)

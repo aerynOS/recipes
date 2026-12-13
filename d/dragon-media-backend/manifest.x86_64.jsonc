@@ -1,0 +1,131 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"dragon-media-backend": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(KF6CoreAddons)",
+				"cmake(KF6I18n)",
+				"cmake(KF6KIO)",
+				"cmake(QCoro6Core)",
+				"cmake(QCoro6Network)",
+				"cmake(Qt6Core)",
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Network)",
+				"cmake(Qt6Qml)",
+				"cmake(Qt6QmlIntegration)",
+				"cmake(SDL3)",
+				"pkgconfig(kissfft-float)",
+				"pkgconfig(libavcodec)",
+				"pkgconfig(libavformat)",
+				"pkgconfig(libavutil)",
+				"pkgconfig(libcdio)",
+				"pkgconfig(libpipewire-0.3)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(libswresample)"
+			],
+			"depends": [
+				"soname(libKF6CoreAddons.so.6(x86_64))",
+				"soname(libKF6I18n.so.6(x86_64))",
+				"soname(libKF6KIOCore.so.6(x86_64))",
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6Network.so.6(x86_64))",
+				"soname(libQt6Qml.so.6(x86_64))",
+				"soname(libSDL3.so.0(x86_64))",
+				"soname(libavcodec.so.63(x86_64))",
+				"soname(libavformat.so.63(x86_64))",
+				"soname(libavutil.so.61(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcdio.so.21(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libpipewire-0.3.so.0(x86_64))",
+				"soname(libpulse.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libswresample.so.7(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libDragonMediaBackend.so.0",
+				"/usr/lib/libDragonMediaBackend.so.0.90.1",
+				"/usr/lib/qt6/plugins/DragonMediaBackend/AudioSink/dragonpipewireaudiosink.so",
+				"/usr/lib/qt6/plugins/DragonMediaBackend/AudioSink/dragonpulseaudiosink.so",
+				"/usr/lib/qt6/plugins/DragonMediaBackend/AudioSink/dragonsdlaudiosink.so",
+				"/usr/lib/qt6/qml/org/kde/dragonmediabackend/DragonMediaBackend.qmltypes",
+				"/usr/lib/qt6/qml/org/kde/dragonmediabackend/kde-qmlmodule.version",
+				"/usr/lib/qt6/qml/org/kde/dragonmediabackend/libdragonmediabackendplugin.so",
+				"/usr/lib/qt6/qml/org/kde/dragonmediabackend/qmldir",
+				"/usr/share/metainfo/org.kde.dragonmediabackend.metainfo.xml",
+				"/usr/share/qlogging-categories6/dragonmediabackend.categories"
+			],
+			"name": "dragon-media-backend",
+			"provides": [
+				"soname(libDragonMediaBackend.so.0(x86_64))",
+				"soname(qt6/plugins/DragonMediaBackend/AudioSink/dragonpipewireaudiosink.so(x86_64))",
+				"soname(qt6/plugins/DragonMediaBackend/AudioSink/dragonpulseaudiosink.so(x86_64))",
+				"soname(qt6/plugins/DragonMediaBackend/AudioSink/dragonsdlaudiosink.so(x86_64))",
+				"soname(qt6/qml/org/kde/dragonmediabackend/libdragonmediabackendplugin.so(x86_64))"
+			]
+		},
+		"dragon-media-backend-devel": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(KF6CoreAddons)",
+				"cmake(KF6I18n)",
+				"cmake(KF6KIO)",
+				"cmake(QCoro6Core)",
+				"cmake(QCoro6Network)",
+				"cmake(Qt6Core)",
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Network)",
+				"cmake(Qt6Qml)",
+				"cmake(Qt6QmlIntegration)",
+				"cmake(SDL3)",
+				"pkgconfig(kissfft-float)",
+				"pkgconfig(libavcodec)",
+				"pkgconfig(libavformat)",
+				"pkgconfig(libavutil)",
+				"pkgconfig(libcdio)",
+				"pkgconfig(libpipewire-0.3)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(libswresample)"
+			],
+			"depends": [
+				"dragon-media-backend"
+			],
+			"files": [
+				"/usr/include/DragonMediaBackend/DragonAudioOutput",
+				"/usr/include/DragonMediaBackend/DragonCdToc",
+				"/usr/include/DragonMediaBackend/DragonCdTocReader",
+				"/usr/include/DragonMediaBackend/DragonCdTrack",
+				"/usr/include/DragonMediaBackend/DragonFftFrame",
+				"/usr/include/DragonMediaBackend/DragonIcyMetadata",
+				"/usr/include/DragonMediaBackend/DragonPlayer",
+				"/usr/include/DragonMediaBackend/DragonSpectrumAnalyzer",
+				"/usr/include/DragonMediaBackend/dragonaudiooutput.h",
+				"/usr/include/DragonMediaBackend/dragoncdtoc.h",
+				"/usr/include/DragonMediaBackend/dragoncdtocreader.h",
+				"/usr/include/DragonMediaBackend/dragoncdtrack.h",
+				"/usr/include/DragonMediaBackend/dragonfftframe.h",
+				"/usr/include/DragonMediaBackend/dragonicymetadata.h",
+				"/usr/include/DragonMediaBackend/dragonmediabackend_export.h",
+				"/usr/include/DragonMediaBackend/dragonmediabackend_version.h",
+				"/usr/include/DragonMediaBackend/dragonplayer.h",
+				"/usr/include/DragonMediaBackend/dragonspectrumanalyzer.h",
+				"/usr/lib/cmake/DragonMediaBackend/DragonMediaBackend-targets-release.cmake",
+				"/usr/lib/cmake/DragonMediaBackend/DragonMediaBackend-targets.cmake",
+				"/usr/lib/cmake/DragonMediaBackend/DragonMediaBackendConfig.cmake",
+				"/usr/lib/cmake/DragonMediaBackend/DragonMediaBackendConfigVersion.cmake",
+				"/usr/lib/libDragonMediaBackend.so"
+			],
+			"name": "dragon-media-backend-devel",
+			"provides": [
+				"cmake(DragonMediaBackend)"
+			]
+		}
+	},
+	"source-name": "dragon-media-backend",
+	"source-release": "1",
+	"source-version": "0.90.1"
+}

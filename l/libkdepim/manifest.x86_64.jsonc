@@ -19,8 +19,8 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6Libkdepim.so.6",
-				"/usr/lib/libKPim6Libkdepim.so.6.8.3",
+				"/usr/lib/libKPim6Libkdepim.so.6.9",
+				"/usr/lib/libKPim6Libkdepim.so.6.9.0",
 				"/usr/share/dbus-1/interfaces/org.kde.addressbook.service.xml",
 				"/usr/share/dbus-1/interfaces/org.kde.mailtransport.service.xml",
 				"/usr/share/locale/af/LC_MESSAGES/libkdepim6.mo",
@@ -106,7 +106,7 @@
 			],
 			"name": "libkdepim",
 			"provides": [
-				"soname(libKPim6Libkdepim.so.6(x86_64))"
+				"soname(libKPim6Libkdepim.so.6.9(x86_64))"
 			]
 		},
 		"libkdepim-devel": {
@@ -119,7 +119,7 @@
 			"depends": [
 				"cmake(KF6Completion)",
 				"libkdepim",
-				"soname(libKPim6Libkdepim.so.6(x86_64))",
+				"soname(libKPim6Libkdepim.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
@@ -163,6 +163,6 @@
 		}
 	},
 	"source-name": "libkdepim",
-	"source-release": "20",
-	"source-version": "26.08.3"
+	"source-release": "21",
+	"source-version": "26.12.0"
 }

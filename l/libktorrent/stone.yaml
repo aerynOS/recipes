@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libktorrent
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://invent.kde.org/network/libktorrent
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libktorrent-26.08.3.tar.xz : cc9a3f42dedaa686cf0167305c28f009a5896e520207305a5d1957d5ce1dea2b
+    - https://download.kde.org/stable/release-service/26.12.0/src/libktorrent-26.12.0.tar.xz : a8a8a82d59098ccd3af6fd8a3c414e499dbd98ffbf813c8412b7aab1fb74f988
 summary     : BitTorrent protocol implementation
 description : |
     libktorrent is a BitTorrent protocol implementation for KDE.

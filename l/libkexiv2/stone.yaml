@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libkexiv2
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://invent.kde.org/graphics/libkexiv2
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libkexiv2-26.08.3.tar.xz : 7f4a9daa7bc050d8350ee4d5feb207121e31988de0c9883478d9fbde55bed927
+    - https://download.kde.org/stable/release-service/26.12.0/src/libkexiv2-26.12.0.tar.xz : 538b1c48faa05aa0c2d5775c95e39399963f7f76e4109396302aa49ef9414b95
 summary     : Exiv2 library interface for KDE
 description : |
     Libkexiv2 is a wrapper around Exiv2 library to manipulate pictures metadata as EXIF/IPTC and XMP.

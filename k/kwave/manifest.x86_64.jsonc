@@ -21,7 +21,6 @@
 				"cmake(KF6XmlGui)",
 				"cmake(Qt6Multimedia)",
 				"cmake(Qt6Test)",
-				"id3lib-devel",
 				"pkgconfig(alsa)",
 				"pkgconfig(audiofile)",
 				"pkgconfig(fftw3)",
@@ -30,6 +29,7 @@
 				"pkgconfig(mad)",
 				"pkgconfig(opus)",
 				"pkgconfig(samplerate)",
+				"pkgconfig(taglib)",
 				"pkgconfig(vorbis)"
 			],
 			"depends": [
@@ -60,7 +60,6 @@
 				"soname(libc.so.6(x86_64))",
 				"soname(libfftw3.so.3(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
-				"soname(libid3-3.8.so.3(x86_64))",
 				"soname(libm.so.6(x86_64))",
 				"soname(libmad.so.0(x86_64))",
 				"soname(libogg.so.0(x86_64))",
@@ -68,15 +67,16 @@
 				"soname(libpulse.so.0(x86_64))",
 				"soname(libsamplerate.so.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
+				"soname(libtag.so.2(x86_64))",
 				"soname(libvorbis.so.0(x86_64))",
 				"soname(libvorbisenc.so.2(x86_64))"
 			],
 			"files": [
 				"/usr/bin/kwave",
 				"/usr/lib/libkwave.so.26",
-				"/usr/lib/libkwave.so.26.08.3",
+				"/usr/lib/libkwave.so.26.12.0",
 				"/usr/lib/libkwavegui.so.26",
-				"/usr/lib/libkwavegui.so.26.08.3",
+				"/usr/lib/libkwavegui.so.26.12.0",
 				"/usr/lib/qt6/plugins/kwave/about.so",
 				"/usr/lib/qt6/plugins/kwave/amplifyfree.so",
 				"/usr/lib/qt6/plugins/kwave/band_pass.so",
@@ -221,7 +221,6 @@
 				"cmake(KF6XmlGui)",
 				"cmake(Qt6Multimedia)",
 				"cmake(Qt6Test)",
-				"id3lib-devel",
 				"pkgconfig(alsa)",
 				"pkgconfig(audiofile)",
 				"pkgconfig(fftw3)",
@@ -230,9 +229,12 @@
 				"pkgconfig(mad)",
 				"pkgconfig(opus)",
 				"pkgconfig(samplerate)",
+				"pkgconfig(taglib)",
 				"pkgconfig(vorbis)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kwave/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kwave/index.docbook",
 				"/usr/share/doc/HTML/ca/kwave/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kwave/index.docbook",
 				"/usr/share/doc/HTML/ca/kwave/kwave-edit-label.png",
@@ -495,6 +497,6 @@
 		}
 	},
 	"source-name": "kwave",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

@@ -140,6 +140,8 @@
 				"pkgconfig(libsystemd)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/ksystemlog/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/ksystemlog/index.docbook",
 				"/usr/share/doc/HTML/ca/ksystemlog/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/ksystemlog/index.docbook",
 				"/usr/share/doc/HTML/de/ksystemlog/filter-process.png",
@@ -194,6 +196,6 @@
 		}
 	},
 	"source-name": "ksystemlog",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

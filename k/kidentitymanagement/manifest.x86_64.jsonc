@@ -27,7 +27,7 @@
 				"soname(libKF6TextCustomEditor.so.1(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libKPim6TextEdit.so.6(x86_64))",
+				"soname(libKPim6TextEdit.so.6.9(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
@@ -38,16 +38,17 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6IdentityManagementCore.so.6",
-				"/usr/lib/libKPim6IdentityManagementCore.so.6.8.3",
-				"/usr/lib/libKPim6IdentityManagementQuick.so.6",
-				"/usr/lib/libKPim6IdentityManagementQuick.so.6.8.3",
-				"/usr/lib/libKPim6IdentityManagementWidgets.so.6",
-				"/usr/lib/libKPim6IdentityManagementWidgets.so.6.8.3",
+				"/usr/lib/libKPim6IdentityManagementCore.so.6.9",
+				"/usr/lib/libKPim6IdentityManagementCore.so.6.9.0",
+				"/usr/lib/libKPim6IdentityManagementQuick.so.6.9",
+				"/usr/lib/libKPim6IdentityManagementQuick.so.6.9.0",
+				"/usr/lib/libKPim6IdentityManagementWidgets.so.6.9",
+				"/usr/lib/libKPim6IdentityManagementWidgets.so.6.9.0",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/BasicIdentityEditorCard.qml",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/CryptographyEditorCard.qml",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/IdentityConfigurationForm.qml",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/IdentityEditorPage.qml",
+				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/SignatureEditorCard.qml",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/kde-qmlmodule.version",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/kidentitymanagement_quick_plugin.qmltypes",
 				"/usr/lib/qt6/qml/org/kde/kidentitymanagement/libkidentitymanagement_quick_plugin.so",
@@ -56,6 +57,7 @@
 				"/usr/share/locale/ast/LC_MESSAGES/libkpimidentities6.mo",
 				"/usr/share/locale/az/LC_MESSAGES/libkpimidentities6.mo",
 				"/usr/share/locale/be/LC_MESSAGES/libkpimidentities6.mo",
+				"/usr/share/locale/bg/LC_MESSAGES/libkpimidentities6.mo",
 				"/usr/share/locale/bs/LC_MESSAGES/libkpimidentities6.mo",
 				"/usr/share/locale/ca/LC_MESSAGES/libkpimidentities6.mo",
 				"/usr/share/locale/ca@valencia/LC_MESSAGES/libkpimidentities6.mo",
@@ -118,9 +120,9 @@
 			],
 			"name": "kidentitymanagement",
 			"provides": [
-				"soname(libKPim6IdentityManagementCore.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementQuick.so.6(x86_64))",
-				"soname(libKPim6IdentityManagementWidgets.so.6(x86_64))",
+				"soname(libKPim6IdentityManagementCore.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementQuick.so.6.9(x86_64))",
+				"soname(libKPim6IdentityManagementWidgets.so.6.9(x86_64))",
 				"soname(qt6/qml/org/kde/kidentitymanagement/libkidentitymanagement_quick_plugin.so(x86_64))"
 			]
 		},
@@ -203,6 +205,6 @@
 		}
 	},
 	"source-name": "kidentitymanagement",
-	"source-release": "29",
-	"source-version": "26.08.3"
+	"source-release": "30",
+	"source-version": "26.12.0"
 }

@@ -52,6 +52,7 @@
 			"files": [
 				"/usr/bin/skanpage",
 				"/usr/share/applications/org.kde.skanpage.desktop",
+				"/usr/share/config.kcfg/skanpage_config.kcfg",
 				"/usr/share/icons/hicolor/48x48/apps/skanpage.png",
 				"/usr/share/icons/hicolor/scalable/apps/skanpage.svg",
 				"/usr/share/locale/ar/LC_MESSAGES/skanpage.mo",
@@ -111,6 +112,6 @@
 		}
 	},
 	"source-name": "skanpage",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

@@ -82,6 +82,7 @@
 				"/usr/share/locale/uk/LC_MESSAGES/ghostwriter_qt.qm",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/ghostwriter_qt.qm",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/ghostwriter_qt.qm",
+				"/usr/share/man/ar/man1/ghostwriter.1",
 				"/usr/share/man/ca/man1/ghostwriter.1",
 				"/usr/share/man/es/man1/ghostwriter.1",
 				"/usr/share/man/it/man1/ghostwriter.1",
@@ -102,6 +103,6 @@
 		}
 	},
 	"source-name": "ghostwriter",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

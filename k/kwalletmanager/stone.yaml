@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kwalletmanager
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://apps.kde.org/kwalletmanager5/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kwalletmanager-26.08.3.tar.xz : a9210a6ceef1fe273ead233ffcdd7ca9dbb1d2f79627bf1d29a5353410b67557
+    - https://download.kde.org/stable/release-service/26.12.0/src/kwalletmanager-26.12.0.tar.xz : ab0d9448c5208431171083a52d94bef1d81b926f25c81a5cdb41e782a4e4f311
 summary     : KWallet Management Tool
 description : |
     KWalletManager is a tool to manage the passwords on your system. By using the KDE wallet subsystem it not only allows you to keep your own secrets but also to access and manage the passwords of every application that integrates with the wallet.

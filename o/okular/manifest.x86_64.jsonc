@@ -956,8 +956,10 @@
 				"/usr/share/locale/sr/LC_MESSAGES/okular_markdown.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/okular_mobi.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/okular_poppler.mo",
+				"/usr/share/locale/sr/LC_MESSAGES/okular_tiff.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/okular_txt.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/okular_xps.mo",
+				"/usr/share/locale/sr/LC_MESSAGES/org.kde.active.documentviewer.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_comicbook.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_djvu.mo",
@@ -970,8 +972,10 @@
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_markdown.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_mobi.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_poppler.mo",
+				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_tiff.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_txt.mo",
 				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/okular_xps.mo",
+				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/org.kde.active.documentviewer.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_comicbook.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_djvu.mo",
@@ -984,8 +988,10 @@
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_markdown.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_mobi.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_poppler.mo",
+				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_tiff.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_txt.mo",
 				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/okular_xps.mo",
+				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/org.kde.active.documentviewer.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_comicbook.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_djvu.mo",
@@ -998,8 +1004,10 @@
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_markdown.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_mobi.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_poppler.mo",
+				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_tiff.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_txt.mo",
 				"/usr/share/locale/sr@latin/LC_MESSAGES/okular_xps.mo",
+				"/usr/share/locale/sr@latin/LC_MESSAGES/org.kde.active.documentviewer.mo",
 				"/usr/share/locale/sv/LC_MESSAGES/okular.mo",
 				"/usr/share/locale/sv/LC_MESSAGES/okular_comicbook.mo",
 				"/usr/share/locale/sv/LC_MESSAGES/okular_djvu.mo",
@@ -1595,6 +1603,7 @@
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6Multimedia.so.6(x86_64))",
 				"soname(libQt6PrintSupport.so.6(x86_64))",
 				"soname(libQt6Qml.so.6(x86_64))",
 				"soname(libQt6Svg.so.6(x86_64))",
@@ -1602,17 +1611,16 @@
 				"soname(libQt6Xml.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libm.so.6(x86_64))",
-				"soname(libphonon4qt6.so.4(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libz.so.1(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libOkular6Core.so.4",
-				"/usr/lib/libOkular6Core.so.4.0.0"
+				"/usr/lib/libOkular6Core.so.5",
+				"/usr/lib/libOkular6Core.so.5.0.0"
 			],
 			"name": "okular-libs",
 			"provides": [
-				"soname(libOkular6Core.so.4(x86_64))"
+				"soname(libOkular6Core.so.5(x86_64))"
 			]
 		},
 		"okular-part": {
@@ -1673,11 +1681,13 @@
 				"soname(libKF6Wallet.so.6(x86_64))",
 				"soname(libKF6WidgetsAddons.so.6(x86_64))",
 				"soname(libKF6XmlGui.so.6(x86_64))",
-				"soname(libOkular6Core.so.4(x86_64))",
+				"soname(libOkular6Core.so.5(x86_64))",
 				"soname(libQMobipocket6.so.3(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
 				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6Multimedia.so.6(x86_64))",
+				"soname(libQt6MultimediaWidgets.so.6(x86_64))",
 				"soname(libQt6PrintSupport.so.6(x86_64))",
 				"soname(libQt6TextToSpeech.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
@@ -1688,7 +1698,6 @@
 				"soname(libfreetype.so.6(x86_64))",
 				"soname(libm.so.6(x86_64))",
 				"soname(libmarkdown.so.3(x86_64))",
-				"soname(libphonon4qt6.so.4(x86_64))",
 				"soname(libpoppler-qt6.so.3(x86_64))",
 				"soname(libspectre.so.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
@@ -1736,6 +1745,6 @@
 		}
 	},
 	"source-name": "okular",
-	"source-release": "32",
-	"source-version": "26.08.3"
+	"source-release": "33",
+	"source-version": "26.12.0"
 }

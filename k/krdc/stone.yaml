@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : krdc
-version     : "26.08.3"
-release     : 24
+version     : "26.12.0"
+release     : 25
 homepage    : https://apps.kde.org/krdc/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/krdc-26.08.3.tar.xz : 9700a20bc4b45abeaae0731e47aaf75321089ac8f4011e66e52d7e5afcd08e4c
+    - https://download.kde.org/stable/release-service/26.12.0/src/krdc-26.12.0.tar.xz : 08c58b5fb8772ac53d0c726726bd00939ff1af13b8819eb9f4c6e7e6175e6a51
 summary     : KDE's remote desktop client
 description : |
     KRDC is a client application that allows you to view or even control the desktop session on another machine that is running a compatible server. VNC and RDP are supported.
@@ -40,6 +40,7 @@ builddeps   :
     - cmake(Qt6WaylandClient)
     - pkgconfig(libssh)
     - pkgconfig(libvncclient)
+    - pkgconfig(spice-client-glib-2.0)
 setup       : |
     %cmake_kf6
 build       : |

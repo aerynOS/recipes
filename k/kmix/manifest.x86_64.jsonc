@@ -55,7 +55,7 @@
 				"/usr/bin/kmix",
 				"/usr/bin/kmixctrl",
 				"/usr/bin/kmixremote",
-				"/usr/lib/libkmixcore.so.26.08.3",
+				"/usr/lib/libkmixcore.so.26.12.0",
 				"/usr/lib/libkmixcore.so.6",
 				"/usr/share/applications/org.kde.kmix.desktop",
 				"/usr/share/config.kcfg/kmixsettings.kcfg",
@@ -207,6 +207,8 @@
 				"pkgconfig(libpulse)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kmix/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kmix/index.docbook",
 				"/usr/share/doc/HTML/ca/kmix/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kmix/index.docbook",
 				"/usr/share/doc/HTML/cs/kmix/index.cache.bz2",
@@ -290,6 +292,6 @@
 		}
 	},
 	"source-name": "kmix",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kidentitymanagement
-version     : "26.08.3"
-release     : 29
+version     : "26.12.0"
+release     : 30
 homepage    : https://invent.kde.org/pim/kidentitymanagement
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kidentitymanagement-26.08.3.tar.xz : 1472ce2572d2126c5cdd6f028eb1e974e4bba05eecfce9ea431236caf14b64a5
+    - https://download.kde.org/stable/release-service/26.12.0/src/kidentitymanagement-26.12.0.tar.xz : 636a946f8f512a14c743e870316bc36c5b7affb854b3d3cfb0489808923997bb
 summary     : Manage PIM identity
 description : |
     Manage PIM identity.

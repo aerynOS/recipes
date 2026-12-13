@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-numpy
+version     : "2.5.5"
+release     : 1
+homepage    : https://pypi.org/project/numpy
+upstreams   :
+    - https://github.com/numpy/numpy/releases/download/v2.5.5/numpy-2.5.5.tar.gz : 5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf
+summary     : Array processing for numbers, strings, records, and objects in Python
+description : |
+    NumPy is an array-processing package for Python designed to efficiently manipulate large multi-dimensional arrays of arbitrary records without the sacrifice of speed. It is built on the Numeric code base.
+license     : BSD-3-Clause
+builddeps   :
+    - binary(cython)
+    - binary(patchelf)
+    - pkgconfig(openblas)
+    - python(meson-python)
+rundeps     :
+    - binary(python)
+build       : |
+    %pyproject_build \
+        -Csetup-args=-Dblas=openblas \
+        -Csetup-args=-Dlapack=openblas \
+        -Csetup-args=-Denable-openmp=true \
+        -Csetup-args=-Dcpu-baseline=NONE
+install     : |
+    %pyproject_install

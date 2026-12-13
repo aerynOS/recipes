@@ -143,6 +143,7 @@
 				"/usr/share/locale/xh/LC_MESSAGES/kfind.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/kfind.mo",
 				"/usr/share/locale/zh_TW/LC_MESSAGES/kfind.mo",
+				"/usr/share/man/ar/man1/kfind.1",
 				"/usr/share/man/ca/man1/kfind.1",
 				"/usr/share/man/de/man1/kfind.1",
 				"/usr/share/man/es/man1/kfind.1",
@@ -185,6 +186,8 @@
 				"cmake(Qt6Core5Compat)"
 			],
 			"files": [
+				"/usr/share/doc/HTML/ar/kfind/index.cache.bz2",
+				"/usr/share/doc/HTML/ar/kfind/index.docbook",
 				"/usr/share/doc/HTML/ca/kfind/index.cache.bz2",
 				"/usr/share/doc/HTML/ca/kfind/index.docbook",
 				"/usr/share/doc/HTML/de/kfind/index.cache.bz2",
@@ -214,6 +217,6 @@
 		}
 	},
 	"source-name": "kfind",
-	"source-release": "2",
-	"source-version": "26.08.3"
+	"source-release": "3",
+	"source-version": "26.12.0"
 }

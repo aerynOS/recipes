@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kmines
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kmines/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kmines-26.08.3.tar.xz : aa7ffa2138ae8a0d8680e2deb328aec150e43cb525231b0eb78559f8f1ab6da8
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmines-26.12.0.tar.xz : 4fe6e8e5a047b1cbf08562fb3e4004ea24d7645262f4c8e39b0a83912f2fdf33
 summary     : Minesweeper game
 description : |
     KMines is a classic Minesweeper game. The idea is to uncover all the squares without blowing up any mines.

@@ -36,7 +36,7 @@
 			"files": [
 				"/usr/bin/kunifiedpush-distributor",
 				"/usr/lib/libKUnifiedPush.so.1",
-				"/usr/lib/libKUnifiedPush.so.26.08.3",
+				"/usr/lib/libKUnifiedPush.so.26.12.0",
 				"/usr/lib/qt6/plugins/plasma/kcms/systemsettings/kcm_push_notifications.so",
 				"/usr/lib/systemd/user/graphical-session.target.wants/kunifiedpush-distributor.service",
 				"/usr/lib/systemd/user/kunifiedpush-distributor.service",
@@ -77,6 +77,10 @@
 				"/usr/share/locale/sa/LC_MESSAGES/kcm_push_notifications.mo",
 				"/usr/share/locale/sk/LC_MESSAGES/kcm_push_notifications.mo",
 				"/usr/share/locale/sl/LC_MESSAGES/kcm_push_notifications.mo",
+				"/usr/share/locale/sr/LC_MESSAGES/kcm_push_notifications.mo",
+				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/kcm_push_notifications.mo",
+				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/kcm_push_notifications.mo",
+				"/usr/share/locale/sr@latin/LC_MESSAGES/kcm_push_notifications.mo",
 				"/usr/share/locale/sv/LC_MESSAGES/kcm_push_notifications.mo",
 				"/usr/share/locale/ta/LC_MESSAGES/kcm_push_notifications.mo",
 				"/usr/share/locale/tr/LC_MESSAGES/kcm_push_notifications.mo",
@@ -128,6 +132,6 @@
 		}
 	},
 	"source-name": "kunifiedpush",
-	"source-release": "20",
-	"source-version": "26.08.3"
+	"source-release": "21",
+	"source-version": "26.12.0"
 }

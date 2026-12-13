@@ -14,14 +14,14 @@
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6Mbox.so.6",
-				"/usr/lib/libKPim6Mbox.so.6.8.3",
+				"/usr/lib/libKPim6Mbox.so.6.9",
+				"/usr/lib/libKPim6Mbox.so.6.9.0",
 				"/usr/share/qlogging-categories6/kmbox.categories",
 				"/usr/share/qlogging-categories6/kmbox.renamecategories"
 			],
 			"name": "kmbox",
 			"provides": [
-				"soname(libKPim6Mbox.so.6(x86_64))"
+				"soname(libKPim6Mbox.so.6.9(x86_64))"
 			]
 		},
 		"kmbox-devel": {
@@ -53,6 +53,6 @@
 		}
 	},
 	"source-name": "kmbox",
-	"source-release": "21",
-	"source-version": "26.08.3"
+	"source-release": "22",
+	"source-version": "26.12.0"
 }

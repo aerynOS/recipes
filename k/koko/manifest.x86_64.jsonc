@@ -35,12 +35,14 @@
 				"kf6-kirigami-addons",
 				"qt6-multimedia",
 				"qt6-wayland",
+				"soname(libKF6ColorScheme.so.6(x86_64))",
 				"soname(libKF6ConfigCore.so.6(x86_64))",
 				"soname(libKF6ConfigGui.so.6(x86_64))",
 				"soname(libKF6CoreAddons.so.6(x86_64))",
 				"soname(libKF6Crash.so.6(x86_64))",
 				"soname(libKF6DBusAddons.so.6(x86_64))",
 				"soname(libKF6FileMetaData.so.3(x86_64))",
+				"soname(libKF6GuiAddons.so.6(x86_64))",
 				"soname(libKF6I18n.so.6(x86_64))",
 				"soname(libKF6I18nQml.so.6(x86_64))",
 				"soname(libKF6KIOCore.so.6(x86_64))",
@@ -129,6 +131,6 @@
 		}
 	},
 	"source-name": "koko",
-	"source-release": "3",
-	"source-version": "26.08.3"
+	"source-release": "4",
+	"source-version": "26.12.0"
 }

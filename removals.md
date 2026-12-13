@@ -313,3 +313,13 @@ NB: Each entry *must* contain all sub-packages created by the package!
 
 ### No longer built
 - python-pyqt6-pdf
+
+### Dropped from KDE Gear 26.12
+- kcalutils
+- kcalutils-dbginfo
+- kcalutils-devel
+
+### No longer used, kwave switched to taglib
+- id3lib
+- id3lib-dbginfo
+- id3lib-devel

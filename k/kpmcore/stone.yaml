@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kpmcore
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://invent.kde.org/system/kpmcore
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kpmcore-26.08.3.tar.xz : de84307a2233e761a9d37ac1ab411363613312a5abc2ce348b366ae081da644b
+    - https://download.kde.org/stable/release-service/26.12.0/src/kpmcore-26.12.0.tar.xz : 77544f1eb74b96bc9ce0f596f0ef3c6673896698f6ad91bf8b9f78a90c45d110
 summary     : Library for managing partitions
 description : |
     Common code for KDE Partition Manager and other projects. Library for managing partitions.

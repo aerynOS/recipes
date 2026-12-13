@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kdepim-runtime
-version     : "26.08.3"
-release     : 21
+version     : "26.12.0"
+release     : 22
 homepage    : https://invent.kde.org/pim/kdepim-runtime
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kdepim-runtime-26.08.3.tar.xz : ccd23d657e2c6a4b09f48eb2d6d838592b0ba6dbd2e65f99c35dfa788b2f2c40
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdepim-runtime-26.12.0.tar.xz : 2354a16864a8110d25aa77a430ced3759040837bb5f0d3309849565774f7b40a
 summary     : Runtime components for Akonadi
 description : |
     Contains the Akonadi resources from kdepim which can be used without the applications in kdepim.
@@ -32,7 +32,6 @@ builddeps   :
     - cmake(KPim6AkonadiCalendar)
     - cmake(KPim6AkonadiContactWidgets)
     - cmake(KPim6AkonadiMime)
-    - cmake(KPim6CalendarUtils)
     - cmake(KPim6GAPI)
     - cmake(KPim6IMAP)
     - cmake(KPim6IdentityManagementWidgets)

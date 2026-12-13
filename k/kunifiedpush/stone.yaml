@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kunifiedpush
-version     : "26.08.3"
-release     : 20
+version     : "26.12.0"
+release     : 21
 homepage    : https://invent.kde.org/libraries/kunifiedpush
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kunifiedpush-26.08.3.tar.xz : 01508999563915689401c2fe4dd608a61bb1f7a37dd095a91befcdb79823e6d1
+    - https://download.kde.org/stable/release-service/26.12.0/src/kunifiedpush-26.12.0.tar.xz : d882e16ee5cf6dadacb089cb503a517c6c3b2975a95c5141bb3a03ba6bdf94e1
 summary     : UnifiedPush client library
 description : |
     UnifiedPush client library and distributor daemon

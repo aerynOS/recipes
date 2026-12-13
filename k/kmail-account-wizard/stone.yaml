@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kmail-account-wizard
-version     : "26.08.3"
-release     : 3
+version     : "26.12.0"
+release     : 4
 homepage    : https://invent.kde.org/pim/kmail-account-wizard
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kmail-account-wizard-26.08.3.tar.xz : dd4427f5ae2a113dac138bcd2ff06a1d73e70ca57ea0f2e723de50e55641d05d
+    - https://download.kde.org/stable/release-service/26.12.0/src/kmail-account-wizard-26.12.0.tar.xz : 92cbe6fc233d672ff2b12873f0f9c3bdb5b022dd254a30c7570cf5e42206bc9e
 summary     : KMail account setup wizard
 description : |
     An application which assists you with the configuration of accounts in KMail.
@@ -25,6 +25,7 @@ builddeps   :
     - cmake(KF6I18n)
     - cmake(KF6IconThemes)
     - cmake(KF6KIO)
+    - cmake(KF6KirigamiAddons)
     - cmake(KF6Mime)
     - cmake(KPim6Akonadi)
     - cmake(KPim6IdentityManagementCore)

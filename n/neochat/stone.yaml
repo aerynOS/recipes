@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : neochat
-version     : "26.08.3"
-release     : 31
+version     : "26.12.0"
+release     : 32
 homepage    : https://apps.kde.org/neochat/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/neochat-26.08.3.tar.xz : 0858891f64116ec25883158b94233eb0fa3c7449640340868ecfbf4205555c81
+    - https://download.kde.org/stable/release-service/26.12.0/src/neochat-26.12.0.tar.xz : 61fc4dbcb9334dc34629b2cc4b2b17cbef6d321f694d069c6e6d858a505afbe0
 summary     : Neochat is a client for Matrix, the decentralized communication protocol for instant messaging.
 description : |
     Neochat is a client for Matrix, the decentralized communication protocol for instant messaging.
@@ -30,6 +30,7 @@ builddeps   :
     - cmake(KF6KIO)
     - cmake(KF6Kirigami)
     - cmake(KF6KirigamiAddons)
+    - cmake(KF6KirigamiAppComponents)
     - cmake(KF6Notifications)
     - cmake(KF6Purpose)
     - cmake(KF6QQC2DesktopStyle)

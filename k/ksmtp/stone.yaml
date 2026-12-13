@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ksmtp
-version     : "26.08.3"
-release     : 19
+version     : "26.12.0"
+release     : 20
 homepage    : https://invent.kde.org/pim/ksmtp
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/ksmtp-26.08.3.tar.xz : 91b0ea13523c314a628d3dd8d4d22598f3ec1de0daa68ce79ae7324afd26e8d5
+    - https://download.kde.org/stable/release-service/26.12.0/src/ksmtp-26.12.0.tar.xz : d280f1bd135fa31afc0a8c3091b994e0ff8b921681f726841218cbe55605757f
 summary     : Job-based library to send email through an SMTP server
 description : |
     Job-based library to send email through an SMTP server.

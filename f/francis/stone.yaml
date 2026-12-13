@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : francis
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/francis/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/francis-26.08.3.tar.xz : 8335b771df6d0e4e54f5bf6d0a53ecffe8acadd1d2539280956e1db102a5fa75
+    - https://download.kde.org/stable/release-service/26.12.0/src/francis-26.12.0.tar.xz : ea48f039a5ffa1f809b6b0625af9470ddf66507dfae38cb5931ef35b62780fcb
 summary     : Time tracking app based on the Pomodoro Technique
 description : |
     Francis is a time-tracking application that helps you stay productive using the Pomodoro Technique.

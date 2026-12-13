@@ -6,21 +6,19 @@
 			"build-depends": [
 				"cmake(ECM)",
 				"cmake(KF6CalendarCore)",
-				"cmake(KF6Contacts)",
-				"cmake(KPim6CalendarUtils)"
+				"cmake(KF6Contacts)"
 			],
 			"depends": [
 				"soname(libKF6CalendarCore.so.6(x86_64))",
 				"soname(libKF6Contacts.so.6(x86_64))",
 				"soname(libKF6I18n.so.6(x86_64))",
-				"soname(libKPim6CalendarUtils.so.6(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libKPim6Tnef.so.6",
-				"/usr/lib/libKPim6Tnef.so.6.8.3",
+				"/usr/lib/libKPim6Tnef.so.6.9",
+				"/usr/lib/libKPim6Tnef.so.6.9.0",
 				"/usr/share/locale/ar/LC_MESSAGES/libktnef6.mo",
 				"/usr/share/locale/ast/LC_MESSAGES/libktnef6.mo",
 				"/usr/share/locale/be/LC_MESSAGES/libktnef6.mo",
@@ -85,15 +83,14 @@
 			],
 			"name": "ktnef",
 			"provides": [
-				"soname(libKPim6Tnef.so.6(x86_64))"
+				"soname(libKPim6Tnef.so.6.9(x86_64))"
 			]
 		},
 		"ktnef-devel": {
 			"build-depends": [
 				"cmake(ECM)",
 				"cmake(KF6CalendarCore)",
-				"cmake(KF6Contacts)",
-				"cmake(KPim6CalendarUtils)"
+				"cmake(KF6Contacts)"
 			],
 			"depends": [
 				"ktnef"
@@ -106,7 +103,6 @@
 				"/usr/include/KPim6/KTNEF/KTNEF/KTNEFParser",
 				"/usr/include/KPim6/KTNEF/KTNEF/KTNEFProperty",
 				"/usr/include/KPim6/KTNEF/KTNEF/KTNEFPropertySet",
-				"/usr/include/KPim6/KTNEF/KTNEF/KTNEFWriter",
 				"/usr/include/KPim6/KTNEF/ktnef/formatter.h",
 				"/usr/include/KPim6/KTNEF/ktnef/ktnef_export.h",
 				"/usr/include/KPim6/KTNEF/ktnef/ktnefattach.h",
@@ -115,7 +111,6 @@
 				"/usr/include/KPim6/KTNEF/ktnef/ktnefparser.h",
 				"/usr/include/KPim6/KTNEF/ktnef/ktnefproperty.h",
 				"/usr/include/KPim6/KTNEF/ktnef/ktnefpropertyset.h",
-				"/usr/include/KPim6/KTNEF/ktnef/ktnefwriter.h",
 				"/usr/include/KPim6/KTNEF/ktnef_version.h",
 				"/usr/lib/cmake/KPim6Tnef/KPim6TnefConfig.cmake",
 				"/usr/lib/cmake/KPim6Tnef/KPim6TnefConfigVersion.cmake",
@@ -130,6 +125,6 @@
 		}
 	},
 	"source-name": "ktnef",
-	"source-release": "19",
-	"source-version": "26.08.3"
+	"source-release": "20",
+	"source-version": "26.12.0"
 }

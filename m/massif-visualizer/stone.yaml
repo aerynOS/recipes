@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : massif-visualizer
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/massif_visualizer/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/massif-visualizer-26.08.3.tar.xz : 01ce094d0c8c00147a17f8156db78c0f5c31953b6128d4f14d0d4271d035d9d5
+    - https://download.kde.org/stable/release-service/26.12.0/src/massif-visualizer-26.12.0.tar.xz : 524f99ec1d28886baf30cad217f0a558e9f1443e82dbdbd97c91db4c70f9a2fc
 summary     : Visualizer for Valgrind Massif data files
 description : |
     Inspect memory profiling data produced by Valgrind's Massif heap profiler.

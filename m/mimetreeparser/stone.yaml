@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mimetreeparser
-version     : "26.08.3"
-release     : 34
+version     : "26.12.0"
+release     : 35
 homepage    : https://invent.kde.org/pim/mimetreeparser
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/mimetreeparser-26.08.3.tar.xz : dc98b618ee66ba38a519be421793a752bae1252acfce9e0389e7d0668a9fa13d
+    - https://download.kde.org/stable/release-service/26.12.0/src/mimetreeparser-26.12.0.tar.xz : 7b56c1fd94d6261ada7af3911ebe0b82ef416f0ee6376d78441c4315ed500c54
 summary     : Parser for MIME trees
 description : |
     A parser for a MIME tree and is based on KMime. The goal is given a MIME tree to extract a list of parts (e.g. text, html) and a list of attachments, check the validity of the signatures and decrypt any encrypted part.

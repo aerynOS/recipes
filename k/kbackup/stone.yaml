@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kbackup
-version     : "26.08.3"
-release     : 2
+version     : "26.12.0"
+release     : 3
 homepage    : https://apps.kde.org/kbackup/
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kbackup-26.08.3.tar.xz : ad1947d145163f323a5be25e8fb5d5999a494ab10ade87ddc9ab0e548fbdb041
+    - https://download.kde.org/stable/release-service/26.12.0/src/kbackup-26.12.0.tar.xz : c40f97cc360df67ed6ba97671d0aac62c895bea76967262610e99f6fd0d57ad4
 summary     : Simple backup application
 description : |
     KBackup is an application which lets you back up your data in a simple, user friendly way.

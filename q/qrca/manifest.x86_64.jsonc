@@ -15,6 +15,7 @@
 				"cmake(KF6NetworkManagerQt)",
 				"cmake(KF6Notifications)",
 				"cmake(KF6Prison)",
+				"cmake(KF6Purpose)",
 				"cmake(KF6Service)",
 				"cmake(Qt6Multimedia)",
 				"cmake(Qt6Quick)",
@@ -22,7 +23,9 @@
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"kf6-purpose",
 				"qt6-wayland",
+				"soname(libKF6ConfigCore.so.6(x86_64))",
 				"soname(libKF6Contacts.so.6(x86_64))",
 				"soname(libKF6CoreAddons.so.6(x86_64))",
 				"soname(libKF6Crash.so.6(x86_64))",
@@ -102,6 +105,6 @@
 		}
 	},
 	"source-name": "qrca",
-	"source-release": "10",
-	"source-version": "26.08.3"
+	"source-release": "11",
+	"source-version": "26.12.0"
 }

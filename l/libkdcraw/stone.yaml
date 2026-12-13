@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libkdcraw
-version     : "26.08.3"
-release     : 21
+version     : "26.12.0"
+release     : 22
 homepage    : https://invent.kde.org/graphics/libkdcraw
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/libkdcraw-26.08.3.tar.xz : 835f43299d97afd37a5e03bd48f977bad388553c5cd079fa51b1bda6151e1917
+    - https://download.kde.org/stable/release-service/26.12.0/src/libkdcraw-26.12.0.tar.xz : eb9fe92552532059e9a571d942ac85179d6a48e61ed6b230cfa566d5db253812
 summary     : C++ interface to LibRaw
 description : |
     Libkdcraw is a C++ interface around LibRaw library used to decode RAW picture files.

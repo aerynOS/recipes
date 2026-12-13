@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kontactinterface
-version     : "26.08.3"
-release     : 29
+version     : "26.12.0"
+release     : 30
 homepage    : https://invent.kde.org/pim/kontactinterface
 upstreams   :
-    - https://download.kde.org/stable/release-service/26.08.3/src/kontactinterface-26.08.3.tar.xz : 035f6d8dec6b578d7b0f9ab7f6dbee05163fb39606b37bb1c410157f03eb2fe5
+    - https://download.kde.org/stable/release-service/26.12.0/src/kontactinterface-26.12.0.tar.xz : 2d716db0bf8156f303506f6e73147e0aeaba459835bbc754a556a1094fd36876
 summary     : Kontact Plugin Interface Library
 description : |
     Kontact Plugin Interface Library.
