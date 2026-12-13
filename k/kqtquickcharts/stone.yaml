@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kqtquickcharts
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/libraries/kqtquickcharts
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kqtquickcharts-26.12.0.tar.xz : 9144bb49e08ce699bfb468b7c2db9c26f913657a326ee54a2ffb2635f1fc77b7
+summary     : Beautiful and interactive charts for Qt Quick
+description : |
+    A QtQuick plugin to render beautiful and interactive charts.
+license     : BSD-3-Clause
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    # KQtQuickChartsConfig.cmake find_dependency()s these, so consumers need them present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Qt6Gui)
+            - cmake(Qt6Qml)
+            - cmake(Qt6Quick)
