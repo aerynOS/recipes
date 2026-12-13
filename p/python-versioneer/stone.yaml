@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-versioneer
+version     : "0.30"
+release     : 1
+homepage    : https://pypi.org/project/versioneer
+upstreams   :
+    - https://pypi.debian.net/versioneer/versioneer-0.30.tar.gz : 697506f246140c80859e5ea4b1433fd80eff649a806e7cfc853f64fb3fc056a8
+summary     : Easy VCS-based management of project version strings
+description : |
+    Versioneer is a tool for managing a recorded version number in setuptools-based Python projects, deriving it from version-control tags.
+license     : Unlicense
+builddeps   :
+    - python(setuptools)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install
