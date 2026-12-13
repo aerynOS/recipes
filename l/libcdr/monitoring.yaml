@@ -4,6 +4,6 @@
 releases:
   id: 1574
   rss: ~
-# No known CPE, checked 2026-10-12
 security:
+  # No CPE found, last checked 2026-12-13
   cpe: ~

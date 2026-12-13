@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libcdr
-version     : "0.1.9"
-release     : 2
+version     : "0.1.11"
+release     : 3
 upstreams   :
-    - https://dev-www.libreoffice.org/src/libcdr/libcdr-0.1.9.tar.xz : f7bb6abdd7f226820f288a93dd8d07759833c0250d9e202af90f9b312c4665a3
+    - https://dev-www.libreoffice.org/src/libcdr/libcdr-0.1.11.tar.xz : 63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d
 homepage    : https://wiki.documentfoundation.org/DLP/Libraries/libcdr
 license     : MPL-2.0
 summary     : A library for parsing CorelDRAW files
@@ -19,6 +19,7 @@ builddeps   :
     - pkgconfig(icu-uc)
     - pkgconfig(lcms2)
     - pkgconfig(librevenge-0.0)
+    - pkgconfig(librevenge-stream-0.0)
     - pkgconfig(zlib)
 setup       : |
     %configure
