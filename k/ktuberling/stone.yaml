@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ktuberling
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/ktuberling/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/ktuberling-26.12.0.tar.xz : 84d16ad33805b4d0ef035ddbfdd6452f68d15decfef1ea62d319534e5ce07372
+summary     : Simple constructor game for children
+description : |
+    KTuberling is a simple constructor game suitable for children and adults alike. The idea of the game is based around a once popular doll making concept.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Svg)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
