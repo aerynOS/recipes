@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : analitza
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/education/analitza
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/analitza-26.12.0.tar.xz : 055fdf0de10a799178c1d9eea810b6dd28331a67e955e63d5e28212e3f218f4f
+summary     : Library to work with mathematical objects
+description : |
+    Analitza is a library to parse and work with mathematical expressions. It adds mathematical features
+    such as calculation, plotting in 2D and 3D, and a QML plugin, and is used by KAlgebra and Cantor.
+license     :
+    - BSD-2-Clause
+    - CC0-1.0
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Eigen3)
+    - cmake(Qt6OpenGLWidgets)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
