@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdeedu-data
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/education/kdeedu-data
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdeedu-data-26.12.0.tar.xz : f77b200f5fd11bcdfc56b8baa369cac38ab347a8fbdb929758731f47ef78ce79
+summary     : Common data for KDE education applications
+description : |
+    Shared icons and KVTML vocabulary files used by KDE education applications such as KHangMan, Kanagram,
+    Parley and KWordQuiz.
+license     : GPL-2.0-only
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
