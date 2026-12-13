@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : movit
+version     : 1.7.2
+release     : 1
+homepage    : https://movit.sesse.net/
+upstreams   :
+    - https://movit.sesse.net/movit-1.7.2.tar.gz : 00ac1f8e46c2d3e38c75cbb7a1af0a615751c158c611cb70053094b65ecfe8d5
+summary     : High-quality, high-performance GPU video filter library
+description : |
+    Movit is a library for high-quality, high-performance video filters running on the GPU using OpenGL.
+    It provides effects such as blur, glow, FFT-based convolution, lift/gamma/gain color correction,
+    resampling, white balance and Y'CbCr conversion, all computed in linear light.
+license     : GPL-2.0-or-later
+builddeps   :
+    - pkgconfig(eigen3)
+    - pkgconfig(epoxy)
+    - pkgconfig(fftw3)
+    # Only checked for by configure, used by the tests and demo
+    - pkgconfig(sdl2)
+setup       : |
+    export CXXFLAGS="$CXXFLAGS -std=c++17"
+    %configure \
+        --disable-static
+build       : |
+    # Only build the library, the tests need the gtest sources
+    %make libmovit.la
+install     : |
+    %make_install
