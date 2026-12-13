@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kwordquiz
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kwordquiz/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kwordquiz-26.12.0.tar.xz : f373b970864eab7677e85a83ee6f915de7fb5a19592394fcdbe1a7cb8b226c01
+summary     : Flash card trainer
+description : |
+    KWordQuiz is a general purpose flash card program. It can be used for vocabulary learning and many other
+    subjects. It provides an editor and five different flashcard quiz modes, uses the KVTML file format, and
+    contributed files can be downloaded from within the application.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - GPL-3.0-or-later
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6NewStuff)
+    - cmake(LibKEduVocDocument)
+    - cmake(Qt6Core)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kitemmodels
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
