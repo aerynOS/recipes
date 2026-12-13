@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-hyperlink
+version     : "21.0.0"
+release     : 1
+homepage    : https://pypi.org/project/hyperlink
+upstreams   :
+    - https://pypi.debian.net/hyperlink/hyperlink-21.0.0.tar.gz : 427af957daa58bc909471c6c40f74c5450fa123dd093fc53efd2e91d2705a56b
+summary     : Featureful, immutable, and correct URL for Python
+description : |
+    Hyperlink provides a pure-Python implementation of immutable URLs. Based on RFC 3986 and 3987, the Hyperlink URL makes working with both URIs and IRIs easy.
+license     : MIT
+builddeps   :
+    - python(idna)
+    - python(setuptools)
+    - python(wheel)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install
