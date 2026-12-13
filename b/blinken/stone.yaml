@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : blinken
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/blinken/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/blinken-26.12.0.tar.xz : 5066c672951991d34cdfc11fda59bef601499d1800edf59a706106b71e3fc6b1
+summary     : Memory enhancement game
+description : |
+    Blinken is based on an electronic game released in 1978, which challenges players to remember sequences of
+    increasing length. Four colored buttons light up randomly, each with its own sound, and the player must repeat
+    the sequence in the correct order to advance to the next stage.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-only
+    - GPL-2.0-or-later
+    - GPL-2.0-or-later WITH Font-exception-2.0
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
