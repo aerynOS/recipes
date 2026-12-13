@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kgeography
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kgeography/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kgeography-26.12.0.tar.xz : 27b0c06d1c935566a4026a81f3765efc0fdec0ba13a1e8da6279d002c8c57d27
+summary     : Geography learning tool
+description : |
+    KGeography is a geography learning tool. It lets you browse maps by clicking on a map division to see its
+    name, capital and flag, and offers several games, such as being shown a division and having to guess its name,
+    capital or flag.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6ItemViews)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
