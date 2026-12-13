@@ -22,7 +22,7 @@
 			"files": [
 				"/usr/lib/libnvidia-egl-wayland2.so",
 				"/usr/lib/libnvidia-egl-wayland2.so.1",
-				"/usr/lib/libnvidia-egl-wayland2.so.1.0.2",
+				"/usr/lib/libnvidia-egl-wayland2.so.1.0.3",
 				"/usr/share/egl/egl_external_platform.d/09_nvidia_wayland2.json"
 			],
 			"name": "egl-wayland2",
@@ -51,7 +51,7 @@
 			"files": [
 				"/usr/lib32/libnvidia-egl-wayland2.so",
 				"/usr/lib32/libnvidia-egl-wayland2.so.1",
-				"/usr/lib32/libnvidia-egl-wayland2.so.1.0.2"
+				"/usr/lib32/libnvidia-egl-wayland2.so.1.0.3"
 			],
 			"name": "egl-wayland2-32bit",
 			"provides": [
@@ -60,6 +60,6 @@
 		}
 	},
 	"source-name": "egl-wayland2",
-	"source-release": "3",
-	"source-version": "1.0.2"
+	"source-release": "4",
+	"source-version": "1.0.3"
 }

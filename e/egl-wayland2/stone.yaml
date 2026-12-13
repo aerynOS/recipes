@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: © 2020-2024 Serpent OS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : egl-wayland2
-version     : "1.0.2"
-release     : 3
+version     : "1.0.3"
+release     : 4
 homepage    : https://github.com/NVIDIA/egl-wayland2
 upstreams   :
-    - https://github.com/NVIDIA/egl-wayland2/archive/refs/tags/v1.0.2.tar.gz : 19262df1df00de75bdc419d31d544953a3589e6369e5dff1a4ebcee465c6d046
+    - https://github.com/NVIDIA/egl-wayland2/archive/refs/tags/v1.0.3.tar.gz : 099ee51bc3aa255671a2de6e607a7911047e13aaf16237bb31fbf62c3b43e685
 summary     : Dma-buf-based Wayland external platform library
 description : |
     This is a new implementation of the EGL External Platform Library for Wayland (EGL_KHR_platform_wayland), using the NVIDIA driver's new platform surface interface, which simplifies a lot of the library and improves window resizing.
