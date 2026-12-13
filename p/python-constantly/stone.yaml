@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-constantly
+version     : "23.10.4"
+release     : 1
+homepage    : https://pypi.org/project/constantly
+upstreams   :
+    - https://pypi.debian.net/constantly/constantly-23.10.4.tar.gz : aa92b70a33e2ac0bb33cd745eb61776594dc48764b06c35e0efd050b7f1c7cbd
+summary     : Symbolic constants in Python
+description : |
+    A library that provides symbolic constant support. It includes collections and constants with text, numeric, and bit flag values. Originally twisted.python.constants from the Twisted project.
+license     : MIT
+builddeps   :
+    - python(setuptools)
+    - python(versioneer)
+rundeps     :
+    - python-libs
+build       : |
+    # versioneer is pinned to 0.29, but newer versions work fine
+    %pyproject_build --skip-dependency-check
+install     : |
+    %pyproject_install
