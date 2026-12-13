@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-twisted
+version     : "26.10.0"
+release     : 1
+homepage    : https://pypi.org/project/twisted
+upstreams   :
+    - https://pypi.debian.net/twisted/twisted-26.10.0.tar.gz : 5f0355403e507fc23ceea85e9dbb4bc59335aabde41dd324e8b8cea180dd38de
+summary     : Asynchronous networking framework written in Python
+description : |
+    Twisted is an event-based framework for internet applications, supporting Python 3.
+license     : MIT
+builddeps   :
+    - python(attrs)
+    - python(automat)
+    - python(constantly)
+    - python(hatch-fancy-pypi-readme)
+    - python(hatchling)
+    - python(hyperlink)
+    - python(incremental)
+    - python(typing-extensions)
+    - python(zope-interface)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install
