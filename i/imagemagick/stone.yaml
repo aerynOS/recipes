@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : imagemagick
-version     : "7.1.2-37"
-release     : 33
+version     : "7.1.2-38"
+release     : 34
 homepage    : https://imagemagick.org/
 upstreams   :
-    - https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-37.tar.gz : 197726f9d5834a74efcf31846edcada92ff9a939045916c1a2b267d5830fadb0
+    - https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-38.tar.gz : 87b7fa4c3190143d77acf1ecf0006f2ac8b492bccbab018f7189ed0cc82e1605
 summary     : ImageMagick® suite to create, edit, compose, or convert bitmap images
 description : |
     ImageMagick® is a software suite to create, edit, compose, or convert bitmap images. It can read and write images in a variety of formats (over 200) including PNG, JPEG, JPEG-2000, GIF, TIFF, DPX, EXR, WebP, Postscript, PDF, and SVG. Use ImageMagick to resize, flip, mirror, rotate, distort, shear and transform images, adjust image colors, apply various special effects, or draw text, lines, polygons, ellipses and Bézier curves.
