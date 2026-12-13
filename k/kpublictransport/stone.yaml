@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kpublictransport
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/libraries/kpublictransport
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kpublictransport-26.12.0.tar.xz : 6aed7d3384d588c6ea3382d8ba3652689f137a5e57d5293217e8002fd251d75b
+summary     : Library for accessing realtime public transport data
+description : |
+    A library for accessing realtime public transport data and for performing public transport journey queries.
+    This includes finding stops and stations, departures/arrivals and journeys between them, train coach and
+    platform layouts, rental vehicle availability, elevator/escalator status and onboard train APIs.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC0-1.0
+    - LGPL-2.0-or-later
+    - LGPL-2.1-or-later
+    - MIT
+    - ODbL-1.0
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6I18n)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6NetworkManagerQt)
+    - cmake(Qt6Location)
+    - cmake(Qt6Quick)
+    - pkgconfig(protobuf)
+    - pkgconfig(zlib)
+rundeps     :
+    # QML modules imported by the org.kde.kpublictransport.ui components
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kitemmodels
+    - qt6-location
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and iso-codes, motis2parsertest looks up country codes
+#     env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # KPublicTransportConfig.cmake find_dependency()s these, so consumers need them present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Qt6Gui)
+            - pkgconfig(zlib)
