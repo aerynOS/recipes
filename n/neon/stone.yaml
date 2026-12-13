@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : neon
+version     : 0.37.1
+release     : 1
+homepage    : https://notroj.github.io/neon/
+upstreams   :
+    - https://notroj.github.io/neon/neon-0.37.1.tar.gz : a99b7262525a454d1065cf76dd17240fd808dfc4ef15636990ff83a5d0d9e740
+summary     : HTTP/1.1 and WebDAV client library
+description : |
+    neon is an HTTP and WebDAV client library with a C interface. It supports HTTP/1.1 and WebDAV methods,
+    TLS via OpenSSL, authentication (Basic, Digest, Negotiate/GSSAPI), proxies, persistent connections and
+    an XML parsing interface.
+license     : LGPL-2.0-or-later
+builddeps   :
+    - binary(krb5-config)
+    - pkgconfig(expat)
+    - pkgconfig(openssl)
+    - pkgconfig(zlib)
+setup       : |
+    %configure \
+        --disable-static \
+        --enable-shared \
+        --enable-threadsafe-ssl=posix \
+        --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
+        --with-expat \
+        --with-ssl=openssl
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc
