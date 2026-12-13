@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 96
+  rss: https://github.com/apache/apr-util/tags.atom
+security:
+  # Last checked 2026-12-13
+  cpe:
+  - vendor: apache
+    product: apr-util
