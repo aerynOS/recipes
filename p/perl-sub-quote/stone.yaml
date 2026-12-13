@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-sub-quote
+version     : "2.006009"
+release     : 1
+homepage    : https://metacpan.org/pod/Sub::Quote
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/H/HA/HAARG/Sub-Quote-2.006009.tar.gz : 967282d54d2d51b198c67935594f93e4dea3e54d1e5bced158c94e29be868a4b
+summary     : Efficient generation of subroutines via string eval
+description : |
+    Sub::Quote provides efficient generation of subroutines via string eval, along with Sub::Defer for deferred subroutine generation.
+license     : Artistic-1.0-Perl
+rundeps     :
+    - binary(perl)
+setup       : |
+    %perl_setup
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make test
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3
