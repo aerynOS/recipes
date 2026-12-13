@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : serf
+version     : "1.3.10"
+release     : 1
+homepage    : https://serf.apache.org
+upstreams   :
+    - https://archive.apache.org/dist/serf/serf-1.3.10.tar.bz2 : be81ef08baa2516ecda76a77adf7def7bc3227eeb578b9a33b45f7b41dc064e6
+summary     : High-performance asynchronous HTTP client library
+description : |
+    The serf library is a high-performance C-based HTTP client library built upon the Apache Portable Runtime
+    (APR) library. It is used by Subversion to access repositories over HTTP and HTTPS.
+license     : Apache-2.0
+builddeps   :
+    - binary(scons)
+    - pkgconfig(apr-1)
+    - pkgconfig(apr-util-1)
+    - pkgconfig(openssl)
+    - pkgconfig(zlib)
+environment : |
+    # Let scons use the toolchain from the environment (CC, flags)
+    export AERYN_SCONS_ENV_PASSTHROUGH=1
+    # The ar tool hardcodes ar/ranlib, which only exist as llvm-ar/llvm-ranlib
+    mkdir -p %(workdir)/aerynos-bin
+    ln -sf $(command -v ${AR}) %(workdir)/aerynos-bin/ar
+    ln -sf $(command -v ${RANLIB}) %(workdir)/aerynos-bin/ranlib
+    export PATH="%(workdir)/aerynos-bin:${PATH}"
+setup       : |
+    %patch %(pkgdir)/0001-Fix-build-with-OpenSSL-4.patch
+build       : |
+    scons -j%(jobs) \
+        PREFIX=%(prefix) \
+        LIBDIR=%(libdir) \
+        APR=%(bindir)/apr-1-config \
+        APU=%(bindir)/apu-1-config
+install     : |
+    scons install --install-sandbox=%(installroot)
+    rm -v %(installroot)%(libdir)/libserf-1.a
