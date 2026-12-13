@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-incremental
+version     : "24.11.0"
+release     : 1
+homepage    : https://pypi.org/project/incremental
+upstreams   :
+    - https://pypi.debian.net/incremental/incremental-24.11.0.tar.gz : 87d3480dbb083c1d736222511a8cf380012a8176c2456d01ef483242abbbcf8c
+summary     : Library that versions your Python projects
+description : |
+    Incremental is a small library that versions your Python projects.
+license     : MIT
+builddeps   :
+    - python(hatchling)
+    - python(packaging)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install
