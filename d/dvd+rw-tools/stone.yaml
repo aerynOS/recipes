@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : dvd+rw-tools
+version     : "7.1"
+release     : 1
+homepage    : https://web.archive.org/web/20250512175714/https://fy.chalmers.se/~appro/linux/DVD+RW/
+upstreams   :
+    - https://ftp2.osuosl.org/pub/blfs/conglomeration/dvd+rw-tools/dvd+rw-tools-7.1.tar.gz : f8d60f822e914128bcbc5f64fbe3ed131cbff9045dca7e12c5b77b26edde72ca
+summary     : Tools to master DVD and Blu-ray media
+description : |
+    dvd+rw-tools is a collection of tools for mastering DVD and Blu-ray media. growisofs writes or appends
+    ISO-9660 images to DVD and BD discs using mkisofs, dvd+rw-format formats rewritable media and
+    dvd+rw-mediainfo reports information about the inserted medium.
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(m4)
+rundeps     :
+    # growisofs runs mkisofs to create the filesystem image
+    - binary(mkisofs)
+setup       : |
+    # Patches from Fedora via Arch Linux
+    %patch %(pkgdir)/dvd+rw-tools-7.0-wexit.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.0-glibc2.6.90.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.0-reload.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.0-wctomb.patch -p0
+    %patch %(pkgdir)/dvd+rw-tools-7.0-dvddl.patch -p0
+    %patch %(pkgdir)/dvd+rw-tools-7.1-noevent.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.1-lastshort.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.1-format.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.1-bluray_srm+pow.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.1-bluray_pow_freespace.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.1-sysmacro-inc.patch
+    %patch %(pkgdir)/dvd+rw-tools-7.1-layerbreaksetup.patch
+build       : |
+    # Pre-C++11 code, uses string literals directly followed by macros
+    %make \
+        CC=clang \
+        CXX=clang++ \
+        CFLAGS="$CFLAGS" \
+        CXXFLAGS="$CXXFLAGS -std=gnu++98" \
+        LDFLAGS="$LDFLAGS"
+install     : |
+    for bin in growisofs dvd+rw-booktype dvd+rw-format dvd+rw-mediainfo dvd-ram-control; do
+        install -Dm00755 $bin -t %(installroot)%(bindir)
+    done
+    install -Dm00644 growisofs.1 dvd+rw-format.1 -t %(installroot)%(mandir)/man1
