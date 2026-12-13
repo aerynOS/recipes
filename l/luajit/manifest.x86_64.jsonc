@@ -11,9 +11,9 @@
 			],
 			"files": [
 				"/usr/bin/luajit",
-				"/usr/bin/luajit-2.1.1780734325",
+				"/usr/bin/luajit-2.1.1794898267",
 				"/usr/lib/libluajit-5.1.so.2",
-				"/usr/lib/libluajit-5.1.so.2.1.1780734325",
+				"/usr/lib/libluajit-5.1.so.2.1.1794898267",
 				"/usr/lib/lua/5.1",
 				"/usr/share/lua/5.1",
 				"/usr/share/luajit-2.1/jit/bc.lua",
@@ -40,7 +40,7 @@
 			"name": "luajit",
 			"provides": [
 				"binary(luajit)",
-				"binary(luajit-2.1.1780734325)",
+				"binary(luajit-2.1.1794898267)",
 				"soname(libluajit-5.1.so.2(x86_64))"
 			]
 		},
@@ -65,6 +65,6 @@
 		}
 	},
 	"source-name": "luajit",
-	"source-release": "8",
-	"source-version": "2.1-20260606"
+	"source-release": "9",
+	"source-version": "2.1-20261117"
 }
