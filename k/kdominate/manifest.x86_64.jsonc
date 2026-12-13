@@ -1,0 +1,115 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"kdominate": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(KDEGames6)",
+				"cmake(KF6Config)",
+				"cmake(KF6ConfigWidgets)",
+				"cmake(KF6CoreAddons)",
+				"cmake(KF6Crash)",
+				"cmake(KF6DBusAddons)",
+				"cmake(KF6DocTools)",
+				"cmake(KF6I18n)",
+				"cmake(KF6IconThemes)",
+				"cmake(KF6XmlGui)",
+				"cmake(Qt6Svg)",
+				"cmake(Qt6Widgets)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"qt6-wayland",
+				"soname(libKDEGames6.so.6(x86_64))",
+				"soname(libKF6ConfigCore.so.6(x86_64))",
+				"soname(libKF6ConfigGui.so.6(x86_64))",
+				"soname(libKF6ConfigWidgets.so.6(x86_64))",
+				"soname(libKF6CoreAddons.so.6(x86_64))",
+				"soname(libKF6Crash.so.6(x86_64))",
+				"soname(libKF6DBusAddons.so.6(x86_64))",
+				"soname(libKF6I18n.so.6(x86_64))",
+				"soname(libKF6IconThemes.so.6(x86_64))",
+				"soname(libKF6WidgetsAddons.so.6(x86_64))",
+				"soname(libKF6XmlGui.so.6(x86_64))",
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6Svg.so.6(x86_64))",
+				"soname(libQt6Widgets.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/kdominate",
+				"/usr/share/applications/org.kde.kdominate.desktop",
+				"/usr/share/config.kcfg/kdominate.kcfg",
+				"/usr/share/icons/hicolor/128x128/apps/kdominate.png",
+				"/usr/share/icons/hicolor/16x16/apps/kdominate.png",
+				"/usr/share/icons/hicolor/22x22/apps/kdominate.png",
+				"/usr/share/icons/hicolor/256x256/apps/kdominate.png",
+				"/usr/share/icons/hicolor/32x32/apps/kdominate.png",
+				"/usr/share/icons/hicolor/48x48/apps/kdominate.png",
+				"/usr/share/icons/hicolor/64x64/apps/kdominate.png",
+				"/usr/share/locale/ar/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/ca/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/ca@valencia/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/cs/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/de/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/es/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/eu/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/fi/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/fr/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/he/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/it/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/ka/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/ko/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/lt/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/nl/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/pt_BR/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/ru/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/sk/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/sl/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/sr/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/sr@ijekavian/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/sr@ijekavianlatin/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/sr@latin/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/tr/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/ug/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/uk/LC_MESSAGES/kdominate.mo",
+				"/usr/share/locale/zh_CN/LC_MESSAGES/kdominate.mo",
+				"/usr/share/metainfo/org.kde.kdominate.metainfo.xml",
+				"/usr/share/qlogging-categories6/kdominate.categories"
+			],
+			"name": "kdominate",
+			"provides": [
+				"binary(kdominate)"
+			]
+		},
+		"kdominate-docs": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(KDEGames6)",
+				"cmake(KF6Config)",
+				"cmake(KF6ConfigWidgets)",
+				"cmake(KF6CoreAddons)",
+				"cmake(KF6Crash)",
+				"cmake(KF6DBusAddons)",
+				"cmake(KF6DocTools)",
+				"cmake(KF6I18n)",
+				"cmake(KF6IconThemes)",
+				"cmake(KF6XmlGui)",
+				"cmake(Qt6Svg)",
+				"cmake(Qt6Widgets)"
+			],
+			"files": [
+				"/usr/share/doc/HTML/en/kdominate/index.cache.bz2",
+				"/usr/share/doc/HTML/en/kdominate/index.docbook",
+				"/usr/share/doc/HTML/en/kdominate/settings.png"
+			],
+			"name": "kdominate-docs"
+		}
+	},
+	"source-name": "kdominate",
+	"source-release": "1",
+	"source-version": "26.12.0"
+}
