@@ -3,7 +3,7 @@
 
 name        : wlroots
 version     : "0.20.2"
-release     : 15
+release     : 16
 homepage    : https://gitlab.freedesktop.org/wlroots/wlroots/
 upstreams   :
     - https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.2/downloads/wlroots-0.20.2.tar.gz:
@@ -44,6 +44,12 @@ builddeps   :
 rundeps     :
     - binary(Xwayland)
     - hwdata
+tuning      :
+    # scenefx's scene API relies on interposing wlroots' scene symbols
+    # It does that at runtime and requires that wlroots is built with symbolic: false so the wlroots
+    # symbols can be overridden by the scenefx ones. Without this mangowm will crash.
+    # See https://github.com/aerynOS/recipes/issues/3600
+    - symbolic: false
 setup       : |
     if [ -d ../compat ]; then
         pushd ../compat
