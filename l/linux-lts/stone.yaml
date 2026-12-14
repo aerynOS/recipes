@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-lts
-version     : "6.18.67"
-release     : 54
+version     : "6.18.68"
+release     : 55
 homepage    : https://kernel.org/
 upstreams   :
-    - https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.67.tar.xz : 5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c
+    - https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.68.tar.xz : 9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b
 summary     : The Linux Kernel - LTS
 description : |
     The Linux Kernel - LTS
