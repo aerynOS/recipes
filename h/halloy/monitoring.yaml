@@ -5,4 +5,5 @@ releases:
   id: 373405
   rss: https://github.com/squidowl/halloy/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-09-28)
+  # No CPE found, last checked 2026-12-14
+  cpe: ~
