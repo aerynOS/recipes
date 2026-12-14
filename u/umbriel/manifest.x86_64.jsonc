@@ -53,7 +53,6 @@
 				"soname(libpangocairo-1.0.so.0(x86_64))",
 				"soname(libpixman-1.so.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
-				"soname(libsystemd.so.0(x86_64))",
 				"soname(libtomlplusplus.so.3(x86_64))",
 				"soname(libudev.so.1(x86_64))",
 				"soname(libwayland-server.so.0(x86_64))",
@@ -102,6 +101,6 @@
 		}
 	},
 	"source-name": "umbriel",
-	"source-release": "3",
-	"source-version": "1.0.0"
+	"source-release": "4",
+	"source-version": "1.1.0"
 }
