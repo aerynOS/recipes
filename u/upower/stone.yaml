@@ -1,17 +1,16 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : upower
-version     : "1.91.5"
-release     : 16
+version     : "1.91.6"
+release     : 17
 homepage    : https://upower.freedesktop.org/
 upstreams   :
-    - https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.5/upower-v1.91.5.tar.gz : d900f175e39fbc0dfd8632f7c70606e10f79903ee4171d199aa777dfa3a396e2
+    - https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.6/upower-v1.91.6.tar.gz : a8c255b28c0995606d3a72f9602305691a5c2e6c0b33a2c59ed7d3972318a08c
 summary     : UPower is an abstraction for enumerating power devices, listening to device events and querying history and statistics.
 description : |
     UPower is an abstraction for enumerating power devices, listening to device events and querying history and statistics. Any application or service on the system can access the org.freedesktop.UPower service via the system message bus.
-license     :
-    - GPL-2.0-or-later
+license     : GPL-2.0-or-later
 builddeps   :
     - binary(gtkdoc-scan)
     - binary(msgfmt)

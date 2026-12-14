@@ -33,7 +33,7 @@
 				"/usr/bin/upower",
 				"/usr/lib/girepository-1.0/UPowerGlib-1.0.typelib",
 				"/usr/lib/libupower-glib.so.3",
-				"/usr/lib/libupower-glib.so.3.1.2",
+				"/usr/lib/libupower-glib.so.3.1.3",
 				"/usr/lib/systemd/system/upower.service",
 				"/usr/lib/udev/hwdb.d/60-upower-battery.hwdb",
 				"/usr/lib/udev/hwdb.d/95-upower-hid.hwdb",
@@ -44,6 +44,7 @@
 				"/usr/lib/upower/upower/output_checker.py",
 				"/usr/lib/upower/upower/tests/logitech-g903.device",
 				"/usr/lib/upower/upower/tests/steelseries-headset.device",
+				"/usr/lib/upower/upower/tests/up-kbd-backlight-led-test.c",
 				"/usr/lib/upower/upower/tests/usb-headset.device",
 				"/usr/lib/upower/upower/tests/wacom-bluetooth-active.device",
 				"/usr/lib/upower/upower/tests/wacom-dongle-active.device",
@@ -163,6 +164,6 @@
 		}
 	},
 	"source-name": "upower",
-	"source-release": "16",
-	"source-version": "1.91.5"
+	"source-release": "17",
+	"source-version": "1.91.6"
 }
