@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : noctalia-greeter
-version     : "1.7.2"
-release     : 1
-homepage    : https://github.com/noctalia-dev/noctalia-greeter
+version     : "1.7.3"
+release     : 2
+homepage    : https://noctalia.dev/greeter
 upstreams   :
-    - https://github.com/noctalia-dev/noctalia-greeter/archive/refs/tags/v1.7.2.tar.gz : bec4e3bc62448ec46f39daf324245e4df9bcc4e4f1ae4b503d13d840bf99747b
+    - https://github.com/noctalia-dev/noctalia-greeter/archive/refs/tags/v1.7.3.tar.gz : c62bb5879e9db264d3bc1a9e4b9224e49f2c14da53be44204a0dd2b119c0082a
 summary     : Login greeter that matches the look and feel of Noctalia Shell.
 description : |
     Noctalia Greeter is a minimal login greeter for greetd that matches the look and feel of Noctalia Shell. The theme and wallpaper can be synced via the Noctalia settings menu.
@@ -38,10 +38,14 @@ rundeps     :
     - binary(dbus-run-session)
     - binary(greetd)
     - binary(pkexec) # Only used for appearance sync with Noctalia
+checkdeps   :
+    - binary(python3)
+    - soname(libEGL_mesa.so.0(x86_64))
 setup       : |
     %meson
 build       : |
     %meson_build
+    %ninja meson-test-prereq
 install     : |
     %meson_install
 
@@ -63,3 +67,5 @@ install     : |
     rm -f %(installroot)%(tmpfilesdir)/noctalia-greeter.conf
     %tmpfiles 'd /var/lib/noctalia-greeter 0750 noctalia-greeter noctalia-greeter -'
     %tmpfiles 'Z /var/lib/noctalia-greeter -    noctalia-greeter noctalia-greeter -'
+check       : |
+    %meson_test

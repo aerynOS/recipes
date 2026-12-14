@@ -4,6 +4,7 @@
 	"packages": {
 		"noctalia-greeter": {
 			"build-depends": [
+				"binary(python3)",
 				"binary(wayland-scanner)",
 				"pkgconfig(cairo)",
 				"pkgconfig(egl)",
@@ -25,6 +26,7 @@
 				"pkgconfig(wayland-server)",
 				"pkgconfig(wlroots-0.20)",
 				"pkgconfig(xkbcommon)",
+				"soname(libEGL_mesa.so.0(x86_64))",
 				"stb"
 			],
 			"depends": [
@@ -97,6 +99,6 @@
 		}
 	},
 	"source-name": "noctalia-greeter",
-	"source-release": "1",
-	"source-version": "1.7.2"
+	"source-release": "2",
+	"source-version": "1.7.3"
 }
