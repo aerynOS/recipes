@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : noctalia
-version     : "5.7.0"
-release     : 16
-homepage    : https://github.com/noctalia-dev/noctalia
+version     : "5.8.0"
+release     : 17
+homepage    : https://noctalia.dev/shell
 upstreams   :
-    - https://github.com/noctalia-dev/noctalia/archive/refs/tags/v5.7.0.tar.gz : 994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457
+    - https://github.com/noctalia-dev/noctalia/archive/refs/tags/v5.8.0.tar.gz : 94f50753f26c9ff382b09e9c9e63389a090bc547611e370e9d35a7bb5c3af0fc
 summary     : A sleek and minimal desktop shell thoughtfully crafted for Wayland
 description : |
     Noctalia is a native Wayland desktop shell providing the shell layer around
