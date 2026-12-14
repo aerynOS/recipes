@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : fzf
-version     : "0.75.0"
-release     : 13
+version     : "0.76.0"
+release     : 14
 homepage    : https://junegunn.github.io/fzf/
 upstreams   :
-    - https://github.com/junegunn/fzf/archive/refs/tags/v0.75.0.tar.gz : 165f6e0c1b9ba082346233681e3f1d1374e37f9fd3c1d7b6dfe09659ab893faa
+    - https://github.com/junegunn/fzf/archive/refs/tags/v0.76.0.tar.gz : 9e2d0314b6c580c56a64c23cafa652a61df43ca6682b8dcdc8f03187f452a811
 summary     : A command-line fuzzy finder
 description : |
     It's an interactive filter program for any kind of list; files, command history, processes, hostnames, bookmarks, git commits, etc. It implements a "fuzzy" matching algorithm, so you can quickly type in patterns with omitted characters and still get the results you want.
