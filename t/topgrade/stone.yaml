@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : topgrade
+version     : "18.0.0"
+release     : 1
+homepage    : https://github.com/topgrade-rs/topgrade
+upstreams   :
+    - https://github.com/topgrade-rs/topgrade/archive/refs/tags/v18.0.0.tar.gz : 402d297a44b72b7d55e095df159386ece843751ff60168e141d839679c1de11e
+summary     : Upgrade all the things
+description : |
+    Keeping your system up-to-date usually involves invoking multiple package managers.
+    This results in big, non-portable shell one-liners saved in your shell.
+    To remedy this, Topgrade detects which tools you use and runs the appropriate commands to update them.
+license     : GPL-3.0-or-later
+networking  : true
+setup       : |
+    %cargo_fetch
+build       : |
+    %cargo_build
+install     : |
+    %cargo_install
+
+    # Completions
+    %(cargo_target_dir)/topgrade --gen-completion bash | %install_file /dev/stdin %(installroot)%(bashcompletionsdir)/topgrade
+    %(cargo_target_dir)/topgrade --gen-completion zsh | %install_file /dev/stdin %(installroot)%(zshcompletionsdir)/_topgrade
+    %(cargo_target_dir)/topgrade --gen-completion fish | %install_file /dev/stdin %(installroot)%(fishcompletionsdir)/topgrade.fish
+
+    # Manpages
+    %(cargo_target_dir)/topgrade --gen-manpage | %install_file /dev/stdin %(installroot)/%(mandir)/man1/topgrade.1
+check       : |
+    %cargo_test
