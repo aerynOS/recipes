@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: 324014
-  rss: ~
+  id: 5355
+  rss: https://github.com/WebKit/WebKit/tags.atom
 security:
   # Last checked 2026-10-23
   cpe:

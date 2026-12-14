@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : webkitgtk
-version     : "2.54.2"
-release     : 22
+version     : "2.54.5"
+release     : 23
 upstreams   :
-    - https://webkitgtk.org/releases/webkitgtk-2.54.2.tar.xz : a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065
+    - https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz : 006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1
 homepage    : https://webkitgtk.org
 license     : LGPL-2.1-only
 summary     : GTK web content engine library
