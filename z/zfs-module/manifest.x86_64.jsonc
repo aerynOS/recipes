@@ -14,8 +14,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.8-57.gaming/extra/fs/zfs/spl.ko.zst",
-				"/usr/lib/modules/7.3.8-57.gaming/extra/fs/zfs/zfs.ko.zst"
+				"/usr/lib/modules/7.3.9-58.gaming/extra/fs/zfs/spl.ko.zst",
+				"/usr/lib/modules/7.3.9-58.gaming/extra/fs/zfs/zfs.ko.zst"
 			],
 			"name": "zfs-module-gaming"
 		},
@@ -31,8 +31,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/6.18.67-54.lts/extra/fs/zfs/spl.ko.zst",
-				"/usr/lib/modules/6.18.67-54.lts/extra/fs/zfs/zfs.ko.zst"
+				"/usr/lib/modules/6.18.68-55.lts/extra/fs/zfs/spl.ko.zst",
+				"/usr/lib/modules/6.18.68-55.lts/extra/fs/zfs/zfs.ko.zst"
 			],
 			"name": "zfs-module-lts"
 		},
@@ -48,13 +48,13 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.8-80.stable/extra/fs/zfs/spl.ko.zst",
-				"/usr/lib/modules/7.3.8-80.stable/extra/fs/zfs/zfs.ko.zst"
+				"/usr/lib/modules/7.3.9-81.stable/extra/fs/zfs/spl.ko.zst",
+				"/usr/lib/modules/7.3.9-81.stable/extra/fs/zfs/zfs.ko.zst"
 			],
 			"name": "zfs-module-stable"
 		}
 	},
 	"source-name": "zfs-module",
-	"source-release": "52",
+	"source-release": "53",
 	"source-version": "2.4.5"
 }
