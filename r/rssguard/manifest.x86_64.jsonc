@@ -40,6 +40,7 @@
 				"/usr/bin/rssguard-article-extractor",
 				"/usr/lib/librssguard.so",
 				"/usr/lib/rssguard/librssguard-feedly.so",
+				"/usr/lib/rssguard/librssguard-gcalendar.so",
 				"/usr/lib/rssguard/librssguard-gmail.so",
 				"/usr/lib/rssguard/librssguard-greader.so",
 				"/usr/lib/rssguard/librssguard-nextcloud.so",
@@ -55,6 +56,7 @@
 				"binary(rssguard-article-extractor)",
 				"soname(librssguard.so(x86_64))",
 				"soname(rssguard/librssguard-feedly.so(x86_64))",
+				"soname(rssguard/librssguard-gcalendar.so(x86_64))",
 				"soname(rssguard/librssguard-gmail.so(x86_64))",
 				"soname(rssguard/librssguard-greader.so(x86_64))",
 				"soname(rssguard/librssguard-nextcloud.so(x86_64))",
@@ -94,6 +96,7 @@
 				"/usr/include/librssguard/exceptions/scriptexception.h",
 				"/usr/include/librssguard/exceptions/sqlexception.h",
 				"/usr/include/librssguard/filtering/messagefilter.h",
+				"/usr/include/librssguard/gui/actionmetadata.h",
 				"/usr/include/librssguard/gui/dialogs/filedialog.h",
 				"/usr/include/librssguard/gui/dialogs/formabout.h",
 				"/usr/include/librssguard/gui/dialogs/formmain.h",
@@ -113,6 +116,7 @@
 				"/usr/include/librssguard/gui/reusable/networkproxydetails.h",
 				"/usr/include/librssguard/gui/reusable/plaintoolbutton.h",
 				"/usr/include/librssguard/gui/reusable/resizablestackedwidget.h",
+				"/usr/include/librssguard/gui/reusable/searchlistpopup.h",
 				"/usr/include/librssguard/gui/reusable/texteditwithstatus.h",
 				"/usr/include/librssguard/gui/reusable/widgetwithstatus.h",
 				"/usr/include/librssguard/gui/webbrowser.h",
@@ -128,6 +132,7 @@
 				"/usr/include/librssguard/miscellaneous/localization.h",
 				"/usr/include/librssguard/miscellaneous/memorydiagnostics.h",
 				"/usr/include/librssguard/miscellaneous/mutex.h",
+				"/usr/include/librssguard/miscellaneous/pluginfactory.h",
 				"/usr/include/librssguard/miscellaneous/settings.h",
 				"/usr/include/librssguard/miscellaneous/settingskeys.h",
 				"/usr/include/librssguard/miscellaneous/skinfactory.h",
@@ -168,6 +173,6 @@
 		}
 	},
 	"source-name": "rssguard",
-	"source-release": "14",
-	"source-version": "5.3.0"
+	"source-release": "15",
+	"source-version": "5.3.1"
 }
