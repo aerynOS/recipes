@@ -24,9 +24,9 @@
 			],
 			"files": [
 				"/usr/lib/libnvidia-egl-xcb.so.1",
-				"/usr/lib/libnvidia-egl-xcb.so.1.0.6",
+				"/usr/lib/libnvidia-egl-xcb.so.1.0.7",
 				"/usr/lib/libnvidia-egl-xlib.so.1",
-				"/usr/lib/libnvidia-egl-xlib.so.1.0.6",
+				"/usr/lib/libnvidia-egl-xlib.so.1.0.7",
 				"/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json",
 				"/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json"
 			],
@@ -59,9 +59,9 @@
 			],
 			"files": [
 				"/usr/lib32/libnvidia-egl-xcb.so.1",
-				"/usr/lib32/libnvidia-egl-xcb.so.1.0.6",
+				"/usr/lib32/libnvidia-egl-xcb.so.1.0.7",
 				"/usr/lib32/libnvidia-egl-xlib.so.1",
-				"/usr/lib32/libnvidia-egl-xlib.so.1.0.6"
+				"/usr/lib32/libnvidia-egl-xlib.so.1.0.7"
 			],
 			"name": "egl-x11-32bit",
 			"provides": [
@@ -110,6 +110,6 @@
 		}
 	},
 	"source-name": "egl-x11",
-	"source-release": "5",
-	"source-version": "1.0.6"
+	"source-release": "6",
+	"source-version": "1.0.7"
 }
