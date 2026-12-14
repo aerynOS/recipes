@@ -119,6 +119,7 @@
 				"/usr/share/luciole/assets/translations/ja.json",
 				"/usr/share/luciole/assets/translations/ko.json",
 				"/usr/share/luciole/assets/translations/nl.json",
+				"/usr/share/luciole/assets/translations/pl.json",
 				"/usr/share/luciole/assets/translations/pt-BR.json",
 				"/usr/share/luciole/assets/translations/ro.json",
 				"/usr/share/luciole/assets/translations/ru.json",
@@ -136,6 +137,6 @@
 		}
 	},
 	"source-name": "luciole",
-	"source-release": "10",
-	"source-version": "1.1.0"
+	"source-release": "11",
+	"source-version": "1.2.0"
 }
