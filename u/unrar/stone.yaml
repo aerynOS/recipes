@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : unrar
-version     : "7.3.2"
-release     : 9
+version     : "7.3.3"
+release     : 10
 homepage    : https://www.rarlab.com/rar_add.htm
 upstreams   :
-    - https://www.rarlab.com/rar/unrarsrc-7.3.2.tar.gz : f61a1160d6e2ebbda2ad353c8e82f62ab4312f97fde23c6c2c982d25e0014f99
+    - https://www.rarlab.com/rar/unrarsrc-7.3.3.tar.gz : d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970
 summary     : A program to extract, test, and view RAR archives.
 description : |
     The UnRAR utility is a freeware program distributed with source code and developed for extracting, testing, and viewing the contents of archives created with the RAR archiver.
