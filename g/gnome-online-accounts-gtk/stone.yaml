@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gnome-online-accounts-gtk
-version     : "3.50.13"
-release     : 4
+version     : "3.50.14"
+release     : 5
 upstreams   :
-    - https://github.com/xapp-project/gnome-online-accounts-gtk/archive/refs/tags/3.50.13.tar.gz : fa11c5db202515220aee861c57966e89777556f31636967c2c63fab6abafc591
+    - https://github.com/xapp-project/gnome-online-accounts-gtk/archive/refs/tags/3.50.14.tar.gz : 59bfaa0ed2480216fd2bca916bf1aa96645684cccbb638cd0c9167b1596b9790
 homepage    : https://github.com/xapp-project/gnome-online-accounts-gtk
 license     : GPL-3.0-or-later
 summary     : A GTK Frontend for GNOME Online Accounts
