@@ -34,7 +34,8 @@
 				"pkgconfig(ncursesw)"
 			],
 			"depends": [
-				"lame"
+				"lame",
+				"pkgconfig(libmpg123)"
 			],
 			"files": [
 				"/usr/include/lame/lame.h",
@@ -61,11 +62,17 @@
 				"/usr/share/doc/lame/html/contributors.html",
 				"/usr/share/doc/lame/html/detailed.html",
 				"/usr/share/doc/lame/html/history.html",
+				"/usr/share/doc/lame/html/images/logo.gif",
+				"/usr/share/doc/lame/html/images/sflogo.gif",
+				"/usr/share/doc/lame/html/images/valid-css.png",
+				"/usr/share/doc/lame/html/images/valid-html401.png",
+				"/usr/share/doc/lame/html/images/valid-xhtml10.png",
 				"/usr/share/doc/lame/html/index.html",
 				"/usr/share/doc/lame/html/introduction.html",
 				"/usr/share/doc/lame/html/links.html",
 				"/usr/share/doc/lame/html/list.html",
 				"/usr/share/doc/lame/html/ms_stereo.html",
+				"/usr/share/doc/lame/html/styles/lame.css",
 				"/usr/share/doc/lame/html/usage.html",
 				"/usr/share/doc/lame/html/vbr.html"
 			],
@@ -94,6 +101,6 @@
 		}
 	},
 	"source-name": "lame",
-	"source-release": "7",
-	"source-version": "4.0"
+	"source-release": "8",
+	"source-version": "4.1"
 }

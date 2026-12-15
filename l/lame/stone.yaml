@@ -1,13 +1,13 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lame
-version     : "4.0"
-release     : 7
+version     : "4.1"
+release     : 8
 homepage    : https://lame.sourceforge.io/
 upstreams   :
-    - https://sourceforge.net/projects/lame/files/lame/4.0/lame-4.0.tar.gz :
-        hash: 3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+    - https://sourceforge.net/projects/lame/files/lame/4.1/lame-4.1.tar.gz :
+        hash: 9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
         rename: lame.tar.gz
 summary     : LAME is a high quality MPEG Audio Layer III (MP3) encoder
 description : |
@@ -19,19 +19,14 @@ builddeps   :
     - pkgconfig(libmpg123)
     - pkgconfig(ncursesw)
 setup       : |
-    # glibc 2.43 build failure, remove in future version
-    export CFLAGS+=" -Wno-error=incompatible-pointer-types"
-
     # Fix rpath without reconfiguring
     sed -i -e 's/^\(\s*hardcode_libdir_flag_spec\s*=\).*/\1/' configure
-
-    %patch %(pkgdir)/ftbfs.patch
 
     %configure \
         --disable-rpath \
         --disable-static \
-        --enable-nasm \
-        --enable-expopt=full
+        --enable-expopt=norm \
+        --enable-nasm
 build       : |
     %make
 install     : |
