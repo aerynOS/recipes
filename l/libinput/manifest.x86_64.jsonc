@@ -63,6 +63,7 @@
 				"/usr/share/libinput/30-vendor-glorious.quirks",
 				"/usr/share/libinput/30-vendor-goodix.quirks",
 				"/usr/share/libinput/30-vendor-hantick.quirks",
+				"/usr/share/libinput/30-vendor-holtek.quirks",
 				"/usr/share/libinput/30-vendor-huion.quirks",
 				"/usr/share/libinput/30-vendor-ite.quirks",
 				"/usr/share/libinput/30-vendor-kensington.quirks",
@@ -85,6 +86,7 @@
 				"/usr/share/libinput/50-system-dell.quirks",
 				"/usr/share/libinput/50-system-eaecis.quirks",
 				"/usr/share/libinput/50-system-framework.quirks",
+				"/usr/share/libinput/50-system-getac.quirks",
 				"/usr/share/libinput/50-system-gigabyte.quirks",
 				"/usr/share/libinput/50-system-google.quirks",
 				"/usr/share/libinput/50-system-gpd.quirks",
@@ -99,6 +101,7 @@
 				"/usr/share/libinput/50-system-panasonic.quirks",
 				"/usr/share/libinput/50-system-pine64.quirks",
 				"/usr/share/libinput/50-system-positivo.quirks",
+				"/usr/share/libinput/50-system-samsung.quirks",
 				"/usr/share/libinput/50-system-sony.quirks",
 				"/usr/share/libinput/50-system-starlabs.quirks",
 				"/usr/share/libinput/50-system-system76.quirks",
@@ -159,6 +162,6 @@
 		}
 	},
 	"source-name": "libinput",
-	"source-release": "19",
-	"source-version": "1.32.0"
+	"source-release": "20",
+	"source-version": "1.33.0"
 }
