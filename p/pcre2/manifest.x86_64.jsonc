@@ -8,13 +8,13 @@
 			],
 			"files": [
 				"/usr/lib/libpcre2-16.so.0",
-				"/usr/lib/libpcre2-16.so.0.16.1",
+				"/usr/lib/libpcre2-16.so.0.17.0",
 				"/usr/lib/libpcre2-32.so.0",
-				"/usr/lib/libpcre2-32.so.0.16.1",
+				"/usr/lib/libpcre2-32.so.0.17.0",
 				"/usr/lib/libpcre2-8.so.0",
-				"/usr/lib/libpcre2-8.so.0.16.1",
+				"/usr/lib/libpcre2-8.so.0.17.0",
 				"/usr/lib/libpcre2-posix.so.3",
-				"/usr/lib/libpcre2-posix.so.3.0.9"
+				"/usr/lib/libpcre2-posix.so.3.0.10"
 			],
 			"name": "pcre2",
 			"provides": [
@@ -31,13 +31,13 @@
 			],
 			"files": [
 				"/usr/lib32/libpcre2-16.so.0",
-				"/usr/lib32/libpcre2-16.so.0.16.1",
+				"/usr/lib32/libpcre2-16.so.0.17.0",
 				"/usr/lib32/libpcre2-32.so.0",
-				"/usr/lib32/libpcre2-32.so.0.16.1",
+				"/usr/lib32/libpcre2-32.so.0.17.0",
 				"/usr/lib32/libpcre2-8.so.0",
-				"/usr/lib32/libpcre2-8.so.0.16.1",
+				"/usr/lib32/libpcre2-8.so.0.17.0",
 				"/usr/lib32/libpcre2-posix.so.3",
-				"/usr/lib32/libpcre2-posix.so.3.0.9"
+				"/usr/lib32/libpcre2-posix.so.3.0.10"
 			],
 			"name": "pcre2-32bit",
 			"provides": [
@@ -99,6 +99,6 @@
 		}
 	},
 	"source-name": "pcre2",
-	"source-release": "11",
-	"source-version": "10.49"
+	"source-release": "12",
+	"source-version": "10.50"
 }
