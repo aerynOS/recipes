@@ -5,6 +5,7 @@ releases:
   id: 8178
   rss: https://gitlab.gnome.org/GNOME/evince/-/tags?format=atom
 security:
+  # Last checked 2026-12-15
   cpe:
   - vendor: gnome
     product: evince
