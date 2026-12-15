@@ -3,7 +3,7 @@
 
 name        : wlroots
 version     : "0.20.3"
-release     : 17
+release     : 18
 homepage    : https://gitlab.freedesktop.org/wlroots/wlroots/
 upstreams   :
     - https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.3/downloads/wlroots-0.20.3.tar.gz:

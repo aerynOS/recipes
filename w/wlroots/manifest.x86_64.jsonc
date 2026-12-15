@@ -33,7 +33,7 @@
 				"soname(libEGL.so.1(x86_64))",
 				"soname(libGLESv2.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libgbm.so.1(x86_64))",
 				"soname(libinput.so.10(x86_64))",
@@ -261,6 +261,6 @@
 		}
 	},
 	"source-name": "wlroots",
-	"source-release": "17",
+	"source-release": "18",
 	"source-version": "0.20.3"
 }
