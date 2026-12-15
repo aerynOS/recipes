@@ -5,4 +5,5 @@ releases:
   id: 142464
   rss: https://github.com/tree-sitter/tree-sitter/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-02-10)
+  # No CPE found, last checked 2026-12-15
+  cpe: ~
