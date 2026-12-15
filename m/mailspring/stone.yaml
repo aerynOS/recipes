@@ -1,13 +1,13 @@
-# SPDX-FileCopyrightText: 2026 aerynOS
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mailspring
-version     : "1.26.2"
-release     : 4
+version     : "2.0.2"
+release     : 5
 homepage    : https://getmailspring.com/
 upstreams   :
     - git|https://github.com/Foundry376/Mailspring.git :
-        ref: 4de23b01338843c07615238d12de1931ff54680c
+        ref: 17058b9f49d43f914c4c327d1f1c3c400b5f92aa
 summary     : A beautiful, fast email client
 description : |
     Mailspring is an email client forked from Nylas Mail and built with Electron.
@@ -40,21 +40,15 @@ rundeps     :
 setup       : |
     %patch %(pkgdir)/0001-hicolor-icon.patch
     %patch %(pkgdir)/0002-disable-update-check.patch
-    %patch %(pkgdir)/ftbfs-static-libstdcxx.patch
 
-    # node 24: pin yauzl to fix an extract-zip deadlock during `npm install`
-    node -e "const fs = require('fs'); \
-        ['package.json', 'app/package.json'].forEach(f => { \
-            const pkg = JSON.parse(fs.readFileSync(f)); \
-            pkg.overrides = pkg.overrides || {}; \
-            pkg.overrides.yauzl = '^3.3.2'; \
-            fs.writeFileSync(f, JSON.stringify(pkg, null, 2) + '\n'); \
-        });"
+    %csspgo_setup
 
     # The mailsync submodule is checked out, so postinstall.js will not download
     # a prebuilt binary and we build the engine ourselves in the build phase.
     npm install
 build       : |
+    %csspgo_setup
+
     _deps="%(buildroot)/mailsync-deps"
 
     # Build the vendored, Mailspring-patched libetpan that mailsync links
@@ -83,11 +77,13 @@ build       : |
     popd
 
     pushd mailsync
+    # upstream links libgcc/libstdc++ statically by default, which we do not ship
     %cmake \
         -DCMAKE_INCLUDE_PATH="${_deps}/usr/include" \
         -DCMAKE_LIBRARY_PATH="${_deps}/usr/lib" \
         -DCMAKE_SKIP_RPATH=ON \
-        -DETPAN_LIB="${_deps}/usr/lib/libetpan.a"
+        -DETPAN_LIB="${_deps}/usr/lib/libetpan.a" \
+        -DSTATIC_RUNTIME=OFF
     %cmake_build
     popd
 
@@ -100,6 +96,9 @@ install     : |
 
     %install_dir %(installroot)$mailspringdir
     cp -a app/dist/mailspring-linux-x64/* %(installroot)$mailspringdir
+
+    # npm bundles the musl build of reflink alongside the glibc one; keep only glibc
+    rm -rf %(installroot)$mailspringdir/resources/app.asar.unpacked/node_modules/@reflink/reflink-linux-x64-musl
 
     %install_dir %(installroot)%(bindir)
     ln -srv %(installroot)$mailspringdir/mailspring %(installroot)%(bindir)/mailspring
