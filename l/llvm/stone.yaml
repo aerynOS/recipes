@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : llvm
-version     : "23.1.7"
-release     : 72
+version     : "23.1.8"
+release     : 73
 homepage    : https://www.llvm.org
 upstreams   :
-    - https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz : dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c
+    - https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz : 3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433
 summary     : Low Level Virtual Machine
 description : |
     Low Level Virtual Machine
