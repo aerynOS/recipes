@@ -14,7 +14,7 @@
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libjson-c.so.5(x86_64))",
 				"soname(libpci.so.3(x86_64))"
@@ -30,6 +30,6 @@
 		}
 	},
 	"source-name": "drm-info",
-	"source-release": "7",
+	"source-release": "8",
 	"source-version": "2.11.0"
 }

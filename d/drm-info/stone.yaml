@@ -3,7 +3,7 @@
 
 name        : drm-info
 version     : "2.11.0"
-release     : 7
+release     : 8
 homepage    : https://gitlab.freedesktop.org/emersion/drm_info
 upstreams   :
     - https://gitlab.freedesktop.org/emersion/drm_info/-/archive/v2.11.0/drm_info-v2.11.0.tar.gz : 42742c8fe311473eea5ff9d69c3887151f31c02eec5643abf3da09996f674a87
