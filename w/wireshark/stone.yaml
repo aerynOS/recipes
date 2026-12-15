@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : wireshark
-version     : "4.6.10"
-release     : 11
+version     : "5.0.0"
+release     : 12
 homepage    : https://www.wireshark.org/
 upstreams   :
-    - https://www.wireshark.org/download/src/all-versions/wireshark-4.6.10.tar.xz : 268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd
+    - https://www.wireshark.org/download/src/all-versions/wireshark-5.0.0.tar.xz : 59d896be406d75f1d2e43d461f9804ffcba6218242a8a1fd4bb2cfda3f1e2b8a
 summary     : Wireshark is the world's foremost network protocol analyzer.
 description : |
     Wireshark is the world's foremost network protocol analyzer. It lets you see what's happening on your network at a microscopic level.
@@ -22,8 +22,7 @@ builddeps   :
     - binary(msgmerge)
     - binary(perl)
     - binary(xsltproc)
-    - pkgconfig(Qt6Core5Compat)
-    - pkgconfig(Qt6Help)
+    - cmake(Qt6LinguistTools)
     - pkgconfig(Qt6Multimedia)
     - pkgconfig(Qt6Svg)
     - pkgconfig(glib-2.0)
@@ -44,7 +43,6 @@ builddeps   :
     - pkgconfig(libzstd)
     - pkgconfig(lua)
     - pkgconfig(minizip)
-    - pkgconfig(minizip-ng) # TODO: Figure out why this isn't detected
     - pkgconfig(opus)
     - pkgconfig(sbc)
     - pkgconfig(snappy)
@@ -55,7 +53,8 @@ rundeps   :
     - qt6-wayland
 setup       : |
     %cmake \
-        -DBUILD_tfshark=ON
+        -DBUILD_tfshark=ON \
+        -DBUILD_sdjournal=OFF
 build       : |
     %cmake_build
 install     : |
