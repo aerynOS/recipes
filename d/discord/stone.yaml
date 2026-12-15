@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : discord
-version     : "1.0.173"
-release     : 79
+version     : "1.0.175"
+release     : 80
 homepage    : https://discord.com/
 upstreams   :
-    - https://dl.discordapp.net/apps/linux/1.0.173/discord-1.0.173.tar.gz : 267006b399b8dd7df8fbe97e2932ff839d0dd38371d161d0b1ee8d5b95b89d2f
+    - https://dl.discordapp.net/apps/linux/1.0.175/discord-1.0.175.tar.gz : 0fae5dd5402bf49fde03ee81dd6ae0188ed7b8e80073daa5937028b4e24aa117
 summary     : Group chat, video, and voice calling app
 description : |
     Discord is a proprietary freeware VoIP application and digital distribution platform designed for video gaming communities, that specializes in text, image, video and audio communication between users in a chat channel.
