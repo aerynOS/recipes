@@ -3,7 +3,7 @@
 
 name        : weston
 version     : "16.0.2"
-release     : 8
+release     : 9
 homepage    : https://gitlab.freedesktop.org/wayland/weston
 upstreams   :
     - https://gitlab.freedesktop.org/wayland/weston/-/archive/16.0.2/weston-16.0.2.tar.gz : 789d1254ccc6a7c04cd25be717eba1bdd7d14f14d43cff980a5536d60cdf25a5
