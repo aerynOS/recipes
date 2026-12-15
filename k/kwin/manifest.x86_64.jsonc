@@ -1801,7 +1801,7 @@
 				"soname(libQt6Svg.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libepoxy.so.0(x86_64))",
 				"soname(libgbm.so.1(x86_64))",
@@ -1848,6 +1848,6 @@
 		}
 	},
 	"source-name": "kwin",
-	"source-release": "52",
+	"source-release": "53",
 	"source-version": "6.8.4"
 }
