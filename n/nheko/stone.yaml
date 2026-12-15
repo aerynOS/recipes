@@ -3,9 +3,10 @@
 
 name        : nheko
 version     : "0.12.1"
-release     : 24
+release     : 25
 upstreams   :
-    - https://nheko.im/nheko-reborn/nheko/-/archive/v0.12.1/nheko-v0.12.1.tar.gz : 8e66c23d515239626b15753b773f236c34340880e6f4642c0856ddb00ff5a531
+    # nheko.im is currently returning 502; switch back when it recovers
+    - https://github.com/Nheko-Reborn/nheko/archive/refs/tags/v0.12.1.tar.gz : 81cc613ee2420b1289c9cc7aeee81cae69a153971fd3112225e48d1c7b224ea5
 license     : GPL-2.0-or-later
 homepage    : https://nheko-reborn.github.io/
 summary     : Desktop client for Matrix using Qt
