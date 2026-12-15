@@ -13,13 +13,13 @@
 			],
 			"files": [
 				"/usr/bin/di-edid-decode",
-				"/usr/lib/libdisplay-info.so.0.3.0",
-				"/usr/lib/libdisplay-info.so.3"
+				"/usr/lib/libdisplay-info.so.0.4.0",
+				"/usr/lib/libdisplay-info.so.4"
 			],
 			"name": "libdisplay-info",
 			"provides": [
 				"binary(di-edid-decode)",
-				"soname(libdisplay-info.so.3(x86_64))"
+				"soname(libdisplay-info.so.4(x86_64))"
 			]
 		},
 		"libdisplay-info-devel": {
@@ -30,6 +30,7 @@
 				"libdisplay-info"
 			],
 			"files": [
+				"/usr/include/libdisplay-info/cta-vic.h",
 				"/usr/include/libdisplay-info/cta.h",
 				"/usr/include/libdisplay-info/cvt.h",
 				"/usr/include/libdisplay-info/displayid.h",
@@ -37,6 +38,7 @@
 				"/usr/include/libdisplay-info/dmt.h",
 				"/usr/include/libdisplay-info/edid.h",
 				"/usr/include/libdisplay-info/gtf.h",
+				"/usr/include/libdisplay-info/hdmi-vic.h",
 				"/usr/include/libdisplay-info/info.h",
 				"/usr/lib/libdisplay-info.so",
 				"/usr/lib/pkgconfig/libdisplay-info.pc"
@@ -48,6 +50,6 @@
 		}
 	},
 	"source-name": "libdisplay-info",
-	"source-release": "4",
-	"source-version": "0.3.0"
+	"source-release": "5",
+	"source-version": "0.4.0"
 }
