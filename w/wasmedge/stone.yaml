@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : wasmedge
-version     : "0.18.1"
-release     : 4
+version     : "0.18.2"
+release     : 5
 upstreams   :
-    - https://github.com/WasmEdge/WasmEdge/releases/download/0.18.1/WasmEdge-0.18.1-src.tar.gz : 589031c828628fbae8576e9d6ef497ac9888bca964dacacaa79ad9c82f9538bc
+    - https://github.com/WasmEdge/WasmEdge/releases/download/0.18.2/WasmEdge-0.18.2-src.tar.gz : 952fa2b46225c44e5f41791f8b1341b93fe363c866e71a4ea0f7dfe052a73d8c
 homepage    : https://wasmedge.org/
 license     : Apache-2.0 AND CC0-1.0
 summary     : High performance WebAssembly Virtual Machine
