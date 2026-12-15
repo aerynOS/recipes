@@ -73,7 +73,7 @@
 				"soname(libcdio_cdda.so.2(x86_64))",
 				"soname(libcdio_paranoia.so.2(x86_64))",
 				"soname(libcurl.so.4(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libdvdnav.so.4(x86_64))",
 				"soname(libdvdread.so.8(x86_64))",
@@ -220,7 +220,7 @@
 				"soname(libcdio_cdda.so.2(x86_64))",
 				"soname(libcdio_paranoia.so.2(x86_64))",
 				"soname(libcurl.so.4(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libdvdnav.so.4(x86_64))",
 				"soname(libdvdread.so.8(x86_64))",
@@ -374,6 +374,6 @@
 		}
 	},
 	"source-name": "mpv",
-	"source-release": "24",
+	"source-release": "25",
 	"source-version": "0.42.0"
 }

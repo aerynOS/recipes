@@ -1,0 +1,383 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Wed, 4 Nov 2026 21:53:50 -0600
+Subject: [PATCH] input/sdl_gamepad: port to SDL3
+
+SDL3 is needed for controllers that only speak SDL3, such as the Steam
+Controller 2. Use the SDL_Gamepad API and SDL_EVENT_GAMEPAD_* events, and
+rename the build option from sdl2-gamepad to sdl-gamepad, which now
+requires SDL3 3.2.0 or newer.
+
+The sdl2 dependency stays for the audio and video outputs, which are
+ported separately.
+
+---
+ DOCS/man/options.rst |   2 +-
+ input/input.c        |   4 +-
+ input/sdl_gamepad.c  | 123 +++++++++++++++++++++----------------------
+ meson.build          |  22 +++++---
+ meson.options        |   2 +-
+ 5 files changed, 77 insertions(+), 76 deletions(-)
+
+diff --git a/DOCS/man/options.rst b/DOCS/man/options.rst
+index dddff27f69..c46b0ade5f 100644
+--- a/DOCS/man/options.rst
++++ b/DOCS/man/options.rst
+@@ -4710,7 +4710,7 @@ Input
+         whitespace). This is not a bug.
+ 
+ ``--input-gamepad=<yes|no>``
+-    Enable/disable SDL2 Gamepad support. Disabled by default.
++    Enable/disable SDL3 gamepad support. Disabled by default.
+ 
+ ``--input-cursor=<yes|no>``
+     Permit mpv to receive pointer events reported by the video output
+diff --git a/input/input.c b/input/input.c
+index e15d4c60bd..d08ea49bca 100644
+--- a/input/input.c
++++ b/input/input.c
+@@ -241,7 +241,7 @@ const struct m_sub_options input_config = {
+         {"input-touch-emulate-mouse", OPT_BOOL(touch_emulate_mouse)},
+         {"input-tablet-emulate-mouse", OPT_BOOL(tablet_emulate_mouse)},
+         {"input-dragging-deadzone", OPT_INT(dragging_deadzone)},
+-#if HAVE_SDL2_GAMEPAD
++#if HAVE_SDL_GAMEPAD
+         {"input-gamepad", OPT_BOOL(use_gamepad)},
+ #endif
+         {"window-dragging", OPT_BOOL(allow_win_drag)},
+@@ -1797,7 +1797,7 @@ void mp_input_load_config(struct input_ctx *ictx)
+     bool use_gamepad = ictx->opts->use_gamepad;
+     input_unlock(ictx);
+ 
+-#if HAVE_SDL2_GAMEPAD
++#if HAVE_SDL_GAMEPAD
+     if (use_gamepad)
+         mp_input_sdl_gamepad_add(ictx);
+ #else
+diff --git a/input/sdl_gamepad.c b/input/sdl_gamepad.c
+index 29213aa41d..cc4a133bfe 100644
+--- a/input/sdl_gamepad.c
++++ b/input/sdl_gamepad.c
+@@ -17,7 +17,7 @@
+ 
+ #include <stdbool.h>
+ 
+-#include <SDL.h>
++#include <SDL3/SDL.h>
+ 
+ #include "common/common.h"
+ #include "common/msg.h"
+@@ -26,7 +26,7 @@
+ #include "osdep/threads.h"
+ 
+ struct gamepad_priv {
+-    SDL_GameController *controller;
++    SDL_Gamepad *gamepad;
+ };
+ 
+ static Uint32 gamepad_cancel_wakeup;
+@@ -41,21 +41,21 @@ static mp_once events_initialized = MP_STATIC_ONCE_INITIALIZER;
+ #define INVALID_KEY -1
+ 
+ static const int button_map[][2] = {
+-    { SDL_CONTROLLER_BUTTON_A, MP_KEY_GAMEPAD_ACTION_DOWN },
+-    { SDL_CONTROLLER_BUTTON_B, MP_KEY_GAMEPAD_ACTION_RIGHT },
+-    { SDL_CONTROLLER_BUTTON_X, MP_KEY_GAMEPAD_ACTION_LEFT },
+-    { SDL_CONTROLLER_BUTTON_Y,  MP_KEY_GAMEPAD_ACTION_UP },
+-    { SDL_CONTROLLER_BUTTON_BACK, MP_KEY_GAMEPAD_BACK },
+-    { SDL_CONTROLLER_BUTTON_GUIDE, MP_KEY_GAMEPAD_MENU },
+-    { SDL_CONTROLLER_BUTTON_START, MP_KEY_GAMEPAD_START },
+-    { SDL_CONTROLLER_BUTTON_LEFTSTICK, MP_KEY_GAMEPAD_LEFT_STICK },
+-    { SDL_CONTROLLER_BUTTON_RIGHTSTICK, MP_KEY_GAMEPAD_RIGHT_STICK },
+-    { SDL_CONTROLLER_BUTTON_LEFTSHOULDER, MP_KEY_GAMEPAD_LEFT_SHOULDER },
+-    { SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, MP_KEY_GAMEPAD_RIGHT_SHOULDER },
+-    { SDL_CONTROLLER_BUTTON_DPAD_UP, MP_KEY_GAMEPAD_DPAD_UP },
+-    { SDL_CONTROLLER_BUTTON_DPAD_DOWN, MP_KEY_GAMEPAD_DPAD_DOWN },
+-    { SDL_CONTROLLER_BUTTON_DPAD_LEFT, MP_KEY_GAMEPAD_DPAD_LEFT },
+-    { SDL_CONTROLLER_BUTTON_DPAD_RIGHT, MP_KEY_GAMEPAD_DPAD_RIGHT },
++    { SDL_GAMEPAD_BUTTON_SOUTH, MP_KEY_GAMEPAD_ACTION_DOWN },
++    { SDL_GAMEPAD_BUTTON_EAST, MP_KEY_GAMEPAD_ACTION_RIGHT },
++    { SDL_GAMEPAD_BUTTON_WEST, MP_KEY_GAMEPAD_ACTION_LEFT },
++    { SDL_GAMEPAD_BUTTON_NORTH,  MP_KEY_GAMEPAD_ACTION_UP },
++    { SDL_GAMEPAD_BUTTON_BACK, MP_KEY_GAMEPAD_BACK },
++    { SDL_GAMEPAD_BUTTON_GUIDE, MP_KEY_GAMEPAD_MENU },
++    { SDL_GAMEPAD_BUTTON_START, MP_KEY_GAMEPAD_START },
++    { SDL_GAMEPAD_BUTTON_LEFT_STICK, MP_KEY_GAMEPAD_LEFT_STICK },
++    { SDL_GAMEPAD_BUTTON_RIGHT_STICK, MP_KEY_GAMEPAD_RIGHT_STICK },
++    { SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, MP_KEY_GAMEPAD_LEFT_SHOULDER },
++    { SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, MP_KEY_GAMEPAD_RIGHT_SHOULDER },
++    { SDL_GAMEPAD_BUTTON_DPAD_UP, MP_KEY_GAMEPAD_DPAD_UP },
++    { SDL_GAMEPAD_BUTTON_DPAD_DOWN, MP_KEY_GAMEPAD_DPAD_DOWN },
++    { SDL_GAMEPAD_BUTTON_DPAD_LEFT, MP_KEY_GAMEPAD_DPAD_LEFT },
++    { SDL_GAMEPAD_BUTTON_DPAD_RIGHT, MP_KEY_GAMEPAD_DPAD_RIGHT },
+ };
+ 
+ static const int analog_map[][5] = {
+@@ -64,37 +64,37 @@ static const int analog_map[][5] = {
+     // 2 -> neutral-negative state
+     // 3 -> neutral-positive state
+     // 4 -> positive state
+-    { SDL_CONTROLLER_AXIS_LEFTX,
++    { SDL_GAMEPAD_AXIS_LEFTX,
+         MP_KEY_GAMEPAD_LEFT_STICK_LEFT | MP_KEY_STATE_DOWN,
+         MP_KEY_GAMEPAD_LEFT_STICK_LEFT | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_LEFT_STICK_RIGHT | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_LEFT_STICK_RIGHT | MP_KEY_STATE_DOWN },
+ 
+-    { SDL_CONTROLLER_AXIS_LEFTY,
++    { SDL_GAMEPAD_AXIS_LEFTY,
+         MP_KEY_GAMEPAD_LEFT_STICK_UP | MP_KEY_STATE_DOWN,
+         MP_KEY_GAMEPAD_LEFT_STICK_UP | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_LEFT_STICK_DOWN | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_LEFT_STICK_DOWN | MP_KEY_STATE_DOWN },
+ 
+-    { SDL_CONTROLLER_AXIS_RIGHTX,
++    { SDL_GAMEPAD_AXIS_RIGHTX,
+         MP_KEY_GAMEPAD_RIGHT_STICK_LEFT | MP_KEY_STATE_DOWN,
+         MP_KEY_GAMEPAD_RIGHT_STICK_LEFT | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_RIGHT_STICK_RIGHT | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_RIGHT_STICK_RIGHT | MP_KEY_STATE_DOWN },
+ 
+-    { SDL_CONTROLLER_AXIS_RIGHTY,
++    { SDL_GAMEPAD_AXIS_RIGHTY,
+         MP_KEY_GAMEPAD_RIGHT_STICK_UP | MP_KEY_STATE_DOWN,
+         MP_KEY_GAMEPAD_RIGHT_STICK_UP | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_RIGHT_STICK_DOWN | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_RIGHT_STICK_DOWN | MP_KEY_STATE_DOWN },
+ 
+-    { SDL_CONTROLLER_AXIS_TRIGGERLEFT,
++    { SDL_GAMEPAD_AXIS_LEFT_TRIGGER,
+         INVALID_KEY,
+         INVALID_KEY,
+         MP_KEY_GAMEPAD_LEFT_TRIGGER | MP_KEY_STATE_UP,
+         MP_KEY_GAMEPAD_LEFT_TRIGGER | MP_KEY_STATE_DOWN },
+ 
+-    { SDL_CONTROLLER_AXIS_TRIGGERRIGHT,
++    { SDL_GAMEPAD_AXIS_RIGHT_TRIGGER,
+         INVALID_KEY,
+         INVALID_KEY,
+         MP_KEY_GAMEPAD_RIGHT_TRIGGER | MP_KEY_STATE_UP,
+@@ -160,24 +160,22 @@ static void uninit(struct mp_input_src *src)
+     MP_VERBOSE(src, "exited.\n");
+ }
+ 
+-#define GUID_LEN 33
+-
+ static void add_gamepad(struct mp_input_src *src, int id)
+ {
+     struct gamepad_priv *p = src->priv;
+ 
+-    if (p->controller) {
+-        MP_WARN(src, "can't add more than one controller\n");
++    if (p->gamepad) {
++        MP_WARN(src, "can't add more than one gamepad\n");
+         return;
+     }
+ 
+-    if (SDL_IsGameController(id)) {
+-        SDL_GameController *controller = SDL_GameControllerOpen(id);
++    if (SDL_IsGamepad(id)) {
++        SDL_Gamepad *gamepad = SDL_OpenGamepad(id);
+ 
+-        if (controller) {
+-            const char *name = SDL_GameControllerName(controller);
+-            MP_INFO(src, "added controller: %s\n", name);
+-            p->controller = controller;
++        if (gamepad) {
++            const char *name = SDL_GetGamepadName(gamepad);
++            MP_INFO(src, "added gamepad: %s\n", name);
++            p->gamepad = gamepad;
+             return;
+         }
+     }
+@@ -186,47 +184,44 @@ static void add_gamepad(struct mp_input_src *src, int id)
+ static void remove_gamepad(struct mp_input_src *src, int id)
+ {
+     struct gamepad_priv *p = src->priv;
+-    SDL_GameController *controller = p->controller;
+-    if (!controller)
++    SDL_Gamepad *gamepad = p->gamepad;
++    if (!gamepad)
+         return;
+-    SDL_Joystick* j = SDL_GameControllerGetJoystick(controller);
+-    SDL_JoystickID jid = SDL_JoystickInstanceID(j);
++    SDL_Joystick* j = SDL_GetGamepadJoystick(gamepad);
++    SDL_JoystickID jid = SDL_GetJoystickID(j);
+ 
+     if (jid == id) {
+-        const char *name = SDL_GameControllerName(controller);
+-        MP_INFO(src, "removed controller: %s\n", name);
+-        SDL_GameControllerClose(controller);
+-        p->controller = NULL;
++        const char *name = SDL_GetGamepadName(gamepad);
++        MP_INFO(src, "removed gamepad: %s\n", name);
++        SDL_CloseGamepad(gamepad);
++        p->gamepad = NULL;
+     }
+ }
+ 
+ static void read_gamepad_thread(struct mp_input_src *src, void *param)
+ {
+-#if SDL_VERSION_ATLEAST(2, 0, 14)
+-    SDL_SetHint(SDL_HINT_JOYSTICK_THREAD, "1");
+-#endif
+-
+     if (SDL_WasInit(SDL_INIT_EVENTS)) {
+         MP_ERR(src, "Another component is using SDL already.\n");
+         mp_input_src_init_done(src);
+         return;
+     }
+ 
+-    if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER)) {
+-        MP_ERR(src, "SDL_Init failed\n");
++    if (!SDL_InitSubSystem(SDL_INIT_GAMEPAD)) {
++        MP_ERR(src, "SDL_Init failed: %s\n", SDL_GetError());
+         mp_input_src_init_done(src);
+         return;
+     }
+ 
+     mp_exec_once(&events_initialized, initialize_events);
+ 
+-    if (gamepad_cancel_wakeup == (Uint32)-1) {
++    if (!gamepad_cancel_wakeup) {
+         MP_ERR(src, "Can't register SDL custom events\n");
++        SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
+         mp_input_src_init_done(src);
+         return;
+     }
+ 
+-    struct gamepad_priv *p =src->priv = talloc_zero(src, struct gamepad_priv);
++    struct gamepad_priv *p = src->priv = talloc_zero(src, struct gamepad_priv);
+     src->cancel = request_cancel;
+     src->uninit = uninit;
+ 
+@@ -234,37 +229,37 @@ static void read_gamepad_thread(struct mp_input_src *src, void *param)
+ 
+     SDL_Event ev;
+ 
+-    while (SDL_WaitEvent(&ev) != 0) {
++    while (SDL_WaitEvent(&ev)) {
+         if (ev.type == gamepad_cancel_wakeup) {
+             break;
+         }
+ 
+         switch (ev.type) {
+-            case SDL_CONTROLLERDEVICEADDED: {
+-                add_gamepad(src, ev.cdevice.which);
++            case SDL_EVENT_GAMEPAD_ADDED: {
++                add_gamepad(src, ev.gdevice.which);
+                 continue;
+             }
+-            case SDL_CONTROLLERDEVICEREMOVED: {
+-                remove_gamepad(src, ev.cdevice.which);
++            case SDL_EVENT_GAMEPAD_REMOVED: {
++                remove_gamepad(src, ev.gdevice.which);
+                 continue;
+             }
+-            case SDL_CONTROLLERBUTTONDOWN: {
+-                const int key = lookup_button_mp_key(ev.cbutton.button);
++            case SDL_EVENT_GAMEPAD_BUTTON_DOWN: {
++                const int key = lookup_button_mp_key(ev.gbutton.button);
+                 if (key != INVALID_KEY) {
+                     mp_input_put_key(src->input_ctx, key | MP_KEY_STATE_DOWN);
+                 }
+                 continue;
+             }
+-            case SDL_CONTROLLERBUTTONUP: {
+-                const int key = lookup_button_mp_key(ev.cbutton.button);
++            case SDL_EVENT_GAMEPAD_BUTTON_UP: {
++                const int key = lookup_button_mp_key(ev.gbutton.button);
+                 if (key != INVALID_KEY) {
+                     mp_input_put_key(src->input_ctx, key | MP_KEY_STATE_UP);
+                 }
+                 continue;
+             }
+-            case SDL_CONTROLLERAXISMOTION: {
++            case SDL_EVENT_GAMEPAD_AXIS_MOTION: {
+                 const int key =
+-                    lookup_analog_mp_key(ev.caxis.axis, ev.caxis.value);
++                    lookup_analog_mp_key(ev.gaxis.axis, ev.gaxis.value);
+                 if (key != INVALID_KEY) {
+                     mp_input_put_key(src->input_ctx, key);
+                 }
+@@ -274,15 +269,15 @@ static void read_gamepad_thread(struct mp_input_src *src, void *param)
+         }
+     }
+ 
+-    if (p->controller) {
+-        SDL_Joystick* j = SDL_GameControllerGetJoystick(p->controller);
+-        SDL_JoystickID jid = SDL_JoystickInstanceID(j);
++    if (p->gamepad) {
++        SDL_Joystick* j = SDL_GetGamepadJoystick(p->gamepad);
++        SDL_JoystickID jid = SDL_GetJoystickID(j);
+         remove_gamepad(src, jid);
+     }
+ 
+     // must be called on the same thread of SDL_InitSubSystem, so uninit
+     // callback can't be used for this
+-    SDL_QuitSubSystem(SDL_INIT_GAMECONTROLLER);
++    SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
+ }
+ 
+ void mp_input_sdl_gamepad_add(struct input_ctx *ictx)
+diff --git a/meson.build b/meson.build
+index b15f310306..e0add8e984 100644
+--- a/meson.build
++++ b/meson.build
+@@ -784,18 +784,20 @@ if features['rubberband']
+     sources += files('audio/filter/af_rubberband.c')
+ endif
+ 
+-sdl2 = dependency('sdl2', required: false)
++sdl3 = dependency('sdl3', version: '>= 3.2.0', required: false)
+ 
+-sdl2_gamepad = get_option('sdl2-gamepad').require(
+-    sdl2.found(),
+-    error_message: 'sdl2 was not found!',
++sdl_gamepad = get_option('sdl-gamepad').require(
++    sdl3.found(),
++    error_message: 'sdl3 (>= 3.2.0) was not found!',
+ )
+-features += {'sdl2-gamepad': sdl2_gamepad.allowed()}
+-if features['sdl2-gamepad']
++features += {'sdl-gamepad': sdl_gamepad.allowed()}
++if features['sdl-gamepad']
+     sources += files('input/sdl_gamepad.c')
+-    dependencies += sdl2
++    dependencies += sdl3
+ endif
+ 
++sdl2 = dependency('sdl2', required: false)
++
+ uchardet_opt = get_option('uchardet').require(
+     features['iconv'],
+     error_message: 'iconv was not found!',
+@@ -1946,10 +1948,14 @@ if get_option('fuzzers')
+     subdir('fuzzers')
+ endif
+ 
+-if features['sdl2-audio'] or features['sdl2-gamepad'] or features['sdl2-video']
++if features['sdl2-audio'] or features['sdl2-video']
+     warning('You are building with optional SDL2 support. If you encounter build issues, try disabling it.')
+ endif
+ 
++if features['sdl-gamepad']
++    warning('You are building with optional SDL3 support. If you encounter build issues, try disabling it.')
++endif
++
+ summary({'cocoa': features['cocoa'] and features['swift'],
+          'curl': features['libcurl'],
+          'd3d11': features['d3d11'],
+diff --git a/meson.options b/meson.options
+index 32110828fe..bd78c98215 100644
+--- a/meson.options
++++ b/meson.options
+@@ -30,7 +30,7 @@ option('lua',
+ )
+ option('pthread-debug', type: 'feature', value: 'disabled', description: 'pthread runtime debugging wrappers')
+ option('rubberband', type: 'feature', value: 'auto', description: 'librubberband support')
+-option('sdl2-gamepad', type: 'feature', value: 'disabled', description: 'SDL2 gamepad input')
++option('sdl-gamepad', type: 'feature', value: 'disabled', description: 'SDL3 gamepad input')
+ option('subrandr', type: 'feature', value: 'auto', description: 'subrandr support (SRV3 and WebVTT subtitle renderer)')
+ option('uchardet', type: 'feature', value: 'auto', description: 'uchardet support')
+ option('uwp', type: 'feature', value: 'disabled', description: 'Universal Windows Platform')
