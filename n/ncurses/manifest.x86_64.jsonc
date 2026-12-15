@@ -1547,6 +1547,7 @@
 				"/usr/share/terminfo/m/minitel-2",
 				"/usr/share/terminfo/m/minitel-2-nam",
 				"/usr/share/terminfo/m/minitel1",
+				"/usr/share/terminfo/m/minitel1-l12",
 				"/usr/share/terminfo/m/minitel1-nb",
 				"/usr/share/terminfo/m/minitel12-80",
 				"/usr/share/terminfo/m/minitel1b",
@@ -2124,6 +2125,7 @@
 				"/usr/share/terminfo/s/screen.linux-m2",
 				"/usr/share/terminfo/s/screen.linux-s",
 				"/usr/share/terminfo/s/screen.minitel1",
+				"/usr/share/terminfo/s/screen.minitel1-l12",
 				"/usr/share/terminfo/s/screen.minitel1-nb",
 				"/usr/share/terminfo/s/screen.minitel12-80",
 				"/usr/share/terminfo/s/screen.minitel1b",
@@ -4191,6 +4193,6 @@
 		}
 	},
 	"source-name": "ncurses",
-	"source-release": "38",
-	"source-version": "6.6-20261128"
+	"source-release": "39",
+	"source-version": "6.6-20261212"
 }
