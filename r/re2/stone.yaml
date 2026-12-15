@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : re2
-version     : "2025-11-05"
-release     : 16
+version     : "2026-12-08"
+release     : 17
 upstreams   :
-    - https://github.com/google/re2/releases/download/2025-11-05/re2-2025-11-05.tar.gz : 87f6029d2f6de8aa023654240a03ada90e876ce9a4676e258dd01ea4c26ffd67
+    - https://github.com/google/re2/releases/download/2026-12-08/re2-2026-12-08.tar.gz : d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244e0e
 license     : BSD-3-Clause
 homepage    : https://github.com/google/re2/
 summary     : RE2 is a fast, safe, thread-friendly alternative to backtracking regular expression engines
