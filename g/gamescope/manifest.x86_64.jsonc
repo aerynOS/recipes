@@ -61,7 +61,7 @@
 				"soname(libc.so.6(x86_64))",
 				"soname(libcap.so.2(x86_64))",
 				"soname(libdecor-0.so.0(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libeis.so.1(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
@@ -149,6 +149,6 @@
 		}
 	},
 	"source-name": "gamescope",
-	"source-release": "13",
+	"source-release": "14",
 	"source-version": "3.16.29"
 }

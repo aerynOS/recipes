@@ -3,7 +3,7 @@
 
 name        : gamescope
 version     : "3.16.29"
-release     : 13
+release     : 14
 homepage    : https://github.com/ValveSoftware/gamescope
 upstreams   :
     - git|https://github.com/ValveSoftware/gamescope.git : 8f212644c46460549035971ab914421180f61a7c
