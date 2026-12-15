@@ -21,7 +21,7 @@
 			"files": [
 				"/usr/bin/git2",
 				"/usr/lib/libgit2.so.1.9",
-				"/usr/lib/libgit2.so.1.9.7"
+				"/usr/lib/libgit2.so.1.9.8"
 			],
 			"name": "libgit2",
 			"provides": [
@@ -152,6 +152,6 @@
 		}
 	},
 	"source-name": "libgit2",
-	"source-release": "12",
-	"source-version": "1.9.7"
+	"source-release": "13",
+	"source-version": "1.9.8"
 }

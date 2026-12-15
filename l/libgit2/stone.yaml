@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libgit2
-version     : "1.9.7"
-release     : 12
+version     : "1.9.8"
+release     : 13
 homepage    : https://libgit2.org
 upstreams   :
-    - https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.7.tar.gz : 1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7
+    - https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.8.tar.gz : 392a850a06ae1810364c0bbdf0c7c25c969a0b9191455a44c256b8c65d4fa4ff
 summary    : libgit2 is a portable, pure C implementation of the Git core methods.
 description: |
     libgit2 is a portable, pure C implementation of the Git core methods provided as a linkable library with a solid API, allowing to build Git functionality into your application.
