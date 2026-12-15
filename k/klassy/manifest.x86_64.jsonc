@@ -46,22 +46,22 @@
 			"files": [
 				"/usr/bin/klassy-settings",
 				"/usr/lib/libklassycommon6.so.6",
-				"/usr/lib/libklassycommon6.so.6.7.3",
+				"/usr/lib/libklassycommon6.so.6.7.4",
 				"/usr/lib/qt6/plugins/kstyle_config/klassystyleconfig.so",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_klassydecoration.so",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Breeze_Original.klpw",
+				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Cairn.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Chroma.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/ClassiK_Ocean.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/ClassikStyles.klpw",
-				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Defenestrated_10.klpw",
-				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Defenestrated_11.klpw",
-				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Defenestrated_7.klpw",
-				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Defenestrated_8.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Eaten_Fruits.klpw",
+				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Fenestrated_10.klpw",
+				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Fenestrated_11.klpw",
+				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Fenestrated_8.klpw",
+				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Fenestrated_Views.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Garden_Ornaments.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Glassy_Klassy.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/KLCXP.klpw",
-				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Klassy.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Material.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Material_Accented.klpw",
 				"/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/klassydecoration/presets/Opal_Fruits.klpw",
@@ -3623,6 +3623,6 @@
 		}
 	},
 	"source-name": "klassy",
-	"source-release": "8",
-	"source-version": "6.7.3"
+	"source-release": "9",
+	"source-version": "6.7.4"
 }
