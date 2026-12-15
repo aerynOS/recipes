@@ -11,7 +11,7 @@
 			],
 			"files": [
 				"/usr/lib/librhash.so.1",
-				"/usr/lib/librhash.so.1.4.6"
+				"/usr/lib/librhash.so.1.4.7"
 			],
 			"name": "rhash",
 			"provides": [
@@ -34,6 +34,6 @@
 		}
 	},
 	"source-name": "rhash",
-	"source-release": "2",
-	"source-version": "1.4.6"
+	"source-release": "3",
+	"source-version": "1.4.7"
 }

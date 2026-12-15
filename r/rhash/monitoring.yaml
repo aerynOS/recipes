@@ -5,6 +5,7 @@ releases:
   id: 13843
   rss: https://github.com/rhash/RHash/releases.atom
 security:
+  # Last checked 2026-12-15
   cpe:
   - vendor: rhash_project
     product: rhash
