@@ -1090,7 +1090,7 @@
 				"soname(libSPIRV-Tools.so(x86_64))",
 				"soname(libX11-xcb.so.1(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libdrm_amdgpu.so.1(x86_64))",
 				"soname(libelf.so.1(x86_64))",
@@ -1224,6 +1224,6 @@
 		}
 	},
 	"source-name": "mesa",
-	"source-release": "102",
+	"source-release": "103",
 	"source-version": "26.3.2"
 }

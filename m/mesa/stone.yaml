@@ -8,7 +8,7 @@ name        : mesa
 version     : "26.3.2"
 ##@@END_VERSION
 # Note: keep mesa-clc in-sync with this package version-wise
-release     : 102
+release     : 103
 homepage    : https://mesa3d.org/
 upstreams   :
 ##@@BEGIN_SOURCE
