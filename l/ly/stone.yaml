@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ly
-version     : "1.5.0"
-release     : 8
+version     : "1.5.1"
+release     : 9
 homepage    : https://codeberg.org/fairyglade/ly
 upstreams   :
-    - https://codeberg.org/fairyglade/ly/archive/v1.5.0.tar.gz : 115a7f7fb281803ca7f9e0ddbdf76834a53f7fa6bc702d766d03772ce1976dc3
+    - https://codeberg.org/fairyglade/ly/archive/v1.5.1.tar.gz : b94519a010da8ee395a588e3ec855eb7129d2317bbe9c40b8d7ff4aebd9af3a1
 summary     : TUI display manager
 description : |
     Ly is a lightweight TUI display manager for Linux.

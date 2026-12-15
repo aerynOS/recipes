@@ -5,5 +5,5 @@ releases:
   id: 371742
   rss: https://codeberg.org/fairyglade/ly/releases.atom
 security:
-  # Last checked: 20260424
+  # No CPE found, last checked 2026-12-15
   cpe: ~
