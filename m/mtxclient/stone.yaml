@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mtxclient
 version     : "0.10.1"
-release     : 11
+release     : 12
 upstreams   :
     # Switch back to when fixed
     # - https://nheko.im/nheko-reborn/mtxclient/-/archive/v0.10.1/mtxclient-v0.10.1.tar.gz : 203be46a08e1dc6cfc068d0911f3b09976f48e4cc4302c3517b9c0f4e53631e3
