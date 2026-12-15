@@ -5,4 +5,5 @@ releases:
   id: 377116
   rss: https://github.com/pop-os/cosmic-comp/tags.atom
 security:
+  # No CPE found, last checked 2026-12-15
   cpe: ~

@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Tue, 15 Dec 2026 15:48:23 -0600
+Subject: [PATCH] Use libdisplay-info fork supporting 0.4
+
+Use the PolyMeilex libdisplay-info-rs fork with libdisplay-info 0.4
+support. Patch crates.io so cosmic-comp-config also uses the fork.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-15
+---
+ Cargo.lock | 9 +++------
+ Cargo.toml | 1 +
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 7804ddf..63e47c7 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2903,8 +2903,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "59fd96dbb2381ff31f314f07accbdf8550febdcc5cd8761ecaf7c1763361c359"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "bitflags 2.13.2",
+  "libc",
+@@ -2916,8 +2915,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-derive"
+ version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8dc2c710cf5819e91220a446d9e64acc6814386cc22c509c3f0df83c0b874a98"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -2927,8 +2925,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-sys"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26590d55b8819f9c6b0d95d9d12dc9edbfd1f2413e88814a33b631ac049bb51f"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "semver",
+  "system-deps",
+diff --git a/Cargo.toml b/Cargo.toml
+index 84d7a83..4cf05e6 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -144,5 +144,6 @@ inherits = "release"
+ lto = "fat"
+ 
+ [patch.crates-io]
++libdisplay-info = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", branch = "libdisplay-0.4" }
+ smithay = { git = "https://github.com/smithay/smithay.git", rev = "8a27023" }
+ smithay-egui = { git = "https://github.com/Smithay/smithay-egui.git", rev = "6511552" }
