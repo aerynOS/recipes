@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : zls
-version     : "0.17.0"
-release     : 5
+version     : "0.17.1"
+release     : 6
 homepage    : https://github.com/zigtools/zls
 upstreams   :
-    - https://github.com/zigtools/zls/archive/refs/tags/0.17.0.tar.gz : f77940720768daf67c01802ea3cf3029dfd8a74afd7b68b39676c4f814dd992e
+    - https://github.com/zigtools/zls/archive/refs/tags/0.17.1.tar.gz : 59dc5e8846b12dfd4da7e768ea29192dad621f30057dd4074e1b1746aedf6066
 summary     : A language server for Zig supporting developers with features like autocomplete and goto definition
 description : |
     ZLS is a non-official implementation of the Language Server Protocol for Zig in Zig. It provides developers with IDE features in their editor
