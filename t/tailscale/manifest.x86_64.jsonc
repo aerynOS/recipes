@@ -31,6 +31,6 @@
 		}
 	},
 	"source-name": "tailscale",
-	"source-release": "30",
-	"source-version": "1.106.5"
+	"source-release": "31",
+	"source-version": "1.106.6"
 }
