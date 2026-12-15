@@ -3,7 +3,7 @@
 
 name        : mutter
 version     : "51.2"
-release     : 44
+release     : 45
 homepage    : https://gnome.org
 upstreams   :
     - https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz : 6dbdcb65e7ee8b7821ca97875347d804ba9207720169eba307a321f025181b3d

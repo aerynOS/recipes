@@ -101,7 +101,7 @@
 				"soname(libcairo.so.2(x86_64))",
 				"soname(libcanberra.so.0(x86_64))",
 				"soname(libcolord.so.2(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libeis.so.1(x86_64))",
 				"soname(libfribidi.so.0(x86_64))",
@@ -749,6 +749,6 @@
 		}
 	},
 	"source-name": "mutter",
-	"source-release": "44",
+	"source-release": "45",
 	"source-version": "51.2"
 }
