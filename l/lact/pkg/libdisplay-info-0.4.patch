@@ -1,0 +1,60 @@
+From 984a7043538fea1b017ffa2a7767f1e4790d7e37 Mon Sep 17 00:00:00 2001
+From: Ilya Zlobintsev <ilya.zl@protonmail.com>
+Date: Fri, 11 Dec 2026 21:44:19 +0200
+Subject: [PATCH] chore: switch libdisplay-info to a fork with 0.4 support (#1280)
+
+Origin: upstream, https://github.com/ilya-zlobintsev/LACT/commit/984a7043538fea1b017ffa2a7767f1e4790d7e37
+Forwarded: not-needed
+Last-Update: 2026-12-15
+---
+ Cargo.lock             | 9 +++------
+ lact-daemon/Cargo.toml | 2 +-
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 7421610..4075c1e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1951,8 +1951,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "59fd96dbb2381ff31f314f07accbdf8550febdcc5cd8761ecaf7c1763361c359"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "bitflags 2.13.0",
+  "libc",
+@@ -1964,8 +1963,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-derive"
+ version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8dc2c710cf5819e91220a446d9e64acc6814386cc22c509c3f0df83c0b874a98"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -1975,8 +1973,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-sys"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26590d55b8819f9c6b0d95d9d12dc9edbfd1f2413e88814a33b631ac049bb51f"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "semver",
+  "system-deps",
+diff --git a/lact-daemon/Cargo.toml b/lact-daemon/Cargo.toml
+index 57c14f0..92d6e9b 100644
+--- a/lact-daemon/Cargo.toml
++++ b/lact-daemon/Cargo.toml
+@@ -51,7 +51,7 @@ libcopes = "1.0.0"
+ libloading = "0.8.9" # Can be updated when https://github.com/rust-lang/rust-bindgen/issues/3332 is released
+ 
+ ureq = { version = "3.3.0", features = ["json", "rustls"] }
+-libdisplay-info = { version= "0.3.0", optional = true }
++libdisplay-info = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", branch = "libdisplay-0.4", optional = true }
+ 
+ [dev-dependencies]
+ pretty_assertions = { workspace = true }

@@ -5,5 +5,5 @@ releases:
   id: 372202
   rss: https://github.com/ilya-zlobintsev/LACT/releases.atom
 security:
-  # Last checked 20260118
+  # No CPE found, last checked 2026-12-15
   cpe: ~

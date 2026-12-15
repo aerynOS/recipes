@@ -21,7 +21,7 @@
 				"soname(libadwaita-1.so.0(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcairo.so.2(x86_64))",
-				"soname(libdisplay-info.so.3(x86_64))",
+				"soname(libdisplay-info.so.4(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libgio-2.0.so.0(x86_64))",
 				"soname(libglib-2.0.so.0(x86_64))",
@@ -48,6 +48,6 @@
 		}
 	},
 	"source-name": "lact",
-	"source-release": "4",
+	"source-release": "5",
 	"source-version": "0.10.1"
 }

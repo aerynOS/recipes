@@ -3,7 +3,7 @@
 
 name        : lact
 version     : "0.10.1"
-release     : 4
+release     : 5
 homepage    : https://github.com/ilya-zlobintsev/LACT
 upstreams   :
     - https://github.com/ilya-zlobintsev/LACT/archive/refs/tags/v0.10.1.tar.gz : cbbbd0336fb65ce539ea29d99fe2e38f7c82de08c07d26dfab355735a88d853c
@@ -27,6 +27,7 @@ rundeps     :
 setup       : |
     %patch %(pkgdir)/0001-Adapt-to-our-amdgpu-kernel-argument.patch
     %patch %(pkgdir)/863.patch
+    %patch %(pkgdir)/libdisplay-info-0.4.patch
 build       : |
     %make build-release
 install     : |
