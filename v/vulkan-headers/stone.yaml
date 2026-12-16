@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vulkan-headers
-version     : "1.4.363.0"
-release     : 20
+version     : "1.4.370.0"
+release     : 21
 homepage    : https://www.vulkan.org/
 upstreams   :
-    - https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz : 4a078be12bef21cfebc09d878b77a63cff9d68f899254a0b00d0e37ef73e7f7e
+    - https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz : e5c30210ffe513138552c12f5e3cc98224c9982df6ed93a4b7c76e7a8524ac1e
 summary     : Vulkan Header files and API registry
 description : |
     Vulkan header files and API registry. Vulkan-Headers are shipped as part of the official Vulkan-SDK.
