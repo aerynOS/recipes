@@ -3,7 +3,7 @@
 
 name        : kwin
 version     : "6.8.4"
-release     : 53
+release     : 54
 homepage    : https://kde.org/plasma-desktop/
 upstreams   :
     - https://download.kde.org/stable/plasma/6.8.4/kwin-6.8.4.tar.xz : f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b
@@ -86,6 +86,8 @@ tuning      :
     - optimize: speed
 setup       : |
     %patch %(pkgdir)/revert-cap-sys-nice.patch
+
+    %patch %(pkgdir)/0001-scene-surfaceitem_wayland-ignore-screencast-views-for-primary-view-selection.patch
 
     %cmake_kf6
 build       : |
