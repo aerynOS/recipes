@@ -5,4 +5,5 @@ releases:
   id: 393700
   rss: https://github.com/duxlabs-dev/dux-edit/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-12-03)
+  # No CPE found, last checked 2026-12-16
+  cpe: ~

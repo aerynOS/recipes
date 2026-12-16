@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-edit
-version     : "0.2.4"
-release     : 2
+version     : "0.2.5"
+release     : 3
 homepage    : https://github.com/duxlabs-dev/dux-edit
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-edit/releases/download/v0.2.4/dux-edit-0.2.4.tar.gz : 8425c57cba7bb9a5dbd73b1a6409bc3596869e8c77bef3876cad4bb4bc0ed297
+    - https://github.com/duxlabs-dev/dux-edit/releases/download/v0.2.5/dedit-0.2.5.tar.gz : 387bca273bd3c3b0e99ff648570c8c59f2169938208e0a967275d7c8b7fb9997
 summary     : Text and document editor for Wayland from Dux Labs
 description : |
     Dux Edit opens any text file without a project around it: notes, config files, scripts, Markdown.
@@ -17,11 +17,11 @@ builddeps   :
     - binary(tar)
 rundeps     :
     - binary(pkexec)
-    - soname(libdux-qt-base.so.0(x86_64))
+    - soname(libdux-qt-runtime.so.0(x86_64))
 build       : |
     %make \
         COMMIT=aerynOS \
-        QTBASE=0 \
+        QTRUNTIME=0 \
         VERSION=v%(version)
 install     : |
     %make_install PREFIX=%(prefix)
