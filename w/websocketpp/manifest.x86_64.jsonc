@@ -49,6 +49,7 @@
 				"/usr/include/websocketpp/endpoint_base.hpp",
 				"/usr/include/websocketpp/error.hpp",
 				"/usr/include/websocketpp/extensions/extension.hpp",
+				"/usr/include/websocketpp/extensions/permessage_deflate/detail.hpp",
 				"/usr/include/websocketpp/extensions/permessage_deflate/disabled.hpp",
 				"/usr/include/websocketpp/extensions/permessage_deflate/enabled.hpp",
 				"/usr/include/websocketpp/frame.hpp",
@@ -112,6 +113,6 @@
 		}
 	},
 	"source-name": "websocketpp",
-	"source-release": "1",
-	"source-version": "0.8.2"
+	"source-release": "2",
+	"source-version": "0.8.4"
 }

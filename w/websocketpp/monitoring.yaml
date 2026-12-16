@@ -2,9 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: 15388
-  rss: https://github.com/zaphoyd/websocketpp/releases.atom
+  id: 393945
+  rss: https://github.com/cpprest-lts/websocketpp/releases.atom
 security:
-  cpe:
-  - vendor: zaphoyd
-    product: websocketpp
+  cpe: ~
