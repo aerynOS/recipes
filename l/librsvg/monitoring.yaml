@@ -5,7 +5,7 @@ releases:
   id: 5420
   rss: ~
 security:
-  # Last checked 2026-10-19
+  # Last checked 2026-12-16
   cpe:
   - vendor: gnome
     product: librsvg

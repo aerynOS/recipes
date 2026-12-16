@@ -40,7 +40,7 @@
 			"files": [
 				"/usr/lib/girepository-1.0/Rsvg-2.0.typelib",
 				"/usr/lib/librsvg-2.so.2",
-				"/usr/lib/librsvg-2.so.2.63.4"
+				"/usr/lib/librsvg-2.so.2.63.5"
 			],
 			"name": "librsvg",
 			"provides": [
@@ -299,6 +299,6 @@
 		}
 	},
 	"source-name": "librsvg",
-	"source-release": "25",
-	"source-version": "2.63.4"
+	"source-release": "26",
+	"source-version": "2.63.5"
 }
