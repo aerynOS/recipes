@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bind-utils
-version     : "9.20.31"
-release     : 28
+version     : "9.20.32"
+release     : 29
 homepage    : https://www.isc.org/bind/
 upstreams   :
-    - https://downloads.isc.org/isc/bind9/9.20.31/bind-9.20.31.tar.xz : 9bfecd503ec79209d321053689c794da9f8dba993a24e9cd6bd7aa87cdf4122f
+    - https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz : 309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c
 summary     : Tools to interact with DNS services
 description : |
     BIND (Berkeley Internet Name Domain) is a complete, highly portable

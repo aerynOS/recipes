@@ -6,7 +6,7 @@ releases:
   id: 374094
   rss: https://gitlab.isc.org/isc-projects/bind9/-/tags?format=atom
 security:
-  # Last checked 2026-10-21
+  # Last checked 2026-12-16
   cpe:
   - vendor: isc
     product: bind
