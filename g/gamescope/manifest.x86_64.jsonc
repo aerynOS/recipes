@@ -21,6 +21,7 @@
 				"pkgconfig(libinput)",
 				"pkgconfig(libpipewire-0.3)",
 				"pkgconfig(libseat)",
+				"pkgconfig(libsystemd)",
 				"pkgconfig(libudev)",
 				"pkgconfig(luajit)",
 				"pkgconfig(pixman-1)",
@@ -73,6 +74,7 @@
 				"soname(libpixman-1.so.0(x86_64))",
 				"soname(libseat.so.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
+				"soname(libsystemd.so.0(x86_64))",
 				"soname(libudev.so.1(x86_64))",
 				"soname(libwayland-client.so.0(x86_64))",
 				"soname(libwayland-server.so.0(x86_64))",
@@ -125,6 +127,7 @@
 				"/usr/share/gamescope/scripts/00-gamescope/common/modegen.lua",
 				"/usr/share/gamescope/scripts/00-gamescope/common/util.lua",
 				"/usr/share/gamescope/scripts/00-gamescope/displays/asus.rogally.lcd.lua",
+				"/usr/share/gamescope/scripts/00-gamescope/displays/asus.rogallyx20.oled.lua",
 				"/usr/share/gamescope/scripts/00-gamescope/displays/deckhd.steamdeck.deckhd-lcd.lua",
 				"/usr/share/gamescope/scripts/00-gamescope/displays/gpd.win4.lcd.lua",
 				"/usr/share/gamescope/scripts/00-gamescope/displays/lenovo.legiongo.lcd.lua",
@@ -149,6 +152,6 @@
 		}
 	},
 	"source-name": "gamescope",
-	"source-release": "14",
-	"source-version": "3.16.29"
+	"source-release": "15",
+	"source-version": "3.17.1"
 }

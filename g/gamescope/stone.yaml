@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gamescope
-version     : "3.16.29"
-release     : 14
+version     : "3.17.1"
+release     : 15
 homepage    : https://github.com/ValveSoftware/gamescope
 upstreams   :
-    - git|https://github.com/ValveSoftware/gamescope.git : 8f212644c46460549035971ab914421180f61a7c
+    - git|https://github.com/ValveSoftware/gamescope.git : 1058731efb46f634d3cec0b354aa2d40ad85b5df
     - git|https://github.com/misyltoad/GamescopeShaders.git : 64d7a0570e15dc5c9aeef084278b9eb4cc1abb25
 summary     : SteamOS session compositing window manager
 description : |
@@ -33,6 +33,7 @@ builddeps   :
     - pkgconfig(libinput)
     - pkgconfig(libpipewire-0.3)
     - pkgconfig(libseat)
+    - pkgconfig(libsystemd)
     - pkgconfig(libudev)
     - pkgconfig(luajit)
     - pkgconfig(pixman-1)
