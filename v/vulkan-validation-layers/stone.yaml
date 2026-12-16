@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vulkan-validation-layers
-version     : "1.4.363.0"
-release     : 2
+version     : "1.4.370.0"
+release     : 3
 homepage    : https://github.com/KhronosGroup/Vulkan-ValidationLayers
 upstreams   :
-    - https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz : 36720627913a591ae8ffc0f24b3c04f98af65242c9b7215d1944a85ff5b70e00
+    - https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz : 76ee203b7db24865076ad173d1a20246efa8b3373f9a8c33e3cdc7e601bcb072
 summary     : Vulkan Validation Layers
 description : |
     This package provides the validation layers from the Vulkan SDK, which are

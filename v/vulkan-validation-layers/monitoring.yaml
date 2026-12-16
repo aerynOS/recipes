@@ -1,5 +1,9 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
 releases:
   id: 334922
   rss: https://github.com/KhronosGroup/Vulkan-ValidationLayers/tags.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-07-31)
+  # No CPE found, last checked 2026-12-15
+  cpe: ~

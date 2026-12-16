@@ -33,6 +33,6 @@
 		}
 	},
 	"source-name": "vulkan-validation-layers",
-	"source-release": "2",
-	"source-version": "1.4.363.0"
+	"source-release": "3",
+	"source-version": "1.4.370.0"
 }
