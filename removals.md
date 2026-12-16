@@ -326,3 +326,8 @@ NB: Each entry *must* contain all sub-packages created by the package!
 - id3lib
 - id3lib-dbginfo
 - id3lib-devel
+
+### Renamed to dux-qt-runtime
+- dux-qt-base
+- dux-qt-base-devel
+- dux-qt-base-dbginfo

@@ -2,43 +2,33 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-qt-base
-version     : "0.4.81"
-release     : 3
+version     : "0.4.83"
+release     : 4
 homepage    : https://github.com/duxlabs-dev/dux-qt-base
-upstreams   :
-    - https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v0.4.81.tar.gz : 3e62e3a43f17182d57b15e2d5b3677a651418c945fe9064f753fa161d6118130
+# upstreams   :
+#     - https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v0.4.83.tar.gz : fc5a4c0a597d3b36c52dbac9391042699041f42df1ac4b0e7a747614c0787730
 summary     : Quickshell QML runtime as a shared library with a C entry point
 description : |
-    Quickshell QML runtime, built as libdux-qt-base.so. Exposes the quickshell
-    command line as dqb_main() so Go and C programs can embed it. QML modules are
+    Quickshell QML runtime, built as libdux-qt-runtime.so. Exposes the quickshell
+    command line as dqr_main() so Go and C programs can embed it. QML modules are
     compiled into the library.
 license     :
     - GPL-3.0-or-later
     - LGPL-3.0-or-later
     - GPL-3.0-only
     - LGPL-3.0-only
-builddeps   :
-    - cmake(Qt6Qml)
-    - cmake(Qt6ShaderTools)
-    - cmake(Qt6Svg)
-    - cmake(Qt6WaylandClientPrivate)
-    - pkgconfig(CLI11)
-    - pkgconfig(gbm)
-    - pkgconfig(libdrm)
-    - pkgconfig(libpipewire-0.3)
-    - pkgconfig(pam)
-    - pkgconfig(polkit-agent-1)
-    - pkgconfig(wayland-protocols)
-setup       : |
-    %csspgo_setup
-
-    %cmake \
-        -DCRASH_HANDLER=OFF \
-        -DDISTRIBUTOR="aerynOS" \
-        -DGIT_REVISION="v%(version)" \
-        -DNO_PCH=ON \
-        -DX11=OFF
-build       : |
-    %cmake_build
 install     : |
-    %cmake_install
+    for i in %(name) %(name)-devel; do
+        %install_dir %(installroot)%(docdir)/${i}
+        echo "DEPRECATED" > %(installroot)%(docdir)/${i}/README
+    done
+packages    :
+    - "%(name)":
+        rundeps:
+            - dux-qt-runtime
+
+    - "%(name)-devel":
+        rundeps:
+            - dux-qt-runtime-devel
+        paths:
+            - /usr/share/doc/dux-qt-base-devel/
