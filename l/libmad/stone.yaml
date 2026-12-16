@@ -2,31 +2,25 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libmad
-version     : "0.15.1b"
-release     : 1
+version     : "0.16.5"
+release     : 2
+homepage    : https://www.underbit.com/products/mad/
 upstreams   :
-    - https://downloads.sourceforge.net/mad/libmad-0.15.1b.tar.gz : bbfac3ed6bfbc2823d3775ebb931087371e142bb0e9bb1bee51a76a6e0078690
-homepage    : https://mad.sourceforge.net/
-license     : GPL-2.0-or-later
+    - https://codeberg.org/tenacityteam/libmad/releases/download/0.16.5/libmad-0.16.5.tar.gz : f401b2ccf49c26ad0c3a6ef0179b1cbbff2406338b0603bb2033e6dcaf706114
 summary     : High-quality MPEG audio decoding library
 description : |
     MAD (libmad) is a high-quality MPEG audio decoder supporting MPEG-1, MPEG-2 and MPEG-2.5 layers I, II and III.
+license     : GPL-2.0-or-later
 setup       : |
-    %patch %(pkgdir)/0001-Fix-CFLAGS-handling-for-modern-toolchains.patch
-    %patch %(pkgdir)/0002-Restore-O2-optimization.patch
-    %patch %(pkgdir)/0003-Remove-obsolete-MIPS-constraint-for-GCC-4.4-and-newe.patch
-    %patch %(pkgdir)/0004-Fix-CVE-2017-8372-CVE-2017-8373-and-CVE-2017-8374.patch
+    # https://codeberg.org/tenacityteam/libmad/pulls/46
+    # add option for disabling static lib generation
+    # TODO: remove when merged and available in release
+    %patch %(pkgdir)/46.patch
 
-    # The release tarball omits these files, which automake requires
-    touch AUTHORS ChangeLog NEWS
-
-    %reconfigure \
-        --disable-static \
-        --enable-accuracy \
-        --enable-fpm=64bit
+    %cmake \
+        -DBUILD_STATIC_LIBS=OFF \
+        -DOPTIMIZE=ACCURACY
 build       : |
-    %make
+    %cmake_build
 install     : |
-    %make_install
-
-    %install_file %(pkgdir)/mad.pc -t %(installroot)%(libdir)/pkgconfig/
+    %cmake_install
