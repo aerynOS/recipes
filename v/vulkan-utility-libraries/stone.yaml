@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vulkan-utility-libraries
-version     : "1.4.363.0"
-release     : 1
+version     : "1.4.370.0"
+release     : 2
 homepage    : https://vulkan.org/
 upstreams   :
-    - https://github.com/KhronosGroup/Vulkan-Utility-Libraries/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz: a5308b62e3bac84cf45c4d7dd5b830aabace4847fdb71f4fd7db3be034c2bebf
+    - https://github.com/KhronosGroup/Vulkan-Utility-Libraries/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz: 41af4da957498ec60097b0a06c3cb24472dad1caa2f04e0a3c3ab3b9713e02b6
 summary     : Utility libraries for Vulkan developers
 description : |
     Utility libraries for Vulkan developers

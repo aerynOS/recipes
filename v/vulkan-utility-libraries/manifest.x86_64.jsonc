@@ -23,7 +23,9 @@
 				"/usr/lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibrariesConfig.cmake",
 				"/usr/lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibrariesConfigVersion.cmake",
 				"/usr/lib/libVulkanLayerSettings.a",
-				"/usr/lib/libVulkanSafeStruct.a"
+				"/usr/lib/libVulkanSafeStruct.a",
+				"/usr/share/vulkan/layers_settings_schema.json",
+				"/usr/share/vulkan/validate_json_schema.py"
 			],
 			"name": "vulkan-utility-libraries",
 			"provides": [
@@ -32,6 +34,6 @@
 		}
 	},
 	"source-name": "vulkan-utility-libraries",
-	"source-release": "1",
-	"source-version": "1.4.363.0"
+	"source-release": "2",
+	"source-version": "1.4.370.0"
 }
