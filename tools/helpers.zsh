@@ -59,8 +59,8 @@ function fixup-recipe-commit() {
 
     # Be explicit about adding files specific to packaging to avoid adding aliens
     local paths=(stone.yaml manifest.x86_64.bin  manifest.x86_64.jsonc monitoring.yaml pkg/)
-    for path in "${paths[@]}"; do
-        [[ -e $path ]] && git add "$path"
+    for p in "${paths[@]}"; do
+        [[ -e $p ]] && git add "$p"
     done
 
     # Fixup the last commit in the directory
