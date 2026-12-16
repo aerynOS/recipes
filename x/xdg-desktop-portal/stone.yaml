@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : xdg-desktop-portal
-version     : "1.22.1"
-release     : 15
+version     : "1.22.2"
+release     : 16
 homepage    : https://flatpak.github.io/xdg-desktop-portal/
 upstreams   :
-    - https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.1/xdg-desktop-portal-1.22.1.tar.xz : d4879ddb3d65ff1a8f19187497e6f13dc5d267bcac404a5d501218be355753d3
+    - https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.2/xdg-desktop-portal-1.22.2.tar.xz : f2e13b816eccca84d3986fc4cd7fd64234fdd2a2d13b45f76e6ccde30a257473
 summary     : A portal frontend service for Flatpak and other desktop containment frameworks.
 description : |
     xdg-desktop-portal works by exposing a series of D-Bus interfaces known as portals under a well-known name (org.freedesktop.portal.Desktop) and object path (/org/freedesktop/portal/desktop). The portal interfaces include APIs for file access, opening URIs, printing and others.
