@@ -15,7 +15,7 @@
 			],
 			"files": [
 				"/usr/lib/libvulkan.so.1",
-				"/usr/lib/libvulkan.so.1.4.363"
+				"/usr/lib/libvulkan.so.1.4.370"
 			],
 			"name": "vulkan-loader",
 			"provides": [
@@ -36,7 +36,7 @@
 			],
 			"files": [
 				"/usr/lib32/libvulkan.so.1",
-				"/usr/lib32/libvulkan.so.1.4.363"
+				"/usr/lib32/libvulkan.so.1.4.370"
 			],
 			"name": "vulkan-loader-32bit",
 			"provides": [
@@ -95,6 +95,6 @@
 		}
 	},
 	"source-name": "vulkan-loader",
-	"source-release": "23",
-	"source-version": "1.4.363.0"
+	"source-release": "24",
+	"source-version": "1.4.370.0"
 }
