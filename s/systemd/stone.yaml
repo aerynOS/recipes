@@ -3,7 +3,7 @@
 
 name        : systemd
 version     : "262.2"
-release     : 110
+release     : 111
 summary     : A System and Service Manager
 license     :
     - GPL-2.0-or-later
@@ -96,6 +96,8 @@ setup       : |
         _IS_64BIT_BOOL="false"
         _IS_64BIT_FEAT="disabled"
     fi
+
+    %csspgo_setup
 
     # TODO:
     # - Figure out what to do about run0. Do we keep it? If so it should be tested and configured
