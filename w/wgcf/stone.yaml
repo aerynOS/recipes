@@ -1,26 +1,25 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : wgcf
-version     : "2.2.30"
-release     : 3
+version     : "2.3.1"
+release     : 4
 homepage    : https://github.com/ViRb3/wgcf
 upstreams   :
-    - https://github.com/ViRb3/wgcf/archive/refs/tags/v2.2.30.tar.gz : 91dae7e063476486643bc20005fa764380e2a3b38f42002b4c5e17da637bafba
+    - https://github.com/ViRb3/wgcf/archive/refs/tags/v2.3.1.tar.gz : 993b39e3085c9b53556af0e8297859c36ef1a5aeebf51378dabde49479ec1b7d
 summary     : Unofficial Cloudflare WARP for WireGuard
 description : |
     Unofficial Cloudflare WARP CLI tool to create and manage accounts, and generate WireGuard profiles.
-license     :
-    - MIT
-builddeps   :
-    - binary(go)
+license     : MIT
+networking  : true
 rundeps     :
     - ca-certificates
     - nftables
     - wireguard-tools
-networking  : true
+setup       : |
+    %go_mod
 build       : |
-    go build -o wgcf -trimpath -buildmode=pie -ldflags "-s -w"
+    go build -v -o %(name) .
 
     ./wgcf completion bash > wgcf.bash
     ./wgcf completion zsh > wgcf.zsh
@@ -29,5 +28,7 @@ install     : |
     %install_bin wgcf
 
     %install_file wgcf.bash %(installroot)%(bashcompletionsdir)/wgcf
-    %install_file wgcf.zsh %(installroot)%(zshcompletionsdir)/_wgcf
+    %install_file wgcf.zsh  %(installroot)%(zshcompletionsdir)/_wgcf
     %install_file wgcf.fish %(installroot)%(fishcompletionsdir)/wgcf.fish
+check       : |
+    go test -v ./...

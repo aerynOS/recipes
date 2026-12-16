@@ -3,9 +3,6 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"wgcf": {
-			"build-depends": [
-				"binary(go)"
-			],
 			"depends": [
 				"ca-certificates",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -26,6 +23,6 @@
 		}
 	},
 	"source-name": "wgcf",
-	"source-release": "3",
-	"source-version": "2.2.30"
+	"source-release": "4",
+	"source-version": "2.3.1"
 }
