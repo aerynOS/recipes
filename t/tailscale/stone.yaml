@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tailscale
-version     : "1.106.6"
-release     : 31
+version     : "1.106.7"
+release     : 32
 homepage    : https://tailscale.com/
 upstreams   :
-    - https://github.com/tailscale/tailscale/archive/refs/tags/v1.106.6.tar.gz : cf9175a76c7167d0bd11d95b084cd896925ed04c48536df7031004345362e18d
+    - https://github.com/tailscale/tailscale/archive/refs/tags/v1.106.7.tar.gz : 2d94275c1370e6cf1e759fb292ba2b9907cf96de53094b9af19b12ae52abc38e
 summary     :  Private WireGuard® networks made easy
 description : |
     The easiest, most secure way to use WireGuard and 2FA.
