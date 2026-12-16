@@ -5,5 +5,5 @@ releases:
   id: 388010
   rss: https://github.com/mangowm/mango/releases.atom
 security:
-  # Last checked 2026-10-19
+  # No CPE found, last checked 2026-12-16
   cpe: ~
