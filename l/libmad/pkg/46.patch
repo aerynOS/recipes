@@ -1,0 +1,111 @@
+From 10e318a06e527d862f282e0494266bad3500fad7 Mon Sep 17 00:00:00 2001
+From: Yegor Yefremov <yegorslists@googlemail.com>
+Date: Wed, 11 Nov 2026 11:47:25 +0100
+Subject: [PATCH] Add option to disable building the static library
+
+Add a BUILD_STATIC_LIBS option (default ON) so that distributions which
+don't ship static libraries can avoid building, installing and exporting
+libmad.a in madTargets.cmake. Configuring with both BUILD_SHARED_LIBS
+and BUILD_STATIC_LIBS disabled is rejected.
+
+Also link the example against the static library when the shared one is
+not built, and fix the BUILD_SHARED_LIBS description in BUILDING.md.
+
+Reference-to: https://codeberg.org/tenacityteam/libmad/issues/42
+
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+---
+ BUILDING.md    |  8 ++++++--
+ CMakeLists.txt | 36 ++++++++++++++++++++++++------------
+ 2 files changed, 30 insertions(+), 14 deletions(-)
+
+diff --git a/BUILDING.md b/BUILDING.md
+index d68f905..9cd01ae 100644
+--- a/BUILDING.md
++++ b/BUILDING.md
+@@ -46,8 +46,12 @@ above commands, you will get a variety of tarballs you can use, including a
+ * `-DASO` (ON [default, if supported] | OFF): Enables architecture-specific
+   optimizations. This onlys works for x86(_64), ARM, and MIPS targets.
+ 
+-* `-DBUILD_SHARED_LIBS` (ON [default] | OFF): Builds shared libraries. If
+-  disabled, builds static libraries.
++* `-DBUILD_SHARED_LIBS` (ON [default] | OFF): Builds the shared library.
++
++* `-DBUILD_STATIC_LIBS` (ON [default] | OFF): Builds the static library. If
++  disabled, the static library is neither installed nor exported in
++  `madTargets.cmake`. At least one of `BUILD_SHARED_LIBS` and
++  `BUILD_STATIC_LIBS` must be enabled.
+ 
+ * `-DCMAKE_BUILD_TYPE` (Debug, Release, RelWithDebInfo, MinSizeRel): Sets the
+   build type. This is a standard CMake option.
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 02df386..00e907f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -28,20 +28,29 @@ set(MAD_SOURCES
+     src/version.c
+ )
+ 
+-add_library(mad-static STATIC ${MAD_SOURCES})
+-set(ALL_MAD_TARGETS mad-static)
+-
+ option(BUILD_SHARED_LIBS "Build a shared library version of libmad" ON)
++option(BUILD_STATIC_LIBS "Build a static library version of libmad" ON)
++
++if (NOT BUILD_SHARED_LIBS AND NOT BUILD_STATIC_LIBS)
++    message(FATAL_ERROR "At least one of BUILD_SHARED_LIBS and BUILD_STATIC_LIBS must be enabled")
++endif()
+ 
+ # Define both targets explicitly
+-if (${BUILD_SHARED_LIBS})
++set(ALL_MAD_TARGETS)
++
++if (BUILD_STATIC_LIBS)
++    add_library(mad-static STATIC ${MAD_SOURCES})
++    list(APPEND ALL_MAD_TARGETS mad-static)
++
++    # Ensure the static library is named libmad.a
++    set_target_properties(mad-static PROPERTIES OUTPUT_NAME mad)
++endif()
++
++if (BUILD_SHARED_LIBS)
+     add_library(mad SHARED ${MAD_SOURCES})
+     list(APPEND ALL_MAD_TARGETS mad)
+ endif()
+ 
+-# Ensure the static library is named libmad.a
+-set_target_properties(mad-static PROPERTIES OUTPUT_NAME mad)
+-
+ foreach(t ${ALL_MAD_TARGETS})
+     target_include_directories(${t} PUBLIC
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+@@ -86,10 +95,9 @@ elseif(CMAKE_SYSTEM_PROCESSOR MATCHES ".*(arm|ARM).*")
+   if(ASO AND FALSE)
+     enable_language(ASM)
+     list(APPEND MAD_CONFIG_DEFS ASO_INTERLEAVE1 ASO_IMDCT)
+-    if (BUILD_SHARED_LIBS)
+-        target_sources(mad PRIVATE src/imdct_l_arm.S)
+-    endif()
+-    target_sources(mad-static PRIVATE src/imdct_l_arm.S)
++    foreach(t ${ALL_MAD_TARGETS})
++        target_sources(${t} PRIVATE src/imdct_l_arm.S)
++    endforeach()
+   endif()
+ elseif(CMAKE_SYSTEM_PROCESSOR MATCHES ".*(mips|MIPS).*")
+   message(STATUS "Using MIPS fixed point math")
+@@ -165,7 +173,11 @@ include(CMakeDependentOption)
+ cmake_dependent_option(EXAMPLE "Build example executable" ON "HAVE_UNISTD_H;HAVE_SYS_STAT_H;HAVE_SYS_MMAN_H" OFF)
+ if(EXAMPLE)
+   add_executable(mad_example examples/minimad.c)
+-  target_link_libraries(mad_example PRIVATE mad)
++  if (BUILD_SHARED_LIBS)
++    target_link_libraries(mad_example PRIVATE mad)
++  else()
++    target_link_libraries(mad_example PRIVATE mad-static)
++  endif()
+ endif()
+ 
+ #
+-- 
+2.56.1
+

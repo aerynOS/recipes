@@ -8,7 +8,7 @@
 			],
 			"files": [
 				"/usr/lib/libmad.so.0",
-				"/usr/lib/libmad.so.0.2.1"
+				"/usr/lib/libmad.so.0.16.5"
 			],
 			"name": "libmad",
 			"provides": [
@@ -21,16 +21,21 @@
 			],
 			"files": [
 				"/usr/include/mad.h",
+				"/usr/lib/cmake/mad/madConfig.cmake",
+				"/usr/lib/cmake/mad/madConfigVersion.cmake",
+				"/usr/lib/cmake/mad/madTargets-release.cmake",
+				"/usr/lib/cmake/mad/madTargets.cmake",
 				"/usr/lib/libmad.so",
 				"/usr/lib/pkgconfig/mad.pc"
 			],
 			"name": "libmad-devel",
 			"provides": [
+				"cmake(mad)",
 				"pkgconfig(mad)"
 			]
 		}
 	},
 	"source-name": "libmad",
-	"source-release": "1",
-	"source-version": "0.15.1b"
+	"source-release": "2",
+	"source-version": "0.16.5"
 }
