@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : xwayland
-version     : "24.1.15"
-release     : 20
+version     : "26.1.0"
+release     : 21
 homepage    : https://www.x.org/pub/individual/xserver
 upstreams   :
-    - https://www.x.org/pub/individual/xserver/xwayland-24.1.15.tar.xz : 7311b4bcda22cfc19cb99680eb1c35cfc1ea885981310639f0429fe2948c122e
+    - https://www.x.org/pub/individual/xserver/xwayland-26.1.0.tar.xz : 3ae08c201dd7fcdb6bb4f34a9dda502431b3b4159fa5f7ddc5dd78af43445850
 summary     : Specialised X11 server for X11 client support under wayland
 description : |
     Specialised X11 server for X11 client support under wayland
@@ -33,7 +33,6 @@ builddeps   :
     - pkgconfig(libgcrypt)
     - pkgconfig(liboeffis-1.0)
     - pkgconfig(libsystemd)
-    - pkgconfig(libtirpc)
     - pkgconfig(libunwind)
     - pkgconfig(libxcvt)
     - pkgconfig(nettle)

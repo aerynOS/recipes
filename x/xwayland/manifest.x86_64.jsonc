@@ -24,7 +24,6 @@
 				"pkgconfig(libgcrypt)",
 				"pkgconfig(liboeffis-1.0)",
 				"pkgconfig(libsystemd)",
-				"pkgconfig(libtirpc)",
 				"pkgconfig(libunwind)",
 				"pkgconfig(libxcvt)",
 				"pkgconfig(nettle)",
@@ -71,7 +70,6 @@
 				"soname(libnettle.so.9(x86_64))",
 				"soname(liboeffis.so.1(x86_64))",
 				"soname(libpixman-1.so.0(x86_64))",
-				"soname(libtirpc.so.3(x86_64))",
 				"soname(libwayland-client.so.0(x86_64))",
 				"soname(libxcvt.so.0(x86_64))",
 				"soname(libxshmfence.so.1(x86_64))"
@@ -108,7 +106,6 @@
 				"pkgconfig(libgcrypt)",
 				"pkgconfig(liboeffis-1.0)",
 				"pkgconfig(libsystemd)",
-				"pkgconfig(libtirpc)",
 				"pkgconfig(libunwind)",
 				"pkgconfig(libxcvt)",
 				"pkgconfig(nettle)",
@@ -141,8 +138,8 @@
 				"xwayland"
 			],
 			"files": [
-				"/usr/lib/pkgconfig/xwayland.pc",
-				"/usr/lib/xorg/protocol.txt"
+				"/usr/lib/xorg/protocol.txt",
+				"/usr/share/pkgconfig/xwayland.pc"
 			],
 			"name": "xwayland-devel",
 			"provides": [
@@ -151,6 +148,6 @@
 		}
 	},
 	"source-name": "xwayland",
-	"source-release": "20",
-	"source-version": "24.1.15"
+	"source-release": "21",
+	"source-version": "26.1.0"
 }
