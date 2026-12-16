@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : shader-slang
-version     : "2026.23"
-release     : 4
+version     : "2026.24.1"
+release     : 5
 homepage    : https://shader-slang.com/
 upstreams   :
     # The tag tarball omits submodules that are compiled in: miniz, unordered_dense, cmark, fast_float, and lua.
-    - git|https://github.com/shader-slang/slang.git : 4ba9ae2e3fe057d7b6094f5cdd21f6bb6063b0e9 # v2026.23
+    - git|https://github.com/shader-slang/slang.git : 54118481c851ee2712c63d8a0f44adfbba4256c5 # v2026.24.1
 summary     : Shading language for large, high-performance shader codebases
 description : |
     Slang is a shading language and compiler for building and maintaining large shader codebases.
