@@ -13,28 +13,53 @@
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
-				"soname(libX11.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libm.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/vkcube",
+				"/usr/bin/vkcubepp",
+				"/usr/share/applications/vkcube.desktop",
+				"/usr/share/applications/vkcubepp.desktop",
+				"/usr/share/icons/hicolor/256x256/apps/vkcube.png",
+				"/usr/share/icons/hicolor/256x256/apps/vkcubepp.png"
+			],
+			"name": "vulkan-tools",
+			"provides": [
+				"binary(vkcube)",
+				"binary(vkcubepp)"
+			]
+		},
+		"vulkaninfo": {
+			"build-depends": [
+				"cmake(VulkanHeaders)",
+				"pkgconfig(wayland-client)",
+				"pkgconfig(wayland-protocols)",
+				"pkgconfig(x11)",
+				"pkgconfig(xcb)",
+				"pkgconfig(xrandr)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libX11.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libwayland-client.so.0(x86_64))",
 				"soname(libxcb.so.1(x86_64))"
 			],
 			"files": [
-				"/usr/bin/vkcube",
-				"/usr/bin/vkcubepp",
 				"/usr/bin/vulkaninfo"
 			],
-			"name": "vulkan-tools",
+			"name": "vulkaninfo",
 			"provides": [
-				"binary(vkcube)",
-				"binary(vkcubepp)",
 				"binary(vulkaninfo)"
 			]
 		}
 	},
 	"source-name": "vulkan-tools",
-	"source-release": "17",
-	"source-version": "1.4.363.0"
+	"source-release": "18",
+	"source-version": "1.4.370.0"
 }
