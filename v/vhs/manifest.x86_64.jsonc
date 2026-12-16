@@ -3,6 +3,11 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"vhs": {
+			"build-depends": [
+				"binary(ffmpeg)",
+				"font-jetbrains-mono-ttf",
+				"font-noto-emoji"
+			],
 			"depends": [
 				"binary(ffmpeg)",
 				"ca-certificates",
@@ -24,6 +29,6 @@
 		}
 	},
 	"source-name": "vhs",
-	"source-release": "7",
-	"source-version": "2.0.0"
+	"source-release": "8",
+	"source-version": "2.0.1"
 }
