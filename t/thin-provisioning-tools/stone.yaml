@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : thin-provisioning-tools
-version     : "1.3.4"
-release     : 9
+version     : "1.3.5"
+release     : 10
 homepage    : https://github.com/jthornber/thin-provisioning-tools
 upstreams   :
-    - https://github.com/jthornber/thin-provisioning-tools/archive/refs/tags/v1.3.4.tar.gz : e09caa006ee6ff1e0b32dea934e6cb5d96412cd31163d82bd7ccdc1ac06304d5
+    - https://github.com/jthornber/thin-provisioning-tools/archive/refs/tags/v1.3.5.tar.gz : d97c86d9815c3c2a5d6d37b6915e20b73c404f9ce90153bd0e662598f09e83e3
 summary     : A suite of tools for manipulating the metadata of the dm-thin, dm-cache and dm-era device-mapper targets
 description : |
     A suite of tools for manipulating the metadata of the dm-thin, dm-cache and dm-era device-mapper targets.

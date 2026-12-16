@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 5385
   rss: https://github.com/jthornber/thin-provisioning-tools/tags.atom
 security:
-  # No known CPE, last checked 2024-04-25
+  # No CPE found, last checked 2026-12-16
   cpe: ~
