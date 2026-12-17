@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libgbinder
-version     : "1.1.56"
-release     : 14
+version     : "1.1.57"
+release     : 15
 homepage    : https://github.com/mer-hybris/libgbinder
 upstreams   :
-    - https://github.com/mer-hybris/libgbinder/archive/1.1.56/libgbinder-1.1.56.tar.gz : 2e6f95954cd507c9308ad607c41f7321098a58607700e505a7ac076a1658bcba
+    - https://github.com/mer-hybris/libgbinder/archive/1.1.57/libgbinder-1.1.57.tar.gz : 930c03e6959bc9cfa7ddfa7351f5447a58410f9f1b2c4204b0575116b571f536
 license     : BSD-3-Clause
 summary     : GLib-style interface to binder
 description : |
