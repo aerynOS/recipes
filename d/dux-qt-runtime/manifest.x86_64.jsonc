@@ -45,7 +45,7 @@
 			"files": [
 				"/usr/lib/libdux-qt-base.so.0",
 				"/usr/lib/libdux-qt-runtime.so.0",
-				"/usr/lib/libdux-qt-runtime.so.0.4.83",
+				"/usr/lib/libdux-qt-runtime.so.0.4.84",
 				"/usr/share/dux-qt-runtime/qml/.dux-qt-runtime",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Bluetooth/qmldir",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Bluetooth/quickshell-bluetooth.qmltypes",
@@ -157,6 +157,6 @@
 		}
 	},
 	"source-name": "dux-qt-runtime",
-	"source-release": "1",
-	"source-version": "0.4.83"
+	"source-release": "2",
+	"source-version": "0.4.84"
 }
