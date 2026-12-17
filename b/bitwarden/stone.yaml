@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bitwarden
-version     : "2026.11.1"
-release     : 18
+version     : "2026.11.2"
+release     : 19
 homepage    : https://bitwarden.com/
 upstreams   :
-    - https://github.com/bitwarden/clients/archive/refs/tags/desktop-v2026.11.1.tar.gz: 308b4720051ac5787fe2223afecb217c8b62055df39ea0b2fd9af5d6e45a9001
+    - https://github.com/bitwarden/clients/archive/refs/tags/desktop-v2026.11.2.tar.gz: eebba2bf2a2798bd3dd46e09693fe1ff0b0071ad9eb3adc199170cc028eaa6af
 summary     : A secure and free password manager for all of your devices
 description : |
     A secure and free password manager for all of your devices
