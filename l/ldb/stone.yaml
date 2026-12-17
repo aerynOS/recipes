@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ldb
 version     : "2.9.2"
-release     : 5
+release     : 6
 homepage    : https://ldb.samba.org
 upstreams   :
     - https://www.samba.org/ftp/ldb/ldb-2.9.2.tar.gz : d155884002c79dbb1c3d8642f8b1013f2e520b3aeefd6e96412adec5b8d6cbc0
