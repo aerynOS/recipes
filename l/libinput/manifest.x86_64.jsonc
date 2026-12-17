@@ -162,6 +162,6 @@
 		}
 	},
 	"source-name": "libinput",
-	"source-release": "20",
-	"source-version": "1.33.0"
+	"source-release": "21",
+	"source-version": "1.33.1"
 }
