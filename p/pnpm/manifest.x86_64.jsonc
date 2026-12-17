@@ -101,6 +101,7 @@
 				"/usr/lib/pnpm/dist/node_modules/get-pnpm/lib/shadowingPnpm.js",
 				"/usr/lib/pnpm/dist/node_modules/get-pnpm/lib/undoHint.js",
 				"/usr/lib/pnpm/dist/node_modules/get-pnpm/lib/verifySignature.js",
+				"/usr/lib/pnpm/dist/node_modules/get-pnpm/lib/windowsEnv.js",
 				"/usr/lib/pnpm/dist/node_modules/get-pnpm/lib/yaml.js",
 				"/usr/lib/pnpm/dist/node_modules/get-pnpm/package.json",
 				"/usr/lib/pnpm/dist/node_modules/graceful-fs/clone.js",
@@ -321,6 +322,7 @@
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/server/index.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/server/index.min.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/strip-absolute-path.js",
+				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/strip-dot-slash.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/strip-trailing-slashes.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/symlink-error.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/commonjs/to-stream.js",
@@ -364,6 +366,7 @@
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/server/index.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/server/index.min.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/strip-absolute-path.js",
+				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/strip-dot-slash.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/strip-trailing-slashes.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/symlink-error.js",
 				"/usr/lib/pnpm/dist/node_modules/tar/dist/esm/to-stream.js",
@@ -520,6 +523,6 @@
 		}
 	},
 	"source-name": "pnpm",
-	"source-release": "13",
-	"source-version": "12.25.1"
+	"source-release": "14",
+	"source-version": "12.30.1"
 }

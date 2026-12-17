@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pnpm
-version     : "12.25.1"
-release     : 13
+version     : "12.30.1"
+release     : 14
 homepage    : https://pnpm.io
 upstreams   :
-    - https://github.com/pnpm/pnpm/archive/refs/tags/v12.25.1.tar.gz : 6aa1c85248952b6823306b43c69c3c6ced4a9d51e302b677ffaaf317c6d7bda2
+    - https://github.com/pnpm/pnpm/archive/refs/tags/v12.30.1.tar.gz : fab45374787cee4a7e26c7e2ec4d4a8ea00d6256e671e5250b2cbb038da50e07
     # Frozen node-gyp tree from the same release; the binary looks for dist/ beside itself
-    - https://github.com/pnpm/pnpm/releases/download/v12.25.1/pnpm-linux-x64.tar.gz:
-        hash: 390495e98adbed7ff00d8c2828d68ee39ad0b5bd95490e1e1be745e5fdbb7723
+    - https://github.com/pnpm/pnpm/releases/download/v12.30.1/pnpm-linux-x64.tar.gz:
+        hash: 49bb526fbc273538be733746d044ac016f20b12c74bf57dd35f5296c433ca2c2
         unpack: false
         rename: pnpm-linux-x64.tar.gz
 summary     : Fast, disk space efficient package manager
