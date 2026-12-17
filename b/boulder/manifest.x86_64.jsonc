@@ -3,9 +3,6 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"boulder": {
-			"build-depends": [
-				"binary(cargo)"
-			],
 			"depends": [
 				"binary(bsdtar)",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -843,6 +840,6 @@
 		}
 	},
 	"source-name": "boulder",
-	"source-release": "174",
-	"source-version": "0.26.10~git.c364475"
+	"source-release": "175",
+	"source-version": "0.26.10~git.edd89c1"
 }
