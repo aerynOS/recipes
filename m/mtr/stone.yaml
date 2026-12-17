@@ -1,13 +1,13 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mtr
-version     : "0.96"
-release     : 2
+version     : "0.97"
+release     : 3
 homepage    : https://www.bitwizard.nl/mtr/
 upstreams   :
-    - https://github.com/traviscross/mtr/archive/refs/tags/v0.96.tar.gz :
-        hash: 73e6aef3fb6c8b482acb5b5e2b8fa7794045c4f2420276f035ce76c5beae632d
+    - https://github.com/traviscross/mtr/archive/refs/tags/v0.97.tar.gz :
+        hash: ac613e53c982300f3c6c1111be0e07e27271a7fec8a15d37f1c32a7a8c365d75
 summary     : Combined ping+traceroute network diagnostic tool
 description : |
     Combines the functionality of the 'traceroute' and 'ping' programs in a single network diagnostic tool.

@@ -1,8 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 2029
   rss: https://github.com/traviscross/mtr/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2025-09-02)
+  # No CPE found, last checked 2026-12-17
+  cpe: ~
