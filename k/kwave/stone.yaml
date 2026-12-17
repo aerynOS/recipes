@@ -3,7 +3,7 @@
 
 name        : kwave
 version     : "26.12.0"
-release     : 3
+release     : 4
 homepage    : https://apps.kde.org/kwave/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/kwave-26.12.0.tar.xz : 44d4f366af005f87f92e5c848457a3484a075cc103b41b7b7c2517885369afc6
