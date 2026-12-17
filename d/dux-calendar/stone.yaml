@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-calendar
-version     : "2.1.2"
-release     : 4
+version     : "2.2.0"
+release     : 5
 homepage    : https://duxlabs.dev/
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-calendar/releases/download/v2.1.2/dankcalendar-2.1.2.tar.gz : 490daf4f86069c03000f03f2863a9e4a0bd63efb4c23ab104b39c794f053c66e
+    - https://github.com/duxlabs-dev/dux-calendar/releases/download/v2.2.0/dankcalendar-2.2.0.tar.gz : 84980b378e0c59ee30188bcdde6ad36a9d137ebb537a862eac8c17b2ee186a8a
 summary     : Calendar from the Dux Suite
 description : |
     Dux Calendar is a standalone calendar app that brings your Local, Google, Microsoft, CalDAV, and iCloud calendars together in one place. It runs as a lightweight daemon with a tray icon, keeps your accounts in sync, and reminds you about events — all with the look and feel of Dux Shell.
@@ -15,7 +15,7 @@ builddeps   :
     - binary(go)
     - binary(tar)
 rundeps     :
-    - binary(quickshell)
+    - soname(libdux-qt-runtime.so.0(x86_64))
     - ca-certificates
 networking  : true
 setup       : |
