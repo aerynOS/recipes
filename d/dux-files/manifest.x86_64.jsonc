@@ -8,10 +8,10 @@
 				"binary(tar)"
 			],
 			"depends": [
-				"binary(quickshell)",
 				"ca-certificates",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
-				"soname(libc.so.6(x86_64))"
+				"soname(libc.so.6(x86_64))",
+				"soname(libdux-qt-runtime.so.0(x86_64))"
 			],
 			"files": [
 				"/usr/bin/dfiles",
@@ -31,6 +31,6 @@
 		}
 	},
 	"source-name": "dux-files",
-	"source-release": "4",
-	"source-version": "2.1.2"
+	"source-release": "5",
+	"source-version": "2.2.0"
 }

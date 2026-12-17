@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-files
-version     : "2.1.2"
-release     : 4
+version     : "2.2.0"
+release     : 5
 homepage    : https://duxlabs.dev/
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-files/releases/download/v2.1.2/dfiles-2.1.2.tar.gz : 0d90a4c3e9338db1a6fecffbf86e91b9e07d545d4b7edb8cb14d757887fc6cf5
+    - https://github.com/duxlabs-dev/dux-files/releases/download/v2.2.0/dfiles-2.2.0.tar.gz : 2d509c95230d038791e1bbc8581680f143672969f9fa82206c2d9664111ac901
 summary     : File manager from Dux Labs
 description : |
     File manager from Dux Labs
@@ -15,7 +15,7 @@ builddeps   :
     - binary(go)
     - binary(tar)
 rundeps     :
-    - binary(quickshell)
+    - soname(libdux-qt-runtime.so.0(x86_64))
     - ca-certificates
 networking  : true
 setup       : |
