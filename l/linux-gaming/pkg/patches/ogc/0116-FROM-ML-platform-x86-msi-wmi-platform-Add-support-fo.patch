@@ -1,7 +1,7 @@
-From 7b29807a93a4e71efc76599bb7d6cda1cfe6ca0c Mon Sep 17 00:00:00 2001
+From 396c36ffbba0960263f9b98008a8dc7c82004339 Mon Sep 17 00:00:00 2001
 From: Armin Wolf <W_Armin@gmx.de>
 Date: Sun, 11 May 2025 22:44:21 +0200
-Subject: [PATCH 116/232] [FROM-ML] platform/x86: msi-wmi-platform: Add support
+Subject: [PATCH 116/276] [FROM-ML] platform/x86: msi-wmi-platform: Add support
  for fan control
 
 Adds fan curve support for the MSI platform. These devices contain

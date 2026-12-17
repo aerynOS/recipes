@@ -1,7 +1,7 @@
-From 7036398285bb3004b1a6a4fa85160f45840fd95d Mon Sep 17 00:00:00 2001
+From b03eee554b57bdbef070bcbabb598f20a2d2fb53 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 3 Aug 2026 15:16:13 -0700
-Subject: [PATCH 127/232] [FROM-ML] platform/x86: wmi-msi-platform: Add MSI
+Subject: [PATCH 127/276] [FROM-ML] platform/x86: wmi-msi-platform: Add MSI
  Claw A8 support
 
 Adds MSI Claw A8 BZ2EM support.

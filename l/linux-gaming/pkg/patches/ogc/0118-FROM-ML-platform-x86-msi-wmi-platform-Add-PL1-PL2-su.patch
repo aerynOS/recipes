@@ -1,7 +1,7 @@
-From e022b6ef7bdf1b4fbd1f5f29d5d1462526f2760d Mon Sep 17 00:00:00 2001
+From 2c004c08b9e837172b3d0881fbfc6e5f21b0c95f Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 11 May 2025 22:44:23 +0200
-Subject: [PATCH 118/232] [FROM-ML] platform/x86: msi-wmi-platform: Add PL1/PL2
+Subject: [PATCH 118/276] [FROM-ML] platform/x86: msi-wmi-platform: Add PL1/PL2
  support via firmware attributes
 
 Adds PL1, and PL2 support through the firmware attributes interface.
@@ -17,10 +17,10 @@ Signed-off-by: Antheas Kapenekakis <lkml@antheas.dev>
  2 files changed, 360 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index b99e40365eea..ffa4bcf9e8c4 100644
+index 4a608c5b70d1..1261f8157f09 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -576,6 +576,7 @@ config MSI_WMI_PLATFORM
+@@ -591,6 +591,7 @@ config MSI_WMI_PLATFORM
  	depends on DMI
  	depends on HWMON
  	select ACPI_PLATFORM_PROFILE

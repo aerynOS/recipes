@@ -1,7 +1,7 @@
-From 0af14e8abf9f6c2b8db35e5e547abfad363c75a1 Mon Sep 17 00:00:00 2001
+From 8d3b157e18cfeb8b4ea8cbc6b651516876d5fe6b Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 11 May 2025 22:44:22 +0200
-Subject: [PATCH 117/232] [FROM-ML] platform/x86: msi-wmi-platform: Add
+Subject: [PATCH 117/276] [FROM-ML] platform/x86: msi-wmi-platform: Add
  platform profile through shift mode
 
 MSI's version of platform profile in Windows is called shift mode.
@@ -20,10 +20,10 @@ Signed-off-by: Antheas Kapenekakis <lkml@antheas.dev>
  2 files changed, 118 insertions(+)
 
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 957034f39e4e..b99e40365eea 100644
+index 3378375bcc68..4a608c5b70d1 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -575,6 +575,7 @@ config MSI_WMI_PLATFORM
+@@ -590,6 +590,7 @@ config MSI_WMI_PLATFORM
  	depends on ACPI_WMI
  	depends on DMI
  	depends on HWMON

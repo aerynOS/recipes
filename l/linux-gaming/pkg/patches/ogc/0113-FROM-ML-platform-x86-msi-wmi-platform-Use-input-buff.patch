@@ -1,7 +1,7 @@
-From ac06ebcc1424bff916b293127e6cb7cbc0e9981f Mon Sep 17 00:00:00 2001
+From b4e530d096f287bbaa003858a9240d5474158bdc Mon Sep 17 00:00:00 2001
 From: Armin Wolf <W_Armin@gmx.de>
 Date: Sun, 11 May 2025 22:44:18 +0200
-Subject: [PATCH 113/232] [FROM-ML] platform/x86: msi-wmi-platform: Use input
+Subject: [PATCH 113/276] [FROM-ML] platform/x86: msi-wmi-platform: Use input
  buffer for returning result
 
 Modify msi_wmi_platform_query() to reuse the input buffer for

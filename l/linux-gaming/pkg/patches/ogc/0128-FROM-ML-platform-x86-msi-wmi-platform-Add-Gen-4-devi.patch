@@ -1,7 +1,7 @@
-From 89ff713164032e6d5a54679e2e637c8e2d896992 Mon Sep 17 00:00:00 2001
+From 3d93e82d2ec1771d8380e7de67e3d7ff4d952ef5 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 3 Aug 2026 15:16:14 -0700
-Subject: [PATCH 128/232] [FROM-ML] platform-x86: msi-wmi-platform: Add Gen 4
+Subject: [PATCH 128/276] [FROM-ML] platform-x86: msi-wmi-platform: Add Gen 4
  device
 
 Adds support for the MSI Claw 8 EX AI+. This device uses a unique new
