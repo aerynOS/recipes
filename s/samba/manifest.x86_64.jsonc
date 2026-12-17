@@ -39,6 +39,7 @@
 				"pkgconfig(pam)",
 				"pkgconfig(popt)",
 				"pkgconfig(readline)",
+				"pkgconfig(talloc)",
 				"pkgconfig(tdb)",
 				"pkgconfig(tevent)"
 			],
@@ -751,6 +752,7 @@
 				"pkgconfig(pam)",
 				"pkgconfig(popt)",
 				"pkgconfig(readline)",
+				"pkgconfig(talloc)",
 				"pkgconfig(tdb)",
 				"pkgconfig(tevent)"
 			],
@@ -859,6 +861,6 @@
 		}
 	},
 	"source-name": "samba",
-	"source-release": "21",
+	"source-release": "22",
 	"source-version": "4.22.11"
 }
