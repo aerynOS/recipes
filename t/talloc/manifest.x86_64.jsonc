@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libtalloc.so.2",
-				"/usr/lib/libtalloc.so.2.5.0"
+				"/usr/lib/libtalloc.so.2.6.0"
 			],
 			"name": "talloc",
 			"provides": [
@@ -41,6 +41,6 @@
 		}
 	},
 	"source-name": "talloc",
-	"source-release": "5",
-	"source-version": "2.5.0"
+	"source-release": "6",
+	"source-version": "2.6.0"
 }
