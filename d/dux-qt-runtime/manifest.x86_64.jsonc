@@ -43,9 +43,8 @@
 				"soname(libwayland-client.so.0(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libdux-qt-base.so.0",
 				"/usr/lib/libdux-qt-runtime.so.0",
-				"/usr/lib/libdux-qt-runtime.so.0.4.84",
+				"/usr/lib/libdux-qt-runtime.so.0.4.85",
 				"/usr/share/dux-qt-runtime/qml/.dux-qt-runtime",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Bluetooth/qmldir",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Bluetooth/quickshell-bluetooth.qmltypes",
@@ -124,7 +123,6 @@
 			],
 			"name": "dux-qt-runtime",
 			"provides": [
-				"soname(libdux-qt-base.so.0(x86_64))",
 				"soname(libdux-qt-runtime.so.0(x86_64))"
 			]
 		},
@@ -157,6 +155,6 @@
 		}
 	},
 	"source-name": "dux-qt-runtime",
-	"source-release": "2",
-	"source-version": "0.4.84"
+	"source-release": "3",
+	"source-version": "0.4.85"
 }
