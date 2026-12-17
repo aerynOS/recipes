@@ -5,6 +5,7 @@ releases:
   id: 287
   rss: ~
 security:
+  # Last checked 2026-12-17
   cpe:
   - vendor: samba
     product: cifs-utils
