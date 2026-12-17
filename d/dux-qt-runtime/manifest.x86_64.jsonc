@@ -8,6 +8,7 @@
 				"cmake(Qt6ShaderTools)",
 				"cmake(Qt6Svg)",
 				"cmake(Qt6WaylandClientPrivate)",
+				"cmake(cpptrace)",
 				"pkgconfig(CLI11)",
 				"pkgconfig(gbm)",
 				"pkgconfig(libdrm)",
@@ -28,6 +29,7 @@
 				"soname(libQt6WaylandClient.so.6(x86_64))",
 				"soname(libQt6Widgets.so.6(x86_64))",
 				"soname(libc.so.6(x86_64))",
+				"soname(libcpptrace.so.1(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libgbm.so.1(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
@@ -132,6 +134,7 @@
 				"cmake(Qt6ShaderTools)",
 				"cmake(Qt6Svg)",
 				"cmake(Qt6WaylandClientPrivate)",
+				"cmake(cpptrace)",
 				"pkgconfig(CLI11)",
 				"pkgconfig(gbm)",
 				"pkgconfig(libdrm)",
@@ -155,6 +158,6 @@
 		}
 	},
 	"source-name": "dux-qt-runtime",
-	"source-release": "3",
+	"source-release": "4",
 	"source-version": "0.4.85"
 }

@@ -3,7 +3,7 @@
 
 name        : dux-qt-runtime
 version     : "0.4.85"
-release     : 3
+release     : 4
 homepage    : https://github.com/duxlabs-dev/dux-qt-base
 upstreams   :
     - https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v0.4.85.tar.gz : 8981602fae4a30d1d4b484aa0526632c2d27d17ecfc1ddc971eb185425ac208b
@@ -22,6 +22,7 @@ builddeps   :
     - cmake(Qt6ShaderTools)
     - cmake(Qt6Svg)
     - cmake(Qt6WaylandClientPrivate)
+    - cmake(cpptrace)
     - pkgconfig(CLI11)
     - pkgconfig(gbm)
     - pkgconfig(libdrm)
@@ -33,7 +34,6 @@ setup       : |
     %csspgo_setup
 
     %cmake \
-        -DCRASH_HANDLER=OFF \
         -DDISTRIBUTOR="aerynOS" \
         -DGIT_REVISION="v%(version)" \
         -DNO_PCH=ON \
