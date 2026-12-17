@@ -25,6 +25,10 @@
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libICE.so.6(x86_64))",
+				"soname(libSM.so.6(x86_64))",
+				"soname(libX11.so.6(x86_64))",
+				"soname(libXt.so.6(x86_64))",
 				"soname(libacl.so.1(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcairo.so.2(x86_64))",
@@ -1464,6 +1468,7 @@
 				"/usr/share/vim/vim92/indent/sqlanywhere.vim",
 				"/usr/share/vim/vim92/indent/sshconfig.vim",
 				"/usr/share/vim/vim92/indent/stylus.vim",
+				"/usr/share/vim/vim92/indent/swift.vim",
 				"/usr/share/vim/vim92/indent/systemverilog.vim",
 				"/usr/share/vim/vim92/indent/tcl.vim",
 				"/usr/share/vim/vim92/indent/tcsh.vim",
@@ -2882,6 +2887,6 @@
 		}
 	},
 	"source-name": "vim",
-	"source-release": "41",
-	"source-version": "9.2.1434"
+	"source-release": "42",
+	"source-version": "9.2.1536"
 }
