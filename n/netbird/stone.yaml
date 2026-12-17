@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : netbird
-version     : "0.84.1"
-release     : 6
+version     : "0.85.1"
+release     : 7
 homepage    : https://github.com/netbirdio/netbird
 upstreams   :
-    - https://github.com/netbirdio/netbird/archive/refs/tags/v0.84.1.tar.gz : 57edadc2f5f05cf906bb2a8630ee04f5a59d918bd6ae73dde1f4e16fd4db8ff1
+    - https://github.com/netbirdio/netbird/archive/refs/tags/v0.85.1.tar.gz : e4c124d1c9f3625cdb6606bb682a428cb14c1e216024588e9255b388a67fdb70
 summary     : Open Source Zero Trust Networking client
 description : |
     NetBird securely connects people, machines and AI agents across any network with one identity-based Zero Trust platform. Powered by p2p WireGuard®
