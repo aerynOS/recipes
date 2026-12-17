@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-edit
-version     : "0.2.5"
-release     : 3
+version     : "0.2.6"
+release     : 4
 homepage    : https://github.com/duxlabs-dev/dux-edit
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-edit/releases/download/v0.2.5/dedit-0.2.5.tar.gz : 387bca273bd3c3b0e99ff648570c8c59f2169938208e0a967275d7c8b7fb9997
+    - https://github.com/duxlabs-dev/dux-edit/releases/download/v0.2.6/dedit-0.2.6.tar.gz : aac9e03ab01fe2df8eef311f0c1bcb2fa47b23b674248cab9a4aef1dcaf5ee5b
 summary     : Text and document editor for Wayland from Dux Labs
 description : |
     Dux Edit opens any text file without a project around it: notes, config files, scripts, Markdown.
