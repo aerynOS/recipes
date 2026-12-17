@@ -1,7 +1,7 @@
-From ad6da0ee774410540057a355cf21e6217aa25367 Mon Sep 17 00:00:00 2001
+From b66733a9342cb5401948bff281ffcd687c84b098 Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 11 May 2025 22:44:19 +0200
-Subject: [PATCH 114/232] [FROM-ML] platform/x86: msi-wmi-platform: Add
+Subject: [PATCH 114/276] [FROM-ML] platform/x86: msi-wmi-platform: Add
  unlocked msi_wmi_platform_query
 
 This driver requires to be able to handle transactions that perform

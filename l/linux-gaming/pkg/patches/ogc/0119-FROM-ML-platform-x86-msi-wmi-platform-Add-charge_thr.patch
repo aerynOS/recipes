@@ -1,7 +1,7 @@
-From 8b64aea8f428ffd2bd49b334121a197c47b2a783 Mon Sep 17 00:00:00 2001
+From d34a5a39040d4bdbe66160e939680da5755f6ecc Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 11 May 2025 22:44:24 +0200
-Subject: [PATCH 119/232] [FROM-ML] platform/x86: msi-wmi-platform: Add
+Subject: [PATCH 119/276] [FROM-ML] platform/x86: msi-wmi-platform: Add
  charge_threshold support
 
 The battery of MSI laptops supports charge threshold. Add support for it.
@@ -13,10 +13,10 @@ Signed-off-by: Antheas Kapenekakis <lkml@antheas.dev>
  2 files changed, 111 insertions(+)
 
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index ffa4bcf9e8c4..9952c1f76980 100644
+index 1261f8157f09..a0ff3d3745e8 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -572,6 +572,7 @@ config MSI_WMI
+@@ -587,6 +587,7 @@ config MSI_WMI
  
  config MSI_WMI_PLATFORM
  	tristate "MSI WMI Platform features"

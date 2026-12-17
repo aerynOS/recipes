@@ -1,7 +1,7 @@
-From fb232f3210ef31133c151a14a5857a59a5c1ab75 Mon Sep 17 00:00:00 2001
+From 58d81231c0bc5cadb3c450fc493fd0ca2dc7c8e5 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 3 Aug 2026 15:16:10 -0700
-Subject: [PATCH 124/232] [FROM-ML] platform/x86: msi-wmi-platform: fix: Remove
+Subject: [PATCH 124/276] [FROM-ML] platform/x86: msi-wmi-platform: fix: Remove
  unused err
 
 msi_wmi_platform_profile_setup() declares int err and leaves it

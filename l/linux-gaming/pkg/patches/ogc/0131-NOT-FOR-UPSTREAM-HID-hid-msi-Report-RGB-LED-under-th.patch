@@ -1,7 +1,7 @@
-From 09320f5a1dabdf608836dcd14460236ff332a3d9 Mon Sep 17 00:00:00 2001
+From 2be9fa2042baba1554f7a57514ee845494e73855 Mon Sep 17 00:00:00 2001
 From: Kyle Gospodnetich <me@kylegospodneti.ch>
 Date: Tue, 28 Jul 2026 20:59:57 -0700
-Subject: [PATCH 131/232] [NOT-FOR-UPSTREAM] HID: hid-msi: Report RGB LED under
+Subject: [PATCH 131/276] [NOT-FOR-UPSTREAM] HID: hid-msi: Report RGB LED under
  the Legion Go name
 
 This is deliberately an OGC-carried patch and must not be sent upstream.

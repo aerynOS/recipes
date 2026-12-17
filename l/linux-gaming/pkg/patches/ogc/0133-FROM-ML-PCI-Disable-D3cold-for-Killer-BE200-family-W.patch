@@ -1,7 +1,7 @@
-From 5846d46c1350c11708e662042483786f480df3dd Mon Sep 17 00:00:00 2001
+From 9ccb6270b01c7c1bf8426f2583a7a823408ebc03 Mon Sep 17 00:00:00 2001
 From: Denis Benato <denis.benato@linux.dev>
 Date: Sun, 25 Oct 2026 23:18:13 +0000
-Subject: [PATCH 133/232] [FROM-ML] PCI: Disable D3cold for Killer BE200-family
+Subject: [PATCH 133/276] [FROM-ML] PCI: Disable D3cold for Killer BE200-family
  WiFi on MSI Claw A1M
 
 During s2idle the platform removes power from the WiFi slot (D3cold).
@@ -28,10 +28,10 @@ Signed-off-by: Denis Benato <denis.benato@linux.dev>
  1 file changed, 21 insertions(+)
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 50fcb6675357..635e2eae0c79 100644
+index 96552a5c9d7b..fa776cda5987 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -6470,3 +6470,24 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
+@@ -6471,3 +6471,24 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer_timeout);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer_timeout);
  #endif

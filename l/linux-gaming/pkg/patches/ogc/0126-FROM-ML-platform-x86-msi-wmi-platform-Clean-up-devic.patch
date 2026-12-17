@@ -1,7 +1,7 @@
-From 9990843f41b1689b980940b6250e761988af75a9 Mon Sep 17 00:00:00 2001
+From 84ab8081aec765ddfedfff039a31a7904b0fa3f2 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 3 Aug 2026 15:16:12 -0700
-Subject: [PATCH 126/232] [FROM-ML] platform/x86: msi-wmi-platform: Clean up
+Subject: [PATCH 126/276] [FROM-ML] platform/x86: msi-wmi-platform: Clean up
  devices
 
 The current driver has multiple minor mistakes. Fix them all in one

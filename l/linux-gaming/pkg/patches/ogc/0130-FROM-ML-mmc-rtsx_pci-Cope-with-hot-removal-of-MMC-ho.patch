@@ -1,7 +1,7 @@
-From 6f9ebdab84fe9a374459e95c5e8609fa82862e01 Mon Sep 17 00:00:00 2001
+From a9790c8a6b506112295750ab15ea5ee9c817d8b1 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Sat, 15 Aug 2026 10:10:29 +0200
-Subject: [PATCH 130/232] [FROM-ML] mmc: rtsx_pci: Cope with hot-removal of MMC
+Subject: [PATCH 130/276] [FROM-ML] mmc: rtsx_pci: Cope with hot-removal of MMC
  host
 
 Derek reports a lockup on hot-removal of a PCI-attached Realtek RTS525A
@@ -42,10 +42,10 @@ Cc: Matthew Schwartz <matthew.schwartz@linux.dev>
  4 files changed, 26 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
-index e760d13ee325..cf28c75c0d30 100644
+index e5dc4655eceb..5574bf16ddd3 100644
 --- a/drivers/mmc/core/block.c
 +++ b/drivers/mmc/core/block.c
-@@ -2977,8 +2977,11 @@ static int mmc_blk_alloc_parts(struct mmc_card *card, struct mmc_blk_data *md)
+@@ -2978,8 +2978,11 @@ static int mmc_blk_alloc_parts(struct mmc_card *card, struct mmc_blk_data *md)
  	return 0;
  }
  
@@ -58,7 +58,7 @@ index e760d13ee325..cf28c75c0d30 100644
  	/*
  	 * Flush remaining requests and free queues. It is freeing the queue
  	 * that stops new requests from being accepted.
-@@ -3005,7 +3008,7 @@ static void mmc_blk_remove_parts(struct mmc_card *card,
+@@ -3006,7 +3009,7 @@ static void mmc_blk_remove_parts(struct mmc_card *card,
  	list_for_each_safe(pos, q, &md->part) {
  		part_md = list_entry(pos, struct mmc_blk_data, part);
  		list_del(pos);
@@ -67,7 +67,7 @@ index e760d13ee325..cf28c75c0d30 100644
  	}
  }
  
-@@ -3251,7 +3254,7 @@ static int mmc_blk_probe(struct mmc_card *card)
+@@ -3252,7 +3255,7 @@ static int mmc_blk_probe(struct mmc_card *card)
  
  out:
  	mmc_blk_remove_parts(card, md);
@@ -76,7 +76,7 @@ index e760d13ee325..cf28c75c0d30 100644
  out_free:
  	destroy_workqueue(card->complete_wq);
  	return ret;
-@@ -3272,7 +3275,7 @@ static void mmc_blk_remove(struct mmc_card *card)
+@@ -3273,7 +3276,7 @@ static void mmc_blk_remove(struct mmc_card *card)
  	if (!mmc_card_sd_combo(card))
  		pm_runtime_disable(&card->dev);
  	pm_runtime_put_noidle(&card->dev);
@@ -116,7 +116,7 @@ index 828078b3f962..b53909b3edd1 100644
 +
 +EXPORT_SYMBOL(mmc_host_set_removed);
 diff --git a/drivers/mmc/host/rtsx_pci_sdmmc.c b/drivers/mmc/host/rtsx_pci_sdmmc.c
-index d25d4cb59bc9..a744b6fbdd19 100644
+index 7ad022d2060a..3537c6ba4c1e 100644
 --- a/drivers/mmc/host/rtsx_pci_sdmmc.c
 +++ b/drivers/mmc/host/rtsx_pci_sdmmc.c
 @@ -1516,6 +1516,9 @@ static void rtsx_pci_sdmmc_drv_remove(struct platform_device *pdev)
