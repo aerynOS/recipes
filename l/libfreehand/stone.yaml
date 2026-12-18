@@ -3,7 +3,7 @@
 
 name        : libfreehand
 version     : "0.1.4"
-release     : 1
+release     : 2
 upstreams   :
     - https://dev-www.libreoffice.org/src/libfreehand/libfreehand-0.1.4.tar.xz : 350b10d24a76d7e8c8ae98b74c2d432a2c8ddec08935d09856d20b695a35e600
 homepage    : https://wiki.documentfoundation.org/DLP/Libraries/libfreehand
