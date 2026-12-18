@@ -3,7 +3,7 @@
 
 name        : zanshin
 version     : "26.12.0"
-release     : 3
+release     : 4
 homepage    : https://zanshin.kde.org/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/zanshin-26.12.0.tar.xz : 01132499a695bb69a15b352e4c54a58dd56e7d7356259426426ba5913c5cf1f9
