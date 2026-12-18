@@ -3,7 +3,7 @@
 
 name        : kgraphviewer
 version     : "26.12.0"
-release     : 4
+release     : 5
 homepage    : https://apps.kde.org/kgraphviewer/
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/kgraphviewer-26.12.0.tar.xz : b389625fa1a8097414cd60895533db9b2fdc250db7d069746ebb5f1f7724ac5e
