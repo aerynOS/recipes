@@ -9,7 +9,8 @@
 				"cmake(blake3)",
 				"lld-devel",
 				"pkgconfig(fmt)",
-				"pkgconfig(spdlog)"
+				"pkgconfig(spdlog)",
+				"pkgconfig(tree-sitter)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -21,7 +22,8 @@
 				"soname(liblldELF.so.23.1(x86_64))",
 				"soname(libm.so.6(x86_64))",
 				"soname(libspdlog.so.1.17(x86_64))",
-				"soname(libstdc++.so.6(x86_64))"
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libtree-sitter.so.0.27(x86_64))"
 			],
 			"files": [
 				"/usr/bin/wasmedge",
@@ -43,7 +45,8 @@
 				"cmake(blake3)",
 				"lld-devel",
 				"pkgconfig(fmt)",
-				"pkgconfig(spdlog)"
+				"pkgconfig(spdlog)",
+				"pkgconfig(tree-sitter)"
 			],
 			"depends": [
 				"wasmedge"
@@ -75,6 +78,6 @@
 		}
 	},
 	"source-name": "wasmedge",
-	"source-release": "5",
-	"source-version": "0.18.2"
+	"source-release": "6",
+	"source-version": "0.19.0"
 }
