@@ -3,7 +3,7 @@
 
 name        : libabw
 version     : "0.1.4"
-release     : 1
+release     : 2
 upstreams   :
     - https://dev-www.libreoffice.org/src/libabw/libabw-0.1.4.tar.xz : fa2685a3440da6e03a66a778480d93cb95f6064e4541e58e37397680760fd6a0
 homepage    : https://wiki.documentfoundation.org/DLP/Libraries/libabw
