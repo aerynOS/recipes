@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ntfs-3g
-version     : "2026.11.30"
-release     : 8
+version     : "2026.12.17"
+release     : 9
 homepage    : https://github.com/tuxera/ntfs-3g
 upstreams   :
-    - https://download.tuxera.com/opensource/ntfs-3g_ntfsprogs-2026.11.30.tgz : ef7162b8a94dc1a718d6e1e035345ae5ab96e8fa662b08ffccf06dd46baded43
+    - https://download.tuxera.com/opensource/ntfs-3g_ntfsprogs-2026.12.17.tgz : dc40c20fbfc559629155980c58e71e3565a127775129715e765e6ec940f5b774
 summary     : NTFS filesystem support
 description : |
     NTFS-3G is an open source cross-platform implementation of the Microsoft Windows NTFS file system with read-write support.
