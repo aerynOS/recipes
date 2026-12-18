@@ -3,7 +3,7 @@
 
 name        : libsigc++
 version     : "3.8.1"
-release     : 8
+release     : 9
 homepage    : https://libsigcplusplus.github.io/libsigcplusplus/
 upstreams   :
     - https://github.com/libsigcplusplus/libsigcplusplus/releases/download/3.8.1/libsigc++-3.8.1.tar.xz : 4ff41d1474e501d3baeced4c989d154338206ac16471e614376496b63fe252d1
