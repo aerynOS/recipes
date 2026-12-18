@@ -8,17 +8,25 @@
 				"binary(msgfmt)"
 			],
 			"depends": [
+				"binary(gamemoderun)",
+				"binary(icoextract)",
+				"binary(mangohud)",
+				"binary(pkexec)",
 				"binary(python3)",
-				"gtk-4",
-				"libadwaita",
-				"libmanette",
-				"python(dbus-python)",
-				"python(icoextract)",
+				"binary(which)",
+				"binary(xdg-open)",
+				"python(pefile)",
 				"python(pillow)",
 				"python(psutil)",
 				"python(pygobject)",
 				"python(requests)",
-				"python(vdf)"
+				"python(urllib3)",
+				"python(vdf)",
+				"soname(libadwaita-1.so.0(x86_64))",
+				"soname(libgtk-4.so.1(x86_64))",
+				"soname(libmanette-0.2.so.0(x86_64))",
+				"soname(libvulkan.so.1(x86_64))",
+				"soname(libwebkitgtk-6.0.so.4(x86_64))"
 			],
 			"files": [
 				"/usr/bin/faugus-launcher",
@@ -69,14 +77,19 @@
 				"/usr/share/faugus-launcher/faugus-launcher-raster.png",
 				"/usr/share/faugus-launcher/gamecontrollerdb.txt",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-add-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-categories-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-close-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-epic-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-find-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-gog-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-kill-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-linux-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-play-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-reboot-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-search-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-settings-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-shutdown-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-sort-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-steam-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-stop-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-windows-symbolic.svg",
@@ -121,6 +134,6 @@
 		}
 	},
 	"source-name": "faugus-launcher",
-	"source-release": "32",
-	"source-version": "2.6.4"
+	"source-release": "33",
+	"source-version": "2.6.6"
 }
