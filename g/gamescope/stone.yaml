@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gamescope
-version     : "3.17.1"
-release     : 15
+version     : "3.17.3"
+release     : 16
 homepage    : https://github.com/ValveSoftware/gamescope
 upstreams   :
-    - git|https://github.com/ValveSoftware/gamescope.git : 1058731efb46f634d3cec0b354aa2d40ad85b5df
+    - git|https://github.com/ValveSoftware/gamescope.git : 87b52b06af91aaf5339264a437ea97f070793c7e
     - git|https://github.com/misyltoad/GamescopeShaders.git : 64d7a0570e15dc5c9aeef084278b9eb4cc1abb25
 summary     : SteamOS session compositing window manager
 description : |
@@ -74,8 +74,8 @@ setup       : |
 build       : |
     %meson_build
 install     : |
-    %install_dir %(installroot)/usr/share/gamescope/reshade
-    cp -rv %(workdir)/../GamescopeShaders.git/* %(installroot)/usr/share/gamescope/reshade/
+    %install_dir %(installroot)%(datadir)/gamescope/reshade
+    cp -rv %(workdir)/../GamescopeShaders.git/* %(installroot)%(datadir)/gamescope/reshade/
     %meson_install --skip-subprojects
 
     # TODO: Add capabilities
