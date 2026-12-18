@@ -402,6 +402,6 @@
 		}
 	},
 	"source-name": "gitea-cli",
-	"source-release": "5",
-	"source-version": "2.1.0"
+	"source-release": "6",
+	"source-version": "2.2.0"
 }
