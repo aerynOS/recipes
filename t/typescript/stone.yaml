@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : typescript
-version     : "7.0.2"
-release     : 8
+version     : "7.1.2"
+release     : 9
 homepage    : https://www.typescriptlang.org
 upstreams   :
-    - https://github.com/microsoft/TypeScript/archive/refs/tags/v7.0.2.tar.gz : 8472f284b1465f5c4826a64c88853eccba667446f31a435ed1d0b28d373dbc0b
+    - https://github.com/microsoft/TypeScript/archive/refs/tags/v7.1.2.tar.gz : d6b2903e9ba50144a3d5580bdc9d59e80f0a0534574f4afee94088574b727fca
 summary     : A language for application-scale JavaScript
 description : |
     TypeScript is a language for application-scale JavaScript. TypeScript adds optional types to JavaScript that support tools for large-scale JavaScript applications for any browser, for any host, on any OS. TypeScript compiles to  readable, standards-based JavaScript.
@@ -16,7 +16,7 @@ setup       : |
     %go_mod -C tsc
 build       : |
     # noembed makes tsc load lib.*.d.ts from its own directory, matching upstream's npm build.
-    go build -C tsc -v -trimpath -tags noembed -o tsc ./cmd/tsgo
+    go build -C tsc -v -trimpath -tags noembed -o tsc ./cmd/tsc
 install     : |
     %install_exe tsc/tsc -t %(installroot)%(libexecdir)
     %install_file tsc/internal/bundled/libs/*.d.ts -t %(installroot)%(libexecdir)
