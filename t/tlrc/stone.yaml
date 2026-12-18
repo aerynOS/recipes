@@ -2,22 +2,19 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tlrc
-version     : "1.12.0"
-release     : 2
+version     : "1.13.1"
+release     : 3
 homepage    : https://tldr.sh/tlrc/
 upstreams   :
-    - https://github.com/tldr-pages/tlrc/archive/refs/tags/v1.12.0.tar.gz : 402942f1bc37301da9dd1870294d7edd8e81989a178c6439cfbd866d9a9bf67a
+    - https://github.com/tldr-pages/tlrc/archive/refs/tags/v1.13.1.tar.gz : 4b85b85c0299ae2ae6b78d2d52b2e597e1441da24b579034780663e33ccc85fc
 summary     : Official tldr client written in Rust.
 description : |
     A tldr client written in Rust to view tldr-pages.
     The tldr-pages project is a collection of community-maintained
     help pages for command-line tools, that aims to be a simpler,
     more approachable complement to traditional man pages.
-license     :
-    - MIT
+license     : MIT
 networking  : true
-builddeps   :
-    - binary(cargo)
 setup       : |
     %cargo_fetch
 build       : |

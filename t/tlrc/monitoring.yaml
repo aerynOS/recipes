@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: ~ # No Anitya found, last checked (2025-12-10)
+  id: 394000
   rss: https://github.com/tldr-pages/tlrc/releases.atom
 security:
   cpe: ~ # No CPE found, last checked (2025-12-10)
