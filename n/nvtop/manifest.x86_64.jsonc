@@ -1,0 +1,40 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"nvtop": {
+			"build-depends": [
+				"pkgconfig(libdrm)",
+				"pkgconfig(libsystemd)",
+				"pkgconfig(libudev)",
+				"pkgconfig(ncurses)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libncursesw.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libsystemd.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/nvtop",
+				"/usr/bin/nvtop-aggregate",
+				"/usr/share/applications/nvtop.desktop",
+				"/usr/share/icons/hicolor/scalable/apps/nvtop.svg",
+				"/usr/share/man/man1/nvtop-aggregate.1",
+				"/usr/share/man/man1/nvtop.1",
+				"/usr/share/metainfo/io.github.syllo.nvtop.metainfo.xml"
+			],
+			"name": "nvtop",
+			"provides": [
+				"binary(nvtop)",
+				"binary(nvtop-aggregate)"
+			]
+		}
+	},
+	"source-name": "nvtop",
+	"source-release": "1",
+	"source-version": "4.0.0"
+}
