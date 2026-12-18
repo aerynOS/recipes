@@ -3,7 +3,7 @@
 
 name        : exempi
 version     : "2.6.6"
-release     : 6
+release     : 7
 homepage    : https://libopenraw.freedesktop.org/exempi/
 upstreams   :
     - https://libopenraw.freedesktop.org/download/exempi-2.6.6.tar.xz : 900fb9957be2095c78e5111b99c49378adac58161a358f52f93c55126f34eb8f
