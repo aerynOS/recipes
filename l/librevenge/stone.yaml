@@ -3,7 +3,7 @@
 
 name        : librevenge
 version     : "0.0.7"
-release     : 2
+release     : 3
 upstreams   :
     - https://sourceforge.net/projects/libwpd/files/librevenge/librevenge-0.0.7/librevenge-0.0.7.tar.xz : 8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360
 homepage    : https://sf.net/p/libwpd/librevenge
