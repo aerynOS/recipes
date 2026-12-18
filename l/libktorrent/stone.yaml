@@ -3,7 +3,7 @@
 
 name        : libktorrent
 version     : "26.12.0"
-release     : 4
+release     : 5
 homepage    : https://invent.kde.org/network/libktorrent
 upstreams   :
     - https://download.kde.org/stable/release-service/26.12.0/src/libktorrent-26.12.0.tar.xz : a8a8a82d59098ccd3af6fd8a3c414e499dbd98ffbf813c8412b7aab1fb74f988
