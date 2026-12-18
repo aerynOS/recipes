@@ -3,7 +3,7 @@
 
 name        : asio
 version     : "1.38.2"
-release     : 1
+release     : 2
 homepage    : http://think-async.com/Asio
 upstreams   :
     - https://downloads.sourceforge.net/asio/asio-1.38.2.tar.gz: 4893ad026013d1f64bf111c606e6abd857bb953823a4744e449969f1063fd9ce
