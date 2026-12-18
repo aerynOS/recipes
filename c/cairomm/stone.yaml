@@ -3,7 +3,7 @@
 
 name        : cairomm
 version     : "1.18.1"
-release     : 6
+release     : 7
 homepage    : https://www.cairographics.org/cairomm/
 upstreams   :
     - https://gitlab.freedesktop.org/cairo/cairomm/-/archive/1.18.1/cairomm-1.18.1.tar.gz : 5515952f586c1d7ed745ccd4cce09766e152b66d551a61b57c5d6d5af323154e
