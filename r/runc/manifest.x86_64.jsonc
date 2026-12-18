@@ -43,6 +43,6 @@
 		}
 	},
 	"source-name": "runc",
-	"source-release": "21",
-	"source-version": "1.6.0"
+	"source-release": "22",
+	"source-version": "1.6.1"
 }
