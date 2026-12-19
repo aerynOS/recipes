@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 15116
-  rss: https://github.com/gsnedders/python-webencodings/tags.atom
+  rss: https://github.com/CourtBouillon/webencodings/tags.atom
 security:
   # No known CPE. Checked 20250523
   cpe: ~
