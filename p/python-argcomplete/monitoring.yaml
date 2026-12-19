@@ -3,6 +3,6 @@
 
 releases:
   id: 3773
-  rss: https://pypi.org/rss/project/python-argcomplete/releases.xml
+  rss: https://pypi.org/rss/project/argcomplete/releases.xml
 security:
   cpe: ~ # Last checked 2025-03-18
