@@ -173,6 +173,7 @@
 				"soname(libpq.so.5(x86_64))",
 				"soname(libpython3.14.so.1.0(x86_64))",
 				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(librevenge-stream-0.0.so.0(x86_64))",
 				"soname(libsmime3.so(x86_64))",
 				"soname(libstaroffice-0.0.so.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
@@ -3181,7 +3182,6 @@
 				"/usr/lib/libreoffice/share/fingerprint/bs.lm",
 				"/usr/lib/libreoffice/share/fingerprint/buc.lm",
 				"/usr/lib/libreoffice/share/fingerprint/ca.lm",
-				"/usr/lib/libreoffice/share/fingerprint/ckb.lm",
 				"/usr/lib/libreoffice/share/fingerprint/cs.lm",
 				"/usr/lib/libreoffice/share/fingerprint/cv.lm",
 				"/usr/lib/libreoffice/share/fingerprint/cy.lm",
@@ -3238,6 +3238,7 @@
 				"/usr/lib/libreoffice/share/fingerprint/kk.lm",
 				"/usr/lib/libreoffice/share/fingerprint/kl.lm",
 				"/usr/lib/libreoffice/share/fingerprint/km.lm",
+				"/usr/lib/libreoffice/share/fingerprint/kmr.lm",
 				"/usr/lib/libreoffice/share/fingerprint/kn.lm",
 				"/usr/lib/libreoffice/share/fingerprint/kng.lm",
 				"/usr/lib/libreoffice/share/fingerprint/ko.lm",
@@ -5146,6 +5147,6 @@
 		}
 	},
 	"source-name": "libreoffice",
-	"source-release": "12",
-	"source-version": "26.8.3.1"
+	"source-release": "13",
+	"source-version": "26.8.4.1"
 }
