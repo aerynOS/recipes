@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 374836
-  rss: ~
+  rss: https://pypi.org/rss/project/markdown/releases.xml
 security:
   cpe: ~

@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-markdown
-version     : "3.8.2"
-release     : 6
+version     : "3.11.4"
+release     : 7
 homepage    : https://python-markdown.github.io/
 upstreams   :
-    - https://github.com/Python-Markdown/markdown/archive/refs/tags/3.8.2.tar.gz : c9573a1ebcbb678c2b1c8b7706380f6dbecc00a97b8324c2ab6037d1ae6b825b
+    - https://github.com/Python-Markdown/markdown/archive/refs/tags/3.11.4.tar.gz : f51cd0faa6e0c21b200e4cab80df1b13119c756bec81e7b8886d212daf184941
 summary     : A Python implementation of John Gruber’s Markdown with Extension support.
 description : |
     This is a Python implementation of John Gruber's Markdown. It is almost completely compliant with the reference implementation, though there are a few known issues. See Features for information on what exactly is supported and what is not. Additional features are supported by the Available Extensions.
