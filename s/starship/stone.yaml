@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : starship
-version     : "1.28.0"
-release     : 21
+version     : "1.28.1"
+release     : 22
 homepage    : https://starship.rs/
 upstreams   :
-    - https://github.com/starship/starship/archive/refs/tags/v1.28.0.tar.gz : e9446b85b4cccba158637bbd2b1106d80a85b129f5f3b86605993963174271be
+    - https://github.com/starship/starship/archive/refs/tags/v1.28.1.tar.gz : 5594f98715739cd399f5ffccedafe1ae3b159985d8bcd6cbc73ccf7e1b2c2c34
 summary     : The minimal, blazing-fast, and infinitely customizable prompt for any shell!
 description : |
     The minimal, blazing-fast, and infinitely customizable prompt for any shell!
@@ -31,9 +31,9 @@ install     : |
     %cargo_install
     %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
 
-    target/*/release/starship completions bash | %install_file /dev/stdin %(installroot)%(bashcompletionsdir)/starship
-    target/*/release/starship completions zsh | %install_file /dev/stdin %(installroot)%(zshcompletionsdir)/_starship
-    target/*/release/starship completions fish | %install_file /dev/stdin %(installroot)%(fishcompletionsdir)/starship.fish
+    %(cargo_target_dir)/starship completions bash | %install_file /dev/stdin %(installroot)%(bashcompletionsdir)/starship
+    %(cargo_target_dir)/starship completions zsh | %install_file /dev/stdin %(installroot)%(zshcompletionsdir)/_starship
+    %(cargo_target_dir)/starship completions fish | %install_file /dev/stdin %(installroot)%(fishcompletionsdir)/starship.fish
 
     # Default initialisation
     %install_file %(pkgdir)/50-starship.sh %(installroot)%(vendordir)/profile.d/50-starship.sh
