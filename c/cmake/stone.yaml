@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cmake
-version     : "4.5.1"
-release     : 33
+version     : "4.5.2"
+release     : 34
 homepage    : https://cmake.org/
 upstreams   :
-    - https://www.cmake.org/files/v4.5/cmake-4.5.1.tar.gz : a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e
+    - https://www.cmake.org/files/v4.5/cmake-4.5.2.tar.gz : 643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7
 summary     : Cross-platform build system
 description : |
     CMake is an open-source, cross-platform family of tools designed to build, test and package software. CMake is used to control the software compilation process using simple platform and compiler independent configuration files, and generate native makefiles and workspaces that can be used in the compiler environment of your choice.
