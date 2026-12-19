@@ -174,13 +174,13 @@
 				"/usr/bin/tfshark",
 				"/usr/bin/tshark",
 				"/usr/lib/libuiqt_plugin.so.0",
-				"/usr/lib/libuiqt_plugin.so.0.0.0",
+				"/usr/lib/libuiqt_plugin.so.0.0.1",
 				"/usr/lib/libwireshark.so.20",
-				"/usr/lib/libwireshark.so.20.0.0",
+				"/usr/lib/libwireshark.so.20.0.1",
 				"/usr/lib/libwiretap.so.17",
-				"/usr/lib/libwiretap.so.17.0.0",
+				"/usr/lib/libwiretap.so.17.0.1",
 				"/usr/lib/libwsutil.so.18",
-				"/usr/lib/libwsutil.so.18.0.0",
+				"/usr/lib/libwsutil.so.18.0.1",
 				"/usr/lib/sysusers.d/wireshark.conf",
 				"/usr/lib/tmpfiles.d/wireshark.conf",
 				"/usr/lib/wireshark/plugins/5.0/codecs/g711.so",
@@ -685,6 +685,6 @@
 		}
 	},
 	"source-name": "wireshark",
-	"source-release": "12",
-	"source-version": "5.0.0"
+	"source-release": "13",
+	"source-version": "5.0.1"
 }
