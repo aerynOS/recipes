@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-scikit-build-core
-version     : "1.2.0"
-release     : 6
+version     : "1.2.1"
+release     : 7
 homepage    : https://github.com/scikit-build/scikit-build-core
 upstreams   :
-    - https://pypi.debian.net/scikit-build-core/scikit_build_core-1.2.0.tar.gz : 03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826
+    - https://pypi.debian.net/scikit-build-core/scikit_build_core-1.2.1.tar.gz : 551b512ec95dcaf83d9b7cbdbf75f3c48a32f957a0c276a278acbe026c1639d3
 summary     : Scikit-build-core is a build backend for Python that uses CMake to build extension modules
 description : |
     Scikit-build-core is a build backend for Python that uses CMake to build extension modules
