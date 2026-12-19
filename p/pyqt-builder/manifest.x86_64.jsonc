@@ -15,17 +15,15 @@
 			"files": [
 				"/usr/bin/pyqt-bundle",
 				"/usr/bin/pyqt-qt-wheel",
-				"/usr/lib/python3.14/site-packages/pyqt_builder-1.21.0.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/pyqt_builder-1.21.0.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/pyqt_builder-1.21.0.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/pyqt_builder-1.21.0.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/pyqt_builder-1.21.0.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/pyqt_builder-1.21.0.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/pyqt_builder-1.22.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/pyqt_builder-1.22.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/pyqt_builder-1.22.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/pyqt_builder-1.22.0.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/pyqt_builder-1.22.0.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/pyqt_builder-1.22.0.dist-info/top_level.txt",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__init__.py",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/__init__.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/_version.cpython-314.opt-1.pyc",
-				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/_version.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/bindings.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/bindings.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/builder.cpython-314.opt-1.pyc",
@@ -36,7 +34,6 @@
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/project.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/version.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/__pycache__/version.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/pyqtbuild/_version.py",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/bindings.py",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/builder.py",
 				"/usr/lib/python3.14/site-packages/pyqtbuild/bundle/__init__.py",
@@ -170,6 +167,6 @@
 		}
 	},
 	"source-name": "pyqt-builder",
-	"source-release": "6",
-	"source-version": "1.21.0"
+	"source-release": "7",
+	"source-version": "1.22.0"
 }
