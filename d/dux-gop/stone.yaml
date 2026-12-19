@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-gop
-version     : "2.2.0"
-release     : 4
+version     : "2.2.1"
+release     : 5
 homepage    : https://github.com/duxlabs-dev/dux-gop
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-gop/releases/download/v2.2.0/dgop-2.2.0.tar.gz : f29835ebc35bfb49be60b56d191cd04247ff8f49862cde716af4d1af332c429d
+    - https://github.com/duxlabs-dev/dux-gop/releases/download/v2.2.1/dgop-2.2.1.tar.gz : 44fc78e3521f701148114a8d0e84f7e2af84c890be6f8f3729743ebfad3104e8
 summary     : System monitoring tool with CLI & REST API built in Go
 description : |
     dux gop is a stateless system and process monitoring tool that provides a top-like tui,
