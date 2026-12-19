@@ -1976,7 +1976,6 @@
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/1a544968",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/1a71bb0a",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/206fbbc9",
-				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/20a109e0",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/2199e25b",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/2265a409",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/2349ceb9",
@@ -2068,6 +2067,7 @@
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/9fa6c69b",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/a30b4ab7",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/a442e0a0",
+				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/a61cd0d8",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/a8eb82c1",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/a98f6736",
 				"/usr/lib/vscode/resources/app/node-compile-cache/extension-host/v24.22.3-x64-c7cbf323/aa178851",
@@ -3455,6 +3455,6 @@
 		}
 	},
 	"source-name": "vscode-bin",
-	"source-release": "59",
-	"source-version": "1.151.0"
+	"source-release": "60",
+	"source-version": "1.151.1"
 }
