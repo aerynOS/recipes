@@ -331,3 +331,10 @@ NB: Each entry *must* contain all sub-packages created by the package!
 - dux-qt-base
 - dux-qt-base-devel
 - dux-qt-base-dbginfo
+
+### No longer used
+- phonon-dbginfo
+- phonon-qt6
+- phonon-qt6-devel
+- phonon-backend-mpv-dbginfo
+- phonon-backend-mpv-qt6

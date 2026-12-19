@@ -1,0 +1,15 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"phonon": {
+			"files": [
+				"/usr/share/doc/phonon/README"
+			],
+			"name": "phonon"
+		}
+	},
+	"source-name": "phonon",
+	"source-release": "5",
+	"source-version": "4.12.0"
+}
