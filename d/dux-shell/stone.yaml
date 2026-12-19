@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-shell
-version     : "2.2.0"
-release     : 5
+version     : "2.2.1"
+release     : 6
 homepage    : https://duxlabs.dev/
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-shell/releases/download/v2.2.0/dms-source.tar.gz : 25d752ab15784caaef7b70a9fbbaaaa56081bfdfe6dff9b383839a7d00809830
+    - https://github.com/duxlabs-dev/dux-shell/releases/download/v2.2.1/dms-source.tar.gz : fc98b50abea671dac5e345b076381b76fa16e86c12885d4a5932161a31909284
 summary     : Desktop shell for wayland compositor
 description : |
     Dux Shell (dms) is a Wayland desktop shell built with Quickshell and Go. It serves a purpose similar to GNOME Shell or KDE Plasma, providing a unified interface for launching applications, managing windows, managing hardware interfaces, notifications, and much more.
