@@ -15,7 +15,7 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.9-58.gaming/extra/wireless/wl.ko.zst"
+				"/usr/lib/modules/7.3.10-59.gaming/extra/wireless/wl.ko.zst"
 			],
 			"name": "broadcom-sta-module-gaming"
 		},
@@ -32,7 +32,7 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/6.18.68-55.lts/extra/wireless/wl.ko.zst"
+				"/usr/lib/modules/6.18.69-56.lts/extra/wireless/wl.ko.zst"
 			],
 			"name": "broadcom-sta-module-lts"
 		},
@@ -61,12 +61,12 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.9-81.stable/extra/wireless/wl.ko.zst"
+				"/usr/lib/modules/7.3.10-82.stable/extra/wireless/wl.ko.zst"
 			],
 			"name": "broadcom-sta-module-stable"
 		}
 	},
 	"source-name": "broadcom-sta-module",
-	"source-release": "37",
+	"source-release": "38",
 	"source-version": "6.30.223.271"
 }
