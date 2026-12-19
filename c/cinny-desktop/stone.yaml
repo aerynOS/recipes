@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cinny-desktop
-version     : "5.0.2"
-release     : 6
+version     : "5.0.3"
+release     : 7
 homepage    : https://github.com/cinnyapp/cinny-desktop
 upstreams   :
-    - https://github.com/cinnyapp/cinny-desktop/releases/download/v5.0.2/cinny-desktop-v5.0.2.zip : 6cc6f850376d1b666efd5c3110ed02be0139e5bc106eaa52ca7f5fc98530001e
+    - https://github.com/cinnyapp/cinny-desktop/releases/download/v5.0.3/cinny-desktop-v5.0.3.zip : 6f5c65cec3a3e35e8b907f54962f1dc4c5f6ad72fb0aa90d25a702313de40bad
 summary     :  Yet another matrix client for desktop
 description : |
   Cinny is a matrix client focusing primarily on simple, elegant and secure interface.
