@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-virtualenv
-version     : "21.17.4"
-release     : 18
+version     : "21.19.0"
+release     : 19
 homepage    : https://virtualenv.pypa.io/
 upstreams   :
-    - https://pypi.debian.net/virtualenv/virtualenv-21.17.4.tar.gz : 85c4373f108e9bca4e7e4f4e02de9fc1cf03aedfbc848c5b741a59914451c6a6
+    - https://pypi.debian.net/virtualenv/virtualenv-21.19.0.tar.gz : 123b198e16bd4700b02c01513d1c3c4e97fb0efb19cdb76c434bb1a3585e9d05
 summary     : Tool to create isolated 'virtual' python environments
 description : |
     virtualenv is a tool to create isolated python environments, allowing for easier management of versions and dependencies in Python applications.
@@ -16,6 +16,7 @@ builddeps   :
     - python(hatch-vcs)
     - python(hatchling)
     - python(python-sbom)
+    - python(python-sbom-backend)
 rundeps     :
     - binary(python3)
     - python-pip-wheel
