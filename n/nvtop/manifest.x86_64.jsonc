@@ -6,7 +6,6 @@
 			"build-depends": [
 				"pkgconfig(libdrm)",
 				"pkgconfig(libsystemd)",
-				"pkgconfig(libudev)",
 				"pkgconfig(ncurses)"
 			],
 			"depends": [
