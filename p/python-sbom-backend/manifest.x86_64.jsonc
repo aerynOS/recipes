@@ -1,0 +1,33 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"python-sbom-backend": {
+			"build-depends": [
+				"python(uv-build)"
+			],
+			"depends": [
+				"binary(python)"
+			],
+			"files": [
+				"/usr/lib/python3.14/site-packages/python_sbom_backend-0.1.1.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend-0.1.1.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend-0.1.1.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend-0.1.1.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend/__init__.py",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend/__pycache__/__init__.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend/__pycache__/__init__.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend/__pycache__/_backend.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend/__pycache__/_backend.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/python_sbom_backend/_backend.py"
+			],
+			"name": "python-sbom-backend",
+			"provides": [
+				"python(python-sbom-backend)"
+			]
+		}
+	},
+	"source-name": "python-sbom-backend",
+	"source-release": "1",
+	"source-version": "0.1.1"
+}

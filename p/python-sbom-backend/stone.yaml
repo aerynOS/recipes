@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-sbom-backend
+version     : "0.1.1"
+release     : 1
+homepage    : https://python-sbom.readthedocs.io/en/latest/
+upstreams   :
+    - https://pypi.debian.net/python-sbom-backend/python_sbom_backend-0.1.1.tar.gz : d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49
+summary     : Add an SBOM to wheels built with an existing Python build backend
+description : |
+    PEP 517 build backend wrapper that uses python-sbom to add a software bill of materials to wheels built with an existing Python build backend.
+license     : MIT
+builddeps   :
+    - python(uv-build)
+rundeps     :
+    - binary(python)
+build       : |
+    # Pins uv-build<0.14
+    %pyproject_build --skip-dependency-check
+install     : |
+    %pyproject_install

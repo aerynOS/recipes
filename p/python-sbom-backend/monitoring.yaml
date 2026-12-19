@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 393953
+  rss: https://pypi.org/rss/project/python-sbom-backend/releases.xml
+security:
+  cpe: ~ # Last checked 2026-12-19
