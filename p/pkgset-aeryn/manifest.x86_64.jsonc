@@ -33,6 +33,7 @@
 		},
 		"pkgset-aeryn-base-desktop": {
 			"depends": [
+				"binary(update-desktop-database)",
 				"kmscon-gl",
 				"libva-intel-hybrid-driver",
 				"libva-intel-media-driver",
@@ -95,6 +96,6 @@
 		}
 	},
 	"source-name": "pkgset-aeryn",
-	"source-release": "27",
+	"source-release": "28",
 	"source-version": "2026.11"
 }

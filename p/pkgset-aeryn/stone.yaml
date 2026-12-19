@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pkgset-aeryn
 version     : "2026.11" # I guess let's just match the OS version for now
-release     : 27
+release     : 28
 homepage    : https://aerynos.com/
 # No upstreams!
 summary     : pkgset virtual packages
@@ -17,9 +17,9 @@ install     : |
     done
 packages    :
     - "%(name)-base":
-        summary: Base packages required to boot an AerynOS system
+        summary: Base packages required to boot an aerynOS system
         description: |
-            Base packages required to boot an AerynOS system. Do not remove this package as you may render your system unbootable.
+            Base packages required to boot an aerynOS system. Do not remove this package as you may render your system unbootable.
         rundeps:
             - binary(bash)
             - binary(dash)
@@ -116,6 +116,9 @@ packages    :
 
             # Used by many graphical daemons
             - polkit
+
+            # Needed by GIO/GTK apps to find MIME and URL handlers
+            - binary(update-desktop-database)
 
             # Hardware-accelerated TTYs
             - kmscon-gl
