@@ -3,7 +3,7 @@
 
 releases:
   id: 3849
-  rss: ~
+  rss: https://pypi.org/rss/project/docutils/releases.xml
 security:
   # No CPE found, last checked 2026-12-02
   cpe: ~
