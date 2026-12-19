@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pyqt-builder
-version     : "1.21.0"
-release     : 6
+version     : "1.22.0"
+release     : 7
 homepage    : https://github.com/Python-PyQt/PyQt-builder
 upstreams   :
-    - https://pypi.debian.net/PyQt-builder/pyqt_builder-1.21.0.tar.gz : 673efa27237a81ffefc7d9a6419565600a129b4f4cf4d358c89a348b39b3a454
+    - https://pypi.debian.net/PyQt-builder/pyqt_builder-1.22.0.tar.gz : 7d1ca8bfa4f95460ff13f4e663efa78d35da3737aef67ba5fd051975d3fdb0f4
 summary     : The PEP 517 compliant PyQt build system
 description : |
     PyQt-builder is the PEP 517 compliant build system for PyQt and projects that extend PyQt. It extends the SIP build system and uses Qt's qmake, in conjunction with make, to perform the actual compilation and installation of extension modules.
