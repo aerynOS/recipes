@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libxfce4ui
+version     : "4.21.11"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/libxfce4ui/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/libxfce4ui/4.21/libxfce4ui-4.21.11.tar.xz : 5840905d6d6ac08ea0b9f9150278ac909cef9491893636e4c3add4f16f83af7b
+summary     : Widgets library for the Xfce desktop environment
+description : |
+    Widgets library for the Xfce desktop environment
+license     : GPL-2.0-only
+builddeps   :
+    - binary(msgfmt)
+    - binary(vapigen)
+    - pkgconfig(gobject-introspection-1.0)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libgtop-2.0)
+    - pkgconfig(libxfce4util-1.0)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(wayland-protocols)
+setup       : |
+    %patch -p1 -i %(pkgdir)/0001-libxfce4kbd-private-Add-shortcut-for-Whiskermenu.patch
+    %meson \
+      -Dvala=enabled \
+      -Dvendor-info=aerynOS
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

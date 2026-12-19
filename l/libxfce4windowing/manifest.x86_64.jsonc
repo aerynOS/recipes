@@ -54,6 +54,7 @@
 				"/usr/share/locale/eo/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/es/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/et/LC_MESSAGES/libxfce4windowing.mo",
+				"/usr/share/locale/eu/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/fi/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/fr/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/ga/LC_MESSAGES/libxfce4windowing.mo",
@@ -68,8 +69,10 @@
 				"/usr/share/locale/ka/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/kk/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/libxfce4windowing.mo",
+				"/usr/share/locale/la/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/lo/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/lt/LC_MESSAGES/libxfce4windowing.mo",
+				"/usr/share/locale/lv/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/nb/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/nl/LC_MESSAGES/libxfce4windowing.mo",
 				"/usr/share/locale/oc/LC_MESSAGES/libxfce4windowing.mo",
@@ -158,6 +161,6 @@
 		}
 	},
 	"source-name": "libxfce4windowing",
-	"source-release": "1",
-	"source-version": "4.20.7"
+	"source-release": "2",
+	"source-version": "4.21.0"
 }

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : garcon
+version     : "4.21.1"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/garcon/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/garcon/4.21/garcon-4.21.1.tar.xz : 3b392d32b2b8593e7c667787b97e22a4b8d4e365b3a35e70995c991a8aa7b1fe
+summary     : Freedesktop.org compliant menu library
+description : |
+    Freedesktop.org compliant menu library
+license     : GPL-2.0-only
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gobject-introspection-1.0)
+    - pkgconfig(libxfce4ui-2)
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

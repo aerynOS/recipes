@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-docklike-plugin
+version     : "0.5.1"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-docklike-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-docklike-plugin/0.5/xfce4-docklike-plugin-0.5.1.tar.xz : 9d7b355c2be37fb0a73b77b4ed75f092d23c012a67b102c9f847c55ddc3095df
+summary     : Modern, minimalist taskbar for the Xfce panel
+description : |
+    Modern, minimalist taskbar for the Xfce panel
+license     : GPL-3.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(cairo)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(gtk-layer-shell-0)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfce4windowing-0)
+    - pkgconfig(libxfce4windowingui-0)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dwayland=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

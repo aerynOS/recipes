@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : mousepad
+version     : "0.7.0"
+release     : 1
+homepage    : https://docs.xfce.org/apps/mousepad/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/mousepad/0.7/mousepad-0.7.0.tar.xz : e86c59feb08126d4cace368432c16b2dee8e519aaca8a9d2b409ae1cdd200802
+summary     : Simple text editor for the Xfce desktop environment
+description : |
+    Simple text editor for the Xfce desktop environment
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gspell-1)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(gtksourceview-4)
+    - pkgconfig(libxfce4kbd-private-3)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(polkit-gobject-1)
+setup       : |
+    %meson \
+      -Dgtksourceview4=enabled \
+      -Dgspell-plugin=enabled \
+      -Dshortcuts-plugin=enabled \
+      -Dpolkit=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

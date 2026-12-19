@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jared Cervantes <jared@jaredcervantes.com>
+Date: Tue, 15 Dec 2026 19:20:00 -0500
+Subject: [PATCH] Use libdisplay-info fork supporting 0.4
+
+Use the PolyMeilex libdisplay-info-rs fork with libdisplay-info 0.4
+support.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-16
+---
+ Cargo.lock | 9 +++------
+ Cargo.toml | 3 +++
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index e5a73d2..da54d9f 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1331,8 +1331,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ [[package]]
+ name = "libdisplay-info"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "59fd96dbb2381ff31f314f07accbdf8550febdcc5cd8761ecaf7c1763361c359"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "bitflags",
+  "libc",
+@@ -1344,8 +1343,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-derive"
+ version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8dc2c710cf5819e91220a446d9e64acc6814386cc22c509c3f0df83c0b874a98"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -1355,8 +1353,7 @@ dependencies = [
+ [[package]]
+ name = "libdisplay-info-sys"
+ version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26590d55b8819f9c6b0d95d9d12dc9edbfd1f2413e88814a33b631ac049bb51f"
++source = "git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4#a2890463af474e4ec3f0037d54d53caba2b9f38b"
+ dependencies = [
+  "semver",
+  "system-deps 7.0.8",
+diff --git a/Cargo.toml b/Cargo.toml
+index f05f2b8..c428b1d 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -194,3 +194,6 @@ dev = [
+     "winit",
+     "x11",
+ ]
++
++[patch.crates-io]
++libdisplay-info = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", branch = "libdisplay-0.4" }

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-clipman-plugin
+version     : "1.7.0"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-clipman-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-clipman-plugin/1.7/xfce4-clipman-plugin-1.7.0.tar.xz : 903302c3070a951d44ee17a84fa3cf21d36c6787678af8fbfc79e469fd00cb46
+summary     : Clipboard manager for the Xfce panel
+description : |
+    Clipboard manager for the Xfce panel
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - binary(wayland-scanner)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libqrencode)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wlr-protocols)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dwayland=enabled \
+      -Dxtst=disabled \
+      -Dqrencode=enabled \
+      -Dtests=false
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

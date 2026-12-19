@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libxfce4windowing
-version     : "4.20.7"
-release     : 1
+version     : "4.21.0"
+release     : 2
 homepage    : https://docs.xfce.org/xfce/libxfce4windowing/start
 upstreams   :
-    - https://archive.xfce.org/src/xfce/libxfce4windowing/4.20/libxfce4windowing-4.20.7.tar.bz2 : 01320b279648ab5b13263f8d260bc5958be599e1eaac77c4503598dfcf96c8bb
+    - https://archive.xfce.org/src/xfce/libxfce4windowing/4.21/libxfce4windowing-4.21.0.tar.xz : 67a8d52785971a4e7c080a9f0e6ff8704d270195c80770518b2878d542ac41a1
 summary     : A windowing concept abstraction library
 description : |
     Libxfce4windowing is an abstraction library that attempts to present
