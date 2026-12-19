@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : docker-dash
-version     : "0.1.4"
-release     : 1
+version     : "0.1.5"
+release     : 2
 homepage    : https://github.com/GustavoCaso/docker-dash
 upstreams   :
-    - https://github.com/GustavoCaso/docker-dash/archive/refs/tags/v0.1.4.zip : 92a3a4d165dae2ea9ed39f098e4f883f9c776384a60307929bea4273837a201b
+    - https://github.com/GustavoCaso/docker-dash/archive/refs/tags/v0.1.5.zip : dd4f7b3778f0b974e03ac2c4d376906b97e2216662a4ee0323591c4eac386323
 summary     : A comprehensive TUI management tool for Docker containers
 description : |
     A keyboard-focused Docker dashboard for the terminal.
