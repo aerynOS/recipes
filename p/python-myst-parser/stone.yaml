@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-myst-parser
-version     : "5.2.0"
-release     : 6
+version     : "5.2.1"
+release     : 7
 homepage    : https://github.com/executablebooks/MyST-Parser
 upstreams   :
-    - https://pypi.debian.net/myst-parser/myst_parser-5.2.0.tar.gz : 749cc02793f2be6b984b0b59b1fe33b6ed61d77644499b85db436d0d20117fa4
+    - https://pypi.debian.net/myst-parser/myst_parser-5.2.1.tar.gz : abafc07e5ed7f78f1fe4d47281bbae5a0fcce28adeb5ba751203a0f38214fc09
 summary     : extended commonmark compliant parser
 description : |
     An extended commonmark compliant parser, with bridges to docutils/sphinx
