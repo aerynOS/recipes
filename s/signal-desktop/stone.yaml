@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : signal-desktop
-version     : "8.38.0"
-release     : 37
+version     : "8.39.3"
+release     : 38
 homepage    : https://signal.org
 upstreams   :
-    - https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v8.38.0.tar.gz : 29390109faae1f8b4c7a20220e0f1879b79d7559f12d70701285965d751deffc
+    - https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v8.39.3.tar.gz : 9b0fca8795c8e282a0d90034b23ddd9ef5d5a6d6912b2e4fbebf7955befc7e45
 summary     : A private messenger for Windows, macOS, and Linux
 description : |
     Signal Desktop links with Signal on Android or iOS and lets you message from your Windows, macOS, and Linux computers.
