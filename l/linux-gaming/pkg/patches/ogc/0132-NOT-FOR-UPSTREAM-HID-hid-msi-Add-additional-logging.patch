@@ -1,7 +1,7 @@
-From 63acbb11e1ea18cd91503e59da343883e0f9b813 Mon Sep 17 00:00:00 2001
+From 7eeb55054cf6c8c8889b2ec5b9b7c1aba6545881 Mon Sep 17 00:00:00 2001
 From: Kyle Gospodnetich <me@kylegospodneti.ch>
 Date: Wed, 7 Oct 2026 01:27:15 -0700
-Subject: [PATCH 132/232] [NOT-FOR-UPSTREAM] HID: hid-msi: Add additional
+Subject: [PATCH 132/276] [NOT-FOR-UPSTREAM] HID: hid-msi: Add additional
  logging
 
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>

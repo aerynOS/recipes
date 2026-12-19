@@ -1,7 +1,7 @@
-From 965d9feb4db65b10971453bb3f480888d5146af8 Mon Sep 17 00:00:00 2001
+From 9b37d441b17c960248eb714750d3281831de464c Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Fri, 14 Aug 2026 11:06:50 +0200
-Subject: [PATCH 129/232] [FROM-ML] PCI: Add quirk for ID mutation of MSI Claw
+Subject: [PATCH 129/276] [FROM-ML] PCI: Add quirk for ID mutation of MSI Claw
  A8 cardreader
 
 Derek reports a lockup on resume of the MSI Claw A8 if a card is inserted

@@ -1,7 +1,7 @@
-From cd052ab049cff9956919966e92e748e24ae53ad5 Mon Sep 17 00:00:00 2001
+From 35fd210c1c3a889d8160412b4e891b009f7a6a2c Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 11 May 2025 22:44:27 +0200
-Subject: [PATCH 122/232] [FROM-ML] platform/x86: msi-wmi-platform: Restore fan
+Subject: [PATCH 122/276] [FROM-ML] platform/x86: msi-wmi-platform: Restore fan
  curves on PWM disable and unload
 
 MSI software is a bit weird in that even when the manual fan curve is

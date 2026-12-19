@@ -1,7 +1,7 @@
-From 1057f306067f43cfd11cc860ad665bbba15cf030 Mon Sep 17 00:00:00 2001
+From fb297c6867fc85251177111ec4b1984373fb37e0 Mon Sep 17 00:00:00 2001
 From: Antheas Kapenekakis <lkml@antheas.dev>
 Date: Sun, 11 May 2025 22:44:26 +0200
-Subject: [PATCH 121/232] [FROM-ML] platform/x86: msi-wmi-platform: Update
+Subject: [PATCH 121/276] [FROM-ML] platform/x86: msi-wmi-platform: Update
  header text
 
 Update copyright information in the header and specify

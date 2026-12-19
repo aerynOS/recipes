@@ -1,7 +1,7 @@
-From 0e966683bb75f9a6ee2a00770f1ab9455b05e55c Mon Sep 17 00:00:00 2001
+From 745bcb1312910ee8262c6c4d1b1b7da5f9729d1e Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Mon, 3 Aug 2026 15:16:11 -0700
-Subject: [PATCH 125/232] [FROM-ML] platform/x86: msi-wmi-platform: terminate
+Subject: [PATCH 125/276] [FROM-ML] platform/x86: msi-wmi-platform: terminate
  msi_quirks DMI table
 
 The msi_quirks table lacks a terminating empty entry so it crashes the

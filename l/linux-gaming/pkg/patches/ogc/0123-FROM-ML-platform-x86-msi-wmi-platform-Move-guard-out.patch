@@ -1,7 +1,7 @@
-From c4b75bf3b7c12d4b8b2b8f2dafb79d2ad6474db3 Mon Sep 17 00:00:00 2001
+From 367cb07ae28cbf030da990bd1cc0f8cc2bbc7c16 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 3 Aug 2026 15:16:09 -0700
-Subject: [PATCH 123/232] [FROM-ML] platform/x86: msi-wmi-platform: Move guard
+Subject: [PATCH 123/276] [FROM-ML] platform/x86: msi-wmi-platform: Move guard
  out of switch in platform_write()
 
 The ML patch set uses a guard within a switch case that violates cleanup
