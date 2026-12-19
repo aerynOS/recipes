@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-pyyaml
-version     : "6.0.4"
-release     : 8
+version     : "6.0.5"
+release     : 9
 homepage    : https://pyyaml.org/
 upstreams   :
-    - https://pypi.debian.net/PyYAML/pyyaml-6.0.4.tar.gz : e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a
+    - https://pypi.debian.net/PyYAML/pyyaml-6.0.5.tar.gz : 0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4
 summary     : Python YAML framework
 description : |
     PyYAML is a full-featured YAML framework for the Python programming language.
