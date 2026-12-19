@@ -1,18 +1,18 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2025 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-webencodings
-version     : "0.5.1"
-release     : 4
-homepage    : https://github.com/gsnedders/python-webencodings
+version     : "0.6.1"
+release     : 5
+homepage    : https://github.com/CourtBouillon/webencodings
 upstreams   :
-    - https://github.com/gsnedders/python-webencodings/archive/v0.5.1.tar.gz : 082367f568a7812aa5f6922ffe3d9d027cd83829dc32bcaac4c874eeed618000
+    - https://pypi.debian.net/webencodings/webencodings-0.6.1.tar.gz : 565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910
 summary     : Character encoding for the web
 description : |
     Character encoding for the web
 license     : BSD-3-Clause
 builddeps   :
-    - python(setuptools)
+    - python(flit-core)
 rundeps     :
     - python-libs
 build       : |

@@ -4,32 +4,25 @@
 	"packages": {
 		"python-webencodings": {
 			"build-depends": [
-				"python(setuptools)"
+				"python(flit-core)"
 			],
 			"depends": [
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/webencodings-0.5.1.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/webencodings-0.5.1.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/webencodings-0.5.1.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/webencodings-0.5.1.dist-info/licenses/LICENSE",
-				"/usr/lib/python3.14/site-packages/webencodings-0.5.1.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/webencodings-0.6.1.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/webencodings-0.6.1.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/webencodings-0.6.1.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/webencodings-0.6.1.dist-info/licenses/LICENSE",
 				"/usr/lib/python3.14/site-packages/webencodings/__init__.py",
 				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/__init__.cpython-314.pyc",
+				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/custom.cpython-314.opt-1.pyc",
+				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/custom.cpython-314.pyc",
 				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/labels.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/labels.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/mklabels.cpython-314.opt-1.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/mklabels.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/tests.cpython-314.opt-1.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/tests.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/x_user_defined.cpython-314.opt-1.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/__pycache__/x_user_defined.cpython-314.pyc",
-				"/usr/lib/python3.14/site-packages/webencodings/labels.py",
-				"/usr/lib/python3.14/site-packages/webencodings/mklabels.py",
-				"/usr/lib/python3.14/site-packages/webencodings/tests.py",
-				"/usr/lib/python3.14/site-packages/webencodings/x_user_defined.py"
+				"/usr/lib/python3.14/site-packages/webencodings/custom.py",
+				"/usr/lib/python3.14/site-packages/webencodings/labels.py"
 			],
 			"name": "python-webencodings",
 			"provides": [
@@ -38,6 +31,6 @@
 		}
 	},
 	"source-name": "python-webencodings",
-	"source-release": "4",
-	"source-version": "0.5.1"
+	"source-release": "5",
+	"source-version": "0.6.1"
 }
