@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : uv
-version     : "0.13.10"
-release     : 17
+version     : "0.14.0"
+release     : 18
 homepage    : https://docs.astral.sh/uv/
 upstreams   :
-    - https://github.com/astral-sh/uv/releases/download/0.13.10/source.tar.gz : c74718c9167796fbb82956637e4b162303b3e10d275c3056276c6143dab713fa
+    - https://github.com/astral-sh/uv/releases/download/0.14.0/source.tar.gz : 19b0137ea0cd936d640eb62ea5c1666515bba457eb234f5777e6f5c86b05ca5a
 summary     : An extremely fast Python package and project manager, written in Rust.
 description : |
     An extremely fast Python package and project manager, written in Rust.
