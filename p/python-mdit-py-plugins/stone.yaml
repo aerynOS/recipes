@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-mdit-py-plugins
-version     : "0.7.0"
-release     : 6
+version     : "0.8.0"
+release     : 7
 homepage    : https://github.com/executablebooks/mdit-py-plugins
 upstreams   :
     # The pypi source doesn't include the tests https://github.com/executablebooks/mdit-py-plugins/issues/97
-    - https://github.com/executablebooks/mdit-py-plugins/archive/refs/tags/v0.7.0.tar.gz : 81fac1e870ae6a2cf8c7cbe9dfb6bf906a5eaafe5902497ca4b1b7c459e8ee65
+    - https://github.com/executablebooks/mdit-py-plugins/archive/refs/tags/v0.8.0.tar.gz : c8afd85f190ded191af7033aadbcb32e5a9ee6a58c783778f5c61bf4cf9219f2
 summary     : Collection of core plugins for markdown-it-py
 description : |
     Collection of core plugins for markdown-it-py
@@ -20,9 +20,6 @@ rundeps     :
 #     - python(markdown-it-py)
 #     - python(pytest)
 # TODO: Needs python-pytest-regressions for tests
-setup       : |
-    # Workaround for flit-core 4
-    %patch %(pkgdir)/flit-core-4.patch
 build       : |
     %pyproject_build
 install     : |

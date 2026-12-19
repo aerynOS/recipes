@@ -11,10 +11,10 @@
 				"python-libs"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.7.0.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.7.0.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.7.0.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.7.0.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.8.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.8.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.8.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/mdit_py_plugins-0.8.0.dist-info/licenses/LICENSE",
 				"/usr/lib/python3.14/site-packages/mdit_py_plugins/__init__.py",
 				"/usr/lib/python3.14/site-packages/mdit_py_plugins/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/mdit_py_plugins/__pycache__/__init__.cpython-314.pyc",
@@ -161,6 +161,6 @@
 		}
 	},
 	"source-name": "python-mdit-py-plugins",
-	"source-release": "6",
-	"source-version": "0.7.0"
+	"source-release": "7",
+	"source-version": "0.8.0"
 }
