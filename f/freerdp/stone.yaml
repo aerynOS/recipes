@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : freerdp
-version     : "3.34.2"
-release     : 47
+version     : "3.35.0"
+release     : 48
 homepage    : https://www.freerdp.com
 upstreams   :
     # TODO: Switch back to source archive
-    - https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.34.2.tar.gz : 257b0a89562166adc3e752a2425a4e26dead741f2eaed8afefb741c8f631d187
+    - https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.35.0.tar.gz : 9434c15d96864f2e5693750bf87093c1fba29f89476d4bb61a5702d5955938f8
 summary     : FreeRDP is a free remote desktop protocol library and clients
 description : |
     FreeRDP is a free implementation of the Remote Desktop Protocol (RDP), released
@@ -47,7 +47,7 @@ builddeps   :
     - pkgconfig(xkbfile)
     - pkgconfig(xrandr)
     - pkgconfig(xv)
-    # TODO: uriparser, heimdal-krb5 (?)
+    # TODO: libsmb2, uriparser, heimdal-krb5 (?)
 setup       : |
     %cmake \
       -DCMAKE_SKIP_INSTALL_RPATH=ON \

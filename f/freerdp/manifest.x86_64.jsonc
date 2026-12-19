@@ -160,6 +160,7 @@
 				"/usr/include/freerdp3/freerdp/channels/rdpdr.h",
 				"/usr/include/freerdp3/freerdp/channels/rdpear.h",
 				"/usr/include/freerdp3/freerdp/channels/rdpecam.h",
+				"/usr/include/freerdp3/freerdp/channels/rdpeci.h",
 				"/usr/include/freerdp3/freerdp/channels/rdpei.h",
 				"/usr/include/freerdp3/freerdp/channels/rdpemsc.h",
 				"/usr/include/freerdp3/freerdp/channels/rdpewa.h",
@@ -206,6 +207,7 @@
 				"/usr/include/freerdp3/freerdp/codec/bulk.h",
 				"/usr/include/freerdp3/freerdp/codec/clear.h",
 				"/usr/include/freerdp3/freerdp/codec/color.h",
+				"/usr/include/freerdp3/freerdp/codec/decode_result.h",
 				"/usr/include/freerdp3/freerdp/codec/dsp.h",
 				"/usr/include/freerdp3/freerdp/codec/h264.h",
 				"/usr/include/freerdp3/freerdp/codec/interleaved.h",
@@ -461,17 +463,17 @@
 				"/usr/lib/freerdp3/proxy/libproxy-demo-plugin.so",
 				"/usr/lib/freerdp3/proxy/libproxy-dyn-channel-dump-plugin.so",
 				"/usr/lib/libfreerdp-client3.so.3",
-				"/usr/lib/libfreerdp-client3.so.3.34.2",
+				"/usr/lib/libfreerdp-client3.so.3.35.0",
 				"/usr/lib/libfreerdp-server-proxy3.so.3",
-				"/usr/lib/libfreerdp-server-proxy3.so.3.34.2",
+				"/usr/lib/libfreerdp-server-proxy3.so.3.35.0",
 				"/usr/lib/libfreerdp-server3.so.3",
-				"/usr/lib/libfreerdp-server3.so.3.34.2",
+				"/usr/lib/libfreerdp-server3.so.3.35.0",
 				"/usr/lib/libfreerdp-shadow-subsystem3.so.3",
-				"/usr/lib/libfreerdp-shadow-subsystem3.so.3.34.2",
+				"/usr/lib/libfreerdp-shadow-subsystem3.so.3.35.0",
 				"/usr/lib/libfreerdp-shadow3.so.3",
-				"/usr/lib/libfreerdp-shadow3.so.3.34.2",
+				"/usr/lib/libfreerdp-shadow3.so.3.35.0",
 				"/usr/lib/libfreerdp3.so.3",
-				"/usr/lib/libfreerdp3.so.3.34.2",
+				"/usr/lib/libfreerdp3.so.3.35.0",
 				"/usr/lib/libuwac0.so.0",
 				"/usr/lib/libuwac0.so.0.2.0",
 				"/usr/share/FreeRDP/images/test_icon.bmp",
@@ -542,9 +544,9 @@
 			],
 			"files": [
 				"/usr/lib/libwinpr-tools3.so.3",
-				"/usr/lib/libwinpr-tools3.so.3.34.2",
+				"/usr/lib/libwinpr-tools3.so.3.35.0",
 				"/usr/lib/libwinpr3.so.3",
-				"/usr/lib/libwinpr3.so.3.34.2"
+				"/usr/lib/libwinpr3.so.3.35.0"
 			],
 			"name": "libwinpr",
 			"provides": [
@@ -692,6 +694,6 @@
 		}
 	},
 	"source-name": "freerdp",
-	"source-release": "47",
-	"source-version": "3.34.2"
+	"source-release": "48",
+	"source-version": "3.35.0"
 }
