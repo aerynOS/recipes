@@ -2,18 +2,18 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vscode-bin
-version     : "1.151.0"
-release     : 59
+version     : "1.151.1"
+release     : 60
 homepage    : https://code.visualstudio.com/
 upstreams   :
-    - https://vscode.download.prss.microsoft.com/dbazure/download/stable/b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97/code-stable-x64-1797317908.tar.gz : ce460d23c1e556c9f14030c19fbd056ca0224f1028c05b8833fcd9933472eac2
-    - https://raw.githubusercontent.com/microsoft/vscode/b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97/resources/linux/code.desktop:
+    - https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/code-stable-x64-1797643138.tar.gz : c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255
+    - https://raw.githubusercontent.com/microsoft/vscode/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/resources/linux/code.desktop:
         hash: 2b36d3a8c70fcead5258dd0855be0782305b23a00448f0eef11ee4ea462193a0
         unpack: false
-    - https://raw.githubusercontent.com/microsoft/vscode/b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97/resources/linux/code-url-handler.desktop:
+    - https://raw.githubusercontent.com/microsoft/vscode/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/resources/linux/code-url-handler.desktop:
         hash: c361efa7e02fcad759ed80d2fbab67877f33219b981578af6fffaf18aeb12d9b
         unpack: false
-    - https://raw.githubusercontent.com/microsoft/vscode/b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97/resources/linux/code-workspace.xml:
+    - https://raw.githubusercontent.com/microsoft/vscode/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/resources/linux/code-workspace.xml:
         hash: 3af748dd6578a1775e8eb7248ba397b7e11840df2ea6ee234ff76fee3dc306cf
         unpack: false
 summary     : Visual Studio Code (vscode) - Editor for building and debugging modern web and cloud applications (official binary version)
