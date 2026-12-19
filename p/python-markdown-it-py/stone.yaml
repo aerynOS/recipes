@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-markdown-it-py
-version     : "4.3.0"
-release     : 6
+version     : "4.4.0"
+release     : 7
 homepage    : https://github.com/executablebooks/markdown-it-py
 upstreams   :
-    - https://pypi.debian.net/markdown-it-py/markdown_it_py-4.3.0.tar.gz : 91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa
+    - https://pypi.debian.net/markdown-it-py/markdown_it_py-4.4.0.tar.gz : fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503
 summary     : Markdown parser done right
 description : |
     Markdown parser, done right. 100% CommonMark support, extensions, syntax plugins & high speed.
