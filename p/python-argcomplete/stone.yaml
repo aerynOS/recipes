@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : python-argcomplete
-version     : "3.9.1"
-release     : 10
+version     : "3.9.3"
+release     : 11
 homepage    : https://kislyuk.github.io/argcomplete/
 upstreams   :
-    - https://pypi.debian.net/argcomplete/argcomplete-3.9.1.tar.gz : d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0
+    - https://pypi.debian.net/argcomplete/argcomplete-3.9.3.tar.gz : 4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138
 summary     : Argcomplete provides easy, extensible command line tab completion of arguments for your Python application.
 description : |
     Argcomplete provides easy, extensible command line tab completion of arguments for your Python application.
