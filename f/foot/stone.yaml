@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : foot
-version     : "1.28.0"
-release     : 7
+version     : "1.29.0"
+release     : 8
 homepage    : https://codeberg.org/dnkl/foot
 upstreams   :
-    - https://codeberg.org/dnkl/foot/archive/1.28.0.tar.gz : 4296be402b5684d049534598e69db92b918f92beac9dab76b585207045f0b037
+    - https://codeberg.org/dnkl/foot/archive/1.29.0.tar.gz : 52020beae63a66e747d8712e07d5dbf36c2133b04b7153dc53e1366f085a4e38
 summary     : The fast, lightweight and minimalistic Wayland terminal emulator.
 description : |
     The fast, lightweight and minimalistic Wayland terminal emulator.
