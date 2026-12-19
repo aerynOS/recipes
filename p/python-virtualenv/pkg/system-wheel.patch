@@ -8,20 +8,20 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Miro Hrončok <miro@hroncok.cz>
 ---
- src/virtualenv/run/__init__.py                     |  5 +++--
- src/virtualenv/seed/embed/base_embed.py            | 17 ++++++++++++++++-
- src/virtualenv/seed/embed/pip_invoke.py            |  1 +
- .../seed/embed/via_app_data/via_app_data.py        |  1 +
- src/virtualenv/seed/wheels/acquire.py              |  3 ++-
- src/virtualenv/seed/wheels/embed/__init__.py       |  3 +++
- src/virtualenv/util/path/_system_wheels.py         | 22 ++++++++++++++++++++++
+ src/virtualenv/run/__init__.py                         |  5 +++--
+ src/virtualenv/seed/embed/base_embed.py                | 17 ++++++++++++++++-
+ src/virtualenv/seed/embed/pip_invoke.py                |  1 +
+ src/virtualenv/seed/embed/via_app_data/via_app_data.py |  1 +
+ src/virtualenv/seed/wheels/acquire.py                  |  3 ++-
+ src/virtualenv/seed/wheels/embed/__init__.py           |  3 +++
+ src/virtualenv/util/path/_system_wheels.py             | 22 ++++++++++++++++++++++
  7 files changed, 48 insertions(+), 4 deletions(-)
 
 diff --git a/src/virtualenv/run/__init__.py b/src/virtualenv/run/__init__.py
-index 0585649..fe561ff 100644
+index c3f14e1..2bf7132 100644
 --- a/src/virtualenv/run/__init__.py
 +++ b/src/virtualenv/run/__init__.py
-@@ -281,8 +281,9 @@ def handle_extra_commands(options: VirtualEnvOptions) -> None:
+@@ -284,8 +284,9 @@ def handle_extra_commands(options: VirtualEnvOptions) -> None:
  
      """
      if options.upgrade_embed_wheels:
@@ -32,20 +32,20 @@ index 0585649..fe561ff 100644
 +        raise SystemExit(1)
  
  
- def build_parser_only(args: list[str] | None = None) -> VirtualEnvConfigParser:
+ def build_parser_only(args: Sequence[str] | None = None) -> VirtualEnvConfigParser:
 diff --git a/src/virtualenv/seed/embed/base_embed.py b/src/virtualenv/seed/embed/base_embed.py
-index a98efb6..3b6bb81 100644
+index 5de0175..b9f39f2 100644
 --- a/src/virtualenv/seed/embed/base_embed.py
 +++ b/src/virtualenv/seed/embed/base_embed.py
-@@ -18,6 +18,7 @@ from virtualenv.config.cli.parser import ExtendAction
- from virtualenv.seed.seeder import Seeder
+@@ -20,6 +20,7 @@ from virtualenv.seed.seeder import Seeder
  from virtualenv.seed.wheels import Version
  from virtualenv.seed.wheels.embed import MIN, OLDEST_SUPPORTED
+ from virtualenv.util.path import expand_home
 +from virtualenv.util.path._system_wheels import get_system_wheels_paths
  
  if TYPE_CHECKING:
      from argparse import ArgumentParser
-@@ -30,7 +31,7 @@ if TYPE_CHECKING:
+@@ -32,7 +33,7 @@ if TYPE_CHECKING:
  LOGGER: Final[logging.Logger] = logging.getLogger(__name__)  # simplint: ignore[module-variable-prefix]  # existing name
  #: Whether the bundled wheels are updated periodically when ``--no-periodic-update`` is not passed. Distributions
  #: patch this to ``False`` to let their package manager own the seed wheels, which is why it is a module constant.
@@ -54,11 +54,10 @@ index a98efb6..3b6bb81 100644
  
  
  class BaseEmbed(Seeder, ABC):
-@@ -79,6 +80,15 @@ class BaseEmbed(Seeder, ABC):
- 
+@@ -82,6 +83,15 @@ class BaseEmbed(Seeder, ABC):
          if not self.distribution_to_versions():
              self.enabled = False
-+ 
+ 
 +        if "embed" in (self.pip_version, self.setuptools_version, getattr(self, "wheel_version", None)):
 +            raise RuntimeError(
 +                "Embedded wheels are not available if virtualenv "
@@ -67,20 +66,21 @@ index a98efb6..3b6bb81 100644
 +                "version which uses the system-wide pip, setuptools "
 +                "and wheel wheels provided also by moss packages."
 +            )
- 
++
      def distribution_to_versions(self) -> dict[str, str]:
          """The versions of the distributions to seed, keyed by distribution name.
-@@ -133,6 +143,7 @@ class BaseEmbed(Seeder, ABC):
-             the remedies
+ 
+@@ -131,6 +141,7 @@ class BaseEmbed(Seeder, ABC):
+         :returns: ``None`` for a supported target, otherwise a message naming the target and the minimum version
  
          """
 +        return None  # Moss-provided wheels support any Python version
          if interpreter.version_info[:2] >= OLDEST_SUPPORTED:
              return None
          target = f"{interpreter.version_info.major}.{interpreter.version_info.minor}"
-@@ -225,6 +236,10 @@ class BaseEmbed(Seeder, ABC):
+@@ -219,6 +230,10 @@ class BaseEmbed(Seeder, ABC):
              raise ArgumentTypeError(msg)
-         return Path(value)
+         return Path(expand_home(value))
  
 +    def insert_system_wheels_paths(self, creator):
 +        system_wheels_paths = get_system_wheels_paths(creator.interpreter)
@@ -90,7 +90,7 @@ index a98efb6..3b6bb81 100644
  def _seed_version(value: str) -> str:
      try:
 diff --git a/src/virtualenv/seed/embed/pip_invoke.py b/src/virtualenv/seed/embed/pip_invoke.py
-index 604ae83..2faea51 100644
+index 7512abb..c5c8b5d 100644
 --- a/src/virtualenv/seed/embed/pip_invoke.py
 +++ b/src/virtualenv/seed/embed/pip_invoke.py
 @@ -75,6 +75,7 @@ class PipInvoke(BaseEmbed):
@@ -102,22 +102,22 @@ index 604ae83..2faea51 100644
          with self.get_pip_install_cmd(creator.exe, for_py_version) as cmd:
              record_names: Final[list[str]] = self._detach_links(creator)
 diff --git a/src/virtualenv/seed/embed/via_app_data/via_app_data.py b/src/virtualenv/seed/embed/via_app_data/via_app_data.py
-index 9548878..99c03c9 100644
+index 58b6433..3637475 100644
 --- a/src/virtualenv/seed/embed/via_app_data/via_app_data.py
 +++ b/src/virtualenv/seed/embed/via_app_data/via_app_data.py
-@@ -109,6 +109,7 @@ class FromAppData(BaseEmbed):
+@@ -110,6 +110,7 @@ class FromAppData(BaseEmbed):
          """
          if not self.enabled:
              return
 +        self.insert_system_wheels_paths(creator)
          with self._get_seed_wheels(creator) as name_to_whl:
              installer_class = self.installer_class(name_to_whl["pip"].version_tuple if "pip" in name_to_whl else None)
-             exceptions = {}
+             # Older copy images listed bytecode beside its source in RECORD.
 diff --git a/src/virtualenv/seed/wheels/acquire.py b/src/virtualenv/seed/wheels/acquire.py
-index 5036ab0..068c2b9 100644
+index 12e8591..91e4cf2 100644
 --- a/src/virtualenv/seed/wheels/acquire.py
 +++ b/src/virtualenv/seed/wheels/acquire.py
-@@ -91,12 +91,13 @@ def get_wheel(  # ruff:ignore[too-many-arguments]
+@@ -93,12 +93,13 @@ def get_wheel(  # ruff:ignore[too-many-arguments]
  
      if download and wheel is None and version != Version.embed:
          # 2. download from the internet
@@ -133,10 +133,10 @@ index 5036ab0..068c2b9 100644
                  to_folder=app_data.house,
                  env=env,
 diff --git a/src/virtualenv/seed/wheels/embed/__init__.py b/src/virtualenv/seed/wheels/embed/__init__.py
-index 7c10f1a..5685836 100644
+index 825e940..4ae6404 100644
 --- a/src/virtualenv/seed/wheels/embed/__init__.py
 +++ b/src/virtualenv/seed/wheels/embed/__init__.py
-@@ -62,6 +62,8 @@ MIN: Final[str] = next(iter(BUNDLE_SUPPORT))
+@@ -58,6 +58,8 @@ MIN: Final[str] = next(iter(BUNDLE_SUPPORT))
  def _release_tuple(version: str) -> tuple[int, ...]:
      return tuple(int(part) for part in version.split("."))
  
@@ -145,7 +145,7 @@ index 7c10f1a..5685836 100644
  
  # oldest target Python version virtualenv still bundles seed wheels for; anything below this has no embedded pip
  #: The oldest Python version bundled wheels support, as a release tuple.
-@@ -93,6 +95,7 @@ def get_embed_wheel(distribution: str, for_py_version: str | None) -> Wheel | No
+@@ -87,6 +89,7 @@ def get_embed_wheel(distribution: str, for_py_version: str | None) -> Wheel | No
      :raises RuntimeError: if the bundled wheel on disk fails SHA-256 verification.
  
      """
