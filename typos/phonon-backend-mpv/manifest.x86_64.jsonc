@@ -1,0 +1,15 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"phonon-backend-mpv": {
+			"files": [
+				"/usr/share/doc/phonon-backend-mpv/README"
+			],
+			"name": "phonon-backend-mpv"
+		}
+	},
+	"source-name": "phonon-backend-mpv",
+	"source-release": "6",
+	"source-version": "0.1.0"
+}

@@ -1,9 +1,0 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
-# SPDX-License-Identifier: MPL-2.0
-
-releases:
-  id: 229047
-  rss: https://invent.kde.org/libraries/phonon/-/tags?format=atom
-security:
-  # Last checked 2025-02-22
-  cpe: ~
