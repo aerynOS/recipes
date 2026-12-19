@@ -15,12 +15,13 @@
 			],
 			"files": [
 				"/usr/bin/typer",
-				"/usr/lib/python3.14/site-packages/typer-0.29.3.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/typer-0.29.3.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/typer-0.29.3.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/typer-0.29.3.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/typer-0.29.3.dist-info/licenses/LICENSE",
+				"/usr/lib/python3.14/site-packages/typer-0.29.5.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/typer-0.29.5.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/typer-0.29.5.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/typer-0.29.5.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/typer-0.29.5.dist-info/licenses/LICENSE",
 				"/usr/lib/python3.14/site-packages/typer/.agents/skills/typer/SKILL.md",
+				"/usr/lib/python3.14/site-packages/typer/.agents/skills/typer/references/upgrading.md",
 				"/usr/lib/python3.14/site-packages/typer/__init__.py",
 				"/usr/lib/python3.14/site-packages/typer/__main__.py",
 				"/usr/lib/python3.14/site-packages/typer/__pycache__/__init__.cpython-314.opt-1.pyc",
@@ -135,6 +136,6 @@
 		}
 	},
 	"source-name": "python-typer",
-	"source-release": "11",
-	"source-version": "0.29.3"
+	"source-release": "12",
+	"source-version": "0.29.5"
 }
