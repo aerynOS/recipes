@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : protobuf
-version     : "37.0"
-release     : 20
+version     : "37.1"
+release     : 21
 homepage    : https://github.com/protocolbuffers/protobuf
 upstreams   :
-    - https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz : d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d
+    - https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz : 860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61
 summary     : Protocol Buffers - Google's data interchange format
 description : |
     Protocol Buffers - Google's data interchange format
