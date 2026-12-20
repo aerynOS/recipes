@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libzen
-version     : "0.4.41"
-release     : 1
+version     : "0.4.42"
+release     : 2
 homepage    : https://github.com/MediaArea/ZenLib
 upstreams   :
-    - https://github.com/MediaArea/ZenLib/archive/refs/tags/v0.4.41.tar.gz : 45d5173fa0278f5264daa6836ae297aa303984482227d00b35c4f03929494c8f
+    - https://github.com/MediaArea/ZenLib/archive/refs/tags/v0.4.42.tar.gz : e197cd1701b3d1709295fed46675e1a41751ac542531fdf2008b412f4d1b5c1b
 summary     : A shared C++ library for libmediainfo and mediainfo
 description : |
     A shared C++ library for libmediainfo and mediainfo.

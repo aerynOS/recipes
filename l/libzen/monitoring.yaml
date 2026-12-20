@@ -5,6 +5,7 @@ releases:
   id: 1810
   rss: https://github.com/MediaArea/ZenLib/releases.atom
 security:
+  # Last checked 2026-12-19
   cpe:
   - vendor: mediaarea
     product: zenlib

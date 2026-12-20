@@ -14,7 +14,7 @@
 			],
 			"files": [
 				"/usr/lib/libzen.so.0",
-				"/usr/lib/libzen.so.0.4.41"
+				"/usr/lib/libzen.so.0.4.42"
 			],
 			"name": "libzen",
 			"provides": [
@@ -73,6 +73,6 @@
 		}
 	},
 	"source-name": "libzen",
-	"source-release": "1",
-	"source-version": "0.4.41"
+	"source-release": "2",
+	"source-version": "0.4.42"
 }
