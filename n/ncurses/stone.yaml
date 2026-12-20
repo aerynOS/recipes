@@ -1,17 +1,16 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ncurses
-version     : "6.6-20261212"
-release     : 39
+version     : "6.6-20261219"
+release     : 40
 homepage    : https://invisible-island.net/ncurses/ncurses.html
 upstreams   :
-    - https://invisible-island.net/archives/ncurses/current/ncurses-6.6-20261212.tgz : 678c18df28195e2ddcd596ff96efffbc8f554f5649078ad82918c523d367a322
+    - https://invisible-island.net/archives/ncurses/current/ncurses-6.6-20261219.tgz : 8670bb022ac6db2691d1075808dc1697ebe36c01bbfeb89c5d8f47c600f409a6
 summary     : Console display library
 description : |
     The ncurses (new curses) library is a free software emulation of curses in System V Release 4.0 (SVr4), and more. It uses terminfo format, supports pads and color and multiple highlights and forms characters and function-key mapping, and has all the other SVr4-curses enhancements over BSD curses. SVr4 curses became the basis of X/Open Curses.
-license     :
-    - MIT
+license     : MIT
 emul32      : true
 builddeps   :
     - binary(tic)
