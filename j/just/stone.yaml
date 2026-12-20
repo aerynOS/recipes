@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : just
-version     : "1.59.0"
-release     : 17
+version     : "1.60.0"
+release     : 18
 homepage    : https://github.com/casey/just
 upstreams   :
-    - https://github.com/casey/just/archive/refs/tags/1.59.0.tar.gz : 20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa
+    - https://github.com/casey/just/archive/refs/tags/1.60.0.tar.gz : cafc7ad44e53829ff49b1c678a7c203490e209b54ba2285a76a76ae28531ef59
 summary     : just is a handy way to save and run project-specific commands.
 description : |
     just is a handy way to save and run project-specific commands.
