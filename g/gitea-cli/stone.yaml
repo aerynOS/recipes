@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gitea-cli
-version     : "2.2.0"
-release     : 6
+version     : "2.3.0"
+release     : 7
 homepage    : https://gitea.com/gitea/cli
 upstreams   :
-    - https://gitea.com/api/v1/repos/gitea/cli/archive/v2.2.0.tar.gz : 052483a18b1c9db50db323fe46482be9e7499bc6df63560b647992a9b09738ad
+    - https://gitea.com/api/v1/repos/gitea/cli/archive/v2.3.0.tar.gz : ec59eb0e8163bb396274e926427e246e75081d53a80007188e5a064e3a64f976
 summary     : The official command line tool for Gitea
 description : |
     The official command line tool for Gitea, replaces tea. The binary is called gt
