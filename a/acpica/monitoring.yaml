@@ -1,8 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 18
   rss: https://github.com/acpica/acpica/releases.atom
 security:
-  cpe: ~ # Last checked 2025-02-18
+  # No CPE found, last checked 2026-12-19
+  cpe: ~

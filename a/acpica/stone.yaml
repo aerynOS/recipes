@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 # https://github.com/acpica/acpica/issues/888
@@ -6,11 +6,11 @@
 # https://github.com/acpica/acpica/issues/883
 # https://github.com/acpica/acpica/issues/857
 name        : acpica
-version     : "20260930"
-release     : 4
+version     : "20261217"
+release     : 5
 homepage    : https://acpica.org
 upstreams   :
-    - https://github.com/open-acpica/acpica/releases/download/20260930/acpica-unix-20260930.tar.gz : aa18901b92e30749be0edc3081c8d550c61fce4fa37546fc6a65d367a4ae71a5
+    - https://github.com/open-acpica/acpica/releases/download/20261217/acpica-unix-20261217.tar.gz : 4befda42e8b2bcce932b144727bf9f77228b49ca5329bf24d5f271966fb7bac2
 summary     : ACPI tools, including Intel ACPI Source Language compiler
 description : |
     ACPI Component Architecture (ACPICA) is a reference implementation of the Advanced Configuration and Power Interface (ACPI) specification.
