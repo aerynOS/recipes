@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libmediainfo
-version     : "26.10"
-release     : 1
+version     : "26.12"
+release     : 2
 homepage    : https://mediaarea.net/en/MediaInfo
 upstreams   :
-    - https://github.com/MediaArea/MediaInfoLib/archive/refs/tags/v26.10.tar.gz : 3985db56d18d504b0852c1485cfa9dbaf2733876058e9b8dc1b1411ebeba225d
+    - https://github.com/MediaArea/MediaInfoLib/archive/refs/tags/v26.12.tar.gz : c0a8f0525e7c6bfdf6de86016ed3a40eda4fe89f13a5561f50abdd2236380b5d
 summary     : Shared library for MediaInfo
 description : |
     Shared library for MediaInfo, a convenient unified display of the most relevant technical and tag data for video and audio files.
@@ -14,6 +14,7 @@ license     : BSD-2-Clause
 builddeps   :
     - binary(pkg-config)
     - cmake(ZenLib)
+    - pkgconfig(libbrotlidec)
     - pkgconfig(libcurl)
     - pkgconfig(zlib)
 setup       : |

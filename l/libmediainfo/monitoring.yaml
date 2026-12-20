@@ -5,4 +5,5 @@ releases:
   id: 16249
   rss: https://github.com/MediaArea/MediaInfoLib/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-10-18)
+  # No CPE found, last checked 2026-10-18
+  cpe: ~

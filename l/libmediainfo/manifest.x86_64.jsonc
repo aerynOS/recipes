@@ -6,10 +6,12 @@
 			"build-depends": [
 				"binary(pkg-config)",
 				"cmake(ZenLib)",
+				"pkgconfig(libbrotlidec)",
 				"pkgconfig(libcurl)",
 				"pkgconfig(zlib)"
 			],
 			"depends": [
+				"soname(libbrotlidec.so.1(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcurl.so.4(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
@@ -20,7 +22,7 @@
 			],
 			"files": [
 				"/usr/lib/libmediainfo.so.0",
-				"/usr/lib/libmediainfo.so.0.2610.0"
+				"/usr/lib/libmediainfo.so.0.2612.0"
 			],
 			"name": "libmediainfo",
 			"provides": [
@@ -31,11 +33,13 @@
 			"build-depends": [
 				"binary(pkg-config)",
 				"cmake(ZenLib)",
+				"pkgconfig(libbrotlidec)",
 				"pkgconfig(libcurl)",
 				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"libmediainfo",
+				"pkgconfig(libbrotlidec)",
 				"pkgconfig(libcurl)",
 				"pkgconfig(libzen)",
 				"pkgconfig(zlib)"
@@ -62,6 +66,6 @@
 		}
 	},
 	"source-name": "libmediainfo",
-	"source-release": "1",
-	"source-version": "26.10"
+	"source-release": "2",
+	"source-version": "26.12"
 }
