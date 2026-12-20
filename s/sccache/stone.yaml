@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : sccache
-version     : "0.21.0"
-release     : 19
+version     : "0.22.0"
+release     : 20
 homepage    : https://github.com/mozilla/sccache
 upstreams   :
-    - https://github.com/mozilla/sccache/archive/refs/tags/v0.21.0.tar.gz : 9c4e1b4f0da88a35b4018141d8331535b538a662027d8138b39d1f8099df7027
+    - https://github.com/mozilla/sccache/archive/refs/tags/v0.22.0.tar.gz : 0ae6beb0d06d5816b2057edbb16febc497c55109859a8642b8549e2422a26d6c
 summary     : Sccache is a ccache-like tool. It is used as a compiler wrapper and avoids compilation when possible.
 description : |
     Sccache is a ccache-like tool. It is used as a compiler wrapper and avoids compilation when possible. Sccache has the capability to utilize caching in remote storage environments, including various cloud storage options, or alternatively, in local storage.
