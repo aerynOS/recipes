@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libigdgmm.so.12",
-				"/usr/lib/libigdgmm.so.12.10.0"
+				"/usr/lib/libigdgmm.so.12.11.0"
 			],
 			"name": "gmmlib",
 			"provides": [
@@ -108,6 +108,6 @@
 		}
 	},
 	"source-name": "gmmlib",
-	"source-release": "8",
-	"source-version": "22.10.2"
+	"source-release": "9",
+	"source-version": "22.11.0"
 }
