@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : qemu
-version     : "11.1.4"
-release     : 47
+version     : "11.2.0"
+release     : 48
 homepage    : https://www.qemu.org/
 upstreams   :
-    - https://download.qemu.org/qemu-11.1.4.tar.xz : 2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458
+    - https://download.qemu.org/qemu-11.2.0.tar.xz : baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5
 summary     :  A generic and open source machine emulator and virtualizer
 description : |
      A generic and open source machine emulator and virtualizer
@@ -154,6 +154,7 @@ packages    :
             - /usr/share/qemu/*.bin
             - /usr/share/qemu/*.bmp
             - /usr/share/qemu/*.rom
+            - /usr/share/qemu/hexagon*
             - /usr/share/qemu/keymaps/
 
     - "%(name)-audio-alsa":
