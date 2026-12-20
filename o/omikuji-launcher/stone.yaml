@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : omikuji-launcher
-version     : "0.23.1"
-release     : 8
+version     : "0.23.2"
+release     : 9
 homepage    : https://github.com/omikuji-launcher/omikuji
 upstreams   :
-    - https://github.com/omikuji-launcher/omikuji/archive/refs/tags/v0.23.1.tar.gz : 2236ea9d585296af13db3ffba4d84696b0d577df354fab60614c66b395b6c935
+    - https://github.com/omikuji-launcher/omikuji/archive/refs/tags/v0.23.2.tar.gz : aa1a45b81911508058b9db4978d4529a3a9e864433a0569a471d80dc2cbed91f
 summary     : A Qt/QML based games and apps launcher for Linux
 description : |
     A Qt/QML based games and apps launcher for Linux with wine/flatpak/native runners, Epic Games (Legendary), GOG (gogdl) and Gacha stores.
