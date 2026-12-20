@@ -4,12 +4,14 @@
 	"packages": {
 		"libpwquality": {
 			"build-depends": [
-				"binary(autopoint)",
 				"binary(tar)",
 				"cracklib-devel",
 				"pkgconfig(pam)",
 				"pkgconfig(python3)",
-				"python(setuptools)"
+				"python(build)",
+				"python(installer)",
+				"python(setuptools)",
+				"python(wheel)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -43,13 +45,16 @@
 				"/usr/share/locale/hi/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/hu/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/id/LC_MESSAGES/libpwquality.mo",
+				"/usr/share/locale/ie/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/it/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/ja/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/ka/LC_MESSAGES/libpwquality.mo",
+				"/usr/share/locale/kab/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/kk/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/km/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/kn/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/libpwquality.mo",
+				"/usr/share/locale/lv/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/ml/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/mr/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/nb/LC_MESSAGES/libpwquality.mo",
@@ -59,6 +64,7 @@
 				"/usr/share/locale/pl/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/pt/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/pt_BR/LC_MESSAGES/libpwquality.mo",
+				"/usr/share/locale/ro/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/ru/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/si/LC_MESSAGES/libpwquality.mo",
 				"/usr/share/locale/sk/LC_MESSAGES/libpwquality.mo",
@@ -90,12 +96,14 @@
 		},
 		"libpwquality-devel": {
 			"build-depends": [
-				"binary(autopoint)",
 				"binary(tar)",
 				"cracklib-devel",
 				"pkgconfig(pam)",
 				"pkgconfig(python3)",
-				"python(setuptools)"
+				"python(build)",
+				"python(installer)",
+				"python(setuptools)",
+				"python(wheel)"
 			],
 			"depends": [
 				"libpwquality"
@@ -113,12 +121,14 @@
 		},
 		"python-pwquality": {
 			"build-depends": [
-				"binary(autopoint)",
 				"binary(tar)",
 				"cracklib-devel",
 				"pkgconfig(pam)",
 				"pkgconfig(python3)",
-				"python(setuptools)"
+				"python(build)",
+				"python(installer)",
+				"python(setuptools)",
+				"python(wheel)"
 			],
 			"depends": [
 				"python-libs",
@@ -126,10 +136,10 @@
 				"soname(libpwquality.so.1(x86_64))"
 			],
 			"files": [
-				"/usr/lib/python3.14/site-packages/pwquality-1.4.5-py3.14.egg-info/PKG-INFO",
-				"/usr/lib/python3.14/site-packages/pwquality-1.4.5-py3.14.egg-info/SOURCES.txt",
-				"/usr/lib/python3.14/site-packages/pwquality-1.4.5-py3.14.egg-info/dependency_links.txt",
-				"/usr/lib/python3.14/site-packages/pwquality-1.4.5-py3.14.egg-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/pwquality-1.5.0.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/pwquality-1.5.0.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/pwquality-1.5.0.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/pwquality-1.5.0.dist-info/top_level.txt",
 				"/usr/lib/python3.14/site-packages/pwquality.cpython-314-x86_64-linux-gnu.so"
 			],
 			"name": "python-pwquality",
@@ -140,6 +150,6 @@
 		}
 	},
 	"source-name": "libpwquality",
-	"source-release": "6",
-	"source-version": "1.4.5"
+	"source-release": "7",
+	"source-version": "1.5.0"
 }
