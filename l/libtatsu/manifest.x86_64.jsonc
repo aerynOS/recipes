@@ -15,7 +15,7 @@
 			],
 			"files": [
 				"/usr/lib/libtatsu.so.0",
-				"/usr/lib/libtatsu.so.0.1.1"
+				"/usr/lib/libtatsu.so.0.2.0"
 			],
 			"name": "libtatsu",
 			"provides": [
@@ -45,6 +45,6 @@
 		}
 	},
 	"source-name": "libtatsu",
-	"source-release": "7",
-	"source-version": "1.1.1"
+	"source-release": "8",
+	"source-version": "1.2.0"
 }
