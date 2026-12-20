@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : systemd
-version     : "262.2"
-release     : 111
+version     : "262.3"
+release     : 112
 summary     : A System and Service Manager
 license     :
     - GPL-2.0-or-later
@@ -13,7 +13,7 @@ homepage    : http://www.freedesktop.org/wiki/Software/systemd
 description : |
     A System and Service Manager
 upstreams   :
-    - https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz : 116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f
+    - https://github.com/systemd/systemd/archive/refs/tags/v262.3.tar.gz : 38de09c2c225ba7c668ba766d5c5453445a9589db4ceb01a38ff8aa9fe7818b2
 builddeps   :
     - binary(bpftool)
     - binary(gcc)
