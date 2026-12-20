@@ -11,7 +11,7 @@
 			],
 			"files": [
 				"/usr/lib/libcbor.so.0.15",
-				"/usr/lib/libcbor.so.0.15.1"
+				"/usr/lib/libcbor.so.0.15.2"
 			],
 			"name": "libcbor",
 			"provides": [
@@ -65,6 +65,6 @@
 		}
 	},
 	"source-name": "libcbor",
-	"source-release": "9",
-	"source-version": "0.15.1"
+	"source-release": "10",
+	"source-version": "0.15.2"
 }
