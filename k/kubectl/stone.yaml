@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kubectl
-version     : "1.37.3"
-release     : 16
+version     : "1.38.0"
+release     : 17
 homepage    : https://kubernetes.io/
 upstreams   :
-    - https://github.com/kubernetes/kubernetes/archive/refs/tags/v1.37.3.tar.gz : e855a5151a209537df57e10c13eb07ab164e2fc50137a6649e99e5366bc0bb57
+    - https://github.com/kubernetes/kubernetes/archive/refs/tags/v1.38.0.tar.gz : 830b964b2f7a2c940c4f04dca24e15f2b47de40190f76d6a5be0e09dc8f949ac
 summary     : Command line interface for running commands against Kubernetes clusters
 description : |
     kubectl is a command line interface for running commands against Kubernetes clusters
