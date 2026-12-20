@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nghttp3
-version     : "1.19.0"
-release     : 9
+version     : "1.20.0"
+release     : 10
 upstreams   :
-    - https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.gz : 0dc9a55d38ca04c282524bfecdc5e31d393a4bb430200263dd06a87801a150af
+    - https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.gz : ecc01ef634268eddc7a6e817466aa919cb9b7695606ab2aaf5f19d67da38fdd7
 homepage    : https://nghttp2.org/nghttp3/
 license     : MIT
 summary     : HTTP/3 C Library
