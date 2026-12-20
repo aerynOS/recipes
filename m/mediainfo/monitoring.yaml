@@ -5,6 +5,7 @@ releases:
   id: 8240
   rss: https://github.com/MediaArea/MediaInfo/releases.atom
 security:
+  # Last checked 2026-12-19
   cpe:
   - vendor: mediaarea
     product: mediainfo
