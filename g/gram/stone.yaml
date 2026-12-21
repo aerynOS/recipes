@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gram
-version     : "3.7.0"
-release     : 15
+version     : "3.8.1"
+release     : 16
 homepage    : https://gram-editor.com/
 upstreams   :
-    - https://codeberg.org/GramEditor/gram/archive/3.7.0.tar.gz : 918337c7c776b8771bc4f69cd27c63eb5e33cfb87e62f6ed6de091a6fb350ca5
+    - https://codeberg.org/GramEditor/gram/archive/3.8.1.tar.gz : 1590f3ae893e90352c017154b1957a34e4295d20edac8823fa8c7af5a8890467
 summary     : A code editor for humanoid apes and grumpy toads
 description : |
     Gram is a powerful and modern source code editor.
@@ -19,22 +19,9 @@ networking  : true
 builddeps   :
     - binary(cmake)
     - binary(envsubst)
-    - binary(jq)
     - binary(make)
-    - pkgconfig(alsa)
-    - pkgconfig(fontconfig)
-    - pkgconfig(gl)
-    - pkgconfig(glib-2.0)
-    - pkgconfig(libcurl)
-    - pkgconfig(libdrm)
-    - pkgconfig(libelf)
-    - pkgconfig(libssl)
-    - pkgconfig(libzstd)
-    - pkgconfig(protobuf)
     - pkgconfig(sqlite3)
-    - pkgconfig(vulkan)
     - pkgconfig(wayland-client)
-    - pkgconfig(x11)
     - pkgconfig(xkbcommon)
     - pkgconfig(xkbcommon-x11)
     - libstdc++-devel
@@ -46,9 +33,6 @@ environment : |
     export CARGO_PROFILE_RELEASE_LTO="thin"
     export GRAM_UPDATE_EXPLANATION="Package updates are provided via moss"
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
-    export OPENSSL_NO_VENDOR=true
-    export RUST_FONTCONFIG_DLOPEN=1
-    export ZSTD_SYS_USE_PKG_CONFIG=1
 tuning      :
     - lto: false
 setup       : |

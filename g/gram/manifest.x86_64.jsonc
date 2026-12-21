@@ -6,23 +6,10 @@
 			"build-depends": [
 				"binary(cmake)",
 				"binary(envsubst)",
-				"binary(jq)",
 				"binary(make)",
 				"libstdc++-devel",
-				"pkgconfig(alsa)",
-				"pkgconfig(fontconfig)",
-				"pkgconfig(gl)",
-				"pkgconfig(glib-2.0)",
-				"pkgconfig(libcurl)",
-				"pkgconfig(libdrm)",
-				"pkgconfig(libelf)",
-				"pkgconfig(libssl)",
-				"pkgconfig(libzstd)",
-				"pkgconfig(protobuf)",
 				"pkgconfig(sqlite3)",
-				"pkgconfig(vulkan)",
 				"pkgconfig(wayland-client)",
-				"pkgconfig(x11)",
 				"pkgconfig(xkbcommon)",
 				"pkgconfig(xkbcommon-x11)"
 			],
@@ -36,8 +23,7 @@
 				"soname(libsqlite3.so.0(x86_64))",
 				"soname(libxcb.so.1(x86_64))",
 				"soname(libxkbcommon-x11.so.0(x86_64))",
-				"soname(libxkbcommon.so.0(x86_64))",
-				"soname(libzstd.so.1(x86_64))"
+				"soname(libxkbcommon.so.0(x86_64))"
 			],
 			"files": [
 				"/usr/bin/gram",
@@ -54,6 +40,6 @@
 		}
 	},
 	"source-name": "gram",
-	"source-release": "15",
-	"source-version": "3.7.0"
+	"source-release": "16",
+	"source-version": "3.8.1"
 }
