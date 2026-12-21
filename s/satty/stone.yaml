@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : satty
-version     : "0.23.0"
-release     : 3
+version     : "0.23.1"
+release     : 4
 homepage    : https://github.com/Satty-org/Satty
 upstreams   :
-    - https://github.com/Satty-org/Satty/archive/refs/tags/v0.23.0.tar.gz : 33ab13767010663762165f0130df9f11edf133e28e49f13bd7bc45cb02516a79
+    - https://github.com/Satty-org/Satty/archive/refs/tags/v0.23.1.tar.gz : 41c7b3848f7472edb10b1e81209ec2f3cba488698ceefd12e9a89fdb85f984dc
 summary     : Satty is a screenshot annotation tool inspired by Swappy and Flameshot.
 description : Satty is a screenshot annotation tool inspired by Swappy and Flameshot.
 license     : MPL-2.0
