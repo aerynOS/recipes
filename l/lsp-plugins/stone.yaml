@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lsp-plugins
-version     : "1.2.37"
-release     : 15
+version     : "1.2.38"
+release     : 16
 homepage    : https://lsp-plug.in
 upstreams   :
-    - https://github.com/sadko4u/lsp-plugins/releases/download/1.2.37/lsp-plugins-src-1.2.37.tar.gz : ae7f22b249b41a37db965229ae2ab7237330f83279369f9961277d8bf10d2df4
+    - https://github.com/sadko4u/lsp-plugins/releases/download/1.2.38/lsp-plugins-src-1.2.38.tar.gz : 85f1e6784b3f417551723f92eb03a0f8f3e697f990c8ca93bf9a0427bbe3b22c
 summary     : Linux Studio Plugins Project
 description : |
     Linux Studio Plugins Project
