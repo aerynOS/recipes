@@ -276,6 +276,7 @@
 				"/usr/share/locale/id/LC_MESSAGES/git.mo",
 				"/usr/share/locale/is/LC_MESSAGES/git.mo",
 				"/usr/share/locale/it/LC_MESSAGES/git.mo",
+				"/usr/share/locale/ja/LC_MESSAGES/git.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/git.mo",
 				"/usr/share/locale/pl/LC_MESSAGES/git.mo",
 				"/usr/share/locale/pt_BR/LC_MESSAGES/git.mo",
@@ -486,10 +487,12 @@
 				"/usr/share/man/man7/giteveryday.7",
 				"/usr/share/man/man7/gitfaq.7",
 				"/usr/share/man/man7/gitglossary.7",
+				"/usr/share/man/man7/gitmergeconflicts.7",
 				"/usr/share/man/man7/gitnamespaces.7",
 				"/usr/share/man/man7/gitpacking.7",
 				"/usr/share/man/man7/gitremote-helpers.7",
 				"/usr/share/man/man7/gitrevisions.7",
+				"/usr/share/man/man7/gitsecurityboundary.7",
 				"/usr/share/man/man7/gitsubmodules.7",
 				"/usr/share/man/man7/gittutorial-2.7",
 				"/usr/share/man/man7/gittutorial.7",
@@ -579,6 +582,7 @@
 				"/usr/share/git-gui/lib/logo.tcl",
 				"/usr/share/git-gui/lib/merge.tcl",
 				"/usr/share/git-gui/lib/mergetool.tcl",
+				"/usr/share/git-gui/lib/msgs/af.msg",
 				"/usr/share/git-gui/lib/msgs/bg.msg",
 				"/usr/share/git-gui/lib/msgs/de.msg",
 				"/usr/share/git-gui/lib/msgs/el.msg",
@@ -636,6 +640,7 @@
 			"files": [
 				"/usr/bin/gitk",
 				"/usr/share/bash-completion/completions/gitk",
+				"/usr/share/gitk/lib/msgs/af.msg",
 				"/usr/share/gitk/lib/msgs/bg.msg",
 				"/usr/share/gitk/lib/msgs/ca.msg",
 				"/usr/share/gitk/lib/msgs/de.msg",
@@ -660,6 +665,6 @@
 		}
 	},
 	"source-name": "git",
-	"source-release": "29",
-	"source-version": "2.56.1"
+	"source-release": "30",
+	"source-version": "2.98.0"
 }

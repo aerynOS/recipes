@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : git
-version     : "2.56.1"
-release     : 29
+version     : "2.98.0"
+release     : 30
 homepage    : https://git-scm.com
 upstreams   :
-    - https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.gz: fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761
+    - https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.gz: c11dc31fe699c007d646d1d109be63afceb6da1e0c33b71b6e0e7bab4b95bca7
 summary     : Fast, scalable, distributed revision control system
 description : |
     Git is a fast, scalable, distributed revision control system with an unusually rich command set that provides both high-level operations and full access to internals.
