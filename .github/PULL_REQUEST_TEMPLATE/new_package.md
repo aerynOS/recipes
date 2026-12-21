@@ -15,8 +15,8 @@ Resolves: #<!-- approved package request issue. If there is none, explain why un
 
 - [ ] Built with `just build` and installed with `moss` on the volatile stream, with no regressions or security/stability concerns
 - [ ] I have read and followed the [Package Addition Policy](https://github.com/aerynOS/recipes/blob/main/PACKAGING_POLICY.md) and the [Contributing Guidelines](https://aerynos.dev/packaging/). This is my own work or properly attributed.
-- [ ] I am willing to act as the primary maintainer for this package (optional but recommended)
-- [ ] Potentially worth highlighting in the Stream Update notes
+- [ ] I am willing to act as the primary maintainer for this package (optional but recommended).
+- [ ] Potentially worth highlighting in the Stream Update notes.
 
 #### Screenshot
 
