@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : fuzzel
-version     : "1.15.0"
-release     : 3
+version     : "1.15.1"
+release     : 4
 homepage    : https://codeberg.org/dnkl/fuzzel
 upstreams   :
-    - https://codeberg.org/dnkl/fuzzel/releases/download/1.15.0/fuzzel-1.15.0.tar.gz : 11bee600e19ee1638db592e41980445673224716fbedbd0213b25153325f4182
+    - https://codeberg.org/dnkl/fuzzel/releases/download/1.15.1/fuzzel-1.15.1.tar.gz : 4e2099d53c9944f0eb2565d61caee028fac4e2e79c049a822d4e2cd67998e912
 summary     : App launcher and fuzzy finder for Wayland, inspired by rofi and dmenu.
 description : |
     Fuzzel is a Wayland-native application launcher and fuzzy finder, inspired by rofi and dmenu.
