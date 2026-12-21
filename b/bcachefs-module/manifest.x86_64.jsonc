@@ -12,6 +12,7 @@
 				"linux-gaming-devel",
 				"linux-lts-devel",
 				"linux-stable-devel",
+				"rust-devel",
 				"sysbinary(bcachefs)"
 			],
 			"depends": [
@@ -20,8 +21,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/kernel/7.3.10-60.gaming/70-bcachefs-module-1.39.7.initrd",
-				"/usr/lib/modules/7.3.10-60.gaming/extra/fs/bcachefs/bcachefs.ko.zst"
+				"/usr/lib/kernel/7.3.11-61.gaming/70-bcachefs-module-1.40.2.initrd",
+				"/usr/lib/modules/7.3.11-61.gaming/extra/fs/bcachefs/bcachefs.ko.zst"
 			],
 			"name": "bcachefs-module-gaming"
 		},
@@ -35,6 +36,7 @@
 				"linux-gaming-devel",
 				"linux-lts-devel",
 				"linux-stable-devel",
+				"rust-devel",
 				"sysbinary(bcachefs)"
 			],
 			"depends": [
@@ -43,8 +45,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/kernel/6.18.70-57.lts/70-bcachefs-module-1.39.7.initrd",
-				"/usr/lib/modules/6.18.70-57.lts/extra/fs/bcachefs/bcachefs.ko.zst"
+				"/usr/lib/kernel/6.18.71-58.lts/70-bcachefs-module-1.40.2.initrd",
+				"/usr/lib/modules/6.18.71-58.lts/extra/fs/bcachefs/bcachefs.ko.zst"
 			],
 			"name": "bcachefs-module-lts"
 		},
@@ -58,6 +60,7 @@
 				"linux-gaming-devel",
 				"linux-lts-devel",
 				"linux-stable-devel",
+				"rust-devel",
 				"sysbinary(bcachefs)"
 			],
 			"files": [
@@ -75,6 +78,7 @@
 				"linux-gaming-devel",
 				"linux-lts-devel",
 				"linux-stable-devel",
+				"rust-devel",
 				"sysbinary(bcachefs)"
 			],
 			"depends": [
@@ -83,13 +87,13 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/kernel/7.3.10-83.stable/70-bcachefs-module-1.39.7.initrd",
-				"/usr/lib/modules/7.3.10-83.stable/extra/fs/bcachefs/bcachefs.ko.zst"
+				"/usr/lib/kernel/7.3.11-84.stable/70-bcachefs-module-1.40.2.initrd",
+				"/usr/lib/modules/7.3.11-84.stable/extra/fs/bcachefs/bcachefs.ko.zst"
 			],
 			"name": "bcachefs-module-stable"
 		}
 	},
 	"source-name": "bcachefs-module",
-	"source-release": "78",
-	"source-version": "1.39.7"
+	"source-release": "79",
+	"source-version": "1.40.2"
 }
