@@ -5,4 +5,5 @@ releases:
   id: 6472
   rss: ~
 security:
-  cpe: ~ # No known CPE. Checked 20230323
+  # No CPE found, last checked 2026-12-21
+  cpe: ~
