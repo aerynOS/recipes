@@ -80,6 +80,7 @@
 				"/usr/share/fish/man/man1/fish_git_prompt.1",
 				"/usr/share/fish/man/man1/fish_greeting.1",
 				"/usr/share/fish/man/man1/fish_hg_prompt.1",
+				"/usr/share/fish/man/man1/fish_hybrid_key_bindings.1",
 				"/usr/share/fish/man/man1/fish_indent.1",
 				"/usr/share/fish/man/man1/fish_is_root_user.1",
 				"/usr/share/fish/man/man1/fish_key_reader.1",
@@ -93,6 +94,7 @@
 				"/usr/share/fish/man/man1/fish_tab_title.1",
 				"/usr/share/fish/man/man1/fish_title.1",
 				"/usr/share/fish/man/man1/fish_update_completions.1",
+				"/usr/share/fish/man/man1/fish_user_key_bindings.1",
 				"/usr/share/fish/man/man1/fish_vcs_prompt.1",
 				"/usr/share/fish/man/man1/fish_vi_key_bindings.1",
 				"/usr/share/fish/man/man1/for.1",
@@ -271,6 +273,7 @@
 				"/usr/share/doc/fish/cmds/fish_git_prompt.html",
 				"/usr/share/doc/fish/cmds/fish_greeting.html",
 				"/usr/share/doc/fish/cmds/fish_hg_prompt.html",
+				"/usr/share/doc/fish/cmds/fish_hybrid_key_bindings.html",
 				"/usr/share/doc/fish/cmds/fish_indent.html",
 				"/usr/share/doc/fish/cmds/fish_is_root_user.html",
 				"/usr/share/doc/fish/cmds/fish_key_reader.html",
@@ -284,6 +287,7 @@
 				"/usr/share/doc/fish/cmds/fish_tab_title.html",
 				"/usr/share/doc/fish/cmds/fish_title.html",
 				"/usr/share/doc/fish/cmds/fish_update_completions.html",
+				"/usr/share/doc/fish/cmds/fish_user_key_bindings.html",
 				"/usr/share/doc/fish/cmds/fish_vcs_prompt.html",
 				"/usr/share/doc/fish/cmds/fish_vi_key_bindings.html",
 				"/usr/share/doc/fish/cmds/for.html",
@@ -372,6 +376,6 @@
 		}
 	},
 	"source-name": "fish",
-	"source-release": "29",
-	"source-version": "4.9.3"
+	"source-release": "30",
+	"source-version": "4.10.0"
 }
