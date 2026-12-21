@@ -96,6 +96,7 @@
 				"/usr/share/locale/lo/LC_MESSAGES/sushi.mo",
 				"/usr/share/locale/lt/LC_MESSAGES/sushi.mo",
 				"/usr/share/locale/lv/LC_MESSAGES/sushi.mo",
+				"/usr/share/locale/mi/LC_MESSAGES/sushi.mo",
 				"/usr/share/locale/mjw/LC_MESSAGES/sushi.mo",
 				"/usr/share/locale/ml/LC_MESSAGES/sushi.mo",
 				"/usr/share/locale/mr/LC_MESSAGES/sushi.mo",
@@ -144,6 +145,6 @@
 		}
 	},
 	"source-name": "sushi",
-	"source-release": "5",
-	"source-version": "51.2"
+	"source-release": "6",
+	"source-version": "51.3"
 }

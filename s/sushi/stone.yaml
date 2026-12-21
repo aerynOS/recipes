@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : sushi
-version     : "51.2"
-release     : 5
+version     : "51.3"
+release     : 6
 homepage    : https://gitlab.gnome.org/GNOME/sushi
 upstreams   :
-    - https://gitlab.gnome.org/GNOME/sushi/-/archive/51.2/sushi-51.2.tar.gz : 3e5aeda3fa5f7bb5e8a7fb000593d9f91795ce312e5bab1d7d78ab6cbba2377e
+    - https://gitlab.gnome.org/GNOME/sushi/-/archive/51.3/sushi-51.3.tar.gz : 27d10c20bd59a2d4ea25774f8b4c30e908097c89a69f36079396fd3937fd625f
 summary     : A file previewer for the GNOME desktop environment
 description : |
     A file previewer for the GNOME desktop environment
