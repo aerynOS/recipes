@@ -5,6 +5,7 @@ releases:
   id: 117
   rss: https://github.com/chriskohlhoff/asio/releases.atom
 security:
+  # Last checked 2026-12-21
   cpe:
   - vendor: asio
     product: cplusplus_library

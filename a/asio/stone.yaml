@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : asio
-version     : "1.38.2"
-release     : 2
+version     : "1.40.0"
+release     : 3
 homepage    : http://think-async.com/Asio
 upstreams   :
-    - https://downloads.sourceforge.net/asio/asio-1.38.2.tar.gz: 4893ad026013d1f64bf111c606e6abd857bb953823a4744e449969f1063fd9ce
+    - https://downloads.sourceforge.net/asio/asio-1.40.0.tar.gz: dd93cb67adcf577f67685274a81d0dc5ed18a9c2b13acea6d0c44632a595f346
 summary     : Cross-platform C++ library for ASynchronous network I/O
 description : |
     Asio is a cross-platform C++ library for network and low-level I/O programming that provides developers with a consistent asynchronous model using a modern C++ approach.
