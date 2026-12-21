@@ -3,7 +3,7 @@
 
 name        : scx-tools
 version     : "1.2.0"
-release     : 6
+release     : 7
 homepage    : https://github.com/sched-ext/scx-loader
 upstreams   :
     - https://github.com/sched-ext/scx-loader/archive/refs/tags/v1.2.0.tar.gz : 5445bdc244b40ee0f8e111a366029455df60d4fe7a24161320f635c7df904191
@@ -13,6 +13,7 @@ description : |
 networking  : true
 license     : MIT
 rundeps     :
+    - polkit # Won't start without it
     - scx-scheds
 setup       : |
     %cargo_fetch

@@ -5,6 +5,7 @@
 		"scx-tools": {
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"polkit",
 				"scx-scheds",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
@@ -29,6 +30,6 @@
 		}
 	},
 	"source-name": "scx-tools",
-	"source-release": "6",
+	"source-release": "7",
 	"source-version": "1.2.0"
 }
