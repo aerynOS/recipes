@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nghttp2
-version     : "1.71.0"
-release     : 18
+version     : "1.72.0"
+release     : 19
 homepage    : https://nghttp2.org
 upstreams   :
-    - https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz : c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116
+    - https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz : 19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e
 summary     : C implementation of the HTTP/2.0 protocol
 description : |
    nghttp2 is an implementation of the Hypertext Transfer Protocol version 2 in C.
