@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 371077
+  rss: https://github.com/cowsql/cowsql/tags.atom
+security:
+  # No CPE found, last checked 2026-12-21
+  cpe: ~

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cowsql
+version     : "1.15.10"
+release     : 1
+homepage    : https://cowsql.dev/
+upstreams   :
+    - https://github.com/cowsql/cowsql/archive/refs/tags/v1.15.10.tar.gz : 011b7b3c8c08dd0e112f4d0e3414c8790505839668b8da8f17e85b61ed0ee4ea
+summary     : C library for a replicated SQLite cluster
+description : |
+    C library that implements an embeddable and replicated SQL database engine with high-availability and automatic failover.
+license     : LGPL-3.0-only WITH LGPL-3.0-linking-exception
+builddeps   :
+    - pkgconfig(libuv)
+    - pkgconfig(raft)
+    - pkgconfig(sqlite3)
+setup       : |
+    %reconfigure \
+        --disable-static
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make check
