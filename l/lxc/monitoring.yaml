@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 1860
   rss: https://github.com/lxc/lxc/tags.atom
 security:
-  # Last checked: 20250730
+  # Last checked 2026-12-21
   cpe:
   - vendor: linuxcontainers
     product: lxc
