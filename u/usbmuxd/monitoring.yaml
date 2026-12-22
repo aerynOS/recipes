@@ -5,4 +5,7 @@ releases:
   id: 9049
   rss: ~
 security:
-  cpe: ~
+  # Last checked 2026-12-22
+  cpe:
+  - vendor: nikias_bassen
+    product: usbmuxd

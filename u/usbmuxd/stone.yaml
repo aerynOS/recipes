@@ -1,17 +1,16 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : usbmuxd
 version     : "1.1.1"
-release     : 6
+release     : 7
 homepage    : https://github.com/libimobiledevice/usbmuxd
 upstreams   :
     - git|https://github.com/libimobiledevice/usbmuxd.git : 0b1b233b57d581515978a09e5a4394bfa4ee4962
 summary     : USB multiplexor daemon for iPhone and iPod Touch devices
 description : |
     USB multiplexor daemon for iPhone and iPod Touch devices
-license     :
-    - LGPL-2.1-or-later
+license     : LGPL-2.1-or-later
 builddeps   :
     - binary(which)
     - pkgconfig(libimobiledevice-1.0)
