@@ -28,6 +28,6 @@
 		}
 	},
 	"source-name": "strace",
-	"source-release": "21",
-	"source-version": "7.3"
+	"source-release": "22",
+	"source-version": "7.4"
 }

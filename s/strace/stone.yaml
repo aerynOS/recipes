@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : strace
-version     : "7.3"
-release     : 21
+version     : "7.4"
+release     : 22
 homepage    : https://strace.io
 upstreams   :
-    - https://github.com/strace/strace/releases/download/v7.3/strace-7.3.tar.xz : 529634c40910895a9a1f3c5c1e65da2ca9ed72fb158dfc4bcc89efdf05e39b72
+    - https://github.com/strace/strace/releases/download/v7.4/strace-7.4.tar.xz : 0f25f761009ddf1da342570ee30ebcda48306a30a88c3689aa99f7ee8f4ec2b4
 summary     : Diagnostic, debugging and instructional userspace utility
 description : |
     strace is a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux. It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state. The operation of strace is made possible by the kernel feature known as ptrace.
@@ -18,6 +18,8 @@ builddeps   :
     - pkgconfig(ncurses)
     # libselinux
 setup       : |
+    # GNU readelf is required for mpers (boulder exports llvm-readelf)
+    export READELF=readelf
     # This is how strace expect the variables
     for v in CC CPP {C,LD}FLAGS ; do
         bv="${v}"
