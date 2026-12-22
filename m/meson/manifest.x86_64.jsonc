@@ -14,12 +14,14 @@
 			],
 			"files": [
 				"/usr/bin/meson",
-				"/usr/lib/python3.14/site-packages/meson-1.13.0.dist-info/METADATA",
-				"/usr/lib/python3.14/site-packages/meson-1.13.0.dist-info/RECORD",
-				"/usr/lib/python3.14/site-packages/meson-1.13.0.dist-info/WHEEL",
-				"/usr/lib/python3.14/site-packages/meson-1.13.0.dist-info/entry_points.txt",
-				"/usr/lib/python3.14/site-packages/meson-1.13.0.dist-info/licenses/COPYING",
-				"/usr/lib/python3.14/site-packages/meson-1.13.0.dist-info/top_level.txt",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/METADATA",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/RECORD",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/WHEEL",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/entry_points.txt",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/licenses/COPYING",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/scm_file_list.json",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/scm_version.json",
+				"/usr/lib/python3.14/site-packages/meson-1.13.1.dist-info/top_level.txt",
 				"/usr/lib/python3.14/site-packages/mesonbuild/__init__.py",
 				"/usr/lib/python3.14/site-packages/mesonbuild/__pycache__/__init__.cpython-314.opt-1.pyc",
 				"/usr/lib/python3.14/site-packages/mesonbuild/__pycache__/__init__.cpython-314.pyc",
@@ -777,6 +779,6 @@
 		}
 	},
 	"source-name": "meson",
-	"source-release": "28",
-	"source-version": "1.13.0"
+	"source-release": "29",
+	"source-version": "1.13.1"
 }

@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : meson
-version     : "1.13.0"
-release     : 28
+version     : "1.13.1"
+release     : 29
 homepage    : https://github.com/mesonbuild/meson
 upstreams   :
-    - https://github.com/mesonbuild/meson/releases/download/1.13.0/meson-1.13.0.tar.gz : 9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02
+    - https://github.com/mesonbuild/meson/releases/download/1.13.1/meson-1.13.1.tar.gz : 5d9174368bcbd90902a8283311ac28f8d8a4aca7e0a01a8da4d547917add3cf2
 summary     : The Meson Build System
 description : |
     Meson® is a project to create the best possible next-generation build system.
