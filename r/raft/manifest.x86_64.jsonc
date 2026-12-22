@@ -1,0 +1,49 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"raft": {
+			"build-depends": [
+				"pkgconfig(liblz4)",
+				"pkgconfig(libuv)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(liblz4.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libuv.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libraft.so.0",
+				"/usr/lib/libraft.so.0.0.0"
+			],
+			"name": "raft",
+			"provides": [
+				"soname(libraft.so.0(x86_64))"
+			]
+		},
+		"raft-devel": {
+			"build-depends": [
+				"pkgconfig(liblz4)",
+				"pkgconfig(libuv)"
+			],
+			"depends": [
+				"raft"
+			],
+			"files": [
+				"/usr/include/raft.h",
+				"/usr/include/raft/fixture.h",
+				"/usr/include/raft/uv.h",
+				"/usr/lib/libraft.so",
+				"/usr/lib/pkgconfig/raft.pc"
+			],
+			"name": "raft-devel",
+			"provides": [
+				"pkgconfig(raft)"
+			]
+		}
+	},
+	"source-name": "raft",
+	"source-release": "1",
+	"source-version": "0.22.1"
+}
