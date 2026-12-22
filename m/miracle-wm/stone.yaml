@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : miracle-wm
-version     : "0.12.0"
-release     : 9
+version     : "0.13.0"
+release     : 10
 upstreams   :
-    - https://github.com/miracle-wm-org/miracle-wm/archive/refs/tags/v0.12.0.tar.gz : f5e9ac9670dd87af099b25fbf21bfe3ceb49f75e5660a93dd54e25fa2e0e7262
+    - https://github.com/miracle-wm-org/miracle-wm/archive/refs/tags/v0.13.0.tar.gz : 911cf1bc36436762e8312300921429248d02b6ce4bbd442558b1e0c4c2fb8797
 homepage    : https://miracle-wm.org/
 license     :
     - GPL-3.0-or-later
