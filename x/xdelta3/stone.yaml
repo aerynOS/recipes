@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xdelta3
+version     : "3.3.0"
+release     : 1
+homepage    : https://github.com/jmacd/xdelta/
+upstreams   :
+    - https://github.com/jmacd/xdelta/releases/download/v3.3.0/xdelta3-3.3.0.tar.gz : 6e6e8497325b8c06e099fb6be126059c91412fe074ef6db8607c3f93c2b755fb
+summary     : Binary delta compression tool
+description : |
+    xdelta3 is a tool for differential compression using the VCDIFF (RFC 3284) format.
+license     : Apache-2.0
+builddeps   :
+    - pkgconfig(liblzma)
+setup       : |
+    # Upstream tests fail when run as root (permission-based no_output test)
+    %cmake \
+        -DXD3_ARMOR=OFF \
+        -DXD3_BUILD_LIB=OFF \
+        -DXD3_BUILD_TESTS=OFF \
+        -DXD3_LZMA_MODE=on
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+
+    # Only the CLI is needed; upstream installs the header unconditionally
+    rm -fv %(installroot)%(includedir)/xdelta3.h
+    rmdir %(installroot)%(includedir)

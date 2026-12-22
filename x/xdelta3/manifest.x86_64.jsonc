@@ -1,0 +1,28 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"xdelta3": {
+			"build-depends": [
+				"pkgconfig(liblzma)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(liblzma.so.5(x86_64))",
+				"soname(libm.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/xdelta3",
+				"/usr/share/man/man1/xdelta3.1"
+			],
+			"name": "xdelta3",
+			"provides": [
+				"binary(xdelta3)"
+			]
+		}
+	},
+	"source-name": "xdelta3",
+	"source-release": "1",
+	"source-version": "3.3.0"
+}
