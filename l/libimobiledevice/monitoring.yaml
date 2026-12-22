@@ -5,6 +5,7 @@ releases:
   id: 11676
   rss: ~
 security:
+  # Last checked 2026-12-22
   cpe:
   - vendor: libimobiledevice
     product: libimobiledevice
