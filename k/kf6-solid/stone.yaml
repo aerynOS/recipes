@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : kf6-solid
 version     : "6.33.0"
-release     : 38
+release     : 39
 homepage    : https://invent.kde.org/frameworks/solid
 upstreams   :
     - https://download.kde.org/stable/frameworks/6.33/solid-6.33.0.tar.xz : 01c936b4d9e1282431cce631d78fd2d27386f5cece2e1141d45fb925d23a659c

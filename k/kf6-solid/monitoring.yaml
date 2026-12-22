@@ -5,5 +5,5 @@ releases:
   id: 8762
   rss: https://invent.kde.org/frameworks/solid/-/tags?format=atom
 security:
-  # Last checked 2025-02-10
+  # No CPE found, last checked 2026-12-22
   cpe: ~
