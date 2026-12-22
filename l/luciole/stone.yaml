@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : luciole
-version     : "1.2.0"
-release     : 11
+version     : "1.3.0"
+release     : 12
 homepage    : https://noctalia.dev/luciole
 upstreams   :
-    - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.2.0.tar.gz : 129c5b0073b920964cb254d49a4f365b8891a1c38d558cb1e902275323160e08
+    - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.3.0.tar.gz : bf7ff42de103eeb4cf6a6a0dc26fef6b5a6dcbe9d4f2c7ac0fb3c5928e876abd
 summary     : Native Wayland file manager using Noctalia rendering and controls
 description : |
     A native Wayland file manager built to stay smooth: quick to start, fluid when scrolling through large folders, and previews that never block the window.
