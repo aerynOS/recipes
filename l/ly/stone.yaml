@@ -3,7 +3,7 @@
 
 name        : ly
 version     : "1.5.1"
-release     : 9
+release     : 10
 homepage    : https://codeberg.org/fairyglade/ly
 upstreams   :
     - https://codeberg.org/fairyglade/ly/archive/v1.5.1.tar.gz : b94519a010da8ee395a588e3ec855eb7129d2317bbe9c40b8d7ff4aebd9af3a1
@@ -18,24 +18,25 @@ builddeps   :
     - pkgconfig(xcb)
 environment : |
     _zig=zig-0.17
+    # The install step recompiles ly, so both steps must use the same args.
+    # Without optimize and cpu, zig does a Debug build targeting the CPU of the build host.
+    _zig_args="-Doptimize=ReleaseFast \
+        -Dcpu=x86_64_v2 \
+        -Ddest_directory=%(installroot) \
+        -Dprefix_directory=%(prefix) \
+        -Dinit_system=systemd"
 build       : |
     # *Look* for configuration stuff in /etc/ly
     ${_zig} build \
         --summary all \
         --verbose \
-        -Doptimize=ReleaseFast \
-        -Dcpu=x86_64_v2 \
-        -Ddest_directory=%(installroot) \
-        -Dprefix_directory=%(prefix) \
-        -Dconfig_directory=%(sysconfdir) \
-        -Dinit_system=systemd
+        ${_zig_args} \
+        -Dconfig_directory=%(sysconfdir)
 install     : |
     # *Install* configuration stuff in /usr/share/defaults/ly (= stateless config dir)
     ${_zig} build installexe \
-        -Ddest_directory=%(installroot) \
-        -Dprefix_directory=%(prefix) \
-        -Dconfig_directory=%(vendordir) \
-        -Dinit_system=systemd
+        ${_zig_args} \
+        -Dconfig_directory=%(vendordir)
 
     # Ensure that /etc/ly points to /usr/share/defaults/ly where defaults were installed
     %tmpfiles "# Create /etc/ly symlink pointing to stateless vendor ly display manager config"
