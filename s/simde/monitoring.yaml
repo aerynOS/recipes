@@ -5,4 +5,5 @@ releases:
   id: 180908
   rss: https://github.com/simd-everywhere/simde/releases.atom
 security:
-  cpe: ~ # Last checked 2025-05-10
+  # No CPE found, last checked 2026-12-22
+  cpe: ~

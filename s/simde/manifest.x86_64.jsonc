@@ -378,11 +378,13 @@
 				"/usr/include/simde/x86/avx512/dpwssd.h",
 				"/usr/include/simde/x86/avx512/dpwssds.h",
 				"/usr/include/simde/x86/avx512/expand.h",
+				"/usr/include/simde/x86/avx512/expandloadu.h",
 				"/usr/include/simde/x86/avx512/extract.h",
 				"/usr/include/simde/x86/avx512/fixupimm.h",
 				"/usr/include/simde/x86/avx512/fixupimm_round.h",
 				"/usr/include/simde/x86/avx512/flushsubnormal.h",
 				"/usr/include/simde/x86/avx512/fmadd.h",
+				"/usr/include/simde/x86/avx512/fmaddsub.h",
 				"/usr/include/simde/x86/avx512/fmsub.h",
 				"/usr/include/simde/x86/avx512/fnmadd.h",
 				"/usr/include/simde/x86/avx512/fnmsub.h",
@@ -450,6 +452,7 @@
 				"/usr/include/simde/x86/avx512/srlv.h",
 				"/usr/include/simde/x86/avx512/store.h",
 				"/usr/include/simde/x86/avx512/storeu.h",
+				"/usr/include/simde/x86/avx512/stream.h",
 				"/usr/include/simde/x86/avx512/sub.h",
 				"/usr/include/simde/x86/avx512/subs.h",
 				"/usr/include/simde/x86/avx512/ternarylogic.h",
@@ -460,6 +463,7 @@
 				"/usr/include/simde/x86/avx512/unpacklo.h",
 				"/usr/include/simde/x86/avx512/xor.h",
 				"/usr/include/simde/x86/avx512/xorsign.h",
+				"/usr/include/simde/x86/bmi.h",
 				"/usr/include/simde/x86/clmul.h",
 				"/usr/include/simde/x86/f16c.h",
 				"/usr/include/simde/x86/fma.h",
@@ -482,6 +486,6 @@
 		}
 	},
 	"source-name": "simde",
-	"source-release": "3",
-	"source-version": "0.8.2"
+	"source-release": "4",
+	"source-version": "0.8.4"
 }
