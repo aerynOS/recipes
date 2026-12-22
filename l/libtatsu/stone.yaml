@@ -3,7 +3,7 @@
 
 name        : libtatsu
 version     : "1.2.0"
-release     : 8
+release     : 9
 homepage    : https://github.com/libimobiledevice/libtatsu
 upstreams   :
     - https://github.com/libimobiledevice/libtatsu/releases/download/1.2.0/libtatsu-1.2.0.tar.bz2 : db7aa8129d942ab176391eb8e175f7bf514fedf738adf7a757e85025bbf28796
