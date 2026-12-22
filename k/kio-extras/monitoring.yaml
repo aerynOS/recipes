@@ -5,6 +5,7 @@ releases:
   id: 8763
   rss: https://invent.kde.org/utilities/kio-extras/-/tags?format=atom
 security:
+  # Last checked 2026-12-22
   cpe:
   - vendor: kde
     product: kio-extras
