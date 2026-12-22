@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dragon-media-backend
-version     : "0.90.1"
-release     : 1
+version     : "0.91.0"
+release     : 2
 homepage    : https://invent.kde.org/libraries/dragon-media-backend
 upstreams   :
-    - https://download.kde.org/unstable/dragon-media-backend/dragon-media-backend-0.90.1.tar.xz : accec83b29d0a55cf4f70de1bc32b3d7d876fe76c033fda94a376e9181c2d9a3
+    - https://download.kde.org/unstable/dragon-media-backend/dragon-media-backend-0.91.0.tar.xz : 383b7c04d222b8c15eacc19efb1a968298ed6e5a1f62fd4ceb74050f1ea2afae
 summary     : KDE audio library using SDL3, FFmpeg and kissfft
 description : |
     Dragon Media Backend is the audio engine used by KDE applications such as Elisa.
