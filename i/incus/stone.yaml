@@ -1,0 +1,121 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : incus
+version     : "7.8"
+release     : 1
+homepage    : https://linuxcontainers.org/incus/
+upstreams   :
+    - https://linuxcontainers.org/downloads/incus/incus-7.8.tar.xz : 522c22e0e8372d0a1c52cc7cdb81af552747582661f5a0cbb4375b97a35c527c
+summary     : Powerful system container and virtual machine manager
+description : |
+    Incus is a next generation system container and virtual machine manager.
+license     : Apache-2.0
+builddeps   :
+    - binary(go)
+    - binary(help2man)
+    - binary(msgfmt)
+    - pkgconfig(cowsql)
+    - pkgconfig(libacl)
+    - pkgconfig(libcap)
+    - pkgconfig(lxc)
+    - pkgconfig(sqlite3)
+rundeps     :
+    - binary(dnsmasq)
+    - binary(rsync)
+    - binary(setfattr)
+    - binary(tar)
+    - binary(unsquashfs)
+    - binary(xdelta3)
+    - binary(xz)
+    - sysbinary(ip)
+    - sysbinary(nft)
+    - lxcfs
+    # Optional: VM support
+    # - binary(qemu-system-x86_64)
+    # - edk2-ovmf
+    # Optional: OCI support
+    # - binary(skopeo)
+    # - binary(umoci)
+    # Optional: storage drivers
+    # - binary(mkfs.btrfs) # btrfs
+    # - lvm2 # LVM
+    # - thin-provisioning-tools # LVM thin provisioning
+tuning      :
+    # Vendored build; -mod=readonly would skip vendor/ and need the network.
+    - golang-modflags: false
+build       : |
+    mkdir -p bin man
+    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
+    export GO_LDFLAGS="-compressdwarf=false -linkmode external"
+
+    for tool in fuidshift incus incus-benchmark incus-simplestreams incusd incus-user lxc-to-incus; do
+        go build -v -ldflags "${GO_LDFLAGS}" -tags "libsqlite3" -o bin/$tool ./cmd/$tool
+    done
+
+    # Static binaries
+    env -u GOFLAGS CGO_ENABLED=0 go build -v -tags "netgo" -o bin/incus-migrate ./cmd/incus-migrate
+    for goarch in amd64 386; do
+        suffix=$([ "${goarch}" = "amd64" ] && echo x86_64 || echo i686)
+        GOARCH="${goarch}" env -u GOFLAGS CGO_ENABLED=0 go build -v -tags "agent,netgo" -o "bin/incus-agent.linux.${suffix}" ./cmd/incus-agent
+        GOOS=windows GOARCH="${goarch}" env -u GOFLAGS CGO_ENABLED=0 go build -v -tags "agent,netgo" -o "bin/incus-agent.windows.${suffix}" ./cmd/incus-agent
+    done
+
+    %make build-mo
+
+    # Man pages
+    ./bin/incus manpage man/
+    ./bin/incusd manpage man/
+    help2man ./bin/fuidshift -n "uid/gid shifter" --no-info --no-discard-stderr > man/fuidshift.1
+    help2man ./bin/incus-benchmark -n "The container lightervisor - benchmark" --no-info --no-discard-stderr > man/incus-benchmark.1
+    help2man ./bin/incus-migrate -n "Physical to container migration tool" --no-info --no-discard-stderr > man/incus-migrate.1
+    help2man ./bin/lxc-to-incus -n "Convert LXC containers to Incus" --no-info --no-discard-stderr > man/lxc-to-incus.1
+    help2man ./bin/incus-agent.linux.x86_64 -n "Incus virtual machine guest agent" --no-info --no-discard-stderr > man/incus-agent.1
+install     : |
+    # CLI and tools
+    for tool in fuidshift incus incus-benchmark incus-migrate incus-simplestreams lxc-to-incus; do
+        %install_exe bin/$tool %(installroot)%(bindir)/$tool
+    done
+
+    # Daemons and VM agents
+    for tool in incusd incus-user; do
+        %install_exe bin/$tool %(installroot)%(libdir)/incus/$tool
+    done
+    for agent in bin/incus-agent.*; do
+        %install_exe "${agent}" %(installroot)%(libdir)/incus/agents/${agent##*/}
+    done
+
+    # Completions
+    ./bin/incus completion bash | %install_file /dev/stdin %(installroot)%(bashcompletionsdir)/incus
+    ./bin/incus completion fish | %install_file /dev/stdin %(installroot)%(fishcompletionsdir)/incus.fish
+    ./bin/incus completion zsh | %install_file /dev/stdin %(installroot)%(zshcompletionsdir)/_incus
+
+    # Man pages
+    %install_file man/*.1 -t %(installroot)%(mandir)/man1
+
+    # Translations
+    for mo in po/*.mo; do
+        lang=$(basename "${mo}" .mo)
+        %install_file "${mo}" %(installroot)%(datadir)/locale/${lang}/LC_MESSAGES/incus.mo
+    done
+
+    %install_file COPYING %(installroot)%(datadir)/licenses/%(name)/COPYING
+
+    # Systemd units
+    %install_file %(pkgdir)/incus.service %(installroot)%(libdir)/systemd/system/incus.service
+    %install_file %(pkgdir)/incus.socket %(installroot)%(libdir)/systemd/system/incus.socket
+    %install_file %(pkgdir)/incus-user.service %(installroot)%(libdir)/systemd/system/incus-user.service
+    %install_file %(pkgdir)/incus-user.socket %(installroot)%(libdir)/systemd/system/incus-user.socket
+    %install_file %(pkgdir)/incus-startup.service %(installroot)%(libdir)/systemd/system/incus-startup.service
+
+    # Users and groups
+    %sysusers "g incus - -"
+    %sysusers "g incus-admin - -"
+    %sysusers "u incus - 'Incus user' /var/lib/incus /usr/sbin/nologin"
+    %sysusers "m incus incus"
+
+    # State directories
+    %tmpfiles "d /var/lib/incus 0711 root root -"
+    %tmpfiles "d /var/cache/incus 0700 root root -"
+    %tmpfiles "d /var/log/incus 0700 root root -"
+    %tmpfiles "d /run/incus 0711 root root -"

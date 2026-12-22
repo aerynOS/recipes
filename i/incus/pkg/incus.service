@@ -1,0 +1,25 @@
+[Unit]
+Description=Incus - Daemon
+After=network-online.target lxcfs.service incus.socket
+Requires=network-online.target lxcfs.service incus.socket
+Documentation=man:incusd(1)
+
+[Service]
+Environment=HOME=/var/lib/incus
+Environment=INCUS_AGENT_PATH=/usr/lib/incus/agents
+ExecStart=/usr/lib/incus/incusd --group=incus-admin
+ExecStartPost=/usr/lib/incus/incusd waitready --timeout=600
+ExecStop=/usr/lib/incus/incusd shutdown
+KillMode=process
+TimeoutStartSec=600s
+TimeoutStopSec=30s
+Restart=on-failure
+Delegate=yes
+LimitNOFILE=1048576
+LimitNPROC=infinity
+LimitCORE=infinity
+TasksMax=infinity
+
+[Install]
+Also=incus.socket incus-startup.service
+WantedBy=multi-user.target
