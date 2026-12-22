@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libarchive
-version     : "3.8.11"
-release     : 31
+version     : "3.8.12"
+release     : 32
 summary     : Multi-format archive and compression library
 license     : BSD-2-Clause
 homepage    : https://www.libarchive.org
 description : |
     Multi-format archive and compression library
 upstreams   :
-    - https://www.libarchive.org/downloads/libarchive-3.8.11.tar.gz:
-        hash: 900fe9fc7237c2b04f090f3c3648de8fe597525771f5035016537ce2d667d12b
+    - https://github.com/libarchive/libarchive/archive/refs/tags/v3.8.12.tar.gz:
+        hash: 3a4944481eaf483ce1773684aadffc6573a4b59943a0db8424cc18271e7b9ef4
         unpack: false
         rename: libarchive.tar.gz
 builddeps   :
