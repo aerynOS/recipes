@@ -5,15 +5,15 @@ name        : mesa
 ### IMPORTANT: Use the update-mesa.py script to update this package
 
 ##@@BEGIN_VERSION
-version     : "26.3.2"
+version     : "26.3.3"
 ##@@END_VERSION
 # Note: keep mesa-clc in-sync with this package version-wise
-release     : 103
+release     : 104
 homepage    : https://mesa3d.org/
 upstreams   :
 ##@@BEGIN_SOURCE
-    - https://mesa.freedesktop.org/archive/mesa-26.3.2.tar.xz:
-        hash: a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
+    - https://mesa.freedesktop.org/archive/mesa-26.3.3.tar.xz:
+        hash: 36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025
         unpackdir: mesa
 ##@@END_SOURCE
 
