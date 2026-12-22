@@ -8,30 +8,21 @@
 				"pkgconfig(python3)"
 			],
 			"depends": [
-				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libm.so.6(x86_64))",
-				"soname(libpython3.14.so.1.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/bin/plist2json",
-				"/usr/bin/plistutil",
 				"/usr/lib/libplist++-2.0.so.12",
-				"/usr/lib/libplist++-2.0.so.12.0.1",
+				"/usr/lib/libplist++-2.0.so.12.1.0",
 				"/usr/lib/libplist-2.0.so.12",
-				"/usr/lib/libplist-2.0.so.12.0.1",
-				"/usr/lib/python3.14/site-packages/plist.so",
-				"/usr/share/man/man1/plistutil.1"
+				"/usr/lib/libplist-2.0.so.12.1.0"
 			],
 			"name": "libplist",
 			"provides": [
-				"binary(plist2json)",
-				"binary(plistutil)",
 				"soname(libplist++-2.0.so.12(x86_64))",
-				"soname(libplist-2.0.so.12(x86_64))",
-				"soname(python3.14/site-packages/plist.so(x86_64))"
+				"soname(libplist-2.0.so.12(x86_64))"
 			]
 		},
 		"libplist-devel": {
@@ -61,16 +52,58 @@
 				"/usr/lib/libplist++-2.0.so",
 				"/usr/lib/libplist-2.0.so",
 				"/usr/lib/pkgconfig/libplist++-2.0.pc",
-				"/usr/lib/pkgconfig/libplist-2.0.pc"
+				"/usr/lib/pkgconfig/libplist-2.0.pc",
+				"/usr/share/unofficial-libplist/unofficial-libplist-config-release.cmake",
+				"/usr/share/unofficial-libplist/unofficial-libplist-config.cmake"
 			],
 			"name": "libplist-devel",
 			"provides": [
+				"cmake(unofficial-libplist)",
 				"pkgconfig(libplist++-2.0)",
 				"pkgconfig(libplist-2.0)"
+			]
+		},
+		"libplist-utils": {
+			"build-depends": [
+				"binary(cython)",
+				"pkgconfig(python3)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libplist-2.0.so.12(x86_64))"
+			],
+			"files": [
+				"/usr/bin/plist2json",
+				"/usr/bin/plistutil",
+				"/usr/share/man/man1/plistutil.1"
+			],
+			"name": "libplist-utils",
+			"provides": [
+				"binary(plist2json)",
+				"binary(plistutil)"
+			]
+		},
+		"python-libplist": {
+			"build-depends": [
+				"binary(cython)",
+				"pkgconfig(python3)"
+			],
+			"depends": [
+				"python-libs",
+				"soname(libc.so.6(x86_64))",
+				"soname(libplist-2.0.so.12(x86_64))"
+			],
+			"files": [
+				"/usr/lib/python3.14/site-packages/plist.so"
+			],
+			"name": "python-libplist",
+			"provides": [
+				"soname(python3.14/site-packages/plist.so(x86_64))"
 			]
 		}
 	},
 	"source-name": "libplist",
-	"source-release": "8",
-	"source-version": "2.8.1"
+	"source-release": "9",
+	"source-version": "2.9.0"
 }
