@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : iproute2
-version     : "7.3.0"
-release     : 17
+version     : "7.4.0"
+release     : 18
 homepage    : https://wiki.linuxfoundation.org/networking/iproute2
 upstreams   :
-    - https://mirrors.edge.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.gz : 753edda448be3ddb34f749eb3aa678c50e6cbf6222a1af2c29444ddebbeb7fa1
+    - https://mirrors.edge.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.4.0.tar.gz : 19565c15f64cabb678b541c622f2dc5a9c27322ef02a19702ee3d709ec8b744f
 summary     : Utility collection to control networking and traffic
 description : |
     Iproute2 is a collection of utilities for controlling TCP/IP networking and traffic control in Linux. It supersedes ifconfig and route commands.
