@@ -1,0 +1,50 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"cowsql": {
+			"build-depends": [
+				"pkgconfig(libuv)",
+				"pkgconfig(raft)",
+				"pkgconfig(sqlite3)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libraft.so.0(x86_64))",
+				"soname(libsqlite3.so.0(x86_64))",
+				"soname(libuv.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libcowsql.so.0",
+				"/usr/lib/libcowsql.so.0.0.1"
+			],
+			"name": "cowsql",
+			"provides": [
+				"soname(libcowsql.so.0(x86_64))"
+			]
+		},
+		"cowsql-devel": {
+			"build-depends": [
+				"pkgconfig(libuv)",
+				"pkgconfig(raft)",
+				"pkgconfig(sqlite3)"
+			],
+			"depends": [
+				"cowsql"
+			],
+			"files": [
+				"/usr/include/cowsql.h",
+				"/usr/lib/libcowsql.so",
+				"/usr/lib/pkgconfig/cowsql.pc"
+			],
+			"name": "cowsql-devel",
+			"provides": [
+				"pkgconfig(cowsql)"
+			]
+		}
+	},
+	"source-name": "cowsql",
+	"source-release": "1",
+	"source-version": "1.15.10"
+}
