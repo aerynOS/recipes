@@ -3,7 +3,7 @@
 
 name        : kf6-kimageformats
 version     : "6.33.0"
-release     : 31
+release     : 32
 homepage    : https://invent.kde.org/frameworks/kimageformats
 upstreams   :
     - https://download.kde.org/stable/frameworks/6.33/kimageformats-6.33.0.tar.xz : e6d25e98bf638b709671d1668daf117b6217ea653147f863954edef1f93a1f03
