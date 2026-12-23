@@ -2,49 +2,27 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : jxrlib
-version     : "1.4.10"
-release     : 3
+version     : "1.5.0"
+release     : 4
 homepage    : https://github.com/mircomir/jxrlib
 upstreams   :
-    - https://github.com/mircomir/jxrlib/archive/refs/tags/1.4.10.tar.gz : 7f886a97250e9ca156d744c7437f2c1f48dbde336714b2a3e4d4c4606e367193
+    - https://github.com/mircomir/jxrlib/archive/refs/tags/1.5.0.tar.gz : 5e05972f75e2ec5b8e522b88ff3ff2e19a99c0d7e0c33ebc4eeac7ec7dca4d51
 summary     : Open source implementation of JPEG XR
 description : |
     An open source implementation of the JPEG XR image format standard.
 license     : BSD-2-Clause
-builddeps   :
-    - binary(python3)
 setup       : |
-    %patch %(pkgdir)/0001-Respect-the-build-environment-s-CFLAGS-and-LDFLAGS.patch
-    %patch %(pkgdir)/0002-Link-the-shared-libraries-against-their-dependencies.patch
-
-    # Prebuilt Windows binaries
-    rm -rf bin
+    %cmake \
+        -DBUILD_SHARED_LIBS=ON
 build       : |
-    %make \
-        CC="%(cc)" \
-        EXTRA_CFLAGS="${CFLAGS}" \
-        SHARED=1
+    %cmake_build
 install     : |
-    %make_install \
-        CC="%(cc)" \
-        DIR_INSTALL="%(installroot)%(prefix)" \
-        EXTRA_CFLAGS="${CFLAGS}" \
-        SHARED=1
-
-    # The pkg-config file records the build root as its prefix
-    sed -i "s|^prefix=%(installroot)|prefix=|" %(installroot)%(libdir)/pkgconfig/libjxr.pc
+    %cmake_install
 
     # Don't ship the versioned upstream doc directory
     rm -rf %(installroot)%(datadir)/doc
     %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
 packages    :
-    # Upstream builds unversioned libraries without a SONAME, keep them in the
-    # main package instead of the automatically split off -devel
-    - "%(name)":
-        paths:
-            - /usr/lib/libjpegxr.so
-            - /usr/lib/libjxrglue.so
-
     - "%(name)-tools":
         summary: JPEG XR command line tools
         description: Command line tools for encoding and decoding JPEG XR images
