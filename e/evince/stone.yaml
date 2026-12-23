@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : evince
-version     : "48.6"
-release     : 4
+version     : "48.7"
+release     : 5
 homepage    : https://gitlab.gnome.org/GNOME/evince
 upstreams   :
-    - https://gitlab.gnome.org/GNOME/evince/-/archive/48.6/evince-48.6.tar.gz : e675dd8581f5c01876f65b150bdb07e32b9405f1c976736eaafb23938d45d557
+    - https://gitlab.gnome.org/GNOME/evince/-/archive/48.7/evince-48.7.tar.gz : f407e20c021012691a431a52d9ab1dba40d26bfb72dfb2703e198499867a9c07
 summary     : Document viewer (PDF, PostScript, XPS, djvu, dvi, tiff, cbr, cbz, cb7, cbt)
 description : |
     Document viewer (PDF, PostScript, XPS, djvu, dvi, tiff, cbr, cbz, cb7, cbt)
