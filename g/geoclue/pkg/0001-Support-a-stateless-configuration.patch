@@ -1,0 +1,107 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Wed, 23 Dec 2026 16:25:00 -0600
+Subject: [PATCH] Support a stateless configuration
+
+Install geoclue.conf as a vendor default in /usr/share/defaults/geoclue
+and fall back to it when the administrator has not created
+/etc/geoclue/geoclue.conf. Install the demo agent's autostart desktop
+file in /usr/share/xdg/autostart instead of /etc/xdg/autostart.
+
+Drop the empty conf.d directory from the install: the daemon only reads
+overrides from /etc/geoclue/conf.d, so there is nothing to ship.
+
+Origin: solus
+Forwarded: not-needed
+Last-Update: 2026-12-23
+---
+ data/meson.build   |  5 +----
+ demo/meson.build   |  2 +-
+ meson.build        |  1 +
+ src/gclue-config.c | 11 ++++++++++-
+ 4 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/data/meson.build b/data/meson.build
+index 2591e6a..a15c05a 100644
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -22,7 +22,7 @@ if get_option('enable-backend')
+         conf.set('default_wifi_url', '<UNSET>')
+     endif
+ 
+-    conf_dir = join_paths(sysconfdir, 'geoclue')
++    conf_dir = join_paths(datadir, 'defaults', 'geoclue')
+     configure_file(output: 'geoclue.conf',
+                    input: 'geoclue.conf.in',
+                    configuration: conf,
+@@ -35,9 +35,6 @@ if get_option('enable-backend')
+     conf.set('dbus_srv_user', dbus_srv_user)
+     conf.set('sysconfdir', sysconfdir)
+ 
+-    confd_dir = join_paths(conf_dir, 'conf.d')
+-    install_emptydir(confd_dir)
+-
+     service_dir = join_paths(datadir, 'dbus-1', 'system-services')
+     configure_file(output: 'org.freedesktop.GeoClue2.service',
+                    input: 'org.freedesktop.GeoClue2.service.in',
+diff --git a/demo/meson.build b/demo/meson.build
+index 1427fbe..8612474 100644
+--- a/demo/meson.build
++++ b/demo/meson.build
+@@ -54,7 +54,7 @@ if get_option('demo-agent')
+                                    install_dir: desktop_dir)
+ 
+     # Also install in the autostart directory.
+-    autostart_dir = join_paths(sysconfdir, 'xdg', 'autostart')
++    autostart_dir = join_paths(datadir, 'xdg', 'autostart')
+     meson.add_install_script('install-file.py',
+                              desktop_file.full_path(),
+                              autostart_dir)
+diff --git a/meson.build b/meson.build
+index 508e097..82027cb 100644
+--- a/meson.build
++++ b/meson.build
+@@ -30,6 +30,7 @@ conf.set_quoted('PACKAGE_STRING', 'geoclue ' + gclue_version)
+ conf.set_quoted('PACKAGE_URL', 'https://gitlab.freedesktop.org/geoclue/geoclue/wikis/home')
+ conf.set_quoted('PACKAGE_BUGREPORT', 'https://gitlab.freedesktop.org/geoclue/geoclue/issues/new')
+ conf.set_quoted('TEST_SRCDIR', meson.project_source_root() + '/data/')
++conf.set_quoted('DATADIR', datadir)
+ conf.set_quoted('LOCALEDIR', localedir)
+ conf.set_quoted('SYSCONFDIR', sysconfdir)
+ conf.set_quoted('DEFAULT_WIFI_URL', get_option('default-wifi-url'))
+diff --git a/src/gclue-config.c b/src/gclue-config.c
+index 53f55ee..718640f 100644
+--- a/src/gclue-config.c
++++ b/src/gclue-config.c
+@@ -28,6 +28,7 @@
+ #include "gclue-config.h"
+ 
+ #define CONFIG_FILE_PATH SYSCONFDIR "/geoclue/geoclue.conf"
++#define DEFAULT_CONFIG_FILE_PATH DATADIR "/defaults/geoclue/geoclue.conf"
+ #define CONFIG_D_DIRECTORY SYSCONFDIR "/geoclue/conf.d/"
+ 
+ /* This class will be responsible for fetching configuration. */
+@@ -601,6 +602,14 @@ gclue_config_init (GClueConfig *config)
+         char *name;
+         gsize i;
+ 
++        const gchar *conf_path = NULL;
++
++        if (g_file_test (CONFIG_FILE_PATH, G_FILE_TEST_EXISTS)) {
++                conf_path = CONFIG_FILE_PATH;
++        } else {
++                conf_path = DEFAULT_CONFIG_FILE_PATH;
++        }
++
+         config->priv = priv;
+ 
+         /* Sources should be enabled by default */
+@@ -622,7 +631,7 @@ gclue_config_init (GClueConfig *config)
+ 
+         /* Load config file from default path, log all missing parameters */
+         priv->key_file = g_key_file_new ();
+-        load_config_file (config, CONFIG_FILE_PATH);
++        load_config_file (config, conf_path);
+ 
+         /*
+          * Apply config overwrites from conf.d style config files,

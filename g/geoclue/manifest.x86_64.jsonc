@@ -39,8 +39,10 @@
 				"/usr/share/dbus-1/system-services/org.freedesktop.GeoClue2.service",
 				"/usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.Agent.conf",
 				"/usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.conf",
+				"/usr/share/defaults/geoclue/geoclue.conf",
 				"/usr/share/man/man5/geoclue.5",
-				"/usr/share/polkit-1/rules.d/org.freedesktop.GeoClue2.rules"
+				"/usr/share/polkit-1/rules.d/org.freedesktop.GeoClue2.rules",
+				"/usr/share/xdg/autostart/geoclue-demo-agent.desktop"
 			],
 			"name": "geoclue"
 		},
@@ -153,6 +155,6 @@
 		}
 	},
 	"source-name": "geoclue",
-	"source-release": "8",
+	"source-release": "9",
 	"source-version": "2.8.2"
 }

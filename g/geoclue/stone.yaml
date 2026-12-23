@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : geoclue
 version     : "2.8.2"
-release     : 8
+release     : 9
 homepage    : https://gitlab.freedesktop.org/geoclue/geoclue/-/wikis/home
 upstreams   :
-    - https://gitlab.freedesktop.org/geoclue/geoclue/-/archive/2.8.2/geoclue-2.8.2.tar.gz : 5435f7d48105fe89a4259f807658281e854881267254bcd4eeac6e26c222055b
+    - https://gitlab.freedesktop.org/geoclue/geoclue/-/archive/2.8.2/geoclue-2.8.2.tar.bz2 : d4d65933b704d4c8d4ca9747dc511b883e35099abe534c8560f2aab3017e4cd4
 summary     : Geolocation service library
 description : |
     Geoclue is a D-Bus service that provides location information. The goal of the Geoclue project is to make creating location-aware applications as simple as possible.
@@ -25,14 +25,14 @@ builddeps   :
     - pkgconfig(libsystemd)
     - pkgconfig(mm-glib)
 setup       : |
+    %patch %(pkgdir)/0001-Support-a-stateless-configuration.patch
+
     %meson \
         -Dgtk-doc=false
 build       : |
     %meson_build
 install     : |
     %meson_install
-
-    # TODO: Stateless up the config file and move the autostart file
 packages    :
     - "%(name)-libs":
         summary: Geoclue client library
