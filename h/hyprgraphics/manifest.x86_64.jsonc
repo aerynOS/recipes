@@ -15,6 +15,7 @@
 				"pkgconfig(libpng)",
 				"pkgconfig(librsvg-2.0)",
 				"pkgconfig(libwebp)",
+				"pkgconfig(libwebpdemux)",
 				"pkgconfig(opengl)",
 				"pkgconfig(pangocairo)",
 				"pkgconfig(pixman-1)"
@@ -38,15 +39,16 @@
 				"soname(libpng16.so.16(x86_64))",
 				"soname(librsvg-2.so.2(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
-				"soname(libwebp.so.7(x86_64))"
+				"soname(libwebp.so.7(x86_64))",
+				"soname(libwebpdemux.so.2(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libhyprgraphics.so.0.8.0",
-				"/usr/lib/libhyprgraphics.so.7"
+				"/usr/lib/libhyprgraphics.so.0.9.0",
+				"/usr/lib/libhyprgraphics.so.8"
 			],
 			"name": "hyprgraphics",
 			"provides": [
-				"soname(libhyprgraphics.so.7(x86_64))"
+				"soname(libhyprgraphics.so.8(x86_64))"
 			]
 		},
 		"hyprgraphics-devel": {
@@ -62,6 +64,7 @@
 				"pkgconfig(libpng)",
 				"pkgconfig(librsvg-2.0)",
 				"pkgconfig(libwebp)",
+				"pkgconfig(libwebpdemux)",
 				"pkgconfig(opengl)",
 				"pkgconfig(pangocairo)",
 				"pkgconfig(pixman-1)"
@@ -81,6 +84,7 @@
 				"pkgconfig(libpng)",
 				"pkgconfig(librsvg-2.0)",
 				"pkgconfig(libwebp)",
+				"pkgconfig(libwebpdemux)",
 				"pkgconfig(pangocairo)",
 				"pkgconfig(pixman-1)"
 			],
@@ -89,6 +93,7 @@
 				"/usr/include/hyprgraphics/color/Color.hpp",
 				"/usr/include/hyprgraphics/egl/Egl.hpp",
 				"/usr/include/hyprgraphics/image/Image.hpp",
+				"/usr/include/hyprgraphics/image/PixelBuffer.hpp",
 				"/usr/include/hyprgraphics/resource/AsyncResourceGatherer.hpp",
 				"/usr/include/hyprgraphics/resource/resources/AsyncResource.hpp",
 				"/usr/include/hyprgraphics/resource/resources/ImageResource.hpp",
@@ -104,6 +109,6 @@
 		}
 	},
 	"source-name": "hyprgraphics",
-	"source-release": "9",
-	"source-version": "0.8.0"
+	"source-release": "10",
+	"source-version": "0.9.0"
 }
