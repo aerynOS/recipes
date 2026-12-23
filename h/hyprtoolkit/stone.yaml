@@ -3,7 +3,7 @@
 
 name        : hyprtoolkit
 version     : "0.8.0"
-release     : 13
+release     : 14
 upstreams   :
     - https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v0.8.0.tar.gz : 9dc546ec22210bd0a3a3b4b0dff9418fd322ab63b9a8f6205e81fef302e1b8f3
 homepage    : https://github.com/hyprwm/hyprtoolkit
@@ -33,6 +33,9 @@ builddeps   :
     - pkgconfig(wayland-protocols)
     - pkgconfig(xkbcommon)
 setup       : |
+    %patch %(pkgdir)/ftbfs-hyprgraphics-0.9.0-1.patch
+    %patch %(pkgdir)/ftbfs-hyprgraphics-0.9.0-2.patch
+
     %cmake
 build       : |
     %cmake_build

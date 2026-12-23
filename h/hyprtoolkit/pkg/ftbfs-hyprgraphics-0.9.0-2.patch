@@ -1,0 +1,27 @@
+From fd1518895428a94f5c54121e7e68234907702506 Mon Sep 17 00:00:00 2001
+From: Vaxry <vaxry@vaxry.net>
+Date: Sat, 19 Dec 2026 18:16:28 +0100
+Subject: [PATCH] screencopy: explicitly specify SPixelBuffer's namespace
+
+Fixes #219
+
+Origin: upstream, https://github.com/hyprwm/hyprtoolkit/commit/fd1518895428a94f5c54121e7e68234907702506
+Forwarded: not-needed
+Last-Update: 2026-12-23
+---
+ src/screencopy/WaylandScreencopyFrame.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/screencopy/WaylandScreencopyFrame.cpp b/src/screencopy/WaylandScreencopyFrame.cpp
+index 0772a5d6..623cb5e8 100644
+--- a/src/screencopy/WaylandScreencopyFrame.cpp
++++ b/src/screencopy/WaylandScreencopyFrame.cpp
+@@ -41,7 +41,7 @@ std::expected<SDMABUF, eScreencopyError> CWaylandScreencopyFrame::exportDMABUF()
+     return result;
+ }
+ 
+-std::expected<SPixelBuffer, eScreencopyError> CWaylandScreencopyFrame::readPixels(const std::optional<CBox>& region) {
++std::expected<Hyprtoolkit::SPixelBuffer, eScreencopyError> CWaylandScreencopyFrame::readPixels(const std::optional<CBox>& region) {
+     const CBox FULL = {{}, size()};
+     const auto BOX  = region ? region->copy().round().intersection(FULL) : FULL;
+     if (BOX.empty())
