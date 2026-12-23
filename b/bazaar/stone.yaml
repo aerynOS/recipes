@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bazaar
-version     : "0.10.1"
-release     : 14
+version     : "0.10.2"
+release     : 15
 homepage    : https://gitlab.gnome.org/World/bazaar
 upstreams   :
-    - https://gitlab.gnome.org/World/bazaar/-/archive/v0.10.1/bazaar-v0.10.1.tar.gz : ff41ef89dbf00bc8a4d10b3070eb515b8880f157ad83035aea347d840addba9b
+    - https://gitlab.gnome.org/World/bazaar/-/archive/v0.10.2/bazaar-v0.10.2.tar.gz : b46d593f12d10649d03b702737fea9b24429610ded1876beb69ee915ab76c8e3
 summary     : New App Store for GNOME
 description : |
     Bazaar is a new app store for GNOME with a focus on discovering and installing applications and add-ons from Flatpak remotes, particularly Flathub.
