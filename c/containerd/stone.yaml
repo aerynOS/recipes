@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : containerd
-version     : "2.4.3"
-release     : 27
+version     : "2.4.4"
+release     : 28
 homepage    : https://containerd.io/
 upstreams   :
-    - https://github.com/containerd/containerd/archive/refs/tags/v2.4.3.tar.gz : 8358a8a09b482f86dd16398503ec76841bb8ea9bc6facc3322d83a55fbd6dac4
+    - https://github.com/containerd/containerd/archive/refs/tags/v2.4.4.tar.gz : 2b0627201f26aae996f7b38497be1b1468b15f686a1222be3fd9f6cf1e7fe4f0
 summary     : An open and reliable container runtime
 description : |
     An open and reliable container runtime
