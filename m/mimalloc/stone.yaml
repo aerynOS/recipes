@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mimalloc
-version     : "3.7.2"
-release     : 25
+version     : "3.7.3"
+release     : 26
 homepage    : https://github.com/microsoft/mimalloc
 upstreams   :
-    - https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz:
-        hash: 17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb
+    - https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.3.tar.gz:
+        hash: c588f4c202a6e009258125f163b4964a435aa2c9abc0f158de2a7c8d2682e684
         unpackdir: current
 
     # - https://github.com/microsoft/mimalloc/archive/refs/tags/v2.5.1.tar.gz:
