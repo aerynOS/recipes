@@ -3,7 +3,7 @@
 
 name        : hyprlock
 version     : "0.9.8"
-release     : 9
+release     : 10
 upstreams   :
     - https://github.com/hyprwm/hyprlock/archive/refs/tags/v0.9.8.tar.gz : 5b6be889bf4ee1ef4f2fd61d798ae3f40c01a220a92e3abbef8fa4f520ecfc23
 homepage    : https://github.com/hyprwm/hyprlock
