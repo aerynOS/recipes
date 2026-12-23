@@ -14,7 +14,7 @@
 			],
 			"files": [
 				"/usr/lib/libtcm.so.1",
-				"/usr/lib/libtcm.so.1.6.0"
+				"/usr/lib/libtcm.so.1.7.0"
 			],
 			"name": "libtcm",
 			"provides": [
@@ -32,11 +32,11 @@
 			],
 			"files": [
 				"/usr/lib/libtbb.so.12",
-				"/usr/lib/libtbb.so.12.20",
+				"/usr/lib/libtbb.so.12.21",
 				"/usr/lib/libtbbmalloc.so.2",
-				"/usr/lib/libtbbmalloc.so.2.20",
+				"/usr/lib/libtbbmalloc.so.2.21",
 				"/usr/lib/libtbbmalloc_proxy.so.2",
-				"/usr/lib/libtbbmalloc_proxy.so.2.20",
+				"/usr/lib/libtbbmalloc_proxy.so.2.21",
 				"/usr/share/doc/TBB/README.md"
 			],
 			"name": "onetbb",
@@ -58,7 +58,7 @@
 			],
 			"files": [
 				"/usr/lib/libtbbbind_2_5.so.3",
-				"/usr/lib/libtbbbind_2_5.so.3.20"
+				"/usr/lib/libtbbbind_2_5.so.3.21"
 			],
 			"name": "onetbb-bind",
 			"provides": [
@@ -81,7 +81,6 @@
 				"/usr/include/oneapi/tbb/blocked_range.h",
 				"/usr/include/oneapi/tbb/blocked_range2d.h",
 				"/usr/include/oneapi/tbb/blocked_range3d.h",
-				"/usr/include/oneapi/tbb/blocked_rangeNd.h",
 				"/usr/include/oneapi/tbb/cache_aligned_allocator.h",
 				"/usr/include/oneapi/tbb/collaborative_call_once.h",
 				"/usr/include/oneapi/tbb/combinable.h",
@@ -178,7 +177,6 @@
 				"/usr/include/tbb/blocked_range.h",
 				"/usr/include/tbb/blocked_range2d.h",
 				"/usr/include/tbb/blocked_range3d.h",
-				"/usr/include/tbb/blocked_rangeNd.h",
 				"/usr/include/tbb/cache_aligned_allocator.h",
 				"/usr/include/tbb/collaborative_call_once.h",
 				"/usr/include/tbb/combinable.h",
@@ -254,6 +252,6 @@
 		}
 	},
 	"source-name": "onetbb",
-	"source-release": "10",
-	"source-version": "2023.2.0"
+	"source-release": "11",
+	"source-version": "2023.3.0"
 }

@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : onetbb
-version     : "2023.2.0"
-release     : 10
+version     : "2023.3.0"
+release     : 11
 summary     : Thread Building Blocks library
 license     : Apache-2.0 AND BSD-3-Clause
 homepage    : https://uxlfoundation.github.io/oneTBB/
 description : |
     The Threading Building Blocks library abstracts low-level threading details
 upstreams   :
-    - https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz: 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
+    - https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.3.0.tar.gz: f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20
 builddeps   :
     - pkgconfig(hwloc)
 setup       : |
