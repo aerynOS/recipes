@@ -1,0 +1,79 @@
+From 8731b73dcd91b1fe14c00e4a6f925289089272ce Mon Sep 17 00:00:00 2001
+From: Rob Norris <rob.norris@truenas.com>
+Date: Sun, 11 Oct 2026 20:59:48 +1100
+Subject: [PATCH] Linux 7.4: PG_private no longer exists
+
+Sponsored-by: TrueNAS
+Reviewed-by: Brian Behlendorf <behlendorf1@llnl.gov>
+Reviewed-by: Tony Hutter <hutter2@llnl.gov>
+Signed-off-by: Rob Norris <rob.norris@truenas.com>
+Closes #19507
+
+Origin: upstream, https://github.com/openzfs/zfs/commit/8731b73dcd91b1fe14c00e4a6f925289089272ce
+Forwarded: not-needed
+Last-Update: 2026-12-22
+---
+ config/kernel-mm-page-flags.m4            | 20 ++++++++++++++++++++
+ include/os/linux/kernel/linux/mm_compat.h | 10 ++++++++++
+ 2 files changed, 30 insertions(+)
+
+diff --git a/config/kernel-mm-page-flags.m4 b/config/kernel-mm-page-flags.m4
+index 1c7397d..15f46f8 100644
+--- a/config/kernel-mm-page-flags.m4
++++ b/config/kernel-mm-page-flags.m4
+@@ -17,6 +17,24 @@ AC_DEFUN([ZFS_AC_KERNEL_MM_PAGE_FLAG_ERROR], [
+ 	])
+ ])
+ 
++AC_DEFUN([ZFS_AC_KERNEL_SRC_MM_PAGE_FLAG_PRIVATE], [
++	ZFS_LINUX_TEST_SRC([mm_page_flag_private], [
++		#include <linux/page-flags.h>
++
++		static enum pageflags
++		    test_flag __attribute__((unused)) = PG_private;
++	])
++])
++AC_DEFUN([ZFS_AC_KERNEL_MM_PAGE_FLAG_PRIVATE], [
++	AC_MSG_CHECKING([whether PG_private flag is available])
++	ZFS_LINUX_TEST_RESULT([mm_page_flag_private], [
++		AC_MSG_RESULT(yes)
++		AC_DEFINE(HAVE_MM_PAGE_FLAG_PRIVATE, 1, [PG_private flag is available])
++	],[
++		AC_MSG_RESULT(no)
++	])
++])
++
+ dnl #
+ dnl # Linux 6.18+ uses a struct typedef (memdesc_flags_t) instead of an
+ dnl # 'unsigned long' for the 'flags' field in 'struct page'.
+@@ -44,9 +62,11 @@ AC_DEFUN([ZFS_AC_KERNEL_MM_PAGE_FLAGS_STRUCT], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_SRC_MM_PAGE_FLAGS], [
+ 	ZFS_AC_KERNEL_SRC_MM_PAGE_FLAG_ERROR
++	ZFS_AC_KERNEL_SRC_MM_PAGE_FLAG_PRIVATE
+ 	ZFS_AC_KERNEL_SRC_MM_PAGE_FLAGS_STRUCT
+ ])
+ AC_DEFUN([ZFS_AC_KERNEL_MM_PAGE_FLAGS], [
+ 	ZFS_AC_KERNEL_MM_PAGE_FLAG_ERROR
++	ZFS_AC_KERNEL_MM_PAGE_FLAG_PRIVATE
+ 	ZFS_AC_KERNEL_MM_PAGE_FLAGS_STRUCT
+ ])
+diff --git a/include/os/linux/kernel/linux/mm_compat.h b/include/os/linux/kernel/linux/mm_compat.h
+index dc0b7eb..e2b71a1 100644
+--- a/include/os/linux/kernel/linux/mm_compat.h
++++ b/include/os/linux/kernel/linux/mm_compat.h
+@@ -55,4 +55,14 @@
+ #define	ClearPageError(p)	do {} while (0)
+ #endif
+ 
++/*
++ * 7.4 removes PG_private, SetPagePrivate and ClearPagePrivate, instead using
++ * the private data itself being non-zero/non-null to indicate set, and
++ * zero/null as clear.
++ */
++#ifndef HAVE_MM_PAGE_FLAG_PRIVATE
++#define	SetPagePrivate(p)		do {} while (0)
++#define	ClearPagePrivate(p)	do {} while (0)
++#endif
++
+ #endif /* _ZFS_MM_COMPAT_H */

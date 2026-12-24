@@ -1,0 +1,53 @@
+From b9646d87493a5af4e0a56cce123fd412f34e94f7 Mon Sep 17 00:00:00 2001
+From: Rob Norris <rob.norris@truenas.com>
+Date: Wed, 14 Oct 2026 13:52:11 +1100
+Subject: [PATCH] Linux/ARC: look for the SPL reclaim thread, not kswapd
+
+That the SPL reclaim thread is backed by kswapd is an implementation
+detail. The ARC reclaim path should always have been asking the SPL via
+current_is_reclaim_thread().
+
+Sponsored-by: TrueNAS
+Reviewed-by: Brian Behlendorf <behlendorf1@llnl.gov>
+Reviewed-by: Tony Hutter <hutter2@llnl.gov>
+Signed-off-by: Rob Norris <rob.norris@truenas.com>
+Closes #19507
+
+Origin: upstream, https://github.com/openzfs/zfs/commit/b9646d87493a5af4e0a56cce123fd412f34e94f7
+Forwarded: not-needed
+Last-Update: 2026-12-22
+---
+ module/os/linux/zfs/arc_os.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/module/os/linux/zfs/arc_os.c b/module/os/linux/zfs/arc_os.c
+index 6478c83..4f3cf11 100644
+--- a/module/os/linux/zfs/arc_os.c
++++ b/module/os/linux/zfs/arc_os.c
+@@ -197,7 +197,7 @@ arc_shrinker_count(struct shrinker *shrink, struct shrink_control *sc)
+ 	 * See also the comment above zfs_arc_shrinker_limit.
+ 	 */
+ 	int64_t can_free = btop(arc_evictable_memory());
+-	if (current_is_kswapd() && zfs_arc_shrinker_limit)
++	if (current_is_reclaim_thread() && zfs_arc_shrinker_limit)
+ 		can_free = MIN(can_free, zfs_arc_shrinker_limit);
+ 	return (can_free);
+ }
+@@ -240,7 +240,7 @@ arc_shrinker_scan(struct shrinker *shrink, struct shrink_control *sc)
+ 	 * threads were unable to asynchronously keep enough free memory
+ 	 * available.
+ 	 */
+-	if (current_is_kswapd()) {
++	if (current_is_reclaim_thread()) {
+ 		ARCSTAT_BUMP(arcstat_memory_indirect_count);
+ 	} else {
+ 		ARCSTAT_BUMP(arcstat_memory_direct_count);
+@@ -268,7 +268,7 @@ arc_memory_throttle(spa_t *spa, uint64_t reserve, uint64_t txg)
+ 	 * the arc is already going to be evicting, so we just want to
+ 	 * continue to let page writes occur as quickly as possible.
+ 	 */
+-	if (current_is_kswapd()) {
++	if (current_is_reclaim_thread()) {
+ 		if (spa->spa_lowmem_page_load >
+ 		    MAX(arc_sys_free / 4, free_memory) / 4) {
+ 			DMU_TX_STAT_BUMP(dmu_tx_memory_reclaim);
