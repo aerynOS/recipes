@@ -1,0 +1,37 @@
+From 61917e96cb3127828a9c8c2a455fbae5af8c0a5d Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:30 +0800
+Subject: [PATCH 25/48] perf/x86: Disable LBR if x86_pmu.lbr_nr exceeds
+ MAX_LBR_ENTRIES
+
+Disable LBR if x86_pmu.lbr_nr is larger than MAX_LBR_ENTRIES, preventing
+out-of-bounds access in the cached LBR stack handling path.
+
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-2-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/61917e96cb3127828a9c8c2a455fbae5af8c0a5d
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+index c3d6b1c60bb258..a9d243d38fc17b 100644
+--- a/arch/x86/events/core.c
++++ b/arch/x86/events/core.c
+@@ -2645,6 +2645,12 @@ static int __init init_hw_perf_events(void)
+ 	if (!x86_pmu.config_mask)
+ 		x86_pmu.config_mask = X86_RAW_EVENT_MASK;
+ 
++	if (x86_pmu.lbr_nr > MAX_LBR_ENTRIES) {
++		pr_warn("LBR depth %d exceeds max %d, disabling LBR\n",
++			x86_pmu.lbr_nr, MAX_LBR_ENTRIES);
++		x86_pmu.lbr_nr = 0;
++	}
++
+ 	perf_events_lapic_init();
+ 	register_nmi_handler(NMI_LOCAL, perf_event_nmi_handler, 0, "PMI");
+ 
+

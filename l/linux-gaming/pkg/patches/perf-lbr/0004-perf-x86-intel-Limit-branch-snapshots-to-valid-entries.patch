@@ -1,0 +1,76 @@
+From 459416c128f7b99d836ed696485c6e808495d92b Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:33 +0800
+Subject: [PATCH 28/48] perf/x86/intel: Limit branch snapshots to valid entries
+
+The branch snapshot callback used by bpf_get_branch_snapshot() always
+copies x86_pmu.lbr_nr entries from cpuc->lbr_entries[], even when the
+last LBR read kept fewer branches. The entries past lbr_stack.nr hold
+invalid branches which end up reaching BPF programs.
+
+Limit copying to lbr_stack.nr entries, and reset lbr_stack.nr when there
+are no active LBR events or the guest owns the LBR hardware, so that
+stale or guest LBR data can't leak.
+
+For the case where all LBR events are PEBS events, hardware LBR reads are
+currently skipped; that can leave stale LBR stack data from previous PEBS
+sampling in place and may be inconsistent with the intended semantics of
+bpf_get_branch_snapshot(). This will be addressed by making the BPF
+snapshot always read the live hardware LBR state.
+
+Fixes: c22ac2a3d4bd ("perf: Enable branch record for software events")
+Closes: https://lore.kernel.org/all/sashiko-outbox-163130@kernel.org/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Co-developed-by: Sandipan Das <sandipan.das@amd.com>
+Signed-off-by: Sandipan Das <sandipan.das@amd.com>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-5-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/459416c128f7b99d836ed696485c6e808495d92b
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/core.c | 2 +-
+ arch/x86/events/intel/lbr.c  | 9 +++++++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 4004ff31ddc4bd..d8d24121c8050f 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -2822,7 +2822,7 @@ __intel_pmu_snapshot_branch_stack(struct perf_branch_entry *entries,
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 
+ 	intel_pmu_lbr_read();
+-	cnt = min_t(unsigned int, cnt, x86_pmu.lbr_nr);
++	cnt = min_t(unsigned int, cnt, cpuc->lbr_stack.nr);
+ 
+ 	memcpy(entries, cpuc->lbr_entries, sizeof(struct perf_branch_entry) * cnt);
+ 	intel_pmu_enable_all(0);
+diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
+index 3d41385c49243d..79303fb9b04635 100644
+--- a/arch/x86/events/intel/lbr.c
++++ b/arch/x86/events/intel/lbr.c
+@@ -1026,14 +1026,19 @@ void intel_pmu_lbr_read(void)
+ {
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 
++	if (!cpuc->lbr_users || vlbr_exclude_host()) {
++		/* Reset lbr_stack.nr to prevent stale data leakage. */
++		cpuc->lbr_stack.nr = 0;
++		return;
++	}
++
+ 	/*
+ 	 * Don't read when all LBRs users are using adaptive PEBS.
+ 	 *
+ 	 * This could be smarter and actually check the event,
+ 	 * but this simple approach seems to work for now.
+ 	 */
+-	if (!cpuc->lbr_users || vlbr_exclude_host() ||
+-	    cpuc->lbr_users == cpuc->lbr_pebs_users)
++	if (cpuc->lbr_users == cpuc->lbr_pebs_users)
+ 		return;
+ 
+ 	x86_pmu.lbr_read(cpuc);
+
