@@ -1,0 +1,86 @@
+From 18563f293e4f69bdfea6e22018bf7582af7ee88f Mon Sep 17 00:00:00 2001
+From: Rob Norris <rob.norris@truenas.com>
+Date: Wed, 14 Oct 2026 17:34:39 +1100
+Subject: [PATCH] Linux 7.4: PageWriteback() no longer exists.
+
+This is the macro for test if a page is currently in writeback. The
+folio version yields the same result, so we wrap it.
+
+Sponsored-by: TrueNAS
+Reviewed-by: Brian Behlendorf <behlendorf1@llnl.gov>
+Reviewed-by: Tony Hutter <hutter2@llnl.gov>
+Signed-off-by: Rob Norris <rob.norris@truenas.com>
+Closes #19507
+
+Origin: upstream, https://github.com/openzfs/zfs/commit/18563f293e4f69bdfea6e22018bf7582af7ee88f
+Forwarded: not-needed
+Last-Update: 2026-12-22
+---
+ config/kernel-mm-page-flags.m4            | 20 ++++++++++++++++++++
+ include/os/linux/kernel/linux/mm_compat.h |  8 ++++++++
+ module/os/linux/zfs/zpl_file.c            |  1 +
+ 3 files changed, 29 insertions(+)
+
+diff --git a/config/kernel-mm-page-flags.m4 b/config/kernel-mm-page-flags.m4
+index 15f46f8..28417ec 100644
+--- a/config/kernel-mm-page-flags.m4
++++ b/config/kernel-mm-page-flags.m4
+@@ -64,9 +64,29 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_MM_PAGE_FLAGS], [
+ 	ZFS_AC_KERNEL_SRC_MM_PAGE_FLAG_ERROR
+ 	ZFS_AC_KERNEL_SRC_MM_PAGE_FLAG_PRIVATE
+ 	ZFS_AC_KERNEL_SRC_MM_PAGE_FLAGS_STRUCT
++	ZFS_AC_KERNEL_SRC_MM_PAGE_WRITEBACK
+ ])
+ AC_DEFUN([ZFS_AC_KERNEL_MM_PAGE_FLAGS], [
+ 	ZFS_AC_KERNEL_MM_PAGE_FLAG_ERROR
+ 	ZFS_AC_KERNEL_MM_PAGE_FLAG_PRIVATE
+ 	ZFS_AC_KERNEL_MM_PAGE_FLAGS_STRUCT
++	ZFS_AC_KERNEL_MM_PAGE_WRITEBACK
++])
++
++AC_DEFUN([ZFS_AC_KERNEL_SRC_MM_PAGE_WRITEBACK], [
++	ZFS_LINUX_TEST_SRC([mm_page_writeback], [
++		#include <linux/page-flags.h>
++	],[
++		struct page *p = NULL;
++		PageWriteback(p);
++	])
++])
++AC_DEFUN([ZFS_AC_KERNEL_MM_PAGE_WRITEBACK], [
++	AC_MSG_CHECKING([whether PageWriteback() exists])
++	ZFS_LINUX_TEST_RESULT([mm_page_writeback], [
++		AC_MSG_RESULT([yes])
++		AC_DEFINE(HAVE_MM_PAGE_WRITEBACK, 1, [PageWriteback() exists])
++	],[
++		AC_MSG_RESULT([no])
++	])
+ ])
+diff --git a/include/os/linux/kernel/linux/mm_compat.h b/include/os/linux/kernel/linux/mm_compat.h
+index e2b71a1..c04d08b 100644
+--- a/include/os/linux/kernel/linux/mm_compat.h
++++ b/include/os/linux/kernel/linux/mm_compat.h
+@@ -65,4 +65,12 @@
+ #define	ClearPagePrivate(p)	do {} while (0)
+ #endif
+ 
++/*
++ * 7.4 removes the PageWriteback flag test macro. We can use the equivalent
++ * folio macro instead.
++ */
++#ifndef HAVE_MM_PAGE_WRITEBACK
++#define	PageWriteback(p)	folio_test_writeback(page_folio(p))
++#endif
++
+ #endif /* _ZFS_MM_COMPAT_H */
+diff --git a/module/os/linux/zfs/zpl_file.c b/module/os/linux/zfs/zpl_file.c
+index a971aab..f5109e6 100644
+--- a/module/os/linux/zfs/zpl_file.c
++++ b/module/os/linux/zfs/zpl_file.c
+@@ -38,6 +38,7 @@
+ #include <sys/zfs_vfsops.h>
+ #include <sys/zfs_vnops.h>
+ #include <sys/zfs_project.h>
++#include <linux/mm_compat.h>
+ #include <linux/pagemap_compat.h>
+ #include <linux/fadvise.h>
+ #ifdef HAVE_VFS_FILEMAP_DIRTY_FOLIO

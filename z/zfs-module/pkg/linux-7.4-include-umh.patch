@@ -1,0 +1,37 @@
+From e0be253aa99c61e8e19bacee2e3e5d5257523224 Mon Sep 17 00:00:00 2001
+From: Rob Norris <rob.norris@truenas.com>
+Date: Sun, 11 Oct 2026 21:04:39 +1100
+Subject: [PATCH] Linux: include umh.h directly for usermode helper
+
+7.4 slimmed down some include lists, and we are no longer getting it
+through some transitive header. Include it directly.
+
+Rebased onto 2.4.5: zfs_ctldir.c does not carry the Linux
+compat include list from master, so include <linux/umh.h>
+directly after the sys/ includes.
+
+Sponsored-by: TrueNAS
+Reviewed-by: Brian Behlendorf <behlendorf1@llnl.gov>
+Reviewed-by: Tony Hutter <hutter2@llnl.gov>
+Signed-off-by: Rob Norris <rob.norris@truenas.com>
+Closes #19507
+
+Origin: upstream, https://github.com/openzfs/zfs/commit/e0be253aa99c61e8e19bacee2e3e5d5257523224
+Forwarded: not-needed
+Last-Update: 2026-12-22
+---
+ module/os/linux/zfs/zfs_ctldir.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/module/os/linux/zfs/zfs_ctldir.c b/module/os/linux/zfs/zfs_ctldir.c
+index 429052b..1e3faca 100644
+--- a/module/os/linux/zfs/zfs_ctldir.c
++++ b/module/os/linux/zfs/zfs_ctldir.c
+@@ -89,6 +89,7 @@
+ #include <sys/dsl_deleg.h>
+ #include <sys/zpl.h>
+ #include <sys/mntent.h>
++#include <linux/umh.h>
+ #include "zfs_namecheck.h"
+ 
+ /*
