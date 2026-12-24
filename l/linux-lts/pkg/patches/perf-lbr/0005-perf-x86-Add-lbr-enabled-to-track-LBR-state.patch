@@ -1,0 +1,109 @@
+From 767159418d76655d965d15f1f2ac237c1c35d267 Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:34 +0800
+Subject: [PATCH 29/48] perf/x86: Add lbr_enabled to track LBR state
+
+Add a lbr_enabled flag to track whether LBR is enabled. This allows the
+branch snapshot callbacks to avoid blindly re-enabling LBR in
+perf_snapshot_branch_stack() without checking whether LBR has already
+been disabled.
+
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-6-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/767159418d76655d965d15f1f2ac237c1c35d267
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/amd/lbr.c    | 2 ++
+ arch/x86/events/intel/core.c | 5 +++++
+ arch/x86/events/intel/lbr.c  | 2 ++
+ arch/x86/events/perf_event.h | 9 +++++++++
+ 4 files changed, 18 insertions(+)
+
+diff --git a/arch/x86/events/amd/lbr.c b/arch/x86/events/amd/lbr.c
+index 6c93b8042c733d..400c94ecded0f5 100644
+--- a/arch/x86/events/amd/lbr.c
++++ b/arch/x86/events/amd/lbr.c
+@@ -399,6 +399,8 @@ void amd_pmu_lbr_enable_all(void)
+ 	if (!cpuc->lbr_users || !x86_pmu.lbr_nr)
+ 		return;
+ 
++	cpuc->lbr_enabled = 1;
++
+ 	/* Set hardware branch filter */
+ 	if (cpuc->lbr_select) {
+ 		lbr_select = cpuc->lbr_sel->config & LBR_SELECT_MASK;
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index d8d24121c8050f..8f308ea822f306 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -4001,6 +4001,11 @@ static int intel_pmu_handle_irq(struct pt_regs *regs)
+ 	 * It needs to be restored when leaving the handler.
+ 	 */
+ 	pmu_enabled = cpuc->enabled;
++
++	/* If PMU version < 4, LBR freeze disables LBR. */
++	if (x86_pmu.version < 4)
++		cpuc->lbr_enabled = 0;
++
+ 	/*
+ 	 * In general, the early ACK is only applied for old platforms.
+ 	 * For the big core starts from Haswell, the late ACK should be
+diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
+index 79303fb9b04635..fe8b303839d317 100644
+--- a/arch/x86/events/intel/lbr.c
++++ b/arch/x86/events/intel/lbr.c
+@@ -132,6 +132,8 @@ static void __intel_pmu_lbr_enable(bool pmi)
+ 	if (pmi && x86_pmu.version >= 4)
+ 		return;
+ 
++	cpuc->lbr_enabled = 1;
++
+ 	/*
+ 	 * No need to reprogram LBR_SELECT in a PMI, as it
+ 	 * did not change.
+diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
+index e274802ef06250..a4aab8130e92fa 100644
+--- a/arch/x86/events/perf_event.h
++++ b/arch/x86/events/perf_event.h
+@@ -473,6 +473,7 @@ struct cpu_hw_events {
+ 	unsigned long		active_mask[BITS_TO_LONGS(X86_PMC_IDX_MAX)];
+ 	unsigned long		dirty[BITS_TO_LONGS(X86_PMC_IDX_MAX)];
+ 	int			enabled;
++	int			lbr_enabled;
+ 
+ 	int			n_events; /* the # of events in the below arrays */
+ 	int			n_added;  /* the # last events in the below arrays;
+@@ -1676,8 +1677,11 @@ int amd_pmu_lbr_hw_config(struct perf_event *event);
+ 
+ static __always_inline void __amd_pmu_lbr_disable(void)
+ {
++	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 	u64 dbg_ctl, dbg_extn_cfg;
+ 
++	cpuc->lbr_enabled = 0;
++
+ 	rdmsrq(MSR_AMD_DBG_EXTN_CFG, dbg_extn_cfg);
+ 	wrmsrq(MSR_AMD_DBG_EXTN_CFG, dbg_extn_cfg & ~DBG_EXTN_CFG_LBRV2EN);
+ 
+@@ -1829,13 +1833,18 @@ static __always_inline void __intel_pmu_pebs_disable_all(void)
+ 
+ static __always_inline void __intel_pmu_arch_lbr_disable(void)
+ {
++	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
++
++	cpuc->lbr_enabled = 0;
+ 	wrmsrq(MSR_ARCH_LBR_CTL, 0);
+ }
+ 
+ static __always_inline void __intel_pmu_lbr_disable(void)
+ {
++	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 	u64 debugctl;
+ 
++	cpuc->lbr_enabled = 0;
+ 	rdmsrq(MSR_IA32_DEBUGCTLMSR, debugctl);
+ 	debugctl &= ~(DEBUGCTLMSR_LBR | DEBUGCTLMSR_FREEZE_LBRS_ON_PMI);
+ 	wrmsrq(MSR_IA32_DEBUGCTLMSR, debugctl);
+

@@ -1,0 +1,68 @@
+From 97300ff89a8e59254fc032176558ede0cd62969e Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:38 +0800
+Subject: [PATCH 33/48] perf/x86/intel: Keep LBR frozen throughout PMI handling
+
+On PMU version 4 and later, the streamlined freeze sets
+PERF_GLOBAL_STATUS.LBR_FRZ to freeze LBR when a counter overflows.
+However, the current PMI handler clears the LBR freeze bit too early,
+allowing branch operations that occur during PMI handling to be recorded
+into the LBR stack.
+
+This can pollute or overwrite the intended branch snapshot, especially
+when bpf_get_branch_snapshot() is invoked from bpf_overflow_handler().
+In that case, branches recorded while processing the PMI are mixed into
+the original LBR data.
+
+Defer unfreezing until after PMI handling completes so the LBR remains
+frozen for the entire PMI path and no branch activity from the handler
+is recorded.
+
+Fixes: 425507fa5f32 ("perf/x86/intel/lbr: Optimize v4 LBR unfreezing")
+Closes: https://lore.kernel.org/all/sashiko-outbox-179823@kernel.org/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-10-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/97300ff89a8e59254fc032176558ede0cd62969e
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/core.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index b901ce1208e367..91592cc67df2bb 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -4063,7 +4063,13 @@ static int intel_pmu_handle_irq(struct pt_regs *regs)
+ 	loops = 0;
+ again:
+ 	intel_pmu_lbr_read();
+-	intel_pmu_ack_status(status);
++
++	/*
++	 * Keep the LBR state frozen throughout PMI handling so that the PMI
++	 * processing itself does not pollute the LBR state.
++	 */
++	intel_pmu_ack_status(status & ~GLOBAL_STATUS_LBRS_FROZEN);
++
+ 	if (++loops > 100) {
+ 		static bool warned;
+ 
+@@ -4082,10 +4088,13 @@ static int intel_pmu_handle_irq(struct pt_regs *regs)
+ 	 * Repeat if there is more work to be done:
+ 	 */
+ 	status = intel_pmu_get_status();
+-	if (status)
++	if (status & ~GLOBAL_STATUS_LBRS_FROZEN)
+ 		goto again;
+ 
+ done:
++	if (status & GLOBAL_STATUS_LBRS_FROZEN)
++		intel_pmu_ack_status(status & GLOBAL_STATUS_LBRS_FROZEN);
++
+ 	if (mid_ack)
+ 		apic_write(APIC_LVTPC, APIC_DM_NMI);
+ 	/* Only restore PMU state when it's active. See x86_pmu_disable(). */
+

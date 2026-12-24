@@ -1,0 +1,64 @@
+From 430ab0c79a6958c749e0492196117165fdc2229d Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:41 +0800
+Subject: [PATCH 36/48] perf/x86/intel: Use a dedicated LBR stack for BPF
+ snapshotting
+
+BPF LBR snapshotting currently reuses the default LBR stack
+(cpuc->__lbr_stack) when storing sampled data. This is unsafe when the
+BPF helper runs in PMI context via bpf_overflow_handler(): it can
+overwrite the cached LBR state for active PEBS LBR events, causing
+incorrect LBR data to be reported to userspace. When the PEBS and BPF
+stacks have different depths, this can also lead to out-of-bounds reads
+when the LBR stack is later exported.
+
+Use a dedicated LBR stack for BPF snapshotting so the BPF path no
+longer clobbers the shared LBR state used by other perf events.
+
+Fixes: c22ac2a3d4bd ("perf: Enable branch record for software events")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-13-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/430ab0c79a6958c749e0492196117165fdc2229d
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/core.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index becb59136061f3..6c607d6fb1b5a4 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -2819,17 +2819,26 @@ static void intel_pmu_enable_all(int added)
+ 	__intel_pmu_enable_all(false);
+ }
+ 
++struct lbr_snapshot {
++	u64 __lbr_stack[LBR_STACK_SIZE / sizeof(u64)];
++	u64 counters[MAX_LBR_ENTRIES];
++};
++static DEFINE_PER_CPU(struct lbr_snapshot, lbr_snapshot);
++
+ static noinline int
+ __intel_pmu_snapshot_branch_stack(struct perf_branch_entry *entries,
+ 				  unsigned int cnt, unsigned long flags,
+ 				  int pmu_enabled, int lbr_enabled)
+ {
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
++	struct lbr_snapshot *bpf = this_cpu_ptr(&lbr_snapshot);
++	struct perf_branch_stack *lbr_stack;
+ 
+-	intel_pmu_lbr_read(cpu_lbr_stack(cpuc), cpuc->lbr_counters);
+-	cnt = min_t(unsigned int, cnt, cpu_lbr_stack(cpuc)->nr);
++	lbr_stack = (struct perf_branch_stack *)bpf->__lbr_stack;
++	intel_pmu_lbr_read(lbr_stack, bpf->counters);
++	cnt = min_t(unsigned int, cnt, lbr_stack->nr);
+ 
+-	memcpy(entries, cpu_lbr_stack(cpuc)->entries,
++	memcpy(entries, lbr_stack->entries,
+ 	       sizeof(struct perf_branch_entry) * cnt);
+ 
+ 	/*
+

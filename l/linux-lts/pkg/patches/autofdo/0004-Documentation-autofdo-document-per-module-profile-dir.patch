@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 14 Dec 2026 16:41:18 -0600
+Subject: [PATCH] Documentation: autofdo: document per-module profile directory
+
+Document CLANG_AUTOFDO_PROFILE_DIR, the vmlinux.afdo and
+modules/<module>.afdo directory layout, its validation rules, and its
+mutual exclusion with CLANG_AUTOFDO_PROFILE.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-14
+---
+ Documentation/dev-tools/autofdo.rst | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+diff --git a/Documentation/dev-tools/autofdo.rst b/Documentation/dev-tools/autofdo.rst
+index ae03c4d..a1beb21 100644
+--- a/Documentation/dev-tools/autofdo.rst
++++ b/Documentation/dev-tools/autofdo.rst
+@@ -96,6 +96,38 @@ to the respective kernel Makefile:
+ 
+    AUTOFDO_PROFILE := n
+ 
++Per-module profiles
++===================
++
++CLANG_AUTOFDO_PROFILE applies one profile to built-in code and modules.
++For a build with separate profiles for the kernel image and each module,
++pass CLANG_AUTOFDO_PROFILE_DIR instead. The directory layout is::
++
++   <profile-dir>/
++     vmlinux.afdo
++     modules/<module>.afdo
++
++Built-in objects use <profile-dir>/vmlinux.afdo. Module objects use only
++<profile-dir>/modules/<module>.afdo, where <module> is the module name as
++reported by the kernel (with '-' and ',' normalized to '_'). A module
++without a matching profile file is built without -fprofile-sample-use;
++it is not built against another module's profile. When
++CONFIG_LTO_CLANG_THIN is enabled, each module's ThinLTO link uses its own
++profile via --lto-sample-profile, while vmlinux uses vmlinux.afdo.
++
++CLANG_AUTOFDO_PROFILE and CLANG_AUTOFDO_PROFILE_DIR are mutually
++exclusive. CLANG_AUTOFDO_PROFILE_DIR requires CONFIG_AUTOFDO_CLANG=y.
++The profile directory must be a readable directory; if its modules/
++subdirectory exists, it must also be a readable directory, and an
++existing profile path must be a readable regular file.
++
++A build that compiles built-in code requires <profile-dir>/vmlinux.afdo
++to be a readable regular file. This includes a plain make modules with
++CONFIG_MODVERSIONS or CONFIG_DEBUG_INFO_BTF_MODULES enabled, because
++those configurations build built-in code as part of modules. A
++modules-only build that does not compile built-in code, and an
++external-module build (M=...), do not require vmlinux.afdo.
++
+ Workflow
+ ========
+ 
+@@ -207,3 +239,7 @@ Here is an example workflow for AutoFDO kernel:
+    (Note CONFIG_AUTOFDO_CLANG needs to be enabled)::
+ 
+       $ make LLVM=1 CLANG_AUTOFDO_PROFILE=<profile_file>
++
++   For per-module profiles, pass the profile directory instead::
++
++      $ make LLVM=1 CLANG_AUTOFDO_PROFILE_DIR=<profile_dir>

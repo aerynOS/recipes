@@ -1,4 +1,4 @@
-From eba5e12b81b4d83ed0e11ecc6a6943f72d80a877 Mon Sep 17 00:00:00 2001
+From da33470e38e9e0a9613f651421a39b0a7cee7ab4 Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sun, 9 Jun 2024 19:48:58 +0200
 Subject: [PATCH 01/41] Revert "efi/x86: Set the PE/COFF header's NX compat
@@ -33,5 +33,5 @@ index 9bea5a1e2c52..25848f886ad6 100644
  	.long	0				# SizeOfStackReserve
  	.long	0				# SizeOfStackCommit
 -- 
-2.52.0
+2.56.0
 
