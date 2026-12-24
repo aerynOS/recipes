@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mailspring
-version     : "2.0.2"
-release     : 5
+version     : "2.0.3"
+release     : 6
 homepage    : https://getmailspring.com/
 upstreams   :
     - git|https://github.com/Foundry376/Mailspring.git :
-        ref: 17058b9f49d43f914c4c327d1f1c3c400b5f92aa
+        ref: c1b76cb4f8e04be963a77c6249ce17207964c2d7
 summary     : A beautiful, fast email client
 description : |
     Mailspring is an email client forked from Nylas Mail and built with Electron.
