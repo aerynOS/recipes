@@ -6,6 +6,51 @@ hack-config-X86_NATIVE_CPU.patch
 # Enable x86_64-v2 build optimisations
 more-ISA-levels-and-uarches-for-kernel-6.16+.patch
 
+# AutoFDO per-module profile directory support
+# These patches are aerynOS-specific and tied to the format of our PGO server export
+autofdo/0001-kbuild-AutoFDO-support-per-module-profile-directory.patch
+autofdo/0002-kbuild-AutoFDO-use-per-target-profiles-at-lto-link.patch
+autofdo/0003-module-ld-emit-AutoFDO-hot-cold-text-sections.patch
+autofdo/0004-Documentation-autofdo-document-per-module-profile-dir.patch
+
+# Linux 7.4 perf/BPF sampling fixes; drop when updating to a release containing them
+perf-sampling/0001-perf-x86-Activate-back-to-back-NMI-detection-for-arch-PEBS-induced-NMIs.patch
+perf-sampling/0002-perf-x86-intel-Add-sanity-check-for-PEBS-record-fragment-size.patch
+perf-sampling/0003-bpf-Check-for-NULL-in-helpers-that-take-a-kernel-pointer.patch
+perf-sampling/0004-perf-Fix-refcount-t-underflow-UAF-in-detach-task-ctx-data.patch
+
+# Linux 7.5 perf LBR fixes (BPF branch snapshot, PEBS/arch-PEBS, branch counters)
+# https://github.com/torvalds/linux/commit/addf1ea39b5c1afaa109646b39a960a8f02fc70f
+# Drop when updating to a release containing them
+perf-lbr/0001-perf-x86-Disable-LBR-if-x86-pmu-lbr-nr-exceeds-MAX-LBR-ENTRIES.patch
+perf-lbr/0002-perf-x86-intel-Validate-LBR-XSAVE-state-before-updating-LBR-stack.patch
+perf-lbr/0003-perf-x86-amd-lbr-Limit-branch-snapshots-to-valid-entries.patch
+perf-lbr/0004-perf-x86-intel-Limit-branch-snapshots-to-valid-entries.patch
+perf-lbr/0005-perf-x86-Add-lbr-enabled-to-track-LBR-state.patch
+perf-lbr/0006-perf-x86-amd-Avoid-re-enabling-PMU-and-LBR-for-BPF-when-disabled.patch
+perf-lbr/0007-perf-x86-intel-Add-helper-to-enable-PMU-without-LBR.patch
+perf-lbr/0008-perf-x86-intel-Avoid-re-enabling-PMU-and-LBR-for-BPF-when-disabled.patch
+perf-lbr/0009-perf-x86-intel-Keep-LBR-frozen-throughout-PMI-handling.patch
+perf-lbr/0010-perf-Add-counted-bounds-tracking-for-perf-branch-stack.patch
+perf-lbr/0011-perf-x86-intel-Allow-LBR-read-helpers-to-operate-on-explicit-stacks.patch
+perf-lbr/0012-perf-x86-intel-Use-a-dedicated-LBR-stack-for-BPF-snapshotting.patch
+perf-lbr/0013-perf-x86-intel-Always-snapshot-live-hardware-LBR-state-for-BPF.patch
+perf-lbr/0014-perf-x86-intel-Account-lbr-pebs-users-for-arch-PEBS-events.patch
+perf-lbr/0015-perf-x86-intel-Set-PERF-EV-CAP-SIBLING-for-pure-branch-counter-events.patch
+perf-lbr/0016-perf-x86-intel-Account-LBR-user-counts-for-pure-branch-counter-events.patch
+perf-lbr/0017-perf-x86-intel-Refresh-LBR-stack-for-non-PEBS-LBR-events-when-needed.patch
+perf-lbr/0018-perf-x86-intel-Fix-draining-of-un-overflowed-PEBS-buffer-in-PMI-handler.patch
+perf-lbr/0019-perf-x86-intel-Drain-PEBS-buffer-for-branch-events-with-PEBS-LBR-users.patch
+perf-lbr/0020-perf-x86-intel-Clear-raw-LBR-counters-in-the-LBR-stack.patch
+perf-lbr/0021-perf-x86-intel-Refresh-LBR-stack-for-LBR-counter-events-in-PMI-handler.patch
+perf-lbr/0022-perf-x86-intel-Pass-LBR-stack-size-into-intel-pmu-store-lbr.patch
+perf-lbr/0023-perf-core-Don-t-mutate-shared-branch-stack-depth.patch
+perf-lbr/0024-perf-x86-intel-Fix-incorrect-PERF-METRICS-overflow-bit-clearing.patch
+
+# IOMMU/DMA fixes from Linux 7.5; drop when updating to a release containing them
+iommu-dma-restore-flush-queue-use-in-dma_iova_destroy.patch
+iommu-dma-skip-iova_to_phys-on-unmap-when-unneeded.patch
+
 # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=13781efe819fdb9a5f5b786f7711214566dde6f0
 0000-ath10-set-hw_restart_disconnect-for-qca6174-hw3.2.patch
 
@@ -139,9 +184,3 @@ ogc/intel/0044-MAINTAINED-EXTERNALLY-drm-i915-color-expose-the-plan.patch
 ogc/intel/0045-MAINTAINED-EXTERNALLY-drm-i915-color-put-the-pipe-de.patch
 ogc/intel/0046-FROM-UPSTREAM-drm-amd-display-Check-actual-state-dur.patch
 ogc/intel/0047-FROM-UPSTREAM-drm-amd-display-Set-color_space-to-pla.patch
-
-# AutoFDO per-module profile directory support
-autofdo/0001-kbuild-AutoFDO-support-per-module-profile-directory.patch
-autofdo/0002-kbuild-AutoFDO-use-per-target-profiles-at-lto-link.patch
-autofdo/0003-module-ld-emit-AutoFDO-hot-cold-text-sections.patch
-autofdo/0004-Documentation-autofdo-document-per-module-profile-dir.patch

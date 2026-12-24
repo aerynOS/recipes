@@ -1,0 +1,42 @@
+From 413c5bae70a74b05371cdf087456b0ee8689fac8 Mon Sep 17 00:00:00 2001
+From: Joe Damato <joe@dama.to>
+Date: Wed, 2 Dec 2026 07:33:24 -0800
+Subject: [PATCH] iommu/dma: Skip iova_to_phys() on unmap when unneeded
+
+iommu_dma_unmap_phys() looks up the physical address of every mapping
+with iommu_iova_to_phys() before unmapping it.
+
+This is unneeded for a coherent device that does not use a swiotlb.
+Skipping this saves a page table walk.
+
+iommu_dma_sync_single_for_cpu() already skips the walk for these
+devices, so do the same in iommu_dma_unmap_phys().
+
+For these devices the WARN_ON(!phys) is no longer reached, so unmapping
+an IOVA that is not mapped no longer warns there. CONFIG_DMA_API_DEBUG
+still catches this class of driver bug.
+
+Signed-off-by: Joe Damato <joe@dama.to>
+Acked-by: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+Origin: upstream, https://github.com/torvalds/linux/commit/413c5bae70a74b05371cdf087456b0ee8689fac8
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ drivers/iommu/dma-iommu.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 7c5abb77f4d68b..80448fe533bfd4 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -1256,7 +1256,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
+ {
+ 	phys_addr_t phys;
+ 
+-	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
++	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
++	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
+ 		__iommu_dma_unmap(dev, dma_handle, size);
+ 		return;
+ 	}

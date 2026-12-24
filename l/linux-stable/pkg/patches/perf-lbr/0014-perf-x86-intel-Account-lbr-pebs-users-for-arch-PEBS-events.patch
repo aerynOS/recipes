@@ -1,0 +1,68 @@
+From fc4fffa36dc584b6d1870cc85f43aa48841fe75d Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:43 +0800
+Subject: [PATCH 38/48] perf/x86/intel: Account lbr_pebs_users for arch-PEBS
+ events
+
+lbr_pebs_users tracks how many PEBS events are currently using LBR.
+It is updated for legacy PEBS events, but arch-PEBS events were missing
+from that accounting.
+
+Add the missing lbr_pebs_users accounting for arch-PEBS as well.
+
+Fixes: d243d0bb64af ("perf/x86/intel: Initialize architectural PEBS")
+Closes: https://lore.kernel.org/all/sashiko-outbox-179823@kernel.org/
+Fixes: 52448a0a7390 ("perf/x86/intel: Setup PEBS data configuration and enable legacy groups")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-15-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/fc4fffa36dc584b6d1870cc85f43aa48841fe75d
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/lbr.c  | 4 ++--
+ arch/x86/events/perf_event.h | 7 +++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
+index 6c7123c1f9ae83..3a282352b0d2fe 100644
+--- a/arch/x86/events/intel/lbr.c
++++ b/arch/x86/events/intel/lbr.c
+@@ -616,7 +616,7 @@ void intel_pmu_lbr_add(struct perf_event *event)
+ 	 * be 'new'. Conversely, a new event can get installed through the
+ 	 * context switch path for the first time.
+ 	 */
+-	if (x86_pmu.intel_cap.pebs_baseline && event->attr.precise_ip > 0)
++	if (intel_pmu_has_pebs_lbr(event->pmu) && event->attr.precise_ip > 0)
+ 		cpuc->lbr_pebs_users++;
+ 	perf_sched_cb_inc(event->pmu);
+ 	if (!cpuc->lbr_users++ && !event->total_time_running)
+@@ -687,7 +687,7 @@ void intel_pmu_lbr_del(struct perf_event *event)
+ 	if (event->hw.flags & PERF_X86_EVENT_LBR_SELECT)
+ 		cpuc->lbr_select = 0;
+ 
+-	if (x86_pmu.intel_cap.pebs_baseline && event->attr.precise_ip > 0)
++	if (intel_pmu_has_pebs_lbr(event->pmu) && event->attr.precise_ip > 0)
+ 		cpuc->lbr_pebs_users--;
+ 	cpuc->lbr_users--;
+ 	WARN_ON_ONCE(cpuc->lbr_users < 0);
+diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
+index fa0af528cd1e8b..8d64bfcdc82db1 100644
+--- a/arch/x86/events/perf_event.h
++++ b/arch/x86/events/perf_event.h
+@@ -2096,6 +2096,13 @@ static inline bool intel_pmu_has_pebs(void)
+ 	return x86_pmu.ds_pebs || x86_pmu.arch_pebs;
+ }
+ 
++static inline bool intel_pmu_has_pebs_lbr(struct pmu *pmu)
++{
++	if (x86_pmu.arch_pebs)
++		return hybrid(pmu, arch_pebs_cap).caps & ARCH_PEBS_LBR;
++	return x86_pmu.intel_cap.pebs_baseline;
++}
++
+ #else /* CONFIG_CPU_SUP_INTEL */
+ 
+ static inline void reserve_ds_buffers(void)
+

@@ -5,6 +5,7 @@ releases:
   id: 393143
   rss: ~
 security:
+  # Last checked 2026-12-24
   cpe:
   - vendor: linux
     product: kernel
