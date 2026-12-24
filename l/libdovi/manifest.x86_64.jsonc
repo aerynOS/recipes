@@ -13,7 +13,7 @@
 			],
 			"files": [
 				"/usr/lib/libdovi.so.3",
-				"/usr/lib/libdovi.so.3.4.0"
+				"/usr/lib/libdovi.so.3.5.0"
 			],
 			"name": "libdovi",
 			"provides": [
@@ -39,6 +39,6 @@
 		}
 	},
 	"source-name": "libdovi",
-	"source-release": "3",
-	"source-version": "3.4.0"
+	"source-release": "4",
+	"source-version": "3.5.0"
 }

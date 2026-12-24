@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libdovi
-version     : "3.4.0"
-release     : 3
+version     : "3.5.0"
+release     : 4
 upstreams   :
-    - https://github.com/quietvoid/dovi_tool/archive/refs/tags/libdovi-3.4.0.tar.gz : 8eac4d1c3134f53e8eb216db6450307a737425844113e480d1e9713c142a9fa2
+    - https://github.com/quietvoid/dovi_tool/archive/refs/tags/libdovi-3.5.0.tar.gz : 5bf61b3da2fe1a185d87bc35e4e75e6f87236bf52ab282503376df911cb19207
 homepage    : https://github.com/quietvoid/dovi_tool
 license     : MIT
 summary     : Library to read & write Dolby Vision metadata
