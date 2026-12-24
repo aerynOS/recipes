@@ -1,10 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 343
   rss: https://github.com/coreutils/coreutils/tags.atom
 security:
+  # Last checked 2026-12-24
   cpe:
   - vendor: gnu
     product: coreutils

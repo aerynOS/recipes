@@ -51,6 +51,8 @@
 				"/usr/share/locale/et/LC_TIME/coreutils.mo",
 				"/usr/share/locale/eu/LC_MESSAGES/coreutils.mo",
 				"/usr/share/locale/eu/LC_TIME/coreutils.mo",
+				"/usr/share/locale/fa/LC_MESSAGES/coreutils.mo",
+				"/usr/share/locale/fa/LC_TIME/coreutils.mo",
 				"/usr/share/locale/fi/LC_MESSAGES/coreutils.mo",
 				"/usr/share/locale/fi/LC_TIME/coreutils.mo",
 				"/usr/share/locale/fr/LC_MESSAGES/coreutils.mo",
@@ -81,6 +83,8 @@
 				"/usr/share/locale/lg/LC_TIME/coreutils.mo",
 				"/usr/share/locale/lt/LC_MESSAGES/coreutils.mo",
 				"/usr/share/locale/lt/LC_TIME/coreutils.mo",
+				"/usr/share/locale/lv/LC_MESSAGES/coreutils.mo",
+				"/usr/share/locale/lv/LC_TIME/coreutils.mo",
 				"/usr/share/locale/ms/LC_MESSAGES/coreutils.mo",
 				"/usr/share/locale/ms/LC_TIME/coreutils.mo",
 				"/usr/share/locale/nb/LC_MESSAGES/coreutils.mo",
@@ -136,6 +140,6 @@
 		}
 	},
 	"source-name": "gnu-coreutils-compat",
-	"source-release": "9",
-	"source-version": "9.12"
+	"source-release": "10",
+	"source-version": "9.13"
 }

@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gnu-coreutils-compat
-version     : "9.12"
-release     : 9
+version     : "9.13"
+release     : 10
 homepage    : https://www.gnu.org/software/coreutils/
 upstreams   :
-    - https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz : a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210
+    - https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz : 10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9
 summary     : GNU core utilities (compatibility package)
 description : |
     The GNU Core Utilities are the basic file, shell and text manipulation utilities of the GNU operating system. These are the core utilities which are expected to exist on every operating system.
