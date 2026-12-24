@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bcachefs-tools
-version     : "1.39.7"
-release     : 21
+version     : "1.40.2"
+release     : 22
 homepage    : https://bcachefs.org
 upstreams   :
-    - https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-vendored-1.39.7.tar.zst : 5d6927d7b88578518209c92f1510161dbec6e523221dac1cec54c57272d11293
+    - https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-vendored-1.40.2.tar.zst : f506e1891dd6533a801989e82c430843b957d310642e4fb10d24bed245f3322f
 summary     : BCacheFS filesystem utilities
 description : |
     BCacheFS filesystem utilities
@@ -16,16 +16,11 @@ builddeps   :
     - binary(cargo)
     - binary(jq)
     - pkgconfig(blkid)
-    - pkgconfig(libkeyutils)
     - pkgconfig(liblz4)
-    - pkgconfig(libsodium)
-    - pkgconfig(libudev)
-    - pkgconfig(libunwind)
     - pkgconfig(liburcu)
     - pkgconfig(libzstd)
-    - pkgconfig(uuid)
+    - pkgconfig(udev)
     - pkgconfig(zlib)
-    - libaio-devel
 tuning      :
     ### Causes a Clang segfault when enabled. Check this both with a future bcachefs version as well as future Clang versions
     ## No known upstream bug reports
