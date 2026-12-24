@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pandoc
-version     : "3.12.1"
-release     : 4
+version     : "3.15"
+release     : 5
 homepage    : https://pandoc.org/
 upstreams   :
-    - https://github.com/jgm/pandoc/archive/refs/tags/3.12.1.tar.gz : cf9b3725b90e471aa70c99ac3b351adcb6e40cd904d36fcbb0f70d712e135686
-    - https://github.com/jgm/pandoc/releases/download/3.12.1/pandoc-3.12.1-linux-amd64.tar.gz:
-        hash: d0c90410e90204c9ca83b8539fac5c7aed01fd537207e4585849f8abc5df20b8
+    - https://github.com/jgm/pandoc/archive/refs/tags/3.15.tar.gz : c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50
+    - https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz:
+        hash: b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac
         unpack: false
         rename: pandoc.tar.gz
 summary     : Universal markup converter
