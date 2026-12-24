@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025-2026 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : iana-etc
-version     : "20261015"
-release     : 7
+version     : "20261218"
+release     : 8
 homepage    : https://github.com/Mic92/iana-etc
 upstreams   :
-    - https://github.com/Mic92/iana-etc/releases/download/20261015/iana-etc-20261015.tar.gz : 6a4a9663befe0b9c5ad65433fdb161c4e7a8283fbc6f7f46cf4892291f8d29eb
+    - https://github.com/Mic92/iana-etc/releases/download/20261218/iana-etc-20261218.tar.gz : 2d35a6d23944366274dab9658cd9486c5e4cd1efe1fe812e5bebbea7eeabdfa5
 summary     : /etc/protocols and /etc/services
 description : |
     Build /etc/protocols and /etc/services files from IANA's Assigned Internet Protocol Numbers
