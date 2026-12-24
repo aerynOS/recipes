@@ -3,7 +3,7 @@ From: Wei Wang <apollo.mobility@gmail.com>
 Date: Mon, 7 Dec 2026 23:32:21 -0600
 Subject: [PATCH] Add -Caeryn-hack-pseudo-probe-for-profiling
 
-Backport of rust-lang/rust#165492, adapted to 1.100.1: with the flag LLVM
+Backport of rust-lang/rust#165492, adapted to 1.101.0: with the flag LLVM
 emits pseudo probes and probe descriptors in the .pseudo_probe and
 .pseudo_probe_desc sections, the same as Clang's -fpseudo-probe-for-profiling.
 Pseudo probes are needed for context-sensitive PGO (CSSPGO) and correlate
@@ -23,6 +23,9 @@ clang-format reformat of LLVMRustOptimize is dropped. The tests/ui diagnostic
 pairs and a codegen-options doc row are carried; the tests/codegen-llvm test
 (LLVM-version-sensitive FileCheck patterns) and the unstable-book page (the
 recipe builds with docs=false) are not.
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-24
 ---
  compiler/rustc_codegen_llvm/src/back/write.rs      |  1 +
  compiler/rustc_codegen_llvm/src/llvm/ffi.rs        |  1 +
@@ -43,10 +46,10 @@ recipe builds with docs=false) are not.
  create mode 100644 tests/ui/compile-flags/invalid/aeryn-hack-pseudo-probe-and-instrument-use-conflicting-flags.stderr
 
 diff --git a/compiler/rustc_codegen_llvm/src/back/write.rs b/compiler/rustc_codegen_llvm/src/back/write.rs
-index deaa78f..480d63d 100644
+index 693d8e6..54f9630 100644
 --- a/compiler/rustc_codegen_llvm/src/back/write.rs
 +++ b/compiler/rustc_codegen_llvm/src/back/write.rs
-@@ -791,6 +791,7 @@ pub(crate) unsafe fn llvm_optimize(
+@@ -807,6 +807,7 @@ pub(crate) unsafe fn llvm_optimize<'ll>(
              instr_profile_output_path.as_ref().map_or(std::ptr::null(), |s| s.as_ptr()),
              pgo_sample_use_path.as_ref().map_or(std::ptr::null(), |s| s.as_ptr()),
              config.debug_info_for_profiling,
@@ -55,10 +58,10 @@ index deaa78f..480d63d 100644
              selfprofile_before_pass_callback,
              selfprofile_after_pass_callback,
 diff --git a/compiler/rustc_codegen_llvm/src/llvm/ffi.rs b/compiler/rustc_codegen_llvm/src/llvm/ffi.rs
-index 655a79e..af7e1bc 100644
+index 9c2ab21..54a9d05 100644
 --- a/compiler/rustc_codegen_llvm/src/llvm/ffi.rs
 +++ b/compiler/rustc_codegen_llvm/src/llvm/ffi.rs
-@@ -2473,6 +2473,7 @@ unsafe extern "C" {
+@@ -2501,6 +2501,7 @@ unsafe extern "C" {
          InstrProfileOutput: *const c_char,
          PGOSampleUsePath: *const c_char,
          DebugInfoForProfiling: bool,
@@ -67,10 +70,10 @@ index 655a79e..af7e1bc 100644
          begin_callback: SelfProfileBeforePassCallback,
          end_callback: SelfProfileAfterPassCallback,
 diff --git a/compiler/rustc_codegen_ssa/src/back/write.rs b/compiler/rustc_codegen_ssa/src/back/write.rs
-index 9f239bb..3848d10 100644
+index 44958c3..e7e9d08 100644
 --- a/compiler/rustc_codegen_ssa/src/back/write.rs
 +++ b/compiler/rustc_codegen_ssa/src/back/write.rs
-@@ -80,6 +80,7 @@ pub struct ModuleConfig {
+@@ -81,6 +81,7 @@ pub struct ModuleConfig {
      pub pgo_use: Option<PathBuf>,
      pub pgo_sample_use: Option<PathBuf>,
      pub debug_info_for_profiling: bool,
@@ -78,7 +81,7 @@ index 9f239bb..3848d10 100644
      pub instrument_coverage: bool,
  
      pub sanitizer: SanitizerSet,
-@@ -182,6 +183,7 @@ impl ModuleConfig {
+@@ -183,6 +184,7 @@ impl ModuleConfig {
              pgo_use: if_regular!(sess.opts.cg.profile_use.clone(), None),
              pgo_sample_use: if_regular!(sess.opts.cg.profile_sample_use.clone(), None),
              debug_info_for_profiling: sess.opts.unstable_opts.debuginfo_for_profiling,
@@ -87,7 +90,7 @@ index 9f239bb..3848d10 100644
  
              sanitizer: if_regular!(sess.sanitizers(), SanitizerSet::empty()),
 diff --git a/compiler/rustc_interface/src/tests.rs b/compiler/rustc_interface/src/tests.rs
-index 0d584be..a5bdcf6 100644
+index fd54da0..fe6ce2f 100644
 --- a/compiler/rustc_interface/src/tests.rs
 +++ b/compiler/rustc_interface/src/tests.rs
 @@ -632,6 +632,7 @@ fn test_codegen_options_tracking_hash() {
@@ -99,10 +102,10 @@ index 0d584be..a5bdcf6 100644
      tracked!(collapse_macro_debuginfo, CollapseMacroDebuginfo::Yes);
      tracked!(control_flow_guard, CFGuard::Checks);
 diff --git a/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp b/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp
-index beb63ad..4b3b477 100644
+index e6cb3c9..0743dba 100644
 --- a/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp
 +++ b/compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp
-@@ -695,7 +695,8 @@ extern "C" LLVMRustResult LLVMRustOptimize(
+@@ -691,7 +691,8 @@ extern "C" LLVMRustResult LLVMRustOptimize(
      LLVMRustSanitizerOptions *SanitizerOptions, const char *PGOGenPath,
      const char *PGOUsePath, bool InstrumentCoverage,
      const char *InstrProfileOutput, const char *PGOSampleUsePath,
@@ -112,31 +115,27 @@ index beb63ad..4b3b477 100644
      LLVMRustSelfProfileBeforePassCallback BeforePassCallback,
      LLVMRustSelfProfileAfterPassCallback AfterPassCallback,
      const char *PostEnzymePasses, size_t PostEnzymePassesLen,
-@@ -749,15 +750,16 @@ extern "C" LLVMRustResult LLVMRustOptimize(
-         PGOOptions(PGOSampleUsePath, "", "", "", FS, PGOOptions::SampleUse,
- #endif
+@@ -730,11 +731,12 @@ extern "C" LLVMRustResult LLVMRustOptimize(
+     PGOOpt =
+         PGOOptions(PGOSampleUsePath, "", "", "", PGOOptions::SampleUse,
                     PGOOptions::NoCSAction, PGOOptions::ColdFuncOpt::Default,
 -                   DebugInfoForProfiling);
 -  } else if (DebugInfoForProfiling) {
 +                   DebugInfoForProfiling, PseudoProbeForProfiling);
 +  } else if (DebugInfoForProfiling || PseudoProbeForProfiling) {
-     PGOOpt = PGOOptions(
- #if LLVM_VERSION_GE(22, 0)
-         "", "", "", "", PGOOptions::NoAction, PGOOptions::NoCSAction,
- #else
-         "", "", "", "", FS, PGOOptions::NoAction, PGOOptions::NoCSAction,
- #endif
--        PGOOptions::ColdFuncOpt::Default, DebugInfoForProfiling);
-+        PGOOptions::ColdFuncOpt::Default, DebugInfoForProfiling,
-+        PseudoProbeForProfiling);
+     PGOOpt =
+         PGOOptions("", "", "", "", PGOOptions::NoAction, PGOOptions::NoCSAction,
+-                   PGOOptions::ColdFuncOpt::Default, DebugInfoForProfiling);
++                   PGOOptions::ColdFuncOpt::Default, DebugInfoForProfiling,
++                   PseudoProbeForProfiling);
    }
  
-   auto PB = PassBuilder(TM, PTO, PGOOpt, &PIC);
+ #if LLVM_VERSION_GE(24, 0)
 diff --git a/compiler/rustc_session/src/config.rs b/compiler/rustc_session/src/config.rs
-index 753a4ed..6c2b33d 100644
+index b3d3099..9d80fe9 100644
 --- a/compiler/rustc_session/src/config.rs
 +++ b/compiler/rustc_session/src/config.rs
-@@ -2776,6 +2776,14 @@ pub fn build_session_options(early_dcx: &mut EarlyDiagCtxt, matches: &getopts::M
+@@ -2850,6 +2850,14 @@ pub fn build_session_options(
          );
      }
  
@@ -152,10 +151,10 @@ index 753a4ed..6c2b33d 100644
      // This is what prevents them from being used on stable compilers.
      match cg.symbol_mangling_version {
 diff --git a/compiler/rustc_session/src/options.rs b/compiler/rustc_session/src/options.rs
-index 0e06713..f2d4468 100644
+index ef503a6..bbf1512 100644
 --- a/compiler/rustc_session/src/options.rs
 +++ b/compiler/rustc_session/src/options.rs
-@@ -2204,6 +2204,10 @@ options! {
+@@ -2252,6 +2252,10 @@ options! {
      // - src/doc/rustc/src/codegen-options/index.md
  
      // tidy-alphabetical-start
@@ -167,7 +166,7 @@ index 0e06713..f2d4468 100644
          "this option has been removed",
          removed: Err),
 diff --git a/src/doc/rustc/src/codegen-options/index.md b/src/doc/rustc/src/codegen-options/index.md
-index 0f85e6d..b2081df 100644
+index 67c4fd7..f1c39be 100644
 --- a/src/doc/rustc/src/codegen-options/index.md
 +++ b/src/doc/rustc/src/codegen-options/index.md
 @@ -3,6 +3,20 @@
@@ -223,6 +222,3 @@ index 0000000..7b30313
 @@ -0,0 +1,2 @@
 +error: option `-C aeryn-hack-pseudo-probe-for-profiling` cannot be used with `-C profile-generate` or `-C profile-use`
 +
--- 
-2.56.1
-
