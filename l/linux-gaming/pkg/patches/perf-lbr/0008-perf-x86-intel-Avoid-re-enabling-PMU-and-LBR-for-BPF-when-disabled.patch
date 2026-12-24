@@ -1,0 +1,111 @@
+From 023dbef85f72d12b4530cd9a955979a42178b521 Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:37 +0800
+Subject: [PATCH 32/48] perf/x86/intel: Avoid re-enabling PMU and LBR for BPF
+ when disabled
+
+__intel_pmu_snapshot_branch_stack() currently re-enables the PMU and LBR
+unconditionally even when they were already disabled in PMI context.
+This can cause events such as cycles and instructions to be counted
+while the PMI handler is running, which is not intended.
+
+Only restore the PMU and LBR on the BPF path if they were originally
+enabled.
+
+Fixes: c22ac2a3d4bd ("perf: Enable branch record for software events")
+Closes: https://lore.kernel.org/all/sashiko-outbox-179823@kernel.org/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-9-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/023dbef85f72d12b4530cd9a955979a42178b521
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/core.c | 39 ++++++++++++++++++++++++++++++++----
+ 1 file changed, 35 insertions(+), 4 deletions(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 9cdd1ef0cd9cfc..b901ce1208e367 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -2821,7 +2821,8 @@ static void intel_pmu_enable_all(int added)
+ 
+ static noinline int
+ __intel_pmu_snapshot_branch_stack(struct perf_branch_entry *entries,
+-				  unsigned int cnt, unsigned long flags)
++				  unsigned int cnt, unsigned long flags,
++				  int pmu_enabled, int lbr_enabled)
+ {
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 
+@@ -2829,7 +2830,21 @@ __intel_pmu_snapshot_branch_stack(struct perf_branch_entry *entries,
+ 	cnt = min_t(unsigned int, cnt, cpuc->lbr_stack.nr);
+ 
+ 	memcpy(entries, cpuc->lbr_entries, sizeof(struct perf_branch_entry) * cnt);
+-	intel_pmu_enable_all(0);
++
++	/*
++	 * This path may be entered from the PMI handler through
++	 * bpf_overflow_handler(), so only re-enable what was enabled
++	 * on entry. On PMU version < 4 the LBR freeze disables LBR,
++	 * so it must stay disabled. On version 4 and later, LBR is
++	 * only frozen and can be re-enabled.
++	 */
++	if (pmu_enabled) {
++		cpuc->enabled = 1;
++		___intel_pmu_enable_all();
++	}
++	if (lbr_enabled)
++		intel_pmu_lbr_enable_all(false);
++
+ 	local_irq_restore(flags);
+ 	return cnt;
+ }
+@@ -2837,27 +2852,43 @@ __intel_pmu_snapshot_branch_stack(struct perf_branch_entry *entries,
+ static int
+ intel_pmu_snapshot_branch_stack(struct perf_branch_entry *entries, unsigned int cnt)
+ {
++	struct cpu_hw_events *cpuc;
+ 	unsigned long flags;
++	int pmu_enabled;
++	int lbr_enabled;
+ 
+ 	/* must not have branches... */
+ 	local_irq_save(flags);
++	cpuc = this_cpu_ptr(&cpu_hw_events);
++	pmu_enabled = cpuc->enabled;
++	lbr_enabled = cpuc->lbr_enabled;
++	cpuc->enabled = 0;
+ 	__intel_pmu_disable_all(false); /* we don't care about BTS */
+ 	__intel_pmu_lbr_disable();
+ 	/*            ... until here */
+-	return __intel_pmu_snapshot_branch_stack(entries, cnt, flags);
++	return __intel_pmu_snapshot_branch_stack(entries, cnt, flags,
++						 pmu_enabled, lbr_enabled);
+ }
+ 
+ static int
+ intel_pmu_snapshot_arch_branch_stack(struct perf_branch_entry *entries, unsigned int cnt)
+ {
++	struct cpu_hw_events *cpuc;
+ 	unsigned long flags;
++	int pmu_enabled;
++	int lbr_enabled;
+ 
+ 	/* must not have branches... */
+ 	local_irq_save(flags);
++	cpuc = this_cpu_ptr(&cpu_hw_events);
++	pmu_enabled = cpuc->enabled;
++	lbr_enabled = cpuc->lbr_enabled;
++	cpuc->enabled = 0;
+ 	__intel_pmu_disable_all(false); /* we don't care about BTS */
+ 	__intel_pmu_arch_lbr_disable();
+ 	/*            ... until here */
+-	return __intel_pmu_snapshot_branch_stack(entries, cnt, flags);
++	return __intel_pmu_snapshot_branch_stack(entries, cnt, flags,
++						 pmu_enabled, lbr_enabled);
+ }
+ 
+ /*
+

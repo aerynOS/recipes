@@ -1,0 +1,61 @@
+From 75120b08b5ad03a16c0d5cbdab2628abacae5d32 Mon Sep 17 00:00:00 2001
+From: Sandipan Das <sandipan.das@amd.com>
+Date: Wed, 18 Nov 2026 11:14:32 +0800
+Subject: [PATCH 27/48] perf/x86/amd/lbr: Limit branch snapshots to valid
+ entries
+
+The branch snapshot callback used by bpf_get_branch_snapshot() copies
+up to x86_pmu.lbr_nr entries from cpuc->lbr_entries[], even when the
+last LBR read kept fewer branches. The entries past lbr_stack.nr are
+invalid, but they end up reaching BPF programs.
+
+Limit copying to lbr_stack.nr entries and also reset lbr_stack.nr when
+amd_pmu_lbr_read() skips reading the registers, so that a stale count
+is never reused.
+
+Fixes: a4d18112e531 ("perf/x86/amd: Support capturing LBR from software events")
+Closes: https://lore.kernel.org/all/sashiko-outbox-163130@kernel.org/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Sandipan Das <sandipan.das@amd.com>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Link: https://patch.msgid.link/20261118031453.1353625-4-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/75120b08b5ad03a16c0d5cbdab2628abacae5d32
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/amd/core.c | 2 +-
+ arch/x86/events/amd/lbr.c  | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
+index 791d43517c2aca..79ac0cc156825b 100644
+--- a/arch/x86/events/amd/core.c
++++ b/arch/x86/events/amd/core.c
+@@ -944,7 +944,7 @@ static int amd_pmu_v2_snapshot_branch_stack(struct perf_branch_entry *entries, u
+ 	cpuc = this_cpu_ptr(&cpu_hw_events);
+ 
+ 	amd_pmu_lbr_read();
+-	cnt = min(cnt, x86_pmu.lbr_nr);
++	cnt = min(cnt, cpuc->lbr_stack.nr);
+ 	memcpy(entries, cpuc->lbr_entries, sizeof(struct perf_branch_entry) * cnt);
+ 
+ 	amd_pmu_v2_enable_all(0);
+diff --git a/arch/x86/events/amd/lbr.c b/arch/x86/events/amd/lbr.c
+index a55646fcb8465c..6c93b8042c733d 100644
+--- a/arch/x86/events/amd/lbr.c
++++ b/arch/x86/events/amd/lbr.c
+@@ -168,8 +168,10 @@ void amd_pmu_lbr_read(void)
+ 	struct branch_entry entry;
+ 	int out = 0, idx, i;
+ 
+-	if (!cpuc->lbr_users)
++	if (!cpuc->lbr_users) {
++		cpuc->lbr_stack.nr = 0;
+ 		return;
++	}
+ 
+ 	for (i = 0; i < x86_pmu.lbr_nr; i++) {
+ 		entry.from.full	= amd_pmu_lbr_get_from(i);
+

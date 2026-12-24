@@ -1,0 +1,72 @@
+From ee3e19e7f779ece55462919247922f0bf61361f3 Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:47 +0800
+Subject: [PATCH 42/48] perf/x86/intel: Fix draining of un-overflowed PEBS
+ buffer in PMI handler
+
+When a regular counter which is read by a PEBS counter-event group
+overflows, handle_pmi_common() drains the pending PEBS records to
+ensure the stale counter snapshots are processed before handling the
+counter's overflow. Currently this is done by invoking the
+x86_pmu_drain_pebs() static call with a non-NULL regs argument.
+
+This is incorrect. At this point the PEBS buffer has not reached its
+interrupt threshold yet (a real PEBS buffer overflow would have
+already been handled earlier), and the PMI being serviced belongs to
+the regular counter, not to the PEBS events. With a non-NULL regs,
+the drained records are processed with perf_event_overflow(), which
+charges a PMI to the PEBS events via __perf_event_account_interrupt().
+These spurious interrupt counts may falsely trigger the PMI throttling
+and unexpectedly disable the PEBS events.
+
+Call intel_pmu_drain_pebs_buffer() instead. It passes a NULL regs to
+x86_pmu_drain_pebs(), so the records are emitted with
+perf_event_output(), which skips the overflow handling and throttle
+accounting.
+
+Fixes: e02e9b0374c3 ("perf/x86/intel: Support PEBS counters snapshotting")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-19-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/ee3e19e7f779ece55462919247922f0bf61361f3
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/core.c | 2 +-
+ arch/x86/events/intel/ds.c   | 8 ++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index f514c2d25c5b37..bf10ed560f31f5 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -4045,7 +4045,7 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
+ 		 * The PEBS buffer has to be drained before handling the A-PMI
+ 		 */
+ 		if (is_pebs_counter_event_group(event))
+-			static_call(x86_pmu_drain_pebs)(regs, &data);
++			intel_pmu_drain_pebs_buffer();
+ 
+ 		last_period = event->hw.last_period;
+ 
+diff --git a/arch/x86/events/intel/ds.c b/arch/x86/events/intel/ds.c
+index b733b58afa5604..56f5ac9429add4 100644
+--- a/arch/x86/events/intel/ds.c
++++ b/arch/x86/events/intel/ds.c
+@@ -1262,6 +1262,14 @@ int intel_pmu_drain_bts_buffer(void)
+ 	return 1;
+ }
+ 
++/*
++ * Drain the pending PEBS buffer for the current CPU.
++ * This helper should only be used to drain a PEBS buffer which
++ * hasn't overflowed yet, e.g. on a context switch with large PEBS,
++ * because the NULL regs argument passed to x86_pmu_drain_pebs()
++ * makes the records be processed with perf_event_output() rather
++ * than perf_event_overflow().
++ */
+ void intel_pmu_drain_pebs_buffer(void)
+ {
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+
