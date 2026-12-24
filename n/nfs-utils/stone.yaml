@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nfs-utils
-version     : "2.9.2"
-release     : 5
+version     : "3.2.1"
+release     : 6
 homepage    : https://nfs.sourceforge.net/
 upstreams   :
-    - https://sourceforge.net/projects/nfs/files/nfs-utils/2.9.2/nfs-utils-2.9.2.tar.gz : 6168f3967573264b7b2d10542ec8e9670a57627f902682a1b088dac38df98abd
+    - https://sourceforge.net/projects/nfs/files/nfs-utils/3.2.1/nfs-utils-3.2.1.tar.gz : e218498161e9f4a6b6c3ea9157043a4af266ee361c7aa17688ec71bba7d7db82
 summary     : nfs-client capability bundle
 description : |
     Network File-System client utilities
@@ -36,7 +36,8 @@ setup       : |
 
     sed -i "s|sbindir = /sbin|sbindir = /usr/bin|g" utils/*/Makefile.in
     sed -i "s|sbin|bin|" utils/nfsidmap/id_resolver.conf
-    sed -i "s|libexec|bin|" tools/nfsrahead/99-nfs.rules
+    # Prebuilt with the wrong libexecdir, make regenerates it
+    rm tools/nfsrahead/99-nfs.rules
 
     %reconfigure \
         --sbindir=/usr/sbin \
