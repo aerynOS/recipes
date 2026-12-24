@@ -141,7 +141,9 @@
 				"/usr/sbin/mount.nfs",
 				"/usr/sbin/mount.nfs4",
 				"/usr/sbin/mountstats",
+				"/usr/sbin/nfs-fh-verify",
 				"/usr/sbin/nfsconf",
+				"/usr/sbin/nfsd-iomode-advisor",
 				"/usr/sbin/nfsdcld",
 				"/usr/sbin/nfsdclddb",
 				"/usr/sbin/nfsdclnts",
@@ -176,7 +178,9 @@
 				"/usr/share/man/man8/mount.nfs.8",
 				"/usr/share/man/man8/mountd.8",
 				"/usr/share/man/man8/mountstats.8",
+				"/usr/share/man/man8/nfs-fh-verify.8",
 				"/usr/share/man/man8/nfsconf.8",
+				"/usr/share/man/man8/nfsd-iomode-advisor.8",
 				"/usr/share/man/man8/nfsd.8",
 				"/usr/share/man/man8/nfsdcld.8",
 				"/usr/share/man/man8/nfsdclddb.8",
@@ -206,7 +210,9 @@
 				"sysbinary(mount.nfs)",
 				"sysbinary(mount.nfs4)",
 				"sysbinary(mountstats)",
+				"sysbinary(nfs-fh-verify)",
 				"sysbinary(nfsconf)",
+				"sysbinary(nfsd-iomode-advisor)",
 				"sysbinary(nfsdcld)",
 				"sysbinary(nfsdclddb)",
 				"sysbinary(nfsdclnts)",
@@ -257,6 +263,6 @@
 		}
 	},
 	"source-name": "nfs-utils",
-	"source-release": "5",
-	"source-version": "2.9.2"
+	"source-release": "6",
+	"source-version": "3.2.1"
 }
