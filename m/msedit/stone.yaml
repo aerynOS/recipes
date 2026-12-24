@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : msedit
-version     : "2.0.0"
-release     : 1
+version     : "2.1.0"
+release     : 2
 homepage    : https://github.com/microsoft/edit
 upstreams   :
-    - https://github.com/microsoft/edit/archive/refs/tags/v2.0.0.tar.gz : f35da309c5f3d92b10e5c4b2267e4d5e29d809b2aa460e80326b11f7feba72a5
+    - https://github.com/microsoft/edit/archive/refs/tags/v2.1.0.tar.gz : fc67be6f84c0fbc864610195ed8c96f806cc47836edfd0e1205a743fc7ecbd3c
 summary     : A simple editor for simple needs
 description : |
     Microsoft Edit is a lightweight terminal text editor that pays homage to the
@@ -40,5 +40,5 @@ install     : |
     sed -e '1s/^\.TH EDIT/.TH MSEDIT/' -e 's/^edit /%(name) /' -e 's/\\fBedit\\fP/\\fB%(name)\\fP/g' assets/manpage/edit.1 \
         | %install_file /dev/stdin %(installroot)%(mandir)/man1/%(name).1
 check       : |
-    # stdext doctest expects debug-only panic behaviour that does not fire under --release
-    %cargo_test --exclude stdext
+    # Arena doctest expects debug-only panic behaviour that does not fire under --release
+    %cargo_test -- --skip arena::debug::Arena
