@@ -7,31 +7,22 @@
 				"binary(bindgen)",
 				"binary(cargo)",
 				"binary(jq)",
-				"libaio-devel",
 				"pkgconfig(blkid)",
-				"pkgconfig(libkeyutils)",
 				"pkgconfig(liblz4)",
-				"pkgconfig(libsodium)",
-				"pkgconfig(libudev)",
-				"pkgconfig(libunwind)",
 				"pkgconfig(liburcu)",
 				"pkgconfig(libzstd)",
-				"pkgconfig(uuid)",
+				"pkgconfig(udev)",
 				"pkgconfig(zlib)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
-				"soname(libaio.so.1(x86_64))",
 				"soname(libblkid.so.1(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libkeyutils.so.1(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
 				"soname(liblz4.so.1(x86_64))",
-				"soname(libsodium.so.26(x86_64))",
-				"soname(libudev.so.1(x86_64))",
-				"soname(libunwind.so.1(x86_64))",
+				"soname(liburcu-common.so.8(x86_64))",
 				"soname(liburcu.so.8(x86_64))",
-				"soname(libuuid.so.1(x86_64))",
 				"soname(libz.so.1(x86_64))",
 				"soname(libzstd.so.1(x86_64))"
 			],
@@ -58,6 +49,6 @@
 		}
 	},
 	"source-name": "bcachefs-tools",
-	"source-release": "21",
-	"source-version": "1.39.7"
+	"source-release": "22",
+	"source-version": "1.40.2"
 }
