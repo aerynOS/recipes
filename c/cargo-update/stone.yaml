@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cargo-update
+version     : "22.1.7"
+release     : 1
+homepage    : https://github.com/nabijaczleweli/cargo-update
+upstreams   :
+    - https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.7.tar.gz : 4b660af764afb26fbb31f2a74d2ef353dda810ba629c421c0ace3ff693bc4fec
+summary     : checking and applying updates to installed executables
+description : |
+    A cargo subcommand for checking and applying updates to installed executables
+license     : MIT
+networking  : true
+builddeps   :
+    - pkgconfig(libcurl)
+    - pkgconfig(libgit2)
+    - pkgconfig(libssh2)
+    - pkgconfig(openssl)
+    - pkgconfig(zlib)
+rundeps     :
+    - binary(cargo)
+environment : |
+    export LIBGIT2_NO_VENDOR=1
+    export LIBSSH2_SYS_USE_PKG_CONFIG=1
+    export OPENSSL_NO_VENDOR=true
+setup       : |
+    cp %(pkgdir)/Cargo.lock %(workdir)/Cargo.lock
+    %cargo_fetch
+build       : |
+    %cargo_build
+install     : |
+    %cargo_install cargo-install-update{,-config}
+check       : |
+    %cargo_test
