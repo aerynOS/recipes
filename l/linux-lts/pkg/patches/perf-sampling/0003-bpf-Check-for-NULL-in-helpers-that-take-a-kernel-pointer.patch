@@ -1,0 +1,152 @@
+From a6de3c4be04d235901f71a6d23ca50a0e797ae89 Mon Sep 17 00:00:00 2001
+From: Alexei Starovoitov <ast@kernel.org>
+Date: Wed, 25 Nov 2026 03:29:03 +0000
+Subject: [PATCH] bpf: Check for NULL in helpers that take a kernel pointer
+
+Helpers take a plain PTR_TO_BTF_ID, which can be NULL: an argument of
+a traced function, or a member of a struct. Some do not check it:
+
+  KASAN: null-ptr-deref in range [0x0000000000000048-0x000000000000004f]
+  RIP: 0010:sock_from_file+0x22/0x70
+
+bpf_task_pt_regs(), bpf_get_task_stack(), bpf_copy_from_user_task(),
+bpf_xdp_get_buff_len(), bpf_getsockopt() and bpf_setsockopt() oops the
+same way. So does bpf_d_path() on the path of a unix socket that is not
+bound, it has no dentry.
+
+Check for NULL, as bpf_find_vma() and bpf_skc_to_*() do.
+
+Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
+Fixes: 6e22ab9da793 ("bpf: Add d_path helper")
+Fixes: 4f19cab76136 ("bpf: Add a bpf_sock_from_file helper")
+Fixes: 3cee6fb8e69e ("bpf: tcp: Support bpf_(get|set)sockopt in bpf tcp iter")
+Fixes: dd6e10fbd9fb ("bpf: Add bpf_task_pt_regs() helper")
+Fixes: d99173027d68 ("bpf: add frags support to xdp copy helpers")
+Fixes: 376040e47334 ("bpf: Add bpf_copy_from_user_task() helper")
+Fixes: 9113d7e48e91 ("bpf: expose bpf_{g,s}etsockopt to lsm cgroup")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-13-alexei.starovoitov@gmail.com
+Origin: upstream, https://github.com/torvalds/linux/commit/a6de3c4be04d235901f71a6d23ca50a0e797ae89
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ kernel/bpf/helpers.c     |  2 +-
+ kernel/bpf/stackmap.c    |  2 +-
+ kernel/trace/bpf_trace.c |  4 +++-
+ net/core/filter.c        | 17 +++++++++++------
+ 4 files changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 7c533e5aa..f53e49d7c 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -692,7 +692,7 @@ BPF_CALL_5(bpf_copy_from_user_task, void *, dst, u32, size,
+ 	if (unlikely(!size))
+ 		return 0;
+ 
+-	ret = access_process_vm(tsk, (unsigned long)user_ptr, dst, size, 0);
++	ret = tsk ? access_process_vm(tsk, (unsigned long)user_ptr, dst, size, 0) : -EFAULT;
+ 	if (ret == size)
+ 		return 0;
+ 
+diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
+index 118fec76b..d9eb7b9fd 100644
+--- a/kernel/bpf/stackmap.c
++++ b/kernel/bpf/stackmap.c
+@@ -902,7 +902,7 @@ static long __bpf_get_task_stack(struct task_struct *task, void *buf, u32 size,
+ 	struct pt_regs *regs;
+ 	long res = -EINVAL;
+ 
+-	if (!try_get_task_stack(task)) {
++	if (!task || !try_get_task_stack(task)) {
+ 		memset(buf, 0, size);
+ 		return -EFAULT;
+ 	}
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 8015a732c..0b28eb14e 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -809,7 +809,7 @@ const struct bpf_func_proto bpf_get_current_task_btf_proto = {
+ 
+ BPF_CALL_1(bpf_task_pt_regs, struct task_struct *, task)
+ {
+-	return (unsigned long) task_pt_regs(task);
++	return task ? (unsigned long)task_pt_regs(task) : 0;
+ }
+ 
+ BTF_ID_LIST_SINGLE(bpf_task_pt_regs_ids, struct, pt_regs)
+@@ -948,6 +948,8 @@ BPF_CALL_3(bpf_d_path, const struct path *, path, char *, buf, u32, sz)
+ 	len = copy_from_kernel_nofault(&copy, path, sizeof(*path));
+ 	if (len < 0)
+ 		return len;
++	if (!copy.mnt || !copy.dentry)
++		return -EFAULT;
+ 
+ 	p = d_path(&copy, buf, sz);
+ 	if (IS_ERR(p)) {
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 759f9793f..2b578f231 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -4231,10 +4231,15 @@ static const struct bpf_func_proto bpf_xdp_get_buff_len_proto = {
+ 	.arg1_type	= ARG_PTR_TO_CTX,
+ };
+ 
++BPF_CALL_1(bpf_xdp_get_buff_len_trace, struct xdp_buff *, xdp)
++{
++	return xdp ? xdp_get_buff_len(xdp) : 0;
++}
++
+ BTF_ID_LIST_SINGLE(bpf_xdp_get_buff_len_bpf_ids, struct, xdp_buff)
+ 
+ const struct bpf_func_proto bpf_xdp_get_buff_len_trace_proto = {
+-	.func		= bpf_xdp_get_buff_len,
++	.func		= bpf_xdp_get_buff_len_trace,
+ 	.gpl_only	= false,
+ 	.arg1_type	= ARG_PTR_TO_BTF_ID,
+ 	.arg1_btf_id	= &bpf_xdp_get_buff_len_bpf_ids[0],
+@@ -5873,7 +5878,7 @@ static int sol_ipv6_sockopt(struct sock *sk, int optname,
+ static int __bpf_setsockopt(struct sock *sk, int level, int optname,
+ 			    char *optval, int optlen)
+ {
+-	if (!sk_fullsock(sk))
++	if (!sk || !sk_fullsock(sk))
+ 		return -EINVAL;
+ 
+ 	if (level == SOL_SOCKET)
+@@ -5896,7 +5901,7 @@ static bool is_locked_tcp_sock_ops(struct bpf_sock_ops_kern *bpf_sock)
+ static int _bpf_setsockopt(struct sock *sk, int level, int optname,
+ 			   char *optval, int optlen)
+ {
+-	if (sk_fullsock(sk))
++	if (sk && sk_fullsock(sk))
+ 		sock_owned_by_me(sk);
+ 	return __bpf_setsockopt(sk, level, optname, optval, optlen);
+ }
+@@ -5906,7 +5911,7 @@ static int __bpf_getsockopt(struct sock *sk, int level, int optname,
+ {
+ 	int err, saved_optlen = optlen;
+ 
+-	if (!sk_fullsock(sk)) {
++	if (!sk || !sk_fullsock(sk)) {
+ 		err = -EINVAL;
+ 		goto done;
+ 	}
+@@ -5933,7 +5938,7 @@ static int __bpf_getsockopt(struct sock *sk, int level, int optname,
+ static int _bpf_getsockopt(struct sock *sk, int level, int optname,
+ 			   char *optval, int optlen)
+ {
+-	if (sk_fullsock(sk))
++	if (sk && sk_fullsock(sk))
+ 		sock_owned_by_me(sk);
+ 	return __bpf_getsockopt(sk, level, optname, optval, optlen);
+ }
+@@ -12462,7 +12467,7 @@ const struct bpf_func_proto bpf_skc_to_mptcp_sock_proto = {
+ 
+ BPF_CALL_1(bpf_sock_from_file, struct file *, file)
+ {
+-	return (unsigned long)sock_from_file(file);
++	return file ? (unsigned long)sock_from_file(file) : 0;
+ }
+ 
+ BTF_ID_LIST(bpf_sock_from_file_btf_ids)

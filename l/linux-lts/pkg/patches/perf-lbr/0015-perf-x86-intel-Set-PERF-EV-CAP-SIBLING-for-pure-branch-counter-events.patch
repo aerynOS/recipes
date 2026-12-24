@@ -1,0 +1,57 @@
+From 6f5aeaf0f89d219c5e6b5b5fed6f9bbf5811f390 Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:44 +0800
+Subject: [PATCH 39/48] perf/x86/intel: Set PERF_EV_CAP_SIBLING for pure branch
+ counter events
+
+A pure branch counter event (i.e. an event which only applies
+PERF_SAMPLE_BRANCH_COUNTERS without requiring the branch stack itself)
+doesn't set up the LBR on its own. It relies on being grouped with a
+normal branch event, which configures the LBR for it. Such an event
+cannot work standalone.
+
+Set the PERF_EV_CAP_SIBLING flag for pure branch counter events, so
+that the generic perf core schedules them out once the group leader is
+removed from the group.
+
+Opportunistically refine the code style.
+
+Fixes: 33744916196b ("perf/x86/intel: Support branch counters logging")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-16-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/6f5aeaf0f89d219c5e6b5b5fed6f9bbf5811f390
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/core.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 173bf372c0cef3..5e5efb9ac19fa0 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -5140,10 +5140,17 @@ static int intel_pmu_hw_config(struct perf_event *event)
+ 		 * require any branch stack setup.
+ 		 * Clear the bit to avoid unnecessary branch stack setup.
+ 		 */
+-		if (0 == (event->attr.branch_sample_type &
+-			  ~(PERF_SAMPLE_BRANCH_PLM_ALL |
+-			    PERF_SAMPLE_BRANCH_COUNTERS)))
+-			event->hw.flags  &= ~PERF_X86_EVENT_NEEDS_BRANCH_STACK;
++		if (!(event->attr.branch_sample_type &
++		      ~(PERF_SAMPLE_BRANCH_PLM_ALL | PERF_SAMPLE_BRANCH_COUNTERS))) {
++			event->hw.flags &= ~PERF_X86_EVENT_NEEDS_BRANCH_STACK;
++			/*
++			 * A pure branch counter event doesn't set up the LBR
++			 * itself. It must stay grouped with a normal branch
++			 * event which configures the LBR for it. Otherwise,
++			 * the LBR cannot be configured correctly.
++			 */
++			event->event_caps |= PERF_EV_CAP_SIBLING;
++		}
+ 
+ 		/*
+ 		 * Force the leader to be a LBR event. So LBRs can be reset
+

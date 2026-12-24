@@ -1,0 +1,57 @@
+From 308e2d835a2bf3c004b6fb6af876a91665917b8d Mon Sep 17 00:00:00 2001
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Date: Wed, 18 Nov 2026 11:14:31 +0800
+Subject: [PATCH 26/48] perf/x86/intel: Validate LBR XSAVE state before
+ updating LBR stack
+
+intel_pmu_arch_lbr_read_xsave() did not verify whether LBR data was
+actually present in the XSAVE area. When the LBR state was in the INIT
+state, the hardware might not have written valid data to the XSAVE
+buffer, allowing stale or incomplete data to be cached.
+
+Add an explicit presence check for the LBR XSAVE state before updating
+the cached LBR stack. Also clear the cached LBR stack in
+intel_pmu_lbr_reset() to prevent stale entries from being reused across
+context switches and similar transitions.
+
+Fixes: c085fb877467 ("perf/x86/intel/lbr: Support XSAVES for arch LBR read")
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-3-dapeng1.mi@linux.intel.com
+Origin: upstream, https://github.com/torvalds/linux/commit/308e2d835a2bf3c004b6fb6af876a91665917b8d
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+ arch/x86/events/intel/lbr.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
+index 0b446d8912e4eb..3d41385c49243d 100644
+--- a/arch/x86/events/intel/lbr.c
++++ b/arch/x86/events/intel/lbr.c
+@@ -198,6 +198,7 @@ void intel_pmu_lbr_reset(void)
+ 
+ 	x86_pmu.lbr_reset();
+ 
++	cpuc->lbr_stack.nr = 0;
+ 	cpuc->last_task_ctx = NULL;
+ 	cpuc->last_log_id = 0;
+ 	if (!cpu_feature_enabled(X86_FEATURE_ARCH_LBR) && cpuc->lbr_select)
+@@ -1010,9 +1011,15 @@ static void intel_pmu_arch_lbr_read_xsave(struct cpu_hw_events *cpuc)
+ 		intel_pmu_store_lbr(cpuc, NULL);
+ 		return;
+ 	}
++	xsave->header.xfeatures = 0;
+ 	xsaves(&xsave->xsave, XFEATURE_MASK_LBR);
+ 
+-	intel_pmu_store_lbr(cpuc, xsave->lbr.entries);
++	if (xsave->header.xfeatures & XFEATURE_MASK_LBR) {
++		intel_pmu_store_lbr(cpuc, xsave->lbr.entries);
++	} else {
++		/* Clear the LBR stack to avoid leaking stale entries. */
++		cpuc->lbr_stack.nr = 0;
++	}
+ }
+ 
+ void intel_pmu_lbr_read(void)
+

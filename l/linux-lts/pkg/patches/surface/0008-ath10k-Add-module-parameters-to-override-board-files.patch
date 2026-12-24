@@ -1,4 +1,4 @@
-From 3bcff82851b221fb8bddd3e085806afe4d32eb89 Mon Sep 17 00:00:00 2001
+From 50ca85903a3cf23f493e894462e0bec4a1be0935 Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sat, 27 Feb 2021 00:45:52 +0100
 Subject: [PATCH 08/41] ath10k: Add module parameters to override board files
@@ -20,7 +20,7 @@ Patchset: ath10k
  1 file changed, 57 insertions(+)
 
 diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index 9ae3595fb698..b26a39c97998 100644
+index 7c2939cbde5f..eb402a3a8c5f 100644
 --- a/drivers/net/wireless/ath/ath10k/core.c
 +++ b/drivers/net/wireless/ath/ath10k/core.c
 @@ -41,6 +41,9 @@ static bool fw_diag_log;
@@ -116,5 +116,5 @@ index 9ae3595fb698..b26a39c97998 100644
  		snprintf(filename, sizeof(filename), "%s/%s/%s",
  			 dir, ar->board_name, file);
 -- 
-2.52.0
+2.56.0
 

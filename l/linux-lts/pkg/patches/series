@@ -1,13 +1,61 @@
 # TEMP Workarounds
-# Note: workaround for 'Kconfig recursive dependency limitations' issue introduced with v6.18.54
+# Note: workaround for 'Kconfig recursive dependency limitations' issue introduced with v7.2.8
 # by 'x86-build-64-prevent-native-builds-from-generating-egpr-use.patch'
 hack-config-X86_NATIVE_CPU.patch
 
 # Enable x86_64-v2 build optimisations
 more-ISA-levels-and-uarches-for-kernel-6.16+.patch
 
+# AutoFDO per-module profile directory support
+# These patches are aerynOS-specific and tied to the format of our PGO server export
+autofdo/0001-kbuild-AutoFDO-support-per-module-profile-directory.patch
+autofdo/0002-kbuild-AutoFDO-use-per-target-profiles-at-lto-link.patch
+autofdo/0003-module-ld-emit-AutoFDO-hot-cold-text-sections.patch
+autofdo/0004-Documentation-autofdo-document-per-module-profile-dir.patch
+
+# Linux 7.4 perf/BPF sampling fixes; drop when updating to a release containing them
+perf-sampling/0001-perf-x86-Activate-back-to-back-NMI-detection-for-arch-PEBS-induced-NMIs.patch
+perf-sampling/0002-perf-x86-intel-Add-sanity-check-for-PEBS-record-fragment-size.patch
+perf-sampling/0003-bpf-Check-for-NULL-in-helpers-that-take-a-kernel-pointer.patch
+perf-sampling/0004-perf-Fix-refcount-t-underflow-UAF-in-detach-task-ctx-data.patch
+
+# Linux 7.5 perf LBR fixes (BPF branch snapshot, PEBS/arch-PEBS, branch counters)
+# https://github.com/torvalds/linux/commit/addf1ea39b5c1afaa109646b39a960a8f02fc70f
+# Drop when updating to a release containing them
+perf-lbr/0001-perf-x86-Disable-LBR-if-x86-pmu-lbr-nr-exceeds-MAX-LBR-ENTRIES.patch
+perf-lbr/0002-perf-x86-intel-Validate-LBR-XSAVE-state-before-updating-LBR-stack.patch
+perf-lbr/0003-perf-x86-amd-lbr-Limit-branch-snapshots-to-valid-entries.patch
+perf-lbr/0004-perf-x86-intel-Limit-branch-snapshots-to-valid-entries.patch
+perf-lbr/0005-perf-x86-Add-lbr-enabled-to-track-LBR-state.patch
+perf-lbr/0006-perf-x86-amd-Avoid-re-enabling-PMU-and-LBR-for-BPF-when-disabled.patch
+perf-lbr/0007-perf-x86-intel-Add-helper-to-enable-PMU-without-LBR.patch
+perf-lbr/0008-perf-x86-intel-Avoid-re-enabling-PMU-and-LBR-for-BPF-when-disabled.patch
+perf-lbr/0009-perf-x86-intel-Keep-LBR-frozen-throughout-PMI-handling.patch
+perf-lbr/0010-perf-Add-counted-bounds-tracking-for-perf-branch-stack.patch
+perf-lbr/0011-perf-x86-intel-Allow-LBR-read-helpers-to-operate-on-explicit-stacks.patch
+perf-lbr/0012-perf-x86-intel-Use-a-dedicated-LBR-stack-for-BPF-snapshotting.patch
+perf-lbr/0013-perf-x86-intel-Always-snapshot-live-hardware-LBR-state-for-BPF.patch
+perf-lbr/0014-perf-x86-intel-Account-lbr-pebs-users-for-arch-PEBS-events.patch
+perf-lbr/0015-perf-x86-intel-Set-PERF-EV-CAP-SIBLING-for-pure-branch-counter-events.patch
+perf-lbr/0016-perf-x86-intel-Account-LBR-user-counts-for-pure-branch-counter-events.patch
+perf-lbr/0017-perf-x86-intel-Refresh-LBR-stack-for-non-PEBS-LBR-events-when-needed.patch
+perf-lbr/0018-perf-x86-intel-Fix-draining-of-un-overflowed-PEBS-buffer-in-PMI-handler.patch
+perf-lbr/0019-perf-x86-intel-Drain-PEBS-buffer-for-branch-events-with-PEBS-LBR-users.patch
+perf-lbr/0020-perf-x86-intel-Clear-raw-LBR-counters-in-the-LBR-stack.patch
+perf-lbr/0021-perf-x86-intel-Refresh-LBR-stack-for-LBR-counter-events-in-PMI-handler.patch
+perf-lbr/0022-perf-x86-intel-Pass-LBR-stack-size-into-intel-pmu-store-lbr.patch
+perf-lbr/0023-perf-core-Don-t-mutate-shared-branch-stack-depth.patch
+perf-lbr/0024-perf-x86-intel-Fix-incorrect-PERF-METRICS-overflow-bit-clearing.patch
+
+# IOMMU/DMA fixes from Linux 7.5; drop when updating to a release containing them
+iommu-dma-restore-flush-queue-use-in-dma_iova_destroy.patch
+iommu-dma-skip-iova_to_phys-on-unmap-when-unneeded.patch
+
+# https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=13781efe819fdb9a5f5b786f7711214566dde6f0
+0000-ath10-set-hw_restart_disconnect-for-qca6174-hw3.2.patch
+
 # MS Surface device patches
-# https://github.com/linux-surface/kernel/tree/v6.18-surface
+# https://github.com/linux-surface/kernel/tree/v7.3-surface
 surface/0001-Revert-efi-x86-Set-the-PE-COFF-header-s-NX-compat-fl.patch
 surface/0002-PM-hibernate-Add-a-lockdown_hibernate-parameter.patch
 surface/0003-surface3-oemb-add-DMI-matches-for-Surface-3-with-bro.patch
@@ -18,123 +66,121 @@ surface/0007-Bluetooth-btusb-Lower-passive-lescan-interval-on-Mar.patch
 surface/0008-ath10k-Add-module-parameters-to-override-board-files.patch
 surface/0010-iommu-Use-IOMMU-passthrough-mode-for-IPTS.patch
 surface/0011-hid-Add-support-for-Intel-Precise-Touch-and-Stylus.patch
-surface/0012-iommu-intel-Disable-source-id-verification-for-ITHC.patch
-surface/0013-hid-Add-support-for-Intel-Touch-Host-Controller.patch
-surface/0014-rtc-Add-basic-support-for-RTC-via-Surface-System-Agg.patch
-surface/0015-platform-surface-aggregator_registry-Add-Surface-Lap.patch
-surface/0016-i2c-acpi-Implement-RawBytes-read-access.patch
-surface/0017-platform-surface-Add-driver-for-Surface-Book-1-dGPU-.patch
-surface/0018-Input-soc_button_array-support-AMD-variant-Surface-d.patch
-surface/0019-platform-surface-surfacepro3_button-don-t-load-on-am.patch
-surface/0020-USB-quirks-Add-USB_QUIRK_DELAY_INIT-for-Surface-Go-3.patch
-surface/0021-hid-multitouch-Turn-off-Type-Cover-keyboard-backligh.patch
-surface/0022-hid-multitouch-Add-support-for-surface-pro-type-cove.patch
-surface/0023-PCI-Add-quirk-to-prevent-calling-shutdown-method.patch
-surface/0024-PCI-Add-Surface-Laptop-Studio-2-devices-to-shutdown-.patch
-surface/0025-platform-surface-gpe-Add-support-for-Surface-Pro-9.patch
-surface/0026-ACPI-delay-enumeration-of-devices-with-a-_DEP-pointi.patch
-surface/0027-iommu-intel-ipu-use-IOMMU-passthrough-mode-for-Intel.patch
-surface/0028-platform-x86-int3472-Enable-I2c-daisy-chain.patch
-surface/0029-media-i2c-Clarify-that-gain-is-Analogue-gain-in-OV72.patch
-surface/0030-media-v4l2-core-Acquire-privacy-led-in-v4l2_async_re.patch
-surface/0031-platform-x86-int3472-Add-MFD-cell-for-tps68470-LED.patch
-surface/0032-include-mfd-tps68470-Add-masks-for-LEDA-and-LEDB.patch
-surface/0033-leds-tps68470-Add-LED-control-for-tps68470.patch
-surface/0034-media-i2c-dw9719-fix-probe-error-on-surface-go-2.patch
-surface/0035-Add-camera-support-for-Surface-Pro-9.patch
-surface/0036-media-ipu-bridge-Add-front-camera-rotation-quirks-fo.patch
-surface/0037-ACPI-Add-quirk-for-Surface-Laptop-4-AMD-missing-irq-.patch
-surface/0038-ACPI-Add-AMD-13-Surface-Laptop-4-model-to-irq-7-over.patch
-surface/0039-acpi-allow-usage-of-acpi_tad-on-HW-reduced-platforms.patch
+surface/0012-hid-ipts-Fix-size-of-synthesized-HID-data-report.patch
+surface/0013-iommu-intel-Disable-source-id-verification-for-ITHC.patch
+surface/0014-hid-Add-support-for-Intel-Touch-Host-Controller.patch
+surface/0015-rtc-Add-basic-support-for-RTC-via-Surface-System-Agg.patch
+surface/0016-platform-surface-aggregator_registry-Add-Surface-Lap.patch
+surface/0017-i2c-acpi-Implement-RawBytes-read-access.patch
+surface/0018-platform-surface-Add-driver-for-Surface-Book-1-dGPU-.patch
+surface/0019-Input-soc_button_array-support-AMD-variant-Surface-d.patch
+surface/0020-platform-surface-surfacepro3_button-don-t-load-on-am.patch
+surface/0021-USB-quirks-Add-USB_QUIRK_DELAY_INIT-for-Surface-Go-3.patch
+surface/0022-hid-multitouch-Turn-off-Type-Cover-keyboard-backligh.patch
+surface/0023-hid-multitouch-Add-support-for-surface-pro-type-cove.patch
+surface/0024-PCI-Add-quirk-to-prevent-calling-shutdown-method.patch
+surface/0025-PCI-Add-Surface-Laptop-Studio-2-devices-to-shutdown-.patch
+surface/0026-platform-surface-gpe-Add-support-for-Surface-Pro-9.patch
+surface/0027-ACPI-delay-enumeration-of-devices-with-a-_DEP-pointi.patch
+surface/0028-iommu-intel-ipu-use-IOMMU-passthrough-mode-for-Intel.patch
+surface/0029-platform-x86-int3472-Enable-I2c-daisy-chain.patch
+surface/0030-media-i2c-Clarify-that-gain-is-Analogue-gain-in-OV72.patch
+surface/0031-media-v4l2-core-Acquire-privacy-led-in-v4l2_async_re.patch
+surface/0032-platform-x86-int3472-Add-MFD-cell-for-tps68470-LED.patch
+surface/0033-include-mfd-tps68470-Add-masks-for-LEDA-and-LEDB.patch
+surface/0034-leds-tps68470-Add-LED-control-for-tps68470.patch
+surface/0035-media-i2c-dw9719-fix-probe-error-on-surface-go-2.patch
+surface/0036-Add-camera-support-for-Surface-Pro-9.patch
+surface/0037-media-ipu-bridge-Add-front-camera-rotation-quirks-fo.patch
+surface/0038-ACPI-Add-quirk-for-Surface-Laptop-4-AMD-missing-irq-.patch
+surface/0039-ACPI-Add-AMD-13-Surface-Laptop-4-model-to-irq-7-over.patch
 surface/0040-HID-Add-hid-surface-driver-to-filter-BTN_0-FN-key.patch
 surface/0041-hid-multitouch-Prevent-mode-set-on-Surface-Laptop-St.patch
 
-# Add linux-asus patches
-asus/0002-hid-add-VID-PID-for-ASUS-ROG-RAIKIRI-PRO.patch
-# https://lkml.org/lkml/2025/11/2/427
-asus/v17-0001-platform-x86-asus-wmi-export-symbols-used-for-re.patch
-asus/v17-0002-platform-x86-asus-armoury-move-existing-tunings-.patch
-asus/v17-0003-platform-x86-asus-armoury-add-panel_hd_mode-attr.patch
-asus/v17-0004-platform-x86-asus-armoury-add-apu-mem-control-su.patch
-asus/v17-0005-platform-x86-asus-armoury-add-core-count-control.patch
-asus/v17-0006-platform-x86-asus-armoury-add-screen-auto-bright.patch
-asus/v17-0007-platform-x86-asus-wmi-deprecate-bios-features.patch
-asus/v17-0008-platform-x86-asus-wmi-rename-ASUS_WMI_DEVID_PPT_.patch
-asus/v17-0009-platform-x86-asus-armoury-add-ppt_-and-nv_-tunin.patch
-
 # amdgpu patches that make it easier to control
 # whether to use radeon or amdgpu from the kernel cmd-line
-0001-drm-amdgpu-enable-SI-and-CIK-support-by-default.patch
 0001-Add-kernel-arg-to-enable-amdgpu-overdrive.patch
 
-# Various amdgpu tweaks
-# Backport some "DC Patches November 10, 2025"
-# https://lists.freedesktop.org/archives/amd-gfx/2025-November/133757.html
-hdmi/0002-amd-gfx-drm-amd-display-Add-panel-replay-capability-detection.patch
-hdmi/0003-amd-gfx-drm-amd-display-Get-panel-replay-capability-from-DPCD.patch
-hdmi/0004-amd-gfx-drm-amd-display-Add-panel-replay-enablement-option-and-logic.patch
-hdmi/0005-amd-gfx-drm-amd-display-Remove-unused-variable-in-Replay-set-version-structure.patch
-hdmi/0006-amd-gfx-drm-amd-display-Re-check-seamless-boot-can-be-enabled-or-not.patch
-# From https://gitlab.freedesktop.org/agd5f/linux
-hdmi/0001-amd-staging-drm-next-drm-amd-display-Add-AS-SDP-v2-support-for-eDP-feature.patch
-hdmi/0002-amd-staging-drm-next-drm-amd-display-Revise-VSC-SDP-header-for-Panel-Replay.patch
-hdmi/0004-amd-staging-drm-next-drm-amd-display-parse-all-extension-blocks-for-VSDB.patch
-# [PATCH v4] drm/amd: VRR fixes, HDMI Gaming Features
-# https://patchew.org/linux/20260216164516.36803-1-tomasz.pakula.oficjalny@gmail.com/
-hdmi/0001-drm-amd-display-Return-if-DisplayID-not-found-in-parse_amd_vsdb.patch
-hdmi/0002-drm-amd-display-Refactor-amdgpu_dm_update_freesync_caps.patch
-hdmi/0003-drm-amd-display-Remove-redundant-edid-checks.patch
-hdmi/0004-drm-amd-display-Move-DisplayID-vrr-parsing.patch
-hdmi/0005-drm-amd-display-Always-try-to-parse-AMD-vsdb.patch
-hdmi/0006-drm-amd-display-Check-for-VRR-range-in-CEA-AMD-vsdb.patch
-hdmi/0007-drm-amd-display-Use-bigger-VRR-range-if-found-in-AMD-vsdb.patch
-hdmi/0008-drm-amd-display-Separate-DP-eDP-and-PCON-paths-completely.patch
-hdmi/0009-drm-amd-display-Refactor-PCON-VRR-compatibility-check.patch
-hdmi/0010-drm-amd-display-Add-PCON-VRR-ID-check-override.patch
-hdmi/0011-drm-amd-display-Add-CH7218-PCON-ID.patch
-hdmi/0012-drm-edid-Parse-more-info-from-HDMI-Forum-vsdb.patch
-hdmi/0013-drm-amd-display-Rename-PCON-adaptive-sync-types.patch
-hdmi/0014-drm-amd-display-Enable-HDMI-VRR-over-PCON.patch
-hdmi/0015-drm-amd-display-Support-HDMI-VRRmax-0.patch
-hdmi/0016-drm-amd-display-Build-HDMI-vsif-in-correct-slot.patch
-hdmi/0017-drm-amd-display-Save-HDMI-gaming-info-to-edid-caps.patch
-hdmi/0018-drm-amd-display-Restore-ALLM-support-in-HDMI-vsif.patch
-hdmi/0019-drm-amd-display-Trigger-ALLM-if-it-s-available.patch
-hdmi/0020-drm-amd-display-Reintroduce-VTEM-info-frame.patch
-hdmi/0021-drm-amd-display-Enable-HDMI-VRR.patch
-hdmi/0022-drm-amd-display-freesync_on_desktop-support-for-HDMI-VRR.patch
-hdmi/0023-drm-Add-passive_vrr_disabled-property-to-crtc.patch
-hdmi/0024-drm-Add-passive_vrr_capable-property-to-connector.patch
-hdmi/0025-drm-Add-ALLM-properties-to-connector.patch
-hdmi/0026-drm-amd-display-Use-passive_vrr-properties-in-amdgpu.patch
-hdmi/0027-drm-amd-display-Use-ALLM-properties-in-amdgpu.patch
-
-# Use a nicer kernel console font
-0001-lib-fonts-Add-Terminus-10x18-console-font.patch
-
-# Add MT7902 driver
-# https://github.com/nbd168/wireless/commit/4eefc435c985f4dfdba9afb1c705f0e17377c084
-wifi/0000-wifi-mt76-mt7921-Replace-deprecated-PCI-function.patch
-# https://lore.kernel.org/linux-wireless/20260219004007.19733-1-sean.wang@kernel.org
-wifi/0001-wifi-mt76-connac-use-is_connac2-to-replace-is_mt7921-checks.patch
-wifi/0002-wifi-mt76-mt7921-use-mt76_for_each_q_rx-in-reset-path.patch
-wifi/0003-wifi-mt76-mt7921-handle-MT7902-irq_map-quirk-with-mutable-copy.patch
-wifi/0004-wifi-mt76-mt7921-add-MT7902e-DMA-layout-support.patch
-wifi/0005-wifi-mt76-connac-mark-MT7902-as-hw-txp-devices.patch
-wifi/0006-wifi-mt76-mt792x-add-PSE-handling-barrier-for-the-large-MCU-cmd.patch
-wifi/0007-wifi-mt76-mt792x-ensure-MCU-ready-before-ROM-patch-download.patch
-wifi/0008-wifi-mt76-mt7921-add-MT7902-MCU-support.patch
-wifi/0009-wifi-mt76-mt792x-add-MT7902-WFDMA-prefetch-configuration.patch
-wifi/0010-wifi-mt76-mt7921-add-MT7902-PCIe-device-support.patch
-wifi/0011-wifi-mt76-mt7921-add-MT7902-SDIO-device-support.patch
-
-# https://lore.kernel.org/all/20260804-dmemcg-aggressive-protect-v8-0-07af96681bf8@gmx.de
-upstream/0001-cgroup-dmem-Add-queries-for-protection-values.patch
-upstream/0002-cgroup-cgroup-dmem-Add-dmem_-cgroup_common_ancestor-helper.patch
-upstream/0003-drm-ttm-Extract-code-for-attempting-allocation-in-a-place.patch
-upstream/0004-drm-ttm-Split-cgroup-charge-and-resource-allocation.patch
-upstream/0005-drm-ttm-Be-more-aggressive-when-allocating-below-protection-limit.patch
-upstream/0006-drm-ttm-Use-common-ancestor-of-evictor-and-evictee-as-limit-pool.patch
-
-# https://lore.kernel.org/all/20260410081322.5577-1-natalie.vock@gmx.de/
-upstream/0001-drm-nouveau-Wire-up-dmem-cgroups.patch
+# OGC patch-set
+# https://github.com/OpenGamingCollective/linux/tree/features/vrr2
+ogc/hdmi/0001-FROM-ML-drm-amd-display-Add-2.1-FreeSync-support-for.patch
+ogc/hdmi/0002-FROM-ML-drm-edid-parse-HDMI-2.1-gaming-ALLM-VRR-capa.patch
+ogc/hdmi/0003-FROM-ML-drm-amd-display-Add-HDMI-2.1-VRR-support-fro.patch
+ogc/hdmi/0004-FROM-ML-drm-amd-display-Enable-HDMI-ALLM-for-Gaming-.patch
+ogc/hdmi/0005-FROM-ML-drm-amd-display-Emit-VTEM-for-HF-VSDB-VRR-on.patch
+ogc/hdmi/0006-FROM-ML-drm-amd-display-Fix-NULL-deref-of-new_stream.patch
+ogc/hdmi/0007-FROM-ML-drm-amd-display-Update-and-revert-FRL-LT-Tim.patch
+ogc/hdmi/0008-FROM-ML-drm-amd-display-restore-FRL-cap-on-non-destr.patch
+ogc/hdmi/0009-FROM-ML-drm-amd-display-Fix-HDMI-FRL-audio-enable.patch
+ogc/hdmi/0010-FROM-ML-drm-amd-display-Use-unsigned-types-for-FRL-c.patch
+ogc/hdmi/0011-FROM-ML-drm-amd-display-Serialize-HDMI-FRL-status-po.patch
+ogc/hdmi/0012-FROM-ML-drm-amd-display-Skip-HDMI-FRL-status-polling.patch
+ogc/hdmi/0013-FROM-ML-drm-amd-display-Add-HDMI-RR-and-SCDC-skips.patch
+ogc/hdmi/0014-FROM-ML-drm-amd-display-Update-link-training-no-time.patch
+ogc/hdmi/0015-FROM-ML-drm-amd-display-Send-HDMI-VRR-metadata-in-VT.patch
+ogc/hdmi/0016-FROM-ML-drm-amd-display-Fix-HDMI2.2-LT-timeout-durat.patch
+ogc/hdmi/0017-FROM-ML-drm-amd-display-Fix-HDMI-FRL-FFE-compliance-.patch
+ogc/hdmi/0018-FROM-ML-drm-amd-display-Adjust-HDMI-FRL-LT-timeout.patch
+ogc/hdmi/0019-FROM-ML-drm-amd-display-reject-invalid-per-mode-Free.patch
+ogc/hdmi/0020-FROM-ML-drm-amd-display-set-VRR_EN-for-inactive-stat.patch
+ogc/hdmi/0021-FROM-ML-drm-amd-display-align-VRR-timing-gate-with-F.patch
+ogc/hdmi/0022-FROM-ML-drm-amd-display-Test-FreeSync-flip-timing-ac.patch
+ogc/hdmi/0023-FROM-ML-drm-amd-display-Add-CH7218-PCON-ID.patch
+ogc/hdmi/0024-FROM-ML-drm-amd-display-Enable-HDMI-VRR-over-PCON.patch
+ogc/hdmi/0025-FROM-ML-drm-amd-display-Support-HDMI-VRRmax-0.patch
+ogc/hdmi/0026-FROM-ML-drm-amd-display-Add-debugfs-override-for-HDM.patch
+ogc/hdmi/0027-FROM-ML-drm-amd-display-test-stream-VRR-updates.patch
+ogc/hdmi/0028-FROM-ML-drm-amd-display-test-VRR-IRQ-parameters.patch
+ogc/hdmi/0029-FROM-ML-drm-edid-Parse-HDMI-2.2-FRL-rates-from-the-S.patch
+ogc/hdmi/0030-FROM-ML-drm-amd-display-Accept-HDMI-2.2-FRL-rates-fr.patch
+ogc/hdmi/0031-FROM-ML-drm-amd-display-refresh-cached-HDMI-FreeSync.patch
+ogc/hdmi/0032-FROM-ML-drm-Add-passive_vrr-properties-for-passive-d.patch
+ogc/hdmi/0033-FROM-ML-drm-amd-display-Keep-FreeSync-for-HF-VSDB-VR.patch
+# https://github.com/OpenGamingCollective/linux/tree/features/intel-color-pipeline
+ogc/intel/0001-FROM-UPSTREAM-drm-colorop-Add-DRM_COLOROP_FIXED_MATR.patch
+ogc/intel/0002-FROM-UPSTREAM-drm-vkms-Add-fixed-matrix-colorop-to-c.patch
+ogc/intel/0003-FROM-UPSTREAM-drm-vkms-Add-atomic-check-and-matrix-h.patch
+ogc/intel/0004-FROM-UPSTREAM-drm-amd-display-Add-fixed-matrix-color.patch
+ogc/intel/0005-FROM-UPSTREAM-drm-amd-display-Implement-fixed-matrix.patch
+ogc/intel/0006-FROM-UPSTREAM-drm-amd-display-Use-GAMCOR-for-first-T.patch
+ogc/intel/0007-FROM-UPSTREAM-drm-i915-color-Add-CSC-on-SDR-plane-co.patch
+ogc/intel/0008-FROM-UPSTREAM-drm-i915-display-extract-glk_plane_col.patch
+ogc/intel/0009-FROM-UPSTREAM-drm-i915-display-simplify-glk_plane_co.patch
+ogc/intel/0010-FROM-UPSTREAM-drm-i915-display-Program-CSC-on-SDR-pl.patch
+ogc/intel/0011-FROM-UPSTREAM-drm-i915-color-Add-support-for-1D-LUT-.patch
+ogc/intel/0012-FROM-UPSTREAM-drm-i915-color-Extract-HDR-post-CSC-LU.patch
+ogc/intel/0013-FROM-UPSTREAM-drm-i915-color-Program-Plane-Post-CSC-.patch
+ogc/intel/0014-FROM-UPSTREAM-drm-i915-color-Add-color-pipeline-supp.patch
+ogc/intel/0015-FROM-UPSTREAM-drm-i915-color-Add-YUV-buffer-support-.patch
+ogc/intel/0016-FROM-UPSTREAM-drm-amd-display-enable-shaper-when-pro.patch
+ogc/intel/0017-FROM-ML-drm-crtc-Add-color-pipeline-to-CRTC-state.patch
+ogc/intel/0018-FROM-ML-drm-colorop-Allow-parenting-colorop-to-CRTC.patch
+ogc/intel/0019-FROM-ML-drm-atomic-duplicate-CRTC-colorop-states.patch
+ogc/intel/0020-FROM-ML-drm-Factor-out-common-color_pipeline-propert.patch
+ogc/intel/0021-FROM-ML-drm-crtc-Add-COLOR_PIPELINE-property.patch
+ogc/intel/0022-FROM-ML-drm-atomic-track-individual-CRTC-colorop-upd.patch
+ogc/intel/0023-FROM-ML-drm-Introduce-DRM_CLIENT_CAP_CRTC_COLOR_PIPE.patch
+ogc/intel/0024-FROM-ML-drm-atomic-Print-the-color-pipeline-as-part-.patch
+ogc/intel/0025-FROM-ML-drm-colorop-Factor-out-common-paths-from-col.patch
+ogc/intel/0026-FROM-ML-drm-colorop-Introduce-colorop-helpers-for-cr.patch
+ogc/intel/0027-FROM-ML-drm-colorop-distinguish-whether-a-colorop-be.patch
+ogc/intel/0028-FROM-ML-drm-drm_mode_object-hide-deprecated-CRTC-col.patch
+ogc/intel/0029-FROM-ML-drm-atomic-set-hidden-CRTC-color-mgmt-model-.patch
+ogc/intel/0030-FROM-ML-drm-drm_ioctl-guard-DRM_CLIENT_CAP_CRTC_COLO.patch
+ogc/intel/0031-FROM-ML-drm-amd-display-move-CRTC-CTM-color-mgmt-pro.patch
+ogc/intel/0032-FROM-ML-drm-amd-display-enable-post-blend-CTM-coloro.patch
+ogc/intel/0033-FROM-ML-drm-amd-display-add-support-to-post-blend-1D.patch
+ogc/intel/0034-FROM-ML-drm-amd-display-add-support-to-post-blend-1D.patch
+ogc/intel/0035-FROM-ML-drm-i915-color-only-let-the-owning-plane-pro.patch
+ogc/intel/0036-FROM-ML-drm-i915-color-load-the-3D-LUT-in-the-order-.patch
+ogc/intel/0037-FROM-ML-drm-i915-color-Program-the-3D-LUT-on-the-pla.patch
+ogc/intel/0038-FROM-ML-drm-i915-color-Don-t-skip-3D-LUT-programming.patch
+ogc/intel/0039-FROM-ML-drm-i915-color-Disable-3D-LUT-when-its-plane.patch
+ogc/intel/0040-MAINTAINED-EXTERNALLY-drm-colorop-add-a-CRTC-variant.patch
+ogc/intel/0041-MAINTAINED-EXTERNALLY-drm-i915-display-track-which-p.patch
+ogc/intel/0042-MAINTAINED-EXTERNALLY-drm-i915-color-expose-the-pipe.patch
+ogc/intel/0043-MAINTAINED-EXTERNALLY-drm-i915-color-load-plane-LUTs.patch
+ogc/intel/0044-MAINTAINED-EXTERNALLY-drm-i915-color-expose-the-plan.patch
+ogc/intel/0045-MAINTAINED-EXTERNALLY-drm-i915-color-put-the-pipe-de.patch
+ogc/intel/0046-FROM-UPSTREAM-drm-amd-display-Check-actual-state-dur.patch
+ogc/intel/0047-FROM-UPSTREAM-drm-amd-display-Set-color_space-to-pla.patch

@@ -1,4 +1,4 @@
-From 94d61f62aff23b9d8f14383a9bf5372999c2431c Mon Sep 17 00:00:00 2001
+From 135b9ffadf3c2208d9dc03cd8de8b09b9394baed Mon Sep 17 00:00:00 2001
 From: Dorian Stoll <dorian.stoll@tmsp.io>
 Date: Sun, 11 Dec 2022 12:00:59 +0100
 Subject: [PATCH 11/41] hid: Add support for Intel Precise Touch and Stylus
@@ -65,10 +65,10 @@ Patchset: ipts
  create mode 100644 drivers/hid/ipts/thread.h
 
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 03ad8b5c29a4..c639bb1f6733 100644
+index c43e824428f0..cc73aad7ca19 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -1440,6 +1440,8 @@ source "drivers/hid/surface-hid/Kconfig"
+@@ -1535,6 +1535,8 @@ source "drivers/hid/surface-hid/Kconfig"
  
  source "drivers/hid/intel-thc-hid/Kconfig"
  
@@ -78,10 +78,10 @@ index 03ad8b5c29a4..c639bb1f6733 100644
  
  # USB support may be used with HID disabled
 diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index 361a7daedeb8..b73a1bbd3a1d 100644
+index 48a863b245ee..3d26c228977f 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
-@@ -176,3 +176,5 @@ obj-$(CONFIG_AMD_SFH_HID)       += amd-sfh-hid/
+@@ -184,3 +184,5 @@ obj-$(CONFIG_AMD_SFH_HID)       += amd-sfh-hid/
  obj-$(CONFIG_SURFACE_HID_CORE)  += surface-hid/
  
  obj-$(CONFIG_INTEL_THC_HID)     += intel-thc-hid/
@@ -3093,5 +3093,5 @@ index 000000000000..1f966b8b32c4
 +
 +#endif /* IPTS_THREAD_H */
 -- 
-2.52.0
+2.56.0
 
