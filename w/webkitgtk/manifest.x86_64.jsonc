@@ -88,7 +88,7 @@
 			"files": [
 				"/usr/lib/girepository-1.0/JavaScriptCore-4.1.typelib",
 				"/usr/lib/libjavascriptcoregtk-4.1.so.0",
-				"/usr/lib/libjavascriptcoregtk-4.1.so.0.11.12"
+				"/usr/lib/libjavascriptcoregtk-4.1.so.0.11.13"
 			],
 			"name": "javascriptcoregtk41",
 			"provides": [
@@ -292,7 +292,7 @@
 			"files": [
 				"/usr/lib/girepository-1.0/JavaScriptCore-6.0.typelib",
 				"/usr/lib/libjavascriptcoregtk-6.0.so.1",
-				"/usr/lib/libjavascriptcoregtk-6.0.so.1.8.12"
+				"/usr/lib/libjavascriptcoregtk-6.0.so.1.8.13"
 			],
 			"name": "javascriptcoregtk60",
 			"provides": [
@@ -540,7 +540,7 @@
 				"/usr/lib/girepository-1.0/WebKit2-4.1.typelib",
 				"/usr/lib/girepository-1.0/WebKit2WebExtension-4.1.typelib",
 				"/usr/lib/libwebkit2gtk-4.1.so.0",
-				"/usr/lib/libwebkit2gtk-4.1.so.0.24.8",
+				"/usr/lib/libwebkit2gtk-4.1.so.0.24.9",
 				"/usr/lib/webkit2gtk-4.1/injected-bundle/libwebkit2gtkinjectedbundle.so",
 				"/usr/lib/webkitgtk/webkit2gtk-4.1/WebKitGPUProcess",
 				"/usr/lib/webkitgtk/webkit2gtk-4.1/WebKitNetworkProcess",
@@ -5022,7 +5022,7 @@
 				"/usr/lib/girepository-1.0/WebKit-6.0.typelib",
 				"/usr/lib/girepository-1.0/WebKitWebProcessExtension-6.0.typelib",
 				"/usr/lib/libwebkitgtk-6.0.so.4",
-				"/usr/lib/libwebkitgtk-6.0.so.4.19.8",
+				"/usr/lib/libwebkitgtk-6.0.so.4.19.9",
 				"/usr/lib/webkitgtk-6.0/injected-bundle/libwebkitgtkinjectedbundle.so",
 				"/usr/lib/webkitgtk/webkitgtk-6.0/WebKitGPUProcess",
 				"/usr/lib/webkitgtk/webkitgtk-6.0/WebKitNetworkProcess",
@@ -6991,6 +6991,6 @@
 		}
 	},
 	"source-name": "webkitgtk",
-	"source-release": "23",
-	"source-version": "2.54.5"
+	"source-release": "24",
+	"source-version": "2.54.6"
 }
