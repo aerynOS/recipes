@@ -3,7 +3,7 @@
 
 name        : bcachefs-module
 version     : "1.40.2"
-release     : 79
+release     : 80
 homepage    : https://bcachefs.org
 upstreams   :
     - https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-vendored-1.40.2.tar.zst : f506e1891dd6533a801989e82c430843b957d310642e4fb10d24bed245f3322f
@@ -30,10 +30,9 @@ environment : |
         kernels+=(${dir##*/})
     done
 setup       : |
-    # This is where patches would go
-    # 6.18.64/fs-provide-accessors-for-i_state.patch
-    # https://github.com/torvalds/linux/commit/d8753f7
-    #%patch %(pkgdir)/6.18.64-d8753f7.patch
+    # install_dkms runs cargo metadata for foreign targets; the host -C target-cpu
+    # in RUSTFLAGS makes rustc reject aarch64 (missing neon) since rust 1.101
+    unset RUSTFLAGS
 
     for _kernel in ${kernels[@]}; do
         mkdir ${_kernel}
