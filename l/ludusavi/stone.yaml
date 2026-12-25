@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ludusavi
-version     : "0.31.0"
-release     : 2
+version     : "0.32.1"
+release     : 3
 upstreams   :
-    - https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.31.0.tar.gz : e7dcfa4fb17fcd2be9ef34d55fe0ca0d3f79fdf570107aeaa5b4e76910e2f8a1
-homepage    : https://youki-dev.github.io/youki/
+    - https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.1.tar.gz : 187530a3f132c306abb7e0d039c871a30ba71590f1d7357edcc95788d36b1d4e
+homepage    : https://github.com/mtkennerly/ludusavi
 license     : MIT
 summary     : Backup tool for PC game saves
 description : |
@@ -14,11 +14,12 @@ description : |
 networking  : true
 builddeps   :
     - pkgconfig(atk)
-    - pkgconfig(bzip2)
     - pkgconfig(gdk-3.0)
     - pkgconfig(glib-2.0)
     - pkgconfig(libzstd)
     - pkgconfig(sqlite3)
+rundeps     :
+    - libayatana-appindicator
 environment  : |
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
     export ZSTD_SYS_USE_PKG_CONFIG=1

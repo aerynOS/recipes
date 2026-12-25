@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 390059
   rss: https://github.com/mtkennerly/ludusavi/releases.atom
 security:
-  # No known CPE, last checked 2026-05-19
+  # No CPE found, last checked 2026-12-25
   cpe: ~
