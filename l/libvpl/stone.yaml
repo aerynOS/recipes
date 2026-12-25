@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libvpl
-version     : "2.17.0"
-release     : 5
+version     : "2.18.0"
+release     : 6
 homepage    : https://intel.github.io/libvpl
 upstreams   :
-    - https://github.com/intel/libvpl/archive/refs/tags/v2.17.0.tar.gz : 4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec
+    - https://github.com/intel/libvpl/archive/refs/tags/v2.18.0.tar.gz : 94c7cec85c81564f5d3c2f0226dfd74c72cdcc35ab881a4b143d27ec6c2028be
 summary     : Intel Video Processing Library (libVPL) dispatcher
 description : |
     Intel Video Processing Library (libVPL) dispatcher

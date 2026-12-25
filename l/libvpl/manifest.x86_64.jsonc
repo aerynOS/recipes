@@ -10,7 +10,7 @@
 			],
 			"files": [
 				"/usr/lib/libvpl.so.2",
-				"/usr/lib/libvpl.so.2.17",
+				"/usr/lib/libvpl.so.2.18",
 				"/usr/share/vpl/licensing/license.txt",
 				"/usr/share/vpl/licensing/third-party-programs.txt"
 			],
@@ -60,6 +60,6 @@
 		}
 	},
 	"source-name": "libvpl",
-	"source-release": "5",
-	"source-version": "2.17.0"
+	"source-release": "6",
+	"source-version": "2.18.0"
 }
