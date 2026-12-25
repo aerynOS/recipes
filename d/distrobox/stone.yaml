@@ -2,17 +2,42 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : distrobox
-version     : "1.8.2.5"
-release     : 4
+version     : "2.0.0"
+release     : 5
 homepage    : https://github.com/89luca89/distrobox
 upstreams   :
-    - https://github.com/89luca89/distrobox/archive/refs/tags/1.8.2.5.tar.gz : 0c3bc4785ee3be3b89f93abb7cc0a9f60e56989e81319af140a4b60403b18f80
+    - https://github.com/89luca89/distrobox/archive/refs/tags/2.0.0.tar.gz : 8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a
 summary     : Use any linux distribution inside your terminal.
 description : |
     Use any Linux distribution inside your terminal. Enable both backward and forward compatibility with software and freedom to use whatever distribution you’re more comfortable with. Distrobox uses podman, docker or lilipod to create containers using the Linux distribution of your choice.
 license     : GPL-3.0-only
+networking  : true
 rundeps     :
     - binary(podman)
+    # options dep
+    # binary(docker)
+setup       : |
+    %go_mod
+build       : |
+    CGO_ENABLED=0 go build \
+        -ldflags "-X github.com/89luca89/distrobox/pkg/version.Version=%(version)" \
+        -o ./bin/distrobox \
+        ./cmd/distrobox
 install     : |
-  ./install --prefix %(installroot)%(prefix)
-  find docs -name "*.md" -exec %install_file -t %(installroot)%(docdir)/%(name)/ {} +
+    %install_exe bin/distrobox %(installroot)%(bindir)/distrobox
+    for script in distrobox-init distrobox-export distrobox-host-exec; do
+        %install_exe internal/inside-distrobox/assets/$script %(installroot)%(bindir)/$script
+    done
+    # install completions
+    %install_file completions/bash/distrobox %(installroot)%(bashcompletionsdir)/distrobox
+    %install_file completions/zsh/_distrobox %(installroot)%(zshcompletionsdir)/_distrobox
+    # install man doc
+    for man in distrobox distrobox-init distrobox-export distrobox-host-exec; do
+        %install_file man/man1/$man.1 %(installroot)%(mandir)/man1/$man.1
+    done
+    # install icons
+    %install_file icons/terminal-distrobox-icon.svg %(installroot)%(datadir)/icons/hicolor/scalable/apps/terminal-distrobox-icon.svg
+    for sz in 16 22 24 32 36 48 64 72 96 128 256; do
+        %install_file icons/hicolor/${sz}x${sz}/apps/terminal-distrobox-icon.png %(installroot)%(datadir)/icons/hicolor/${sz}x${sz}/apps/terminal-distrobox-icon.png
+    done
+    find docs -name "*.md" -exec %install_file -t %(installroot)%(docdir)/%(name)/ {} +
