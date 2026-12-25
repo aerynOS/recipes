@@ -22,9 +22,9 @@
 			],
 			"files": [
 				"/usr/lib/libnvme-mi.so.1",
-				"/usr/lib/libnvme-mi.so.1.17.0",
+				"/usr/lib/libnvme-mi.so.1.17.1",
 				"/usr/lib/libnvme.so.1",
-				"/usr/lib/libnvme.so.1.17.0"
+				"/usr/lib/libnvme.so.1.17.1"
 			],
 			"name": "libnvme",
 			"provides": [
@@ -103,6 +103,6 @@
 		}
 	},
 	"source-name": "libnvme",
-	"source-release": "12",
-	"source-version": "1.17"
+	"source-release": "13",
+	"source-version": "1.17.1"
 }
