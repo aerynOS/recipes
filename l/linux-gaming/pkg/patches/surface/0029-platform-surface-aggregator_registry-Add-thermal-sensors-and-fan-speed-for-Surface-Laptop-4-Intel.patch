@@ -1,0 +1,120 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 29/30] platform/surface: aggregator_registry: Add thermal
+ sensors and fan speed for Surface Laptop 4 (Intel)
+Date: Wed, 2 Dec 2026 12:52:37 +0100
+
+The Surface Laptop 4 (Intel) EC provides the same thermal sensor (TMP,
+function 2) and fan speed (FAN, instance 1) interfaces as the newer
+devices that already list them, but its node group does not include
+them. Add both nodes so that surface_temp and surface_fan can bind.
+
+The Intel models use the ACPI ID MSHW0250, which shared
+ssam_node_group_sl3_dptf with MSHW0110 (Surface Laptop 3 and 4, 15",
+AMD). Give MSHW0250 a group of its own: it has every node of
+ssam_node_group_sl3_dptf plus the two new ones. MSHW0110 keeps its
+group unchanged. Update the comments of the group and of the ID list.
+
+The Surface Laptop 4 models and where they end up:
+
+  13.5", Intel  MSHW0250  new group  ID: registry entry since 2021, and
+                                      the Windows driver package (below)
+  15", Intel    MSHW0250  new group  ID and readings measured (below)
+  15", AMD      MSHW0110  unchanged  ID: registry entry since 2021
+  13.5", AMD    not known            no registry entry names it
+
+No model loses a node: a model on MSHW0250 gains the two nodes, a model
+on MSHW0110 keeps what it had. The 15" Intel model was not named in
+the comments before; it reports MSHW0250, so the ID list now names it.
+The ACPI ID of the 13.5" AMD model is not known to me. If it is
+MSHW0110, nothing changes for it. If it is MSHW0250, it gets the two
+nodes without a measurement.
+
+The Windows driver package for the Surface Laptop 4 with Intel processor
+(26.091.11858.0) carries the power management configuration for the
+13.5" and the 15" model. Its integration driver binds to ACPI\MSHW0250,
+and to no other ID.
+
+Evidence: a Surface Laptop 4 (15", Intel, SKU Surface_Laptop_4_1978:1979,
+i7-1185G7, ACPI ID MSHW0250, kernel 7.2.15-4-omarchy, which has no nodes
+for the device) answered the read requests that the two drivers send.
+They were sent through the SSAM debug device:
+
+  - TMP 0x04 (available sensors), SAM target: mask 0x07f6, i.e. the
+    sensors 2, 3 and 5 to 11. surface_temp makes only the sensors in
+    the mask visible.
+  - TMP 0x0e (name) for each of them: I_RTS2, I_RTS3, I_RTS5 to I_RTS8
+    and I_VTS1 to I_VTS3, in the layout that surface_temp expects.
+  - TMP 0x01 (temperature) for each of them: 31 to 47 degrees C when the
+    run started. During a CPU load of 150 s the readings rose (sensor 2
+    from 47 to 60 degrees C).
+  - FAN 0x01, instance 1: about 4900 rpm when the run started and up
+    to about 7900 rpm under the load.
+
+Not tested: no device has run a kernel with this patch, so the binding
+of surface_temp and surface_fan to the nodes was not observed. Only the
+15" Intel model was measured. The driver package has one SAM firmware
+image for both sizes, which suggests the same interfaces on the 13.5"
+model, but that is not a measurement.
+
+The analysis, the patch and this changelog were prepared with the help
+of an AI coding assistant (Claude, Anthropic). The evidence is the
+tester's report; I did not test on a Surface Laptop 4 myself. I
+reviewed the change.
+
+Link: https://github.com/larsschellhas/linux-surface-power/issues/6
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ .../surface/surface_aggregator_registry.c     | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 7b22bd285..6743eb43b 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -332,7 +332,7 @@ static const struct software_node *ssam_node_group_sl3[] = {
+ 	NULL,
+ };
+ 
+-/* Devices for Surface Laptop 3 (15", AMD) and 4 (13", Intel; 15", AMD), with DPTF. */
++/* Devices for Surface Laptop 3 (15", AMD) and 4 (15", AMD), with DPTF. */
+ static const struct software_node *ssam_node_group_sl3_dptf[] = {
+ 	&ssam_node_root,
+ 	&ssam_node_bat_ac_dptf,
+@@ -344,6 +344,20 @@ static const struct software_node *ssam_node_group_sl3_dptf[] = {
+ 	NULL,
+ };
+ 
++/* Devices for Surface Laptop 4 (13", 15", Intel). */
++static const struct software_node *ssam_node_group_sl4[] = {
++	&ssam_node_root,
++	&ssam_node_bat_ac_dptf,
++	&ssam_node_bat_main_dptf,
++	&ssam_node_tmp_perf_profile,
++	&ssam_node_tmp_sensors,
++	&ssam_node_fan_speed,
++	&ssam_node_hid_main_keyboard,
++	&ssam_node_hid_main_touchpad,
++	&ssam_node_hid_main_iid5,
++	NULL,
++};
++
+ /* Devices for Surface Laptop 5. */
+ static const struct software_node *ssam_node_group_sl5[] = {
+ 	&ssam_node_root,
+@@ -597,8 +611,8 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+ 	/* Surface Laptop 3 (15", AMD) and 4 (15", AMD) */
+ 	{ "MSHW0110", (unsigned long)ssam_node_group_sl3_dptf },
+ 
+-	/* Surface Laptop 4 (13", Intel) */
+-	{ "MSHW0250", (unsigned long)ssam_node_group_sl3_dptf },
++	/* Surface Laptop 4 (13", 15", Intel) */
++	{ "MSHW0250", (unsigned long)ssam_node_group_sl4 },
+ 
+ 	/* Surface Laptop 5 */
+ 	{ "MSHW0350", (unsigned long)ssam_node_group_sl5 },
+-- 
+2.56.1
+

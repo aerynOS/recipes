@@ -1,7 +1,7 @@
-From bafb24d519778cc2fa5b85fdc88211a131dce1e1 Mon Sep 17 00:00:00 2001
+From 0febdf935231bad0f90bbe534095e699d5c7ac05 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Mon, 26 Aug 2024 12:49:35 +1200
-Subject: [PATCH 001/276] [FOR-UPSTREAM] hid-asus-ally: Add joystick LED ring
+Subject: [PATCH 001/201] [FOR-UPSTREAM] hid-asus-ally: Add joystick LED ring
  support
 
 Adds basic support for the joystick RGB LED rings as a multicolour LED
@@ -24,7 +24,7 @@ Signed-off-by: Luke D. Jones <luke@ljones.dev>
  create mode 100644 drivers/hid/hid-asus.h
 
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index c43e824428f0..745db066565f 100644
+index 2481bc01c435..d5835aaa5d9d 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
 @@ -200,6 +200,15 @@ config HID_ASUS
@@ -44,7 +44,7 @@ index c43e824428f0..745db066565f 100644
  	tristate "Aureal"
  	help
 diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index 48a863b245ee..72627f9439c9 100644
+index 43a8eb0f389b..3cd9cabb0da6 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
 @@ -34,6 +34,7 @@ obj-$(CONFIG_HID_APPLETB_BL)	+= hid-appletb-bl.o
@@ -624,7 +624,7 @@ index 000000000000..eb8617c80c2a
 +	xpad_cmd_len_adz = 0x02,
 +};
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index baa8589d45ae..5b66e6635b5a 100644
+index 4f5749c9b2db..e65c3c6b789c 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
 @@ -32,6 +32,7 @@
@@ -635,7 +635,7 @@ index baa8589d45ae..5b66e6635b5a 100644
  
  MODULE_AUTHOR("Yusuke Fujimaki <usk.fujimaki@gmail.com>");
  MODULE_AUTHOR("Brendan McGrath <redmcg@redmandi.dyndns.org>");
-@@ -1413,6 +1414,8 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1519,6 +1520,8 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  {
  	struct hid_report_enum *rep_enum;
  	struct asus_drvdata *drvdata;
@@ -644,7 +644,7 @@ index baa8589d45ae..5b66e6635b5a 100644
  	struct hid_report *rep;
  	bool is_vendor = false;
  	int ret;
-@@ -1425,6 +1428,18 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1531,6 +1534,18 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  
  	drvdata->quirks = id->driver_data;
  

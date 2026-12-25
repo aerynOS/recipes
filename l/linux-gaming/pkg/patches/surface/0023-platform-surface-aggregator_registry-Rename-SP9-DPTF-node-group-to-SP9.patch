@@ -1,0 +1,53 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 23/30] platform/surface: aggregator_registry: Rename SP9 DPTF
+ node group to SP9
+Date: Mon, 7 Dec 2026 16:37:44 +0100
+
+Since the group of Surface Pro 12 (Intel) has its own name, "sp9" is free
+again. Rename ssam_node_group_sp9_dptf to ssam_node_group_sp9, as in the
+upstream submission. No functional change.
+
+Link: https://lore.kernel.org/r/20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ drivers/platform/surface/surface_aggregator_registry.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index be1691c5f..6af971ea4 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -458,8 +458,8 @@ static const struct software_node *ssam_node_group_sp12[] = {
+ 	NULL,
+ };
+ 
+-/* Devices for Surface Pro 9, 10 and 11 (Intel/x86), with DPTF. */
+-static const struct software_node *ssam_node_group_sp9_dptf[] = {
++/* Devices for Surface Pro 9, 10 and 11 (Intel/x86) */
++static const struct software_node *ssam_node_group_sp9[] = {
+ 	&ssam_node_root,
+ 	&ssam_node_hub_kip,
+ 	&ssam_node_bat_ac_dptf,
+@@ -542,13 +542,13 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+ 	{ "MSHW0263", (unsigned long)ssam_node_group_sp8 },
+ 
+ 	/* Surface Pro 9 */
+-	{ "MSHW0343", (unsigned long)ssam_node_group_sp9_dptf },
++	{ "MSHW0343", (unsigned long)ssam_node_group_sp9 },
+ 
+ 	/* Surface Pro 10 */
+-	{ "MSHW0510", (unsigned long)ssam_node_group_sp9_dptf },
++	{ "MSHW0510", (unsigned long)ssam_node_group_sp9 },
+ 
+ 	/* Surface Pro 11 */
+-	{ "MSHW0583", (unsigned long)ssam_node_group_sp9_dptf },
++	{ "MSHW0583", (unsigned long)ssam_node_group_sp9 },
+ 
+ 	/* Surface Pro 12 (Intel) */
+ 	{ "MSHW0743", (unsigned long)ssam_node_group_sp12 },
+-- 
+2.56.1
+

@@ -1,7 +1,7 @@
-From b08d9c70484a362d2d4881f7e3082ac4c4090ce6 Mon Sep 17 00:00:00 2001
+From 018e64beea28313295b22b7d9ac64bb32ed7aaa6 Mon Sep 17 00:00:00 2001
 From: Luke Jones <luke@ljones.dev>
 Date: Mon, 24 Mar 2025 15:41:05 +1300
-Subject: [PATCH 002/276] [FOR-UPSTREAM] hid-asus-ally: do MCY FW validation in
+Subject: [PATCH 002/201] [FOR-UPSTREAM] hid-asus-ally: do MCY FW validation in
  hid-asus-ally
 
 Export the validate_mcu_fw_version() symbol in namespace and use in
@@ -47,7 +47,7 @@ index db5d25609350..8c6eeedb35c0 100644
  MODULE_DESCRIPTION("HID Driver for ASUS ROG Ally gamepad configuration.");
  MODULE_LICENSE("GPL");
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 5b66e6635b5a..cf03e7d310c5 100644
+index e65c3c6b789c..6ff51802c83c 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
 @@ -20,6 +20,10 @@
@@ -61,7 +61,7 @@ index 5b66e6635b5a..cf03e7d310c5 100644
  #include <linux/acpi.h>
  #include <linux/cleanup.h>
  #include <linux/dmi.h>
-@@ -920,7 +924,7 @@ static int mcu_request_version(struct hid_device *hdev)
+@@ -936,7 +940,7 @@ static int mcu_request_version(struct hid_device *hdev)
  	return ret;
  }
  
@@ -70,7 +70,7 @@ index 5b66e6635b5a..cf03e7d310c5 100644
  {
  	int min_version, version;
  
-@@ -948,6 +952,7 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
+@@ -964,6 +968,7 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
  		set_ally_mcu_powersave(true);
  	}
  }
@@ -78,7 +78,7 @@ index 5b66e6635b5a..cf03e7d310c5 100644
  
  static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
  {
-@@ -967,8 +972,6 @@ static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
+@@ -983,8 +988,6 @@ static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
  static int asus_kbd_register_leds(struct hid_device *hdev)
  {
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
@@ -87,7 +87,7 @@ index 5b66e6635b5a..cf03e7d310c5 100644
  	unsigned char kbd_func;
  	int ret;
  
-@@ -981,19 +984,21 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
+@@ -997,19 +1000,21 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
  	if (!(kbd_func & SUPPORT_KBD_BACKLIGHT))
  		return -ENODEV;
  
