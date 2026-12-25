@@ -144,19 +144,19 @@
 				"soname(libc.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libmarisa.so.0(x86_64))",
-				"soname(libruby.so.4.0(x86_64))",
+				"soname(libruby.so.4.1(x86_64))",
 				"soname(libstdc++.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/ruby/vendor_ruby/4.0/x86_64-linux/marisa.so"
+				"/usr/lib/ruby/vendor_ruby/4.1/x86_64-linux/marisa.so"
 			],
 			"name": "ruby-marisa",
 			"provides": [
-				"soname(ruby/vendor_ruby/4.0/x86_64-linux/marisa.so(x86_64))"
+				"soname(ruby/vendor_ruby/4.1/x86_64-linux/marisa.so(x86_64))"
 			]
 		}
 	},
 	"source-name": "marisa",
-	"source-release": "1",
+	"source-release": "2",
 	"source-version": "0.3.1"
 }

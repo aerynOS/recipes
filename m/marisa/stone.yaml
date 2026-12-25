@@ -3,7 +3,7 @@
 
 name        : marisa
 version     : "0.3.1"
-release     : 1
+release     : 2
 homepage    : https://github.com/s-yata/marisa-trie
 upstreams   :
     - https://github.com/s-yata/marisa-trie/archive/refs/tags/v0.3.1.tar.gz : 986ed5e2967435e3a3932a8c95980993ae5a196111e377721f0849cad4e807f3
