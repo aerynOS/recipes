@@ -2,39 +2,33 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : bottom
-version     : "0.15.0"
-release     : 17
+version     : "0.16.0"
+release     : 18
 homepage    : https://clementtsang.github.io/bottom
 upstreams   :
-    - https://github.com/ClementTsang/bottom/archive/refs/tags/0.15.0.tar.gz : 9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d
-    - https://github.com/ClementTsang/bottom/releases/download/0.15.0/completion.tar.gz : a257001464e30b51c426b24f371f94fa6dd7f8b35ad66fa04b7203122bf24cdb
-    - https://github.com/ClementTsang/bottom/releases/download/0.15.0/manpage.tar.gz : 25b5df33a5c91ef885c8ea4f1e4890d0e6dcb3240cf36e5de3cc77aedc679159
+    - https://github.com/ClementTsang/bottom/archive/refs/tags/0.16.0.tar.gz : 1cf138373d1ae7b6f7cf031bd5b00559c88ecfc8c078a496406c7ae88242f54b
 summary     : Yet another cross-platform graphical process/system monitor
 description : |
     A customizable cross-platform graphical process/system monitor for the terminal. Supports Linux, macOS, and Windows. Inspired by gtop, gotop, and htop.
 license     : MIT
 networking  : true
-builddeps   :
-    - binary(bsdtar-static)
 setup       : |
-    bsdtar-static -xf %(sourcedir)/completion.tar.gz
-    bsdtar-static -xf %(sourcedir)/manpage.tar.gz
-
     %cargo_fetch
 build       : |
+    export BTM_GENERATE=true
     %cargo_build --bin btm
 install     : |
     %cargo_install btm
 
-    %install_file LICENSE %(installroot)%(datadir)/licenses/%(name)/LICENSE
+    %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
 
-    %install_file btm.bash %(installroot)%(bashcompletionsdir)/btm
-    %install_file _btm %(installroot)%(zshcompletionsdir)/_btm
-    %install_file btm.fish %(installroot)%(fishcompletionsdir)/btm.fish
+    %install_file target/tmp/bottom/completion/btm.bash %(installroot)%(bashcompletionsdir)/btm
+    %install_file target/tmp/bottom/completion/_btm -t %(installroot)%(zshcompletionsdir)/
+    %install_file target/tmp/bottom/completion/btm.fish -t %(installroot)%(fishcompletionsdir)/
 
-    %install_file btm.1.gz %(installroot)%(mandir)/man1/btm.1.gz
+    %install_file target/tmp/bottom/manpage/btm.1 -t %(installroot)%(mandir)/man1/
 
-    %install_file desktop/bottom.desktop %(installroot)%(datadir)/applications/bottom.desktop
-    %install_file assets/icons/bottom-system-monitor.svg %(installroot)%(datadir)/icons/hicolor/scalable/apps/bottom-system-monitor.svg
+    %install_file desktop/bottom.desktop -t %(installroot)%(datadir)/applications/
+    %install_file assets/icons/bottom-system-monitor.svg -t %(installroot)%(datadir)/icons/hicolor/scalable/apps/
 check       : |
     %cargo_test
