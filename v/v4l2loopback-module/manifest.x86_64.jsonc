@@ -14,7 +14,7 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.11-62.gaming/extra/v4l2loopback.ko.zst"
+				"/usr/lib/modules/7.4-63.gaming/extra/v4l2loopback.ko.zst"
 			],
 			"name": "v4l2loopback-module-gaming"
 		},
@@ -46,12 +46,12 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/modules/7.3.11-85.stable/extra/v4l2loopback.ko.zst"
+				"/usr/lib/modules/7.4-86.stable/extra/v4l2loopback.ko.zst"
 			],
 			"name": "v4l2loopback-module-stable"
 		}
 	},
 	"source-name": "v4l2loopback-module",
-	"source-release": "66",
+	"source-release": "67",
 	"source-version": "0.15.4"
 }
