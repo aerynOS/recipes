@@ -1,0 +1,33 @@
+From: Noah Meyerhans <nmeyerhans@linux.microsoft.com>
+Subject: [PATCH 4/4] platform/surface: gpe: Add support for Surface Laptop 5
+ for Business
+Date: Thu, 17 Sep 2026 14:14:39 -0400
+
+Signed-off-by: Noah Meyerhans <nmeyerhans@linux.microsoft.com>
+Patchset: surface-gpe
+---
+ drivers/platform/surface/surface_gpe.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/platform/surface/surface_gpe.c b/drivers/platform/surface/surface_gpe.c
+index 8b6a913d8..e2d4be89b 100644
+--- a/drivers/platform/surface/surface_gpe.c
++++ b/drivers/platform/surface/surface_gpe.c
+@@ -57,6 +57,14 @@ static const struct property_entry lid_device_props_l57[] = {
+  *       still fits.
+  */
+ static const struct dmi_system_id dmi_lid_device_table[] = {
++	{
++		.ident = "Surface Laptop 5",
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "Surface_Laptop_5_for_Business_1979"),
++		},
++		.driver_data = (void *)lid_device_props_l52,
++	},
+ 	{
+ 		.ident = "Surface Pro 4",
+ 		.matches = {
+-- 
+2.56.1
+

@@ -1,0 +1,62 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 21/30] power: supply: surface_charger: Don't create an empty
+ dptf directory
+Date: Mon, 7 Dec 2026 16:37:41 +0100
+
+As in surface_battery, hiding the attribute leaves an empty "dptf"
+directory on an AC device without the "has_dptf" property. Use
+SYSFS_GROUP_VISIBLE() to hide the directory as well.
+
+Tested on a Surface Book 3 (15") with the driver built for
+7.3.6-1-surface: with the property the AC device shows
+adapter_rating_mw. A test build looking for another property name
+creates no "dptf" directory, while the previous code created an empty
+one.
+
+Link: https://lore.kernel.org/r/20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ drivers/power/supply/surface_charger.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/power/supply/surface_charger.c b/drivers/power/supply/surface_charger.c
+index 60bbbade5..fcbf57ad6 100644
+--- a/drivers/power/supply/surface_charger.c
++++ b/drivers/power/supply/surface_charger.c
+@@ -12,6 +12,7 @@
+ #include <linux/mutex.h>
+ #include <linux/power_supply.h>
+ #include <linux/property.h>
++#include <linux/sysfs.h>
+ #include <linux/types.h>
+ 
+ #include <linux/surface_aggregator/device.h>
+@@ -200,17 +201,19 @@ static struct attribute *spwr_ac_dptf_attrs[] = {
+ 	NULL,
+ };
+ 
+-static umode_t spwr_ac_dptf_is_visible(struct kobject *kobj, struct attribute *attr, int n)
++static bool spwr_ac_dptf_group_visible(struct kobject *kobj)
+ {
+ 	struct spwr_ac_device *ac = power_supply_get_drvdata(dev_to_psy(kobj_to_dev(kobj)));
+ 
+-	return ac->has_artg ? attr->mode : 0;
++	return ac->has_artg;
+ }
+ 
++DEFINE_SIMPLE_SYSFS_GROUP_VISIBLE(spwr_ac_dptf);
++
+ static const struct attribute_group spwr_ac_dptf_group = {
+ 	.name = "dptf",
+ 	.attrs = spwr_ac_dptf_attrs,
+-	.is_visible = spwr_ac_dptf_is_visible,
++	.is_visible = SYSFS_GROUP_VISIBLE(spwr_ac_dptf),
+ };
+ 
+ static const struct attribute_group *spwr_ac_groups[] = {
+-- 
+2.56.1
+

@@ -1,0 +1,82 @@
+From: Requiem <magnushegge@gmail.com>
+Subject: [PATCH 19/30] platform/surface: aggregator: Add fingerprint reader
+ target category
+Date: Thu, 10 Dec 2026 04:01:13 +0100
+
+The Microsoft Surface Pro 9 Signature Keyboard (Type Cover V7) with
+Fingerprint Reader exposes an ELAN (04F3:0C7B) Match-on-Chip + SDCP
+sensor over SSAM on the KIP target:
+
+  - TC=0x27, TID=0x02 (KIP), IID=0x00
+  - CID=0x00: ELAN framed command/response tunnel
+  - CID=0x02: Asynchronous touch/result-ready event notification (rqid=0x27)
+  - CID=0x03 / CID=0x04: Enable / disable TC=0x27 event notifications
+  - CID=0x06: Query FPR firmware version
+
+Currently SSH_NUM_EVENTS is 38 (matching SSAM_SSH_TC_POS = 0x26), which
+causes ssh_rqid_is_event() and ssam_notifier_register() to reject TC=0x27
+(39) notifications. Because polling ELAN VerifyGetResult (0x93) before a
+finger touch cancels VerifyStart (0x92) on the sensor MCU, receiving
+hardware TC=0x27 events is required for userspace (libfprint) or future
+in-kernel clients to drive the sensor reliably.
+
+Add SSAM_SSH_TC_FPR = 0x27 to enum ssam_ssh_tc and trace definitions,
+and bump SSH_NUM_EVENTS from 38 to 39.
+
+Tested on Microsoft Surface Pro 9 with Type Cover V7 Fingerprint Reader
+(ELAN bridge FW 0x0418) on Linux 7.3.6-arch1-1-surface via
+/dev/surface/aggregator and libfprint (enroll, verify, delete).
+
+Signed-off-by: Requiem <magnushegge@gmail.com>
+Patchset: surface-sam
+---
+ drivers/platform/surface/aggregator/trace.h   | 4 +++-
+ include/linux/surface_aggregator/serial_hub.h | 3 ++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/surface/aggregator/trace.h b/drivers/platform/surface/aggregator/trace.h
+index caf7d3cb5..e4c4947ef 100644
+--- a/drivers/platform/surface/aggregator/trace.h
++++ b/drivers/platform/surface/aggregator/trace.h
+@@ -90,6 +90,7 @@ TRACE_DEFINE_ENUM(SSAM_SSH_TC_SYS);
+ TRACE_DEFINE_ENUM(SSAM_SSH_TC_ACC1);
+ TRACE_DEFINE_ENUM(SSAM_SSH_TC_SHB);
+ TRACE_DEFINE_ENUM(SSAM_SSH_TC_POS);
++TRACE_DEFINE_ENUM(SSAM_SSH_TC_FPR);
+ 
+ #define SSAM_PTR_UID_LEN		9
+ #define SSAM_U8_FIELD_NOT_APPLICABLE	((u16)-1)
+@@ -315,7 +316,8 @@ static inline u32 ssam_trace_get_request_tc(const struct ssh_packet *p)
+ 		{ SSAM_SSH_TC_SYS,			"SYS"  },	\
+ 		{ SSAM_SSH_TC_ACC1,			"ACC1" },	\
+ 		{ SSAM_SSH_TC_SHB,			"SMB"  },	\
+-		{ SSAM_SSH_TC_POS,			"POS"  }	\
++		{ SSAM_SSH_TC_POS,			"POS"  },	\
++		{ SSAM_SSH_TC_FPR,			"FPR"  }	\
+ 	)
+ 
+ DECLARE_EVENT_CLASS(ssam_frame_class,
+diff --git a/include/linux/surface_aggregator/serial_hub.h b/include/linux/surface_aggregator/serial_hub.h
+index d8dbef6b7..47663a78d 100644
+--- a/include/linux/surface_aggregator/serial_hub.h
++++ b/include/linux/surface_aggregator/serial_hub.h
+@@ -199,7 +199,7 @@ static inline u16 ssh_crc(const u8 *buf, size_t len)
+  * exception of zero, which is not an event ID. Thus, this is also the
+  * absolute maximum number of event handlers that can be registered.
+  */
+-#define SSH_NUM_EVENTS		38
++#define SSH_NUM_EVENTS		39
+ 
+ /*
+  * SSH_NUM_TARGETS - The number of communication targets used in the protocol.
+@@ -345,6 +345,7 @@ enum ssam_ssh_tc {
+ 	SSAM_SSH_TC_ACC1 = 0x24,
+ 	SSAM_SSH_TC_SHB  = 0x25,
+ 	SSAM_SSH_TC_POS  = 0x26,  /* For obtaining Laptop Studio screen position. */
++	SSAM_SSH_TC_FPR  = 0x27,  /* Type Cover V7 Fingerprint Reader. */
+ };
+ 
+ 
+-- 
+2.56.1
+
