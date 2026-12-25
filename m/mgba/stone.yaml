@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : mgba
+version     : "0.11.0"
+release     : 1
+upstreams   :
+    - https://github.com/mgba-emu/mgba/archive/refs/tags/0.11.0.tar.gz : 0aa766c19087ae34ad23d85889e540c80a459f9de49ea1b76efee160bbb7aadf
+summary     : mGBA Game Boy Advance Emulator
+description : |
+    mGBA Game Boy Advance Emulator
+license     : MPL-2.0
+homepage    : https://mgba.io/
+builddeps   :
+    - cmake(Qt6Gui)
+    - cmake(Qt6LinguistTools)
+    - cmake(Qt6Multimedia)
+    - pkgconfig(epoxy)
+    - pkgconfig(freetype2)
+    - pkgconfig(json-c)
+    - pkgconfig(libavcodec)
+    - pkgconfig(libavfilter)
+    - pkgconfig(libavutil)
+    - pkgconfig(libedit)
+    - pkgconfig(libelf)
+    - pkgconfig(libpng)
+    - pkgconfig(libswresample)
+    - pkgconfig(libswscale)
+    - pkgconfig(libzip)
+    - pkgconfig(lua)
+    - pkgconfig(minizip)
+    - pkgconfig(sdl3)
+    - pkgconfig(sqlite3)
+    - pkgconfig(zlib)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %csspgo_setup
+
+    %cmake \
+        -DSKIP_GIT=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
