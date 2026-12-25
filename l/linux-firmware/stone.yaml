@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-firmware
-version     : "20261124"
-release     : 50
+version     : "20261224"
+release     : 51
 homepage    : https://kernel.org
 upstreams   :
-    - git|https://gitlab.com/kernel-firmware/linux-firmware.git : fb38917ad9afbb1df16de8c2d1caa3afbbea312d
+    - git|https://gitlab.com/kernel-firmware/linux-firmware.git : 6569e83cfaab540272bc7ae4a28957a00e9f8d1a
 summary     : Firmware to allow devices to function correctly
 description : |
     Firmware to allow devices to function correctly
@@ -86,6 +86,7 @@ packages    :
             - /usr/lib/firmware/amd-ucode
             - /usr/lib/firmware/amd/amd_sev*
             - /usr/lib/firmware/amd/READ*
+            - /usr/lib/firmware/amd_sev*
             - /usr/lib/firmware/amdtee
             - /usr/lib/kernel/initrd.d/00-amd64-microcode.initrd
             - /usr/lib/kernel/initrd.d/55-amd-psp-firmware.initrd
@@ -376,6 +377,7 @@ packages    :
             - /usr/lib/firmware/amlogic/
             - /usr/lib/firmware/amphion/vpu/
             - /usr/lib/firmware/arm/mali/
+            - /usr/lib/firmware/arm/mali-vpu/
             - /usr/lib/firmware/atmel/
             - /usr/lib/firmware/atusb/
             - /usr/lib/firmware/av7110
