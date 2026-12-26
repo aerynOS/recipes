@@ -1,0 +1,114 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 25/30] power: supply: surface_battery: Keep the last complete
+ DPTF data on failure
+Date: Tue, 8 Dec 2026 09:08:09 +0100
+
+The SSAM core copies a response into the caller's buffer before the
+request helper checks its length. A short response to the DPTF request
+(for example the four-byte 0x80000000 answer the EC gives for a battery
+instance that does not exist) would therefore leave bat->dptf half
+overwritten, and the attributes would show it after a failed reload on
+resume or after an external power change.
+
+Receive into a local struct and copy it only on success.
+
+Also correct the description of the attribute names: four of them are
+names of the DPTF battery participant (INT3532) in dptf_power.c,
+rest_of_platform_power_mw is a name of the power participant (INT3407),
+and available_input_power_mw has no counterpart there. The ABI text now
+says that the values are per battery; on the Surface Book 3 the two
+batteries report different ones.
+
+This follows the automated review of the upstream submission (v1).
+
+Tested on a Surface Book 3 (15") with the driver built for
+7.3.6-1-surface: both batteries show the six values, and after
+unplugging the Surface PSU the available input power of both went to 0
+and after plugging it back in returned to 72.7 W and 119.25 W, with no
+kernel messages.
+
+Link: https://lore.kernel.org/r/20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ .../ABI/testing/sysfs-class-power-surface     | 10 ++++++---
+ drivers/power/supply/surface_battery.c        | 21 +++++++++++++------
+ 2 files changed, 22 insertions(+), 9 deletions(-)
+
+diff --git a/Documentation/ABI/testing/sysfs-class-power-surface b/Documentation/ABI/testing/sysfs-class-power-surface
+index 4b5436497..325059822 100644
+--- a/Documentation/ABI/testing/sysfs-class-power-surface
++++ b/Documentation/ABI/testing/sysfs-class-power-surface
+@@ -79,8 +79,10 @@ Date:		November 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+-		Power available to the platform from the connected power sources,
+-		in mW, as reported by the embedded controller.
++		Power available from the connected power sources, in mW, as
++		reported by the embedded controller with this battery's data.
++		On a device with two batteries each one has its own value; on
++		the Surface Book 3 the two values differ.
+ 
+ 		The embedded controller provides this value for platform power
+ 		management (DPTF) and updates it when the power source changes
+@@ -96,7 +98,9 @@ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+ 		Power of the rest of the platform, in mW (DPTF PROP), as reported
+-		by the embedded controller.
++		by the embedded controller with this battery's data. On a device
++		with two batteries each one has its own value; on the Surface
++		Book 3 the two values differ.
+ 
+ 		The embedded controller provides this value for platform power
+ 		management (DPTF) and updates it when the power source changes
+diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+index 5a90bc0b6..8ced09c41 100644
+--- a/drivers/power/supply/surface_battery.c
++++ b/drivers/power/supply/surface_battery.c
+@@ -84,8 +84,9 @@ static_assert(sizeof(struct spwr_bst) == 16);
+ 
+ /*
+  * Battery data for platform power management (DPTF), command 0x53. The EC
+- * also sends it as an event when the power source changes. The field names
+- * follow the DPTF battery participant (see drivers/acpi/dptf/dptf_power.c).
++ * also sends it as an event when the power source changes. The names of the
++ * DPTF objects (PMAX, PBSS, RBHF, VBNL, PROP) are those used by
++ * drivers/acpi/dptf/dptf_power.c.
+  */
+ struct spwr_dptf {
+ 	__u8 version;
+@@ -241,15 +242,23 @@ static void spwr_battery_check_dptf_version(struct spwr_battery_device *bat)
+ 
+ static int spwr_battery_load_dptf_unlocked(struct spwr_battery_device *bat)
+ {
++	struct spwr_dptf dptf;
+ 	int status;
+ 
+ 	lockdep_assert_held(&bat->lock);
+ 
+-	status = ssam_retry(ssam_bat_get_dptf, bat->sdev, &bat->dptf);
+-	if (!status)
+-		spwr_battery_check_dptf_version(bat);
++	/*
++	 * A short response is copied before its length is checked, so receive
++	 * into a local buffer to keep the last complete data on failure.
++	 */
++	status = ssam_retry(ssam_bat_get_dptf, bat->sdev, &dptf);
++	if (status)
++		return status;
+ 
+-	return status;
++	bat->dptf = dptf;
++	spwr_battery_check_dptf_version(bat);
++
++	return 0;
+ }
+ 
+ /* Reload the DPTF data, which can go stale while the driver is not notified. */
+-- 
+2.56.1
+

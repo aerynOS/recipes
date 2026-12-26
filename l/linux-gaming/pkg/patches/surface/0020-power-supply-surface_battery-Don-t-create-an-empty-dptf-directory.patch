@@ -1,0 +1,54 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 20/30] power: supply: surface_battery: Don't create an empty
+ dptf directory
+Date: Mon, 7 Dec 2026 16:37:40 +0100
+
+The is_visible() callback of the "dptf" group only hides the attributes.
+sysfs still creates the directory of a named group then, so a battery
+without the "has_dptf" property gets an empty "dptf" directory. Use
+SYSFS_GROUP_VISIBLE() to hide the directory as well.
+
+Tested on a Surface Book 3 (15") with the driver built for
+7.3.6-1-surface: with the property both batteries show their six
+attributes. A test build looking for another property name creates no
+"dptf" directory, while the previous code created an empty one.
+
+Link: https://lore.kernel.org/r/20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ drivers/power/supply/surface_battery.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+index ef319c072..5a90bc0b6 100644
+--- a/drivers/power/supply/surface_battery.c
++++ b/drivers/power/supply/surface_battery.c
+@@ -840,17 +840,19 @@ static struct attribute *spwr_dptf_attrs[] = {
+ 	NULL,
+ };
+ 
+-static umode_t spwr_dptf_is_visible(struct kobject *kobj, struct attribute *attr, int n)
++static bool spwr_dptf_group_visible(struct kobject *kobj)
+ {
+ 	struct spwr_battery_device *bat = power_supply_get_drvdata(dev_to_psy(kobj_to_dev(kobj)));
+ 
+-	return bat->has_dptf ? attr->mode : 0;
++	return bat->has_dptf;
+ }
+ 
++DEFINE_SIMPLE_SYSFS_GROUP_VISIBLE(spwr_dptf);
++
+ static const struct attribute_group spwr_dptf_group = {
+ 	.name = "dptf",
+ 	.attrs = spwr_dptf_attrs,
+-	.is_visible = spwr_dptf_is_visible,
++	.is_visible = SYSFS_GROUP_VISIBLE(spwr_dptf),
+ };
+ 
+ static const struct attribute_group *spwr_battery_groups[] = {
+-- 
+2.56.1
+

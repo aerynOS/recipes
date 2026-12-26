@@ -1,7 +1,7 @@
-From 413cfd7646097640ce32bc38c91249c04b5a812d Mon Sep 17 00:00:00 2001
+From 59f3429ee82db5864b69b56b258bb07a5a263178 Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 20:46:00 +1300
-Subject: [PATCH 008/276] [FOR-UPSTREAM] hid-asus-ally: add vibration intensity
+Subject: [PATCH 008/201] [FOR-UPSTREAM] hid-asus-ally: add vibration intensity
  settings
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>

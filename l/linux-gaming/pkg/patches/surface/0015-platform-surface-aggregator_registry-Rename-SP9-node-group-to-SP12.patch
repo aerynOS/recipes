@@ -1,0 +1,43 @@
+From: Maximilian Luz <luzmaximilian@gmail.com>
+Subject: [PATCH 15/30] platform/surface: aggregator_registry: Rename SP9 node
+ group to SP12
+Date: Tue, 17 Nov 2026 20:30:03 +0100
+
+The ssam_node_group_sp9 group used to be shared by the Surface Pro 9, 10
+and 11 (Intel). Those devices now use ssam_node_group_sp9_dptf, which adds
+the has_dptf property, leaving the group only for the Surface Pro 12
+(Intel). Rename it to match its actual user, which also avoids confusion
+with the Surface Pro 9 5G group.
+
+No functional change.
+
+Patchset: surface-sam
+---
+ drivers/platform/surface/surface_aggregator_registry.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 39c2ca7ac..d6597fa16 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -438,7 +438,7 @@ static const struct software_node *ssam_node_group_sp8[] = {
+ };
+ 
+ /* Devices for Surface Pro 12 (Intel/x86), without DPTF. */
+-static const struct software_node *ssam_node_group_sp9[] = {
++static const struct software_node *ssam_node_group_sp12[] = {
+ 	&ssam_node_root,
+ 	&ssam_node_hub_kip,
+ 	&ssam_node_bat_ac,
+@@ -549,7 +549,7 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+ 	{ "MSHW0583", (unsigned long)ssam_node_group_sp9_dptf },
+ 
+ 	/* Surface Pro 12 (Intel) */
+-	{ "MSHW0743", (unsigned long)ssam_node_group_sp9 },
++	{ "MSHW0743", (unsigned long)ssam_node_group_sp12 },
+ 
+ 	/* Surface Book 2 */
+ 	{ "MSHW0107", (unsigned long)ssam_node_group_gen5 },
+-- 
+2.56.1
+

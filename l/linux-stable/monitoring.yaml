@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: 393143
+  id: 389830
   rss: ~
 security:
-  # Last checked 2026-12-24
+  # Last checked 2026-12-25
   cpe:
   - vendor: linux
     product: kernel

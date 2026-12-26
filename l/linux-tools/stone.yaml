@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-tools
-version     : "7.3.11"
-release     : 64
+version     : "7.4"
+release     : 65
 homepage    : https://perf.wiki.kernel.org/
 upstreams   :
-    - https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz: 8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e
+    - https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz: 59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6
 summary     : Tools included with the Linux source code
 description : |
     Tools included with the Linux source code
