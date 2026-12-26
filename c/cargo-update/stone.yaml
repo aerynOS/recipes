@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cargo-update
-version     : "22.1.7"
-release     : 1
+version     : "22.1.8"
+release     : 2
 homepage    : https://github.com/nabijaczleweli/cargo-update
 upstreams   :
-    - https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.7.tar.gz : 4b660af764afb26fbb31f2a74d2ef353dda810ba629c421c0ace3ff693bc4fec
+    - https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.8.tar.gz : 56bbbc1f8591ded2f650b8c33216df1d4cd98122a3103ae41678278e9fa242d2
 summary     : checking and applying updates to installed executables
 description : |
     A cargo subcommand for checking and applying updates to installed executables
