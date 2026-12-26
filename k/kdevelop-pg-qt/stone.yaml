@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdevelop-pg-qt
+version     : "2.4.0"
+release     : 1
+homepage    : https://invent.kde.org/kdevelop/kdevelop-pg-qt
+upstreams   :
+    - https://download.kde.org/stable/kdevelop-pg-qt/2.4.0/src/kdevelop-pg-qt-2.4.0.tar.xz : acbeb61c82f5d7aa2ddcfa18e3bee5e2559106970bd6d146d46c95f8d027bb86
+summary     : LL(1) parser generator used mainly by KDevelop language plugins
+description : |
+    KDevelop-PG-Qt is a parser generator written in readable source-code and generating readable source-code.
+    Its syntax was inspired by ANTLR. It implements the visitor-pattern and uses the Qt library, which makes it
+    ideal for Qt and KDE based applications like KDevelop.
+license     :
+    - BSD-3-Clause
+    - Bison-exception-2.2
+    - GPL-2.0-or-later
+    - GPL-3.0-or-later
+    - LGPL-2.0-only
+    - LGPL-2.0-or-later
+    - LicenseRef-MIT-KDevelop-PG-Qt
+builddeps   :
+    - binary(bison)
+    - binary(flex)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Qt6Core)
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # The cmake config find_dependency()s Qt6Core and its macros run the kdev-pg-qt generator
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Qt6Core)
+            - kdevelop-pg-qt

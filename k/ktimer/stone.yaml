@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ktimer
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/ktimer/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/ktimer-26.12.0.tar.xz : 201620c1a09fc217be8bc711b62c58d25f55f3952421c853d99e7b8d86dcd00a
+summary     : Countdown Launcher
+description : |
+    KTimer is a little tool to execute programs after some time. It allows you to enter several tasks
+    and to set a timer for each of them. The timers for each task can be started, stopped, changed, or
+    looped.
+license     : GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Notifications)
+    - cmake(KF6StatusNotifierItem)
+    - cmake(KF6WidgetsAddons)
+    - cmake(Qt6Core)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

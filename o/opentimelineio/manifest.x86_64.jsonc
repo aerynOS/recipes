@@ -1,0 +1,101 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"opentimelineio": {
+			"build-depends": [
+				"cmake(Imath)",
+				"cmake(RapidJSON)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libopentime.so.0.18.1",
+				"/usr/lib/libopentime.so.18",
+				"/usr/lib/libopentimelineio.so.0.18.1",
+				"/usr/lib/libopentimelineio.so.18"
+			],
+			"name": "opentimelineio",
+			"provides": [
+				"soname(libopentime.so.18(x86_64))",
+				"soname(libopentimelineio.so.18(x86_64))"
+			]
+		},
+		"opentimelineio-devel": {
+			"build-depends": [
+				"cmake(Imath)",
+				"cmake(RapidJSON)"
+			],
+			"depends": [
+				"cmake(Imath)",
+				"opentimelineio"
+			],
+			"files": [
+				"/usr/include/opentime/errorStatus.h",
+				"/usr/include/opentime/export.h",
+				"/usr/include/opentime/rationalTime.h",
+				"/usr/include/opentime/stringPrintf.h",
+				"/usr/include/opentime/timeRange.h",
+				"/usr/include/opentime/timeTransform.h",
+				"/usr/include/opentime/version.h",
+				"/usr/include/opentimelineio/anyDictionary.h",
+				"/usr/include/opentimelineio/anyVector.h",
+				"/usr/include/opentimelineio/clip.h",
+				"/usr/include/opentimelineio/color.h",
+				"/usr/include/opentimelineio/composable.h",
+				"/usr/include/opentimelineio/composition.h",
+				"/usr/include/opentimelineio/deserialization.h",
+				"/usr/include/opentimelineio/editAlgorithm.h",
+				"/usr/include/opentimelineio/effect.h",
+				"/usr/include/opentimelineio/errorStatus.h",
+				"/usr/include/opentimelineio/export.h",
+				"/usr/include/opentimelineio/externalReference.h",
+				"/usr/include/opentimelineio/freezeFrame.h",
+				"/usr/include/opentimelineio/gap.h",
+				"/usr/include/opentimelineio/generatorReference.h",
+				"/usr/include/opentimelineio/imageSequenceReference.h",
+				"/usr/include/opentimelineio/item.h",
+				"/usr/include/opentimelineio/linearTimeWarp.h",
+				"/usr/include/opentimelineio/marker.h",
+				"/usr/include/opentimelineio/mediaReference.h",
+				"/usr/include/opentimelineio/missingReference.h",
+				"/usr/include/opentimelineio/safely_typed_any.h",
+				"/usr/include/opentimelineio/serializableCollection.h",
+				"/usr/include/opentimelineio/serializableObject.h",
+				"/usr/include/opentimelineio/serializableObjectWithMetadata.h",
+				"/usr/include/opentimelineio/serialization.h",
+				"/usr/include/opentimelineio/stack.h",
+				"/usr/include/opentimelineio/stackAlgorithm.h",
+				"/usr/include/opentimelineio/timeEffect.h",
+				"/usr/include/opentimelineio/timeline.h",
+				"/usr/include/opentimelineio/track.h",
+				"/usr/include/opentimelineio/trackAlgorithm.h",
+				"/usr/include/opentimelineio/transition.h",
+				"/usr/include/opentimelineio/typeRegistry.h",
+				"/usr/include/opentimelineio/unknownSchema.h",
+				"/usr/include/opentimelineio/vectorIndexing.h",
+				"/usr/include/opentimelineio/version.h",
+				"/usr/lib/libopentime.so",
+				"/usr/lib/libopentimelineio.so",
+				"/usr/share/opentime/OpenTimeConfig.cmake",
+				"/usr/share/opentime/OpenTimeTargets-release.cmake",
+				"/usr/share/opentime/OpenTimeTargets.cmake",
+				"/usr/share/opentimelineio/OpenTimelineIOConfig.cmake",
+				"/usr/share/opentimelineio/OpenTimelineIOTargets-release.cmake",
+				"/usr/share/opentimelineio/OpenTimelineIOTargets.cmake"
+			],
+			"name": "opentimelineio-devel",
+			"provides": [
+				"cmake(OpenTime)",
+				"cmake(OpenTimelineIO)"
+			]
+		}
+	},
+	"source-name": "opentimelineio",
+	"source-release": "1",
+	"source-version": "0.18.1"
+}

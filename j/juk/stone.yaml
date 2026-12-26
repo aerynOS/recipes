@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : juk
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/juk/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/juk-26.12.0.tar.xz : 122a0d7ba69c46137a7a7c854075452223103af2a938206f975917ad0f20ab3b
+summary     : Music Player
+description : |
+    JuK is an audio jukebox application, supporting collections of MP3, Ogg Vorbis, and FLAC audio
+    files. It allows you to edit the "tags" of your audio files, and manage your collection and
+    playlists. Its main focus, in fact, is on music management.
+license     : GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6GlobalAccel)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6JobWidgets)
+    - cmake(KF6KIO)
+    - cmake(KF6Notifications)
+    - cmake(KF6StatusNotifierItem)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6Wallet)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6WindowSystem)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Network)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+    - pkgconfig(taglib)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-path-tiny
+version     : "0.150"
+release     : 1
+homepage    : https://metacpan.org/pod/Path::Tiny
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Path-Tiny-0.150.tar.gz : ff20713d1a14d257af9c78209001f40dc177e4b9d1496115cbd8726d577946c7
+summary     : File path utility
+description : |
+    Path::Tiny is a small, fast utility for working with file paths.
+license     : Apache-2.0
+rundeps     :
+    - binary(perl)
+setup       : |
+    %perl_setup
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make test
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3

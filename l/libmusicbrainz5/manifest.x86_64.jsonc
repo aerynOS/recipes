@@ -1,0 +1,117 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libmusicbrainz5": {
+			"build-depends": [
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(neon)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libneon.so.27(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libxml2.so.16(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libmusicbrainz5.so.1",
+				"/usr/lib/libmusicbrainz5.so.1.0.0"
+			],
+			"name": "libmusicbrainz5",
+			"provides": [
+				"soname(libmusicbrainz5.so.1(x86_64))"
+			]
+		},
+		"libmusicbrainz5-devel": {
+			"build-depends": [
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(neon)"
+			],
+			"depends": [
+				"libmusicbrainz5",
+				"pkgconfig(libxml-2.0)",
+				"pkgconfig(neon)"
+			],
+			"files": [
+				"/usr/include/musicbrainz5/Alias.h",
+				"/usr/include/musicbrainz5/AliasList.h",
+				"/usr/include/musicbrainz5/Annotation.h",
+				"/usr/include/musicbrainz5/AnnotationList.h",
+				"/usr/include/musicbrainz5/Artist.h",
+				"/usr/include/musicbrainz5/ArtistCredit.h",
+				"/usr/include/musicbrainz5/ArtistList.h",
+				"/usr/include/musicbrainz5/Attribute.h",
+				"/usr/include/musicbrainz5/AttributeList.h",
+				"/usr/include/musicbrainz5/CDStub.h",
+				"/usr/include/musicbrainz5/CDStubList.h",
+				"/usr/include/musicbrainz5/Collection.h",
+				"/usr/include/musicbrainz5/CollectionList.h",
+				"/usr/include/musicbrainz5/Disc.h",
+				"/usr/include/musicbrainz5/DiscList.h",
+				"/usr/include/musicbrainz5/Entity.h",
+				"/usr/include/musicbrainz5/FreeDBDisc.h",
+				"/usr/include/musicbrainz5/FreeDBDiscList.h",
+				"/usr/include/musicbrainz5/HTTPFetch.h",
+				"/usr/include/musicbrainz5/IPI.h",
+				"/usr/include/musicbrainz5/IPIList.h",
+				"/usr/include/musicbrainz5/ISRC.h",
+				"/usr/include/musicbrainz5/ISRCList.h",
+				"/usr/include/musicbrainz5/ISWC.h",
+				"/usr/include/musicbrainz5/ISWCList.h",
+				"/usr/include/musicbrainz5/Label.h",
+				"/usr/include/musicbrainz5/LabelInfo.h",
+				"/usr/include/musicbrainz5/LabelInfoList.h",
+				"/usr/include/musicbrainz5/LabelList.h",
+				"/usr/include/musicbrainz5/Lifespan.h",
+				"/usr/include/musicbrainz5/List.h",
+				"/usr/include/musicbrainz5/ListImpl.h",
+				"/usr/include/musicbrainz5/Medium.h",
+				"/usr/include/musicbrainz5/MediumList.h",
+				"/usr/include/musicbrainz5/Message.h",
+				"/usr/include/musicbrainz5/Metadata.h",
+				"/usr/include/musicbrainz5/NameCredit.h",
+				"/usr/include/musicbrainz5/NameCreditList.h",
+				"/usr/include/musicbrainz5/NonMBTrack.h",
+				"/usr/include/musicbrainz5/NonMBTrackList.h",
+				"/usr/include/musicbrainz5/PUID.h",
+				"/usr/include/musicbrainz5/PUIDList.h",
+				"/usr/include/musicbrainz5/Query.h",
+				"/usr/include/musicbrainz5/Rating.h",
+				"/usr/include/musicbrainz5/Recording.h",
+				"/usr/include/musicbrainz5/RecordingList.h",
+				"/usr/include/musicbrainz5/Relation.h",
+				"/usr/include/musicbrainz5/RelationList.h",
+				"/usr/include/musicbrainz5/RelationListList.h",
+				"/usr/include/musicbrainz5/Release.h",
+				"/usr/include/musicbrainz5/ReleaseGroup.h",
+				"/usr/include/musicbrainz5/ReleaseGroupList.h",
+				"/usr/include/musicbrainz5/ReleaseList.h",
+				"/usr/include/musicbrainz5/SecondaryType.h",
+				"/usr/include/musicbrainz5/SecondaryTypeList.h",
+				"/usr/include/musicbrainz5/Tag.h",
+				"/usr/include/musicbrainz5/TagList.h",
+				"/usr/include/musicbrainz5/TextRepresentation.h",
+				"/usr/include/musicbrainz5/Track.h",
+				"/usr/include/musicbrainz5/TrackList.h",
+				"/usr/include/musicbrainz5/UserRating.h",
+				"/usr/include/musicbrainz5/UserTag.h",
+				"/usr/include/musicbrainz5/UserTagList.h",
+				"/usr/include/musicbrainz5/Work.h",
+				"/usr/include/musicbrainz5/WorkList.h",
+				"/usr/include/musicbrainz5/defines.h",
+				"/usr/include/musicbrainz5/mb5_c.h",
+				"/usr/include/musicbrainz5/xmlParser.h",
+				"/usr/lib/libmusicbrainz5.so",
+				"/usr/lib/pkgconfig/libmusicbrainz5.pc"
+			],
+			"name": "libmusicbrainz5-devel",
+			"provides": [
+				"pkgconfig(libmusicbrainz5)"
+			]
+		}
+	},
+	"source-name": "libmusicbrainz5",
+	"source-release": "1",
+	"source-version": "5.1.0"
+}

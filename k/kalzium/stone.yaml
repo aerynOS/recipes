@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kalzium
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kalzium/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kalzium-26.12.0.tar.xz : ab066721329276edef3c53fcb8b6e8722d0270302ccce640d7557c8f1dc58cb5
+summary     : Periodic table of elements
+description : |
+    Kalzium shows you the Periodic Table of Elements. You can use it to search for information about the elements
+    or to learn facts about the periodic table. It provides an overview of important data, an isotope table,
+    different colored views of the periodic table, tools to visualize the spectral lines of each element, a
+    molecular weight calculator and an equation solver for stoichiometric problems.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    - binary(msgfmt)
+    - binary(ocamlopt)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(AvogadroLibs)
+    - cmake(Eigen3)
+    - cmake(KF6Archive)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6ItemViews)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Plotting)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6UnitConversion)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(OpenBabel3)
+    - cmake(Qt6Core)
+    - cmake(Qt6Core5Compat)
+    - cmake(Qt6Gui)
+    - cmake(Qt6OpenGL)
+    - cmake(Qt6OpenGLWidgets)
+    - cmake(Qt6Qml)
+    - cmake(Qt6StateMachine)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    # Equation solver
+    - facile
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

@@ -1,0 +1,101 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"movit": {
+			"build-depends": [
+				"pkgconfig(eigen3)",
+				"pkgconfig(epoxy)",
+				"pkgconfig(fftw3)",
+				"pkgconfig(sdl2)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libepoxy.so.0(x86_64))",
+				"soname(libfftw3.so.3(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libmovit.so.8",
+				"/usr/lib/libmovit.so.8.0.6"
+			],
+			"name": "movit",
+			"provides": [
+				"soname(libmovit.so.8(x86_64))"
+			]
+		},
+		"movit-devel": {
+			"build-depends": [
+				"pkgconfig(eigen3)",
+				"pkgconfig(epoxy)",
+				"pkgconfig(fftw3)",
+				"pkgconfig(sdl2)"
+			],
+			"depends": [
+				"movit",
+				"pkgconfig(eigen3)",
+				"pkgconfig(epoxy)",
+				"pkgconfig(fftw3)"
+			],
+			"files": [
+				"/usr/include/movit/alpha_division_effect.h",
+				"/usr/include/movit/alpha_multiplication_effect.h",
+				"/usr/include/movit/blur_effect.h",
+				"/usr/include/movit/colorspace_conversion_effect.h",
+				"/usr/include/movit/complex_modulate_effect.h",
+				"/usr/include/movit/deconvolution_sharpen_effect.h",
+				"/usr/include/movit/defs.h",
+				"/usr/include/movit/deinterlace_effect.h",
+				"/usr/include/movit/diffusion_effect.h",
+				"/usr/include/movit/dither_effect.h",
+				"/usr/include/movit/effect.h",
+				"/usr/include/movit/effect_chain.h",
+				"/usr/include/movit/effect_util.h",
+				"/usr/include/movit/fft_convolution_effect.h",
+				"/usr/include/movit/fft_input.h",
+				"/usr/include/movit/fft_pass_effect.h",
+				"/usr/include/movit/flat_input.h",
+				"/usr/include/movit/fp16.h",
+				"/usr/include/movit/gamma_compression_effect.h",
+				"/usr/include/movit/gamma_expansion_effect.h",
+				"/usr/include/movit/glow_effect.h",
+				"/usr/include/movit/image_format.h",
+				"/usr/include/movit/init.h",
+				"/usr/include/movit/input.h",
+				"/usr/include/movit/lift_gamma_gain_effect.h",
+				"/usr/include/movit/luma_mix_effect.h",
+				"/usr/include/movit/mirror_effect.h",
+				"/usr/include/movit/mix_effect.h",
+				"/usr/include/movit/multiply_effect.h",
+				"/usr/include/movit/overlay_effect.h",
+				"/usr/include/movit/padding_effect.h",
+				"/usr/include/movit/resample_effect.h",
+				"/usr/include/movit/resize_effect.h",
+				"/usr/include/movit/resource_pool.h",
+				"/usr/include/movit/sandbox_effect.h",
+				"/usr/include/movit/saturation_effect.h",
+				"/usr/include/movit/slice_effect.h",
+				"/usr/include/movit/unsharp_mask_effect.h",
+				"/usr/include/movit/util.h",
+				"/usr/include/movit/version.h",
+				"/usr/include/movit/vignette_effect.h",
+				"/usr/include/movit/white_balance_effect.h",
+				"/usr/include/movit/ycbcr.h",
+				"/usr/include/movit/ycbcr_422interleaved_input.h",
+				"/usr/include/movit/ycbcr_conversion_effect.h",
+				"/usr/include/movit/ycbcr_input.h",
+				"/usr/lib/libmovit.so",
+				"/usr/lib/pkgconfig/movit.pc"
+			],
+			"name": "movit-devel",
+			"provides": [
+				"pkgconfig(movit)"
+			]
+		}
+	},
+	"source-name": "movit",
+	"source-release": "1",
+	"source-version": "1.7.2"
+}

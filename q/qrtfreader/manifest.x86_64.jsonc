@@ -1,0 +1,66 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"qrtfreader": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(Qt6Core)",
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Test)"
+			],
+			"depends": [
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libQRtfReader.so.1",
+				"/usr/lib/libQRtfReader.so.1.0.0",
+				"/usr/share/qlogging-categories6/qrtfreader.categories"
+			],
+			"name": "qrtfreader",
+			"provides": [
+				"soname(libQRtfReader.so.1(x86_64))"
+			]
+		},
+		"qrtfreader-devel": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(Qt6Core)",
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Test)"
+			],
+			"depends": [
+				"qrtfreader"
+			],
+			"files": [
+				"/usr/include/QRtfReader/QRtfReader/AbstractRtfOutput",
+				"/usr/include/QRtfReader/QRtfReader/AbstractRtfOutput.h",
+				"/usr/include/QRtfReader/QRtfReader/FontTableEntry",
+				"/usr/include/QRtfReader/QRtfReader/FontTableEntry.h",
+				"/usr/include/QRtfReader/QRtfReader/Reader",
+				"/usr/include/QRtfReader/QRtfReader/Reader.h",
+				"/usr/include/QRtfReader/QRtfReader/StyleSheetTableEntry",
+				"/usr/include/QRtfReader/QRtfReader/StyleSheetTableEntry.h",
+				"/usr/include/QRtfReader/QRtfReader/TextDocumentRtfOutput",
+				"/usr/include/QRtfReader/QRtfReader/TextDocumentRtfOutput.h",
+				"/usr/include/QRtfReader/qrtfreader_export.h",
+				"/usr/include/QRtfReader/qrtfreader_version.h",
+				"/usr/lib/cmake/QRtfReader/QRtfReaderConfig.cmake",
+				"/usr/lib/cmake/QRtfReader/QRtfReaderConfigVersion.cmake",
+				"/usr/lib/cmake/QRtfReader/QRtfReaderTargets-release.cmake",
+				"/usr/lib/cmake/QRtfReader/QRtfReaderTargets.cmake",
+				"/usr/lib/libQRtfReader.so"
+			],
+			"name": "qrtfreader-devel",
+			"provides": [
+				"cmake(QRtfReader)"
+			]
+		}
+	},
+	"source-name": "qrtfreader",
+	"source-release": "1",
+	"source-version": "1.0.0"
+}

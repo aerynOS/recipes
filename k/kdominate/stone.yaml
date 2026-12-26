@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdominate
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kdominate/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdominate-26.12.0.tar.xz : aad7e8559a15aa484e3119163c595a160bfac7c3fe4bbca01f2faf0dcf2a6923
+summary     : Board Domination Game
+description : |
+    KDominate is a tactical game for one or two players, where players place and convert tiles with the goal of controlling the majority of the board.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

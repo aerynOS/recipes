@@ -1,0 +1,88 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libwpg": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libwpd-0.10)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libwpd-0.10.so.10(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libwpg-0.3.so.3",
+				"/usr/lib/libwpg-0.3.so.3.0.5"
+			],
+			"name": "libwpg",
+			"provides": [
+				"soname(libwpg-0.3.so.3(x86_64))"
+			]
+		},
+		"libwpg-devel": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libwpd-0.10)"
+			],
+			"depends": [
+				"libwpg",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(libwpd-0.10)"
+			],
+			"files": [
+				"/usr/include/libwpg-0.3/libwpg/WPGraphics.h",
+				"/usr/include/libwpg-0.3/libwpg/libwpg.h",
+				"/usr/lib/libwpg-0.3.so",
+				"/usr/lib/pkgconfig/libwpg-0.3.pc"
+			],
+			"name": "libwpg-devel",
+			"provides": [
+				"pkgconfig(libwpg-0.3)"
+			]
+		},
+		"libwpg-tools": {
+			"build-depends": [
+				"cmake(Boost)",
+				"pkgconfig(librevenge-0.0)",
+				"pkgconfig(librevenge-generators-0.0)",
+				"pkgconfig(librevenge-stream-0.0)",
+				"pkgconfig(libwpd-0.10)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(librevenge-0.0.so.0(x86_64))",
+				"soname(librevenge-generators-0.0.so.0(x86_64))",
+				"soname(librevenge-stream-0.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libwpg-0.3.so.3(x86_64))"
+			],
+			"files": [
+				"/usr/bin/wpg2raw",
+				"/usr/bin/wpg2svg",
+				"/usr/bin/wpg2svgbatch.pl"
+			],
+			"name": "libwpg-tools",
+			"provides": [
+				"binary(wpg2raw)",
+				"binary(wpg2svg)",
+				"binary(wpg2svgbatch.pl)"
+			]
+		}
+	},
+	"source-name": "libwpg",
+	"source-release": "1",
+	"source-version": "0.3.5"
+}

@@ -1,0 +1,89 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"apr-util": {
+			"build-depends": [
+				"pkgconfig(apr-1)",
+				"pkgconfig(expat)",
+				"pkgconfig(libcrypt)"
+			],
+			"depends": [
+				"soname(libapr-1.so.0(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcrypt.so.2(x86_64))",
+				"soname(libexpat.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libaprutil-1.so.0",
+				"/usr/lib/libaprutil-1.so.0.6.6"
+			],
+			"name": "apr-util",
+			"provides": [
+				"soname(libaprutil-1.so.0(x86_64))"
+			]
+		},
+		"apr-util-devel": {
+			"build-depends": [
+				"pkgconfig(apr-1)",
+				"pkgconfig(expat)",
+				"pkgconfig(libcrypt)"
+			],
+			"depends": [
+				"apr-util",
+				"pkgconfig(apr-1)",
+				"pkgconfig(expat)",
+				"pkgconfig(libcrypt)"
+			],
+			"files": [
+				"/usr/bin/apu-1-config",
+				"/usr/include/apr-1/apr_anylock.h",
+				"/usr/include/apr-1/apr_base64.h",
+				"/usr/include/apr-1/apr_buckets.h",
+				"/usr/include/apr-1/apr_crypto.h",
+				"/usr/include/apr-1/apr_date.h",
+				"/usr/include/apr-1/apr_dbd.h",
+				"/usr/include/apr-1/apr_dbm.h",
+				"/usr/include/apr-1/apr_hooks.h",
+				"/usr/include/apr-1/apr_ldap.h",
+				"/usr/include/apr-1/apr_ldap_init.h",
+				"/usr/include/apr-1/apr_ldap_option.h",
+				"/usr/include/apr-1/apr_ldap_rebind.h",
+				"/usr/include/apr-1/apr_ldap_url.h",
+				"/usr/include/apr-1/apr_md4.h",
+				"/usr/include/apr-1/apr_md5.h",
+				"/usr/include/apr-1/apr_memcache.h",
+				"/usr/include/apr-1/apr_optional.h",
+				"/usr/include/apr-1/apr_optional_hooks.h",
+				"/usr/include/apr-1/apr_queue.h",
+				"/usr/include/apr-1/apr_redis.h",
+				"/usr/include/apr-1/apr_reslist.h",
+				"/usr/include/apr-1/apr_rmm.h",
+				"/usr/include/apr-1/apr_sdbm.h",
+				"/usr/include/apr-1/apr_sha1.h",
+				"/usr/include/apr-1/apr_siphash.h",
+				"/usr/include/apr-1/apr_strmatch.h",
+				"/usr/include/apr-1/apr_thread_pool.h",
+				"/usr/include/apr-1/apr_uri.h",
+				"/usr/include/apr-1/apr_uuid.h",
+				"/usr/include/apr-1/apr_xlate.h",
+				"/usr/include/apr-1/apr_xml.h",
+				"/usr/include/apr-1/apu.h",
+				"/usr/include/apr-1/apu_errno.h",
+				"/usr/include/apr-1/apu_version.h",
+				"/usr/include/apr-1/apu_want.h",
+				"/usr/lib/aprutil.exp",
+				"/usr/lib/libaprutil-1.so",
+				"/usr/lib/pkgconfig/apr-util-1.pc"
+			],
+			"name": "apr-util-devel",
+			"provides": [
+				"binary(apu-1-config)",
+				"pkgconfig(apr-util-1)"
+			]
+		}
+	},
+	"source-name": "apr-util",
+	"source-release": "1",
+	"source-version": "1.6.6"
+}

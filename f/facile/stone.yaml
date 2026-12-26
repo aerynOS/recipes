@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : facile
+version     : "1.1.4"
+release     : 1
+homepage    : https://github.com/Emmanuel-PLF/facile
+upstreams   :
+    - https://github.com/Emmanuel-PLF/facile/archive/1.1.4/facile-1.1.4.tar.gz : f35cbc3c8022120c01a7b3844b279f032f37856bff1c9801c410f2520e786502
+summary     : Functional constraint programming library for OCaml
+description : |
+    FaCiLe is a constraint programming library on integer and integer set finite domains written in OCaml.
+    It offers finite domain variables, arithmetic expressions and constraints, global constraints and
+    search and optimization goals.
+license     : LGPL-2.1-or-later
+builddeps   :
+    - binary(ocamlopt)
+rundeps     :
+    - binary(ocamlopt)
+setup       : |
+    # The Pervasives module was removed in OCaml 5
+    sed -i 's/Pervasives\./Stdlib./g' lib/*.ml
+build       : |
+    # Upstream's dune build needs the long-gone jbuilder; the plain Makefile is enough
+    %make -C lib .depend
+    %make -C lib facile.cma facile.cmxa
+install     : |
+    install -Dm00644 -t %(installroot)%(libdir)/ocaml/facile \
+        lib/facile.cma lib/facile.cmxa lib/facile.a lib/*.cmi lib/*.cmx lib/*.mli
+packages    :
+    # Static OCaml library, the .a is needed alongside the .cmxa
+    - "%(name)":
+        paths:
+            - /usr/lib/ocaml/facile

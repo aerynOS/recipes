@@ -1,0 +1,34 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"gnugo": {
+			"build-depends": [
+				"pkgconfig(ncurses)",
+				"pkgconfig(readline)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libncursesw.so.6(x86_64))",
+				"soname(libreadline.so.8(x86_64))"
+			],
+			"files": [
+				"/usr/bin/gnugo",
+				"/usr/share/info/gnugo.info",
+				"/usr/share/info/gnugo.info-1",
+				"/usr/share/info/gnugo.info-2",
+				"/usr/share/info/gnugo.info-3",
+				"/usr/share/man/man6/gnugo.6"
+			],
+			"name": "gnugo",
+			"provides": [
+				"binary(gnugo)"
+			]
+		}
+	},
+	"source-name": "gnugo",
+	"source-release": "1",
+	"source-version": "3.8"
+}

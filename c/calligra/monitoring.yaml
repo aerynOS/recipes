@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 8763
+  rss: https://invent.kde.org/office/calligra/-/tags?format=atom
+security:
+  cpe:
+  - vendor: calligra
+    product: calligra

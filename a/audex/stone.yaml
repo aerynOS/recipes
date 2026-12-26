@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : audex
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/audex/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/audex-26.12.0.tar.xz : 832088d7cc2ff1366bce1e92eff3a8fed12926bd8f9716cfe913a79d6ccaf4bc
+summary     : Grab the audio from your CD-ROMs
+description : |
+    Audex is a CD ripper application. It lets you extract the audio from your CDs to listen to them on
+    your computer and other devices. It includes CDDB and MusicBrainz integrations to fetch the metadata
+    and covers for your CDs if available.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GPL-2.0-or-later
+    - GPL-3.0-or-later
+    - LGPL-2.0-or-later
+    - MIT
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KCddb6)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KIO)
+    - cmake(KF6Solid)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Widgets)
+    - pkgconfig(libcdio)
+    - pkgconfig(libcdio_cdda)
+    - pkgconfig(libcdio_paranoia)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test

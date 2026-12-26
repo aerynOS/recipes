@@ -1,0 +1,50 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"musepack": {
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/mpc2sv8",
+				"/usr/bin/mpccut",
+				"/usr/bin/mpcdec",
+				"/usr/bin/mpcenc",
+				"/usr/bin/wavcmp",
+				"/usr/lib/libmpcdec.so.6",
+				"/usr/lib/libmpcdec.so.6.1.0"
+			],
+			"name": "musepack",
+			"provides": [
+				"binary(mpc2sv8)",
+				"binary(mpccut)",
+				"binary(mpcdec)",
+				"binary(mpcenc)",
+				"binary(wavcmp)",
+				"soname(libmpcdec.so.6(x86_64))"
+			]
+		},
+		"musepack-devel": {
+			"depends": [
+				"musepack"
+			],
+			"files": [
+				"/usr/include/mpc/datatypes.h",
+				"/usr/include/mpc/minimax.h",
+				"/usr/include/mpc/mpc_types.h",
+				"/usr/include/mpc/mpcdec.h",
+				"/usr/include/mpc/mpcmath.h",
+				"/usr/include/mpc/reader.h",
+				"/usr/include/mpc/streaminfo.h",
+				"/usr/lib/libmpcdec.so"
+			],
+			"name": "musepack-devel"
+		}
+	},
+	"source-name": "musepack",
+	"source-release": "1",
+	"source-version": "475"
+}

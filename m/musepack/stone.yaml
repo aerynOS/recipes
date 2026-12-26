@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : musepack
+version     : "475"
+release     : 1
+homepage    : https://www.musepack.net/
+upstreams   :
+    - https://files.musepack.net/source/musepack_src_r475.tar.gz : a4b1742f997f83e1056142d556a8c20845ba764b70365ff9ccf2e3f81c427b2b
+summary     : Musepack (MPC) audio codec tools and decoder library
+description : |
+    Musepack is an audio compression format with a strong emphasis on high quality. This package provides
+    the libmpcdec decoding library and the command line tools to encode, decode and convert Musepack
+    files.
+license     :
+    - BSD-3-Clause
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+setup       : |
+    # Patches from Debian via Arch Linux
+    %patch %(pkgdir)/01_am-maintainer-mode.patch
+    %patch %(pkgdir)/02_link-libm.patch
+    %patch %(pkgdir)/03_mpcchap.patch
+    %patch %(pkgdir)/04_link-order.patch
+    %patch %(pkgdir)/05_visibility.patch
+    %patch %(pkgdir)/1001_missing_extern_kw.patch
+    %patch %(pkgdir)/add_subdir-objects.patch
+    %patch %(pkgdir)/musepack-tools-495-incompatible-pointers.patch
+
+    # slibtool's libtoolize ignores the aux dir and installs ltmain.sh to the top level
+    sed -i '/AC_CONFIG_AUX_DIR/d' configure.in
+
+    %reconfigure \
+        --disable-static
+build       : |
+    %make
+install     : |
+    %make_install

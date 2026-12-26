@@ -3,7 +3,7 @@
 
 name        : protobuf
 version     : "37.1"
-release     : 21
+release     : 22
 homepage    : https://github.com/protocolbuffers/protobuf
 upstreams   :
     - https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz : 860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61
@@ -35,14 +35,15 @@ install     : |
     cd bazel-bin/python && %pyproject_install
 packages    :
     - "%(name)-devel":
+        # libupb is always built static and is exported by the installed CMake targets
+        rundeps:
+            - "%(name)-staticlib"
         paths:
             - /usr/bin/*
 
     - "%(name)-staticlib":
         summary: Static libs for %(name)
         description: Static libs for %(name)
-        rundeps:
-            - "%(name)-devel"
         paths:
             - /usr/lib/lib*.a
 

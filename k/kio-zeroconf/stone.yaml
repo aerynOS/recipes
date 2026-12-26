@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kio-zeroconf
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/network/kio-zeroconf
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kio-zeroconf-26.12.0.tar.xz : aa2498151152d37862ec286964c1babef804d538d03f6ffffeeb2007549d7198
+summary     : Browse local network services in Dolphin's Network page
+description : |
+    Adds an entry to Dolphin's Network page to show local services such as printers which advertise
+    themselves with DNSSD (called Avahi or Bonjour by other projects).
+license     : GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DNSSD)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(Qt6Core)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

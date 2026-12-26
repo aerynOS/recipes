@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kde-dev-utils
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/sdk/kde-dev-utils
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kde-dev-utils-26.12.0.tar.xz : 72bb88e3caffe994e2c024c97be87c63294403bae0e085e8915c959f4294c260
+summary     : Small utilities for developers using KDE/Qt libraries
+description : |
+    Small utilities for developers using KDE/Qt libraries and frameworks. Contains KUIViewer, a tool to display
+    and check user interface (.ui) files created in Qt Designer, with a matching KPart and thumbnailer, and
+    kpartloader, a test application for loading KParts.
+license     :
+    - LGPL-2.0-only
+    - LGPL-3.0-only
+    - LicenseRef-KDE-Accepted-LGPL
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Parts)
+    - cmake(KF6WidgetsAddons)
+    - cmake(Qt6Core)
+    - cmake(Qt6Designer)
+    - cmake(Qt6UiTools)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

@@ -1,0 +1,31 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"perl-appconfig": {
+			"depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/share/man/man3/AppConfig.3",
+				"/usr/share/man/man3/AppConfig::Args.3",
+				"/usr/share/man/man3/AppConfig::CGI.3",
+				"/usr/share/man/man3/AppConfig::File.3",
+				"/usr/share/man/man3/AppConfig::Getopt.3",
+				"/usr/share/man/man3/AppConfig::State.3",
+				"/usr/share/man/man3/AppConfig::Sys.3",
+				"/usr/share/perl5/vendor_perl/AppConfig.pm",
+				"/usr/share/perl5/vendor_perl/AppConfig/Args.pm",
+				"/usr/share/perl5/vendor_perl/AppConfig/CGI.pm",
+				"/usr/share/perl5/vendor_perl/AppConfig/File.pm",
+				"/usr/share/perl5/vendor_perl/AppConfig/Getopt.pm",
+				"/usr/share/perl5/vendor_perl/AppConfig/State.pm",
+				"/usr/share/perl5/vendor_perl/AppConfig/Sys.pm"
+			],
+			"name": "perl-appconfig"
+		}
+	},
+	"source-name": "perl-appconfig",
+	"source-release": "1",
+	"source-version": "1.71"
+}

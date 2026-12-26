@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kbruch
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kbruch/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kbruch-26.12.0.tar.xz : ba69fcd71990b8bbab9ca932b0b7e3e4a02d317e3eb94f95fa8e0be8f21c6a31
+summary     : Practice calculating with fractions
+description : |
+    KBruch is a small program to practice calculating with fractions and percentages. Different exercises are
+    provided, along with a learning mode to practice with fractions. The program checks the user's input and gives
+    feedback.
+license     :
+    - CC0-1.0
+    - GFDL-1.2-only
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdenlive
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kdenlive/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdenlive-26.12.0.tar.xz : 192fa1a990e2438f98589206dd8d59b147c2a7e620c47ca01bb8fee91ebf1e99
+summary     : Video editor
+description : |
+    Kdenlive is a video editing application with support for many audio and video formats. It offers
+    advanced editing features, a variety of effects and transitions, color correction, audio
+    post-production and subtitling tools, and can render into practically any format.
+license     :
+    - Apache-2.0
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - BSL-1.0
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.1-or-later
+    - LGPL-3.0-only
+    - LGPL-3.0-or-later
+    - MIT
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(Imath)
+    - cmake(KDDockWidgets-qt6)
+    - cmake(KF6Archive)
+    - cmake(KF6Bookmarks)
+    - cmake(KF6Codecs)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6FileMetaData)
+    - cmake(KF6GuiAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Notifications)
+    - cmake(KF6NotifyConfig)
+    - cmake(KF6Purpose)
+    - cmake(KF6Solid)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Mlt7)
+    - cmake(OpenTimelineIO)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6MultimediaWidgets)
+    - cmake(Qt6NetworkAuth)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6Svg)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(libavcodec)
+    - pkgconfig(libavformat)
+    - pkgconfig(libavutil)
+    - pkgconfig(libswresample)
+    - pkgconfig(shared-mime-info)
+rundeps     :
+    # Rendering is done by MLT's melt binary
+    - mlt
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    # The tests need kdenlive's own effect definitions, titlertest compares rendered text and depends on the fonts
+    env QT_QPA_PLATFORM=offscreen XDG_DATA_DIRS=%(installroot)%(datadir):%(datadir) %cmake_test -E titlertest

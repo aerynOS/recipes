@@ -1,0 +1,21 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"perl-sub-quote": {
+			"depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/share/man/man3/Sub::Defer.3",
+				"/usr/share/man/man3/Sub::Quote.3",
+				"/usr/share/perl5/vendor_perl/Sub/Defer.pm",
+				"/usr/share/perl5/vendor_perl/Sub/Quote.pm"
+			],
+			"name": "perl-sub-quote"
+		}
+	},
+	"source-name": "perl-sub-quote",
+	"source-release": "1",
+	"source-version": "2.006009"
+}

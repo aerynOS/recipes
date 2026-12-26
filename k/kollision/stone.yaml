@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kollision
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kollision/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kollision-26.12.0.tar.xz : b7d4947289c64be91152bec8a62effda23be8d5aa893a394ee607b72ae33e4aa
+summary     : Casual ball game
+description : |
+    Kollision is a casual game where you need to throw your ball and avoid the others balls on the table as long as possible.
+license     :
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - binary(gzip)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cdrtools
+version     : 3.02a09
+release     : 1
+homepage    : https://sourceforge.net/projects/cdrtools/
+upstreams   :
+    - https://downloads.sourceforge.net/cdrtools/cdrtools-3.02a09.tar.bz2 : aa28438f458ef3f314b79f2029db27679dae1d5ffe1569b6de57742511915e81
+summary     : Highly portable CD/DVD/BluRay command line recording software
+description : |
+    cdrtools is a set of command line programs for recording CD, DVD and BluRay media. It provides cdrecord
+    for writing discs, readcd for reading and verifying them, mkisofs for creating ISO-9660 filesystem
+    images and cdda2wav for extracting digital audio from CDs.
+license     :
+    - CDDL-1.0
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    - pkgconfig(libacl)
+    - pkgconfig(libcap)
+environment : |
+    export GMAKE_NOWARN=true
+setup       : |
+    sed -i 's|/opt/schily|%(prefix)|g' DEFAULTS/Defaults.linux
+    sed -i 's|^DEFINSGRP=.*|DEFINSGRP=root|' DEFAULTS/Defaults.linux
+    sed -i 's|^INSDIR=\s*sbin|INSDIR=bin|' rscsi/Makefile
+
+    # There is no binutils ar in the LLVM toolchain
+    sed -i 's|; ar$|; llvm-ar|' RULES/rules.prg
+build       : |
+    # Old K&R style code
+    export CFLAGS="$CFLAGS -std=gnu89 -fno-strict-aliasing"
+
+    # The schily build system is not parallel safe
+    %make -j1 \
+        CCOM=clang \
+        CC_COM=clang \
+        LDOPTX="$LDFLAGS" \
+        INS_BASE=%(prefix) \
+        INS_RBASE=/ \
+        VERSION_OS="_aerynOS"
+install     : |
+    %make -j1 install \
+        CCOM=clang \
+        CC_COM=clang \
+        INS_BASE=%(prefix) \
+        INS_RBASE=/ \
+        DESTDIR=%(installroot)
+
+    # Static libraries and their headers/man pages are internal to the build
+    rm -v %(installroot)%(libdir)/*.a
+    rm -rv %(installroot)%(libdir)/profiled
+    rm -rv %(installroot)%(includedir)
+    rm -rv %(installroot)%(mandir)/man3
+
+    # Optional site defaults, the built-in defaults work fine (stateless)
+    rm -rv %(installroot)/etc
+
+    chmod 0755 %(installroot)%(bindir)/*
+
+    # cdrecord needs the SCSI generic driver
+    install -Dm00644 /dev/stdin %(installroot)%(libdir)/modules-load.d/cdrecord.conf <<< "sg"

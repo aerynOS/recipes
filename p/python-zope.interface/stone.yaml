@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : python-zope.interface
+version     : "8.7"
+release     : 1
+homepage    : https://pypi.org/project/zope.interface
+upstreams   :
+    - https://pypi.debian.net/zope.interface/zope_interface-8.7.tar.gz : 0b47b62e8d0d99b24bcdd32f4f2120425e5019c3bee2ad69a0e1d75737487a96
+summary     : Interfaces for Python
+description : |
+    This package provides an implementation of object interfaces for Python. Interfaces are a mechanism for labeling objects as conforming to a given API or contract.
+license     : ZPL-2.1
+builddeps   :
+    - pkgconfig(python3)
+    - python(setuptools)
+    - python(wheel)
+rundeps     :
+    - python-libs
+build       : |
+    %pyproject_build
+install     : |
+    %pyproject_install

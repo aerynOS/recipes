@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : audiotube
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/audiotube/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/audiotube-26.12.0.tar.xz : 8828a1bf90da776cc8ad1c9fbcb9cb2e220d5946cdee637a276523f61fa8f27b
+summary     : YouTube Music app
+description : |
+    AudioTube is a client for YouTube Music. It can search YouTube Music, play songs and albums, and manage a
+    library of favorite and most played songs.
+license     :
+    - BSD-2-Clause
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.1-or-later
+    - LicenseRef-KDE-Accepted-GPL
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(FutureSQL6)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6I18n)
+    - cmake(KF6IconThemes)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6WindowSystem)
+    - cmake(QCoro6)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Qml)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+    - cmake(pybind11)
+    - pkgconfig(python3-embed)
+    - python(yt-dlp)
+    - python(ytmusicapi)
+rundeps     :
+    - python(yt-dlp)
+    - python(ytmusicapi)
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-purpose
+    - kf6-qqc2-desktop-style
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+# check       : |
+#     # Needs -DBUILD_TESTING=ON and networking, test_extractor searches YouTube Music
+#     env QT_QPA_PLATFORM=offscreen %cmake_test

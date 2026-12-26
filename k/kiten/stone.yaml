@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kiten
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kiten/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kiten-26.12.0.tar.xz : 69d78c28647652c0a91aadd295ab41059069ffe76b79ec1674788bc87636b5ff
+summary     : Japanese reference and study tool
+description : |
+    Kiten is a Japanese reference and study tool. It features an English to Japanese and Japanese to English
+    dictionary, as well as a Kanji dictionary with multiple ways to look up characters.
+license     :
+    - BSD-3-Clause
+    - GFDL-1.2-or-later
+    - GPL-1.0-or-later
+    - GPL-2.0-or-later
+    - LGPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Completion)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

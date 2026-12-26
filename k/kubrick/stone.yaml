@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kubrick
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kubrick/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kubrick-26.12.0.tar.xz : e190fc3e6303b83ce6e7b733dec3b36013010ae22660a57561ddaa98e895155b
+summary     : 3D game based on Rubik's Cube
+description : |
+    Kubrick is a game based on the Rubik's Cube puzzle. The cube sizes range from 2x2x2 up to 6x6x6, or you can play with irregular "bricks" such as 5x3x2 or "mats" such as 6x4x1 or 2x2x1. The game has a selection of puzzles at several levels of difficulty, as well as demos of pretty patterns and solution moves, or you can make up your own puzzles.
+license     :
+    - BSD-3-Clause
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    - binary(gzip)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KDEGames6)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6WidgetsAddons)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6OpenGLWidgets)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+    - pkgconfig(gl)
+    - pkgconfig(glu)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

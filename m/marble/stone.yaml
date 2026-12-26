@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : marble
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/marble/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/marble-26.12.0.tar.xz : 0bf1b6289442e083b44b6b1bf425641d0891653153f658249ee651f4940bb466
+summary     : Virtual Globe
+description : |
+    Marble is a virtual globe and world atlas — your swiss army knife for maps that you can use to learn
+    more about the Earth and other planets.
+license     : LGPL-2.1-or-later
+builddeps   :
+    - binary(update-mime-database)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6Parts)
+    - cmake(KF6Runner)
+    - cmake(Phonon4Qt6)
+    - cmake(Plasma)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6Core5Compat)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Multimedia)
+    - cmake(Qt6Network)
+    - cmake(Qt6Positioning)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Quick)
+    - cmake(Qt6SerialPort)
+    - cmake(Qt6Sql)
+    - cmake(Qt6Svg)
+    - cmake(Qt6SvgWidgets)
+    - cmake(Qt6WebChannel)
+    - cmake(Qt6WebEngineQuick)
+    - cmake(Qt6WebEngineWidgets)
+    - cmake(Qt6Widgets)
+    - cmake(Qt6Xml)
+    - pkgconfig(protobuf)
+    - pkgconfig(zlib)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    # The tests need marble's own maps and plugins, which it also looks for next to the executable
+    ln -s %(installroot)%(datadir)/marble/data aerynos-builddir/bin/data
+    ln -s %(installroot)%(libdir)/marble/plugins aerynos-builddir/bin/plugins
+    # QtWebEngine refuses to run sandboxed as root, MarbleRunnerManagerTest needs networking and MarbleWidgetSpeedTest a GPU
+    env QT_QPA_PLATFORM=offscreen QTWEBENGINE_DISABLE_SANDBOX=1 %cmake_test -E "(MarbleRunnerManagerTest|MarbleWidgetSpeedTest)"

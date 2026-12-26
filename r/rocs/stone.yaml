@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : rocs
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/rocs/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/rocs-26.12.0.tar.xz : ef3aaf634537ef523ae737cb616e43dd957c9e458c57344b677611a6d2172970
+summary     : Graph theory IDE
+description : |
+    Rocs is a graph theory IDE for designing and analyzing graph algorithms. It provides an easy to use visual
+    editor for creating graphs, a scripting engine to execute algorithms written in JavaScript, and several helper
+    tools for simulations and experiments.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC0-1.0
+    - GFDL-1.2-or-later
+    - GPL-2.0-only
+    - GPL-2.0-or-later
+    - GPL-3.0-only
+    - LGPL-2.1-only
+    - LGPL-3.0-only
+builddeps   :
+    - cmake(Boost)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Archive)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6ItemViews)
+    - cmake(KF6TextEditor)
+    - cmake(KF6TextTemplate)
+    - cmake(KF6TextWidgets)
+    - cmake(KF6XmlGui)
+    - cmake(Qt6Core)
+    - cmake(Qt6Gui)
+    - cmake(Qt6QuickWidgets)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Test)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-scxml
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

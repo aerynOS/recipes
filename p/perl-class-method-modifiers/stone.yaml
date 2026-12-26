@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : perl-class-method-modifiers
+version     : "2.15"
+release     : 1
+homepage    : https://metacpan.org/pod/Class::Method::Modifiers
+upstreams   :
+    - https://cpan.metacpan.org/authors/id/E/ET/ETHER/Class-Method-Modifiers-2.15.tar.gz : 65cd85bfe475d066e9186f7a8cc636070985b30b0ebb1cde8681cf062c2e15fc
+summary     : Provides Moose-like method modifiers
+description : |
+    Class::Method::Modifiers provides Moose-like before, after and around method modifiers for plain Perl classes.
+license     : Artistic-1.0-Perl
+rundeps     :
+    - binary(perl)
+setup       : |
+    %perl_setup
+build       : |
+    %make
+install     : |
+    %make_install
+check       : |
+    %make test
+packages    :
+    - "%(name)":
+        paths:
+            - /usr/share/man/man3

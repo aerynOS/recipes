@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libao
+version     : "1.2.2"
+release     : 1
+homepage    : https://xiph.org/ao/
+upstreams   :
+    - https://github.com/xiph/libao/archive/refs/tags/1.2.2.tar.gz : df8a6d0e238feeccb26a783e778716fb41a801536fe7b6fce068e313c0e2bf4d
+summary     : Cross-platform audio output library
+description : |
+    Libao is a cross-platform audio library that allows programs to output audio using a simple API on a wide variety of platforms, with output plugins for ALSA, PulseAudio and OSS.
+license     : GPL-2.0-or-later
+builddeps   :
+    - pkgconfig(alsa)
+    - pkgconfig(libpulse-simple)
+setup       : |
+    # nanosleep() is used without including <time.h>
+    sed -i 's|#include <limits.h>|#include <limits.h>\n#include <time.h>|' src/plugins/pulse/ao_pulse.c
+    %reconfigure \
+        --disable-static \
+        --enable-alsa \
+        --enable-pulse \
+        --disable-arts \
+        --disable-esd \
+        --disable-nas \
+        --disable-roar
+build       : |
+    %make
+install     : |
+    %make_install
+    # Leftover ckport database
+    rm -rf %(installroot)/usr/lib/ckport
+packages    :
+    - "%(name)-devel":
+        paths:
+            - /usr/share/doc

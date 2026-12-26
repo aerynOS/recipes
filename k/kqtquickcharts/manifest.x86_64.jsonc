@@ -1,0 +1,63 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"kqtquickcharts": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Qml)",
+				"cmake(Qt6Quick)"
+			],
+			"depends": [
+				"soname(libQt6Core.so.6(x86_64))",
+				"soname(libQt6Gui.so.6(x86_64))",
+				"soname(libQt6Qml.so.6(x86_64))",
+				"soname(libQt6Quick.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/qt6/qml/org/kde/charts/BarChart.qml",
+				"/usr/lib/qt6/qml/org/kde/charts/Label.qml",
+				"/usr/lib/qt6/qml/org/kde/charts/LegendItem.qml",
+				"/usr/lib/qt6/qml/org/kde/charts/LineChart.qml",
+				"/usr/lib/qt6/qml/org/kde/charts/LineLabel.qml",
+				"/usr/lib/qt6/qml/org/kde/charts/XYChart.qml",
+				"/usr/lib/qt6/qml/org/kde/charts/libkqtquickcharts.so",
+				"/usr/lib/qt6/qml/org/kde/charts/qmldir"
+			],
+			"name": "kqtquickcharts",
+			"provides": [
+				"soname(qt6/qml/org/kde/charts/libkqtquickcharts.so(x86_64))"
+			]
+		},
+		"kqtquickcharts-devel": {
+			"build-depends": [
+				"cmake(ECM)",
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Qml)",
+				"cmake(Qt6Quick)"
+			],
+			"depends": [
+				"cmake(Qt6Gui)",
+				"cmake(Qt6Qml)",
+				"cmake(Qt6Quick)",
+				"kqtquickcharts"
+			],
+			"files": [
+				"/usr/include/KF6/kqtquickcharts_version.h",
+				"/usr/lib/cmake/KQtQuickCharts/KQtQuickChartsConfig.cmake",
+				"/usr/lib/cmake/KQtQuickCharts/KQtQuickChartsConfigVersion.cmake"
+			],
+			"name": "kqtquickcharts-devel",
+			"provides": [
+				"cmake(KQtQuickCharts)"
+			]
+		}
+	},
+	"source-name": "kqtquickcharts",
+	"source-release": "1",
+	"source-version": "26.12.0"
+}

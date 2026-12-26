@@ -1,0 +1,38 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"dvd+rw-tools": {
+			"build-depends": [
+				"binary(m4)"
+			],
+			"depends": [
+				"binary(mkisofs)",
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/dvd+rw-booktype",
+				"/usr/bin/dvd+rw-format",
+				"/usr/bin/dvd+rw-mediainfo",
+				"/usr/bin/dvd-ram-control",
+				"/usr/bin/growisofs",
+				"/usr/share/man/man1/dvd+rw-format.1",
+				"/usr/share/man/man1/growisofs.1"
+			],
+			"name": "dvd+rw-tools",
+			"provides": [
+				"binary(dvd+rw-booktype)",
+				"binary(dvd+rw-format)",
+				"binary(dvd+rw-mediainfo)",
+				"binary(dvd-ram-control)",
+				"binary(growisofs)"
+			]
+		}
+	},
+	"source-name": "dvd+rw-tools",
+	"source-release": "1",
+	"source-version": "7.1"
+}

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : rubberband
+version     : 4.0.0
+release     : 1
+homepage    : https://breakfastquay.com/rubberband/
+upstreams   :
+    - https://github.com/breakfastquay/rubberband/archive/refs/tags/v4.0.0.tar.gz : 24300f48a8014b7c863b573a9647e61b1b19b37875e2cdd92005e64c6424d266
+summary     : Time-stretching and pitch-shifting audio library and utility
+description : |
+    Rubber Band is a library and utility program that permits changing the tempo and pitch of an audio
+    recording independently of one another. This package also provides LADSPA and LV2 pitch-shifter
+    plugins.
+license     : GPL-2.0-or-later
+builddeps   :
+    - pkgconfig(fftw3)
+    - pkgconfig(lv2)
+    - pkgconfig(samplerate)
+    - pkgconfig(sndfile)
+    - ladspa-devel
+setup       : |
+    %meson \
+        -Ddefault_library=shared \
+        -Dfft=fftw \
+        -Djni=disabled \
+        -Dladspa=enabled \
+        -Dlv2=enabled \
+        -Dresampler=libsamplerate \
+        -Dtests=disabled \
+        -Dvamp=disabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

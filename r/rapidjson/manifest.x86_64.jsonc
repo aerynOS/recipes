@@ -5,6 +5,7 @@
 		"rapidjson": {
 			"files": [
 				"/usr/include/rapidjson/allocators.h",
+				"/usr/include/rapidjson/cursorstreamwrapper.h",
 				"/usr/include/rapidjson/document.h",
 				"/usr/include/rapidjson/encodedstream.h",
 				"/usr/include/rapidjson/encodings.h",
@@ -14,6 +15,7 @@
 				"/usr/include/rapidjson/filewritestream.h",
 				"/usr/include/rapidjson/fwd.h",
 				"/usr/include/rapidjson/internal/biginteger.h",
+				"/usr/include/rapidjson/internal/clzll.h",
 				"/usr/include/rapidjson/internal/diyfp.h",
 				"/usr/include/rapidjson/internal/dtoa.h",
 				"/usr/include/rapidjson/internal/ieee754.h",
@@ -38,16 +40,22 @@
 				"/usr/include/rapidjson/schema.h",
 				"/usr/include/rapidjson/stream.h",
 				"/usr/include/rapidjson/stringbuffer.h",
+				"/usr/include/rapidjson/uri.h",
 				"/usr/include/rapidjson/writer.h",
+				"/usr/lib/cmake/RapidJSON/RapidJSON-targets.cmake",
 				"/usr/lib/cmake/RapidJSON/RapidJSONConfig.cmake",
 				"/usr/lib/cmake/RapidJSON/RapidJSONConfigVersion.cmake",
 				"/usr/lib/pkgconfig/RapidJSON.pc",
 				"/usr/share/doc/RapidJSON/examples/CMakeLists.txt",
+				"/usr/share/doc/RapidJSON/examples/archiver/archiver.cpp",
+				"/usr/share/doc/RapidJSON/examples/archiver/archiver.h",
+				"/usr/share/doc/RapidJSON/examples/archiver/archivertest.cpp",
 				"/usr/share/doc/RapidJSON/examples/capitalize/capitalize.cpp",
 				"/usr/share/doc/RapidJSON/examples/condense/condense.cpp",
 				"/usr/share/doc/RapidJSON/examples/filterkey/filterkey.cpp",
 				"/usr/share/doc/RapidJSON/examples/filterkeydom/filterkeydom.cpp",
 				"/usr/share/doc/RapidJSON/examples/jsonx/jsonx.cpp",
+				"/usr/share/doc/RapidJSON/examples/lookaheadparser/lookaheadparser.cpp",
 				"/usr/share/doc/RapidJSON/examples/messagereader/messagereader.cpp",
 				"/usr/share/doc/RapidJSON/examples/parsebyparts/parsebyparts.cpp",
 				"/usr/share/doc/RapidJSON/examples/pretty/pretty.cpp",
@@ -55,8 +63,11 @@
 				"/usr/share/doc/RapidJSON/examples/schemavalidator/schemavalidator.cpp",
 				"/usr/share/doc/RapidJSON/examples/serialize/serialize.cpp",
 				"/usr/share/doc/RapidJSON/examples/simpledom/simpledom.cpp",
+				"/usr/share/doc/RapidJSON/examples/simplepullreader/simplepullreader.cpp",
 				"/usr/share/doc/RapidJSON/examples/simplereader/simplereader.cpp",
 				"/usr/share/doc/RapidJSON/examples/simplewriter/simplewriter.cpp",
+				"/usr/share/doc/RapidJSON/examples/sortkeys/sortkeys.cpp",
+				"/usr/share/doc/RapidJSON/examples/traverseaspointer.cpp",
 				"/usr/share/doc/RapidJSON/examples/tutorial/tutorial.cpp",
 				"/usr/share/doc/RapidJSON/readme.md"
 			],
@@ -68,6 +79,6 @@
 		}
 	},
 	"source-name": "rapidjson",
-	"source-release": "2",
-	"source-version": "1.1.0"
+	"source-release": "3",
+	"source-version": "1.1.0~git.297637b"
 }

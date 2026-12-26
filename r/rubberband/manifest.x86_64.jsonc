@@ -1,0 +1,73 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"rubberband": {
+			"build-depends": [
+				"ladspa-devel",
+				"pkgconfig(fftw3)",
+				"pkgconfig(lv2)",
+				"pkgconfig(samplerate)",
+				"pkgconfig(sndfile)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libfftw3.so.3(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libsamplerate.so.0(x86_64))",
+				"soname(libsndfile.so.1(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/rubberband",
+				"/usr/bin/rubberband-r3",
+				"/usr/lib/ladspa/ladspa-rubberband.cat",
+				"/usr/lib/ladspa/ladspa-rubberband.so",
+				"/usr/lib/librubberband.so.3",
+				"/usr/lib/librubberband.so.3.0.0",
+				"/usr/lib/lv2/rubberband.lv2/lv2-rubberband.so",
+				"/usr/lib/lv2/rubberband.lv2/lv2-rubberband.ttl",
+				"/usr/lib/lv2/rubberband.lv2/manifest.ttl",
+				"/usr/share/ladspa/rdf/ladspa-rubberband.rdf"
+			],
+			"name": "rubberband",
+			"provides": [
+				"binary(rubberband)",
+				"binary(rubberband-r3)",
+				"soname(ladspa/ladspa-rubberband.so(x86_64))",
+				"soname(librubberband.so.3(x86_64))",
+				"soname(lv2/rubberband.lv2/lv2-rubberband.so(x86_64))"
+			]
+		},
+		"rubberband-devel": {
+			"build-depends": [
+				"ladspa-devel",
+				"pkgconfig(fftw3)",
+				"pkgconfig(lv2)",
+				"pkgconfig(samplerate)",
+				"pkgconfig(sndfile)"
+			],
+			"depends": [
+				"pkgconfig(fftw3)",
+				"pkgconfig(samplerate)",
+				"rubberband"
+			],
+			"files": [
+				"/usr/include/rubberband/RubberBandLiveShifter.h",
+				"/usr/include/rubberband/RubberBandStretcher.h",
+				"/usr/include/rubberband/rubberband-c.h",
+				"/usr/lib/librubberband.so",
+				"/usr/lib/pkgconfig/rubberband.pc"
+			],
+			"name": "rubberband-devel",
+			"provides": [
+				"pkgconfig(rubberband)"
+			]
+		}
+	},
+	"source-name": "rubberband",
+	"source-release": "1",
+	"source-version": "4.0.0"
+}

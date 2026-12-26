@@ -1,0 +1,105 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"fluidsynth": {
+			"build-depends": [
+				"pkgconfig(alsa)",
+				"pkgconfig(dbus-1)",
+				"pkgconfig(glib-2.0)",
+				"pkgconfig(jack)",
+				"pkgconfig(libpipewire-0.3)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(libsystemd)",
+				"pkgconfig(readline)",
+				"pkgconfig(sndfile)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libasound.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libdbus-1.so.3(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libjack.so.0(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libomp.so(x86_64))",
+				"soname(libpipewire-0.3.so.0(x86_64))",
+				"soname(libpulse-simple.so.0(x86_64))",
+				"soname(libpulse.so.0(x86_64))",
+				"soname(libreadline.so.8(x86_64))",
+				"soname(libsndfile.so.1(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libsystemd.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/fluidsynth",
+				"/usr/lib/libfluidsynth.so.3",
+				"/usr/lib/libfluidsynth.so.3.6.4",
+				"/usr/share/man/man1/fluidsynth.1"
+			],
+			"name": "fluidsynth",
+			"provides": [
+				"binary(fluidsynth)",
+				"soname(libfluidsynth.so.3(x86_64))"
+			]
+		},
+		"fluidsynth-devel": {
+			"build-depends": [
+				"pkgconfig(alsa)",
+				"pkgconfig(dbus-1)",
+				"pkgconfig(glib-2.0)",
+				"pkgconfig(jack)",
+				"pkgconfig(libpipewire-0.3)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(libsystemd)",
+				"pkgconfig(readline)",
+				"pkgconfig(sndfile)"
+			],
+			"depends": [
+				"fluidsynth",
+				"pkgconfig(alsa)",
+				"pkgconfig(dbus-1)",
+				"pkgconfig(jack)",
+				"pkgconfig(libpipewire-0.3)",
+				"pkgconfig(libpulse-simple)",
+				"pkgconfig(libsystemd)",
+				"pkgconfig(readline)",
+				"pkgconfig(sndfile)"
+			],
+			"files": [
+				"/usr/include/fluidsynth.h",
+				"/usr/include/fluidsynth/audio.h",
+				"/usr/include/fluidsynth/event.h",
+				"/usr/include/fluidsynth/gen.h",
+				"/usr/include/fluidsynth/ladspa.h",
+				"/usr/include/fluidsynth/log.h",
+				"/usr/include/fluidsynth/midi.h",
+				"/usr/include/fluidsynth/misc.h",
+				"/usr/include/fluidsynth/mod.h",
+				"/usr/include/fluidsynth/seq.h",
+				"/usr/include/fluidsynth/seqbind.h",
+				"/usr/include/fluidsynth/settings.h",
+				"/usr/include/fluidsynth/sfont.h",
+				"/usr/include/fluidsynth/shell.h",
+				"/usr/include/fluidsynth/synth.h",
+				"/usr/include/fluidsynth/types.h",
+				"/usr/include/fluidsynth/version.h",
+				"/usr/include/fluidsynth/voice.h",
+				"/usr/lib/cmake/fluidsynth/FluidSynth-shared-targets-release.cmake",
+				"/usr/lib/cmake/fluidsynth/FluidSynth-shared-targets.cmake",
+				"/usr/lib/cmake/fluidsynth/FluidSynthConfig.cmake",
+				"/usr/lib/cmake/fluidsynth/FluidSynthConfigVersion.cmake",
+				"/usr/lib/libfluidsynth.so",
+				"/usr/lib/pkgconfig/fluidsynth.pc"
+			],
+			"name": "fluidsynth-devel",
+			"provides": [
+				"cmake(FluidSynth)",
+				"pkgconfig(fluidsynth)"
+			]
+		}
+	},
+	"source-name": "fluidsynth",
+	"source-release": "1",
+	"source-version": "2.6.4"
+}

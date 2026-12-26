@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kosmindoormap
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/libraries/kosmindoormap
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kosmindoormap-26.12.0.tar.xz : 24fd619a242e1461cfabe55732a28ce74e4baa2efe5ed85ce0273459719ab1a8
+summary     : OSM multi-floor indoor map renderer
+description : |
+    A library and QML component for rendering multi-level OSM indoor maps of for example a (large) train station,
+    with floor-level separation, amenity information and KPublicTransport realtime data integration.
+license     :
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - CC0-1.0
+    - LGPL-2.0-or-later
+    - LGPL-3.0-or-later
+    - MIT
+    - ODbL-1.0
+builddeps   :
+    - binary(bison)
+    - binary(flex)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    # kf6-kservice-devel lacks a dependency on KF6Config, which KF6ServiceConfig.cmake needs
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6Service)
+    - cmake(KOpeningHours)
+    - cmake(KPublicTransport)
+    - cmake(Qt6Core)
+    - cmake(Qt6GuiPrivate)
+    - cmake(Qt6Network)
+    - cmake(Qt6Quick)
+    - cmake(protobuf)
+    - cmake(recastnavigation)
+    - pkgconfig(zlib)
+rundeps     :
+    # QML modules imported by the org.kde.kosmindoormap components
+    - kf6-kcontacts
+    - kf6-kirigami
+    - kf6-kirigami-addons
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    # KOSMIndoorMapConfig.cmake find_dependency()s this, so consumers need it present
+    - "%(name)-devel":
+        rundeps:
+            - cmake(Qt6Gui)

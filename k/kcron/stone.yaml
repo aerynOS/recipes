@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kcron
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kcron/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kcron-26.12.0.tar.xz : 02cae8d999a5c8ca19b862096ad44bbe4dd524a9586762ebd01192f1d1568072
+summary     : Task Scheduler
+description : |
+    Task Scheduler is a graphical front end to the standard "cron" utility. With it, commands (or "tasks") can be
+    run at specific times, on a certain day or date, or at specific intervals (time between execution).
+license     :
+    - CC0-1.0
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Auth)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KCMUtils)
+    - cmake(KF6KirigamiAddons)
+    - cmake(Qt6Core)
+    - cmake(Qt6PrintSupport)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

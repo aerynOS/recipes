@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : markdownpart
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/markdownpart/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/markdownpart-26.12.0.tar.xz : 947ff69f990c8e5a8673b857efbb859a9ec5de29824c7b7f40892a849a2744c0
+summary     : Rendered display of Markdown files in KParts-using software
+description : |
+    The Markdown Viewer KPart allows KParts-using software to display files in Markdown format in a
+    rendered view.
+license     : LGPL-2.1-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6I18n)
+    - cmake(KF6Parts)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

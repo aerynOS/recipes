@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : vid.stab
+version     : 1.1.2
+release     : 1
+homepage    : https://github.com/georgmartius/vid.stab
+upstreams   :
+    - https://github.com/georgmartius/vid.stab/archive/refs/tags/v1.1.2.tar.gz : 96db34d48a9e3aa13736a48744b56dfb76731ac9bb5193c716de8534c9fd709d
+summary     : Video stabilization library
+description : |
+    vid.stab is a video stabilization library which can be plugged into FFmpeg, Transcode and MLT. It
+    detects the camera motion of shaky footage, such as video recorded with a hand-held camera, and
+    transforms the frames to smooth it out.
+license     : GPL-2.0-or-later
+builddeps   :
+    - openmp-devel
+setup       : |
+    %cmake \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

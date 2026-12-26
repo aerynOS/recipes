@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : plasmatube
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/plasmatube/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/plasmatube-26.12.0.tar.xz : f492ce02e653db59c0a2fdb6f65371e09fcadbe190bfbfb677f62f34f4fca437
+summary     : Watch YouTube videos
+description : |
+    PlasmaTube allows you to watch YouTube videos on your phone or desktop using an elegant user interface
+    integrated with the rest of Plasma.
+license     :
+    - CC-BY-SA-4.0
+    - CC0-1.0
+    - GPL-2.0-only
+    - GPL-3.0-only
+    - GPL-3.0-or-later
+    - LGPL-2.0-or-later
+    - LGPL-2.1-only
+    - LGPL-2.1-or-later
+    - LGPL-3.0-only
+    - LicenseRef-KDE-Accepted-GPL
+    - LicenseRef-KDE-Accepted-LGPL
+builddeps   :
+    - binary(python3)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6DBusAddons)
+    - cmake(KF6I18n)
+    - cmake(KF6Kirigami)
+    - cmake(KF6KirigamiAddons)
+    - cmake(KF6WindowSystem)
+    - cmake(MpvQt)
+    - cmake(Qt6Concurrent)
+    - cmake(Qt6Core)
+    - cmake(Qt6DBus)
+    - cmake(Qt6Gui)
+    - cmake(Qt6Keychain)
+    - cmake(Qt6Quick)
+    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Widgets)
+rundeps     :
+    - kf6-kdeclarative
+    - kf6-kirigami
+    - kf6-kirigami-addons
+    - kf6-kitemmodels
+    - kf6-purpose
+    - kf6-qqc2-desktop-style
+    - qt6-wayland
+    - yt-dlp
+setup       : |
+    %cmake_kf6 \
+        -DBUILD_TESTING=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+check       : |
+    env QT_QPA_PLATFORM=offscreen %cmake_test

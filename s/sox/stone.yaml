@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : sox
+version     : 14.9.0.1
+release     : 1
+homepage    : https://codeberg.org/sox_ng/sox_ng
+upstreams   :
+    - https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0.1/sox_ng-14.9.0.1.tar.gz : 0e17171b4a4963f431419c234ea81612bb4c5d2d44d934954abc0e4498d8863b
+summary     : The Swiss Army knife of sound processing tools
+description : |
+    SoX (Sound eXchange) is a command line utility that can convert various formats of computer audio
+    files into other formats, and apply various effects to these sound files during the conversion. It
+    also provides the libsox library. This is sox_ng, the maintained continuation of SoX, installed with
+    compatibility links under the original names.
+license     :
+    - GPL-2.0-only
+    - LGPL-2.1-or-later
+builddeps   :
+    - pkgconfig(alsa)
+    - pkgconfig(ao)
+    - pkgconfig(fftw3)
+    - pkgconfig(flac)
+    - pkgconfig(libmagic)
+    - pkgconfig(libpng)
+    - pkgconfig(libpulse)
+    - pkgconfig(mad)
+    - pkgconfig(sndfile)
+    - pkgconfig(speexdsp)
+    - pkgconfig(vorbisenc)
+    - pkgconfig(vorbisfile)
+    - ladspa-devel
+    - lame-devel
+    - libtool-ltldl-devel
+setup       : |
+    # libltdl is needed for LADSPA effects; formats are still built into libsox
+    %configure \
+        --disable-static \
+        --enable-replace \
+        --with-distro=aerynOS
+build       : |
+    %make
+install     : |
+    %make_install

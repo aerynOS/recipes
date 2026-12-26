@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kanagram
+version     : "26.12.0"
+release     : 1
+homepage    : https://apps.kde.org/kanagram/
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kanagram-26.12.0.tar.xz : 1af2fbdf1569dc03ddd4ecea73c12bb2351f3dfe9ece601be811b3cce4085a08
+summary     : Letter order game
+description : |
+    Kanagram is a game based on anagrams of words: the puzzle is solved when the letters of the scrambled word
+    are put back in the correct order. It features several included word lists, a hints-and-cheats help system,
+    a word list editor, and allows for updating and distributing word lists via KNewStuff.
+license     :
+    - GFDL-1.2-or-later
+    - GPL-2.0-or-later
+builddeps   :
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6Config)
+    - cmake(KF6ConfigWidgets)
+    - cmake(KF6CoreAddons)
+    - cmake(KF6Crash)
+    - cmake(KF6DocTools)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(KF6NewStuff)
+    - cmake(KF6Sonnet)
+    - cmake(KF6XmlGui)
+    - cmake(LibKEduVocDocument)
+    - cmake(Qt6Core)
+    - cmake(Qt6Qml)
+    - cmake(Qt6Quick)
+    - cmake(Qt6TextToSpeech)
+rundeps     :
+    - kdeedu-data
+    - qt6-multimedia
+    - qt6-wayland
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)-docs":
+        paths:
+            - /usr/share/doc

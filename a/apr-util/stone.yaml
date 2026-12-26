@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : apr-util
+version     : "1.6.6"
+release     : 1
+homepage    : https://apr.apache.org
+upstreams   :
+    - https://archive.apache.org/dist/apr/apr-util-1.6.6.tar.bz2 : aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918
+summary     : Apache Portable Runtime utility library
+description : |
+    The Apache Portable Runtime utility library (APR-util) provides companion interfaces to APR, such as
+    buckets and brigades, XML parsing, URI handling, hashing, string matching and memcache/redis clients.
+license     : Apache-2.0
+builddeps   :
+    - pkgconfig(apr-1)
+    - pkgconfig(expat)
+    - pkgconfig(libcrypt)
+setup       : |
+    # Keep the optional DSO modules (crypto, DBD drivers, DBM, LDAP) disabled, nothing needs them yet
+    %configure \
+        --disable-static \
+        --with-apr=%(prefix) \
+        --with-expat=%(prefix) \
+        --without-berkeley-db \
+        --without-crypto \
+        --without-gdbm \
+        --without-ldap \
+        --without-mysql \
+        --without-ndbm \
+        --without-odbc \
+        --without-oracle \
+        --without-pgsql \
+        --without-sqlite2 \
+        --without-sqlite3
+build       : |
+    %make
+install     : |
+    %make_install
+packages    :
+    # apu-1-config and the export list are only used by dependents at build time.
+    # apu-1-config and apr-util-1.pc emit -lexpat and -lcrypt, so consumers need them to link.
+    - "%(name)-devel":
+        rundeps:
+            - pkgconfig(expat)
+            - pkgconfig(libcrypt)
+        paths:
+            - /usr/bin/apu-1-config
+            - /usr/lib/aprutil.exp

@@ -1,0 +1,130 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"sox": {
+			"build-depends": [
+				"ladspa-devel",
+				"lame-devel",
+				"libtool-ltldl-devel",
+				"pkgconfig(alsa)",
+				"pkgconfig(ao)",
+				"pkgconfig(fftw3)",
+				"pkgconfig(flac)",
+				"pkgconfig(libmagic)",
+				"pkgconfig(libpng)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(mad)",
+				"pkgconfig(sndfile)",
+				"pkgconfig(speexdsp)",
+				"pkgconfig(vorbisenc)",
+				"pkgconfig(vorbisfile)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libFLAC.so.14(x86_64))",
+				"soname(libao.so.4(x86_64))",
+				"soname(libasound.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libfftw3.so.3(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libltdl.so.7(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libmad.so.0(x86_64))",
+				"soname(libmagic.so.1(x86_64))",
+				"soname(libmp3lame.so.0(x86_64))",
+				"soname(libogg.so.0(x86_64))",
+				"soname(libomp.so(x86_64))",
+				"soname(libpng16.so.16(x86_64))",
+				"soname(libpulse-simple.so.0(x86_64))",
+				"soname(libpulse.so.0(x86_64))",
+				"soname(libsndfile.so.1(x86_64))",
+				"soname(libspeexdsp.so.1(x86_64))",
+				"soname(libvorbis.so.0(x86_64))",
+				"soname(libvorbisenc.so.2(x86_64))",
+				"soname(libvorbisfile.so.3(x86_64))",
+				"soname(libz.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/play",
+				"/usr/bin/play_ng",
+				"/usr/bin/rec",
+				"/usr/bin/rec_ng",
+				"/usr/bin/sox",
+				"/usr/bin/sox_ng",
+				"/usr/bin/soxi",
+				"/usr/bin/soxi_ng",
+				"/usr/lib/libsox_ng.so.5",
+				"/usr/lib/libsox_ng.so.5.0.0",
+				"/usr/share/man/man1/play.1",
+				"/usr/share/man/man1/play_ng.1",
+				"/usr/share/man/man1/rec.1",
+				"/usr/share/man/man1/rec_ng.1",
+				"/usr/share/man/man1/sox.1",
+				"/usr/share/man/man1/sox_ng.1",
+				"/usr/share/man/man1/soxi.1",
+				"/usr/share/man/man1/soxi_ng.1",
+				"/usr/share/man/man7/soxeffect.7",
+				"/usr/share/man/man7/soxeffect_ng.7",
+				"/usr/share/man/man7/soxformat.7",
+				"/usr/share/man/man7/soxformat_ng.7"
+			],
+			"name": "sox",
+			"provides": [
+				"binary(play)",
+				"binary(play_ng)",
+				"binary(rec)",
+				"binary(rec_ng)",
+				"binary(sox)",
+				"binary(sox_ng)",
+				"binary(soxi)",
+				"binary(soxi_ng)",
+				"soname(libsox_ng.so.5(x86_64))"
+			]
+		},
+		"sox-devel": {
+			"build-depends": [
+				"ladspa-devel",
+				"lame-devel",
+				"libtool-ltldl-devel",
+				"pkgconfig(alsa)",
+				"pkgconfig(ao)",
+				"pkgconfig(fftw3)",
+				"pkgconfig(flac)",
+				"pkgconfig(libmagic)",
+				"pkgconfig(libpng)",
+				"pkgconfig(libpulse)",
+				"pkgconfig(mad)",
+				"pkgconfig(sndfile)",
+				"pkgconfig(speexdsp)",
+				"pkgconfig(vorbisenc)",
+				"pkgconfig(vorbisfile)"
+			],
+			"depends": [
+				"sox"
+			],
+			"files": [
+				"/usr/include/sox.h",
+				"/usr/include/sox_ng.h",
+				"/usr/lib/libsox.so",
+				"/usr/lib/libsox_ng.so",
+				"/usr/lib/pkgconfig/sox.pc",
+				"/usr/lib/pkgconfig/sox_ng.pc",
+				"/usr/share/man/man3/libsox.3",
+				"/usr/share/man/man3/libsox_ng.3",
+				"/usr/share/man/man3/libsoxeffect.3",
+				"/usr/share/man/man3/libsoxeffect_ng.3",
+				"/usr/share/man/man3/libsoxformat.3",
+				"/usr/share/man/man3/libsoxformat_ng.3"
+			],
+			"name": "sox-devel",
+			"provides": [
+				"pkgconfig(sox)",
+				"pkgconfig(sox_ng)"
+			]
+		}
+	},
+	"source-name": "sox",
+	"source-release": "1",
+	"source-version": "14.9.0.1"
+}

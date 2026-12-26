@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : subversion
+version     : "1.15.0"
+release     : 1
+homepage    : https://subversion.apache.org
+upstreams   :
+    - https://archive.apache.org/dist/subversion/subversion-1.15.0.tar.bz2 : dfb7b1e5270c7def971ccbd5938b0c03b1b5bd60b6674a2d8a74a9560839fb8c
+summary     : Centralized version control system
+description : |
+    Apache Subversion is a full-featured, centralized version control system. It provides atomic commits,
+    versioned directories and metadata, cheap branching and tagging, and access to repositories over the local
+    filesystem, its own svn:// protocol and HTTP(S) via WebDAV.
+license     : Apache-2.0
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(apr-1)
+    - pkgconfig(apr-util-1)
+    - pkgconfig(liblz4)
+    - pkgconfig(libutf8proc)
+    - pkgconfig(serf-1)
+    - pkgconfig(sqlite3)
+    - pkgconfig(zlib)
+setup       : |
+    # No Apache httpd module, language bindings, Berkeley DB, SASL or password store integrations for now
+    %configure \
+        --disable-static \
+        --with-apr=%(bindir)/apr-1-config \
+        --with-apr-util=%(bindir)/apu-1-config \
+        --with-serf=%(prefix) \
+        --without-apxs \
+        --without-berkeley-db \
+        --without-doxygen \
+        --without-gnome-keyring \
+        --without-kwallet \
+        --without-libmagic \
+        --without-sasl \
+        --without-swig-perl \
+        --without-swig-python \
+        --without-swig-ruby \
+        --without-trang \
+        --disable-javahl
+build       : |
+    %make
+install     : |
+    %make_install
+
+    %install_file tools/client-side/bash_completion %(installroot)%(datadir)/bash-completion/completions/svn
+    for cmd in svnadmin svndumpfilter svnlook svnsync svnversion; do
+        ln -sv svn %(installroot)%(datadir)/bash-completion/completions/${cmd}
+    done

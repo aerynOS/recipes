@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : kdesdk-kio
+version     : "26.12.0"
+release     : 1
+homepage    : https://invent.kde.org/sdk/kdesdk-kio
+upstreams   :
+    - https://download.kde.org/stable/release-service/26.12.0/src/kdesdk-kio-26.12.0.tar.xz : 98d7e2d889f92f72c69c70b7abeedc0dd274ecf18edf282392731cb8940f92df
+summary     : KIO workers useful for software development
+description : |
+    KIO workers useful for software development. Contains kio_perldoc, a KIO worker to browse the embedded Perl
+    documentation via perldoc:/ URLs.
+license     : GPL-2.0-only
+builddeps   :
+    - binary(perl)
+    # Temporary, boulder doesn't handle build ordering resolution correctly when builddeps are added by macros, so add ECM manually
+    - cmake(ECM)
+    - cmake(KF6I18n)
+    - cmake(KF6KIO)
+    - cmake(Qt6Core)
+rundeps     :
+    - binary(perl)
+setup       : |
+    %cmake_kf6
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
