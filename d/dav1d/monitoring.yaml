@@ -1,10 +1,11 @@
-# SPDX-FileCopyrightText: 2025 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 18920
   rss: https://code.videolan.org/videolan/dav1d/-/tags?format=atom
 security:
+  # Last checked 2026-12-26
   cpe:
   - vendor: videolan
     product: dav1d
