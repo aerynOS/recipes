@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : riftbar
-version     : "0.3.3"
-release     : 7
+version     : "0.3.4"
+release     : 8
 homepage    : https://codeberg.org/sorashii/riftbar
 upstreams   :
-    - https://codeberg.org/sorashii/riftbar/archive/v0.3.3.tar.gz : 2c92eab4bfde46a32ead2bfa5d49d350dfe349b8213a1f4cfc5c7dfdd8c24ee3
+    - https://codeberg.org/sorashii/riftbar/archive/v0.3.4.tar.gz : cc27d0eaedd8d8344ccd79e33d4d2141bddfc659fefd223fa75c3596ea934217
 summary     : Highly customizable GTK4 bar for Wayland written in Rust.
 description : |
     Riftbar is a Waybar-like status bar writen in Rust designed to be fast, safe and modern.
