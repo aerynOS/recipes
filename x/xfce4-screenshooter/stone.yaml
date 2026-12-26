@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-screenshooter
+version     : "1.11.4"
+release     : 1
+homepage    : https://docs.xfce.org/apps/xfce4-screenshooter/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.4.tar.xz : 20ce209a3d50682a9332ea0cbdd0e5fe41e5f4d30d5c0a07902ff7cc1cb7776a
+summary     : Screenshot application and panel plugin for Xfce
+description : |
+    Screenshot application and panel plugin for Xfce
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - binary(wayland-scanner)
+    - pkgconfig(exo-2)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(gtk-layer-shell-0)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-protocols)
+    - pkgconfig(wlr-protocols)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dwayland=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

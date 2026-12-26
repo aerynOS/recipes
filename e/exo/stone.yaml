@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : exo
+version     : "4.21.1"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/exo/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/exo/4.21/exo-4.21.1.tar.bz2 : a96ae5dd41d27a039e8f83668803d21d6f303f842f7f03d789196b69f236c1e5
+summary     : Application library for the Xfce desktop environment
+description : |
+    Application library for the Xfce desktop environment
+license     :
+    - GPL-2.0-or-later
+    - LGPL-2.1-or-later
+builddeps   :
+    - pkgconfig(libxfce4ui-2)
+setup       : |
+    %configure
+build       : |
+    %make
+install     : |
+    %make_install

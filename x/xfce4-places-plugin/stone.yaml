@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-places-plugin
+version     : "1.9.0"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-places-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-places-plugin/1.9/xfce4-places-plugin-1.9.0.tar.xz : 76d95687e0bea267465e832eea6266563a18d2219192f9e8af6f88e899262e43
+summary     : Quick access to folders, documents and removable media for the Xfce panel
+description : |
+    Quick access to folders, documents and removable media for the Xfce panel
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(exo-2)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libnotify)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+setup       : |
+    %meson \
+      -Dlibnotify=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

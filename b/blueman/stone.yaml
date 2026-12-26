@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : blueman
+version     : "2.4.6"
+release     : 1
+homepage    : https://github.com/blueman-project/blueman
+upstreams   :
+    - https://github.com/blueman-project/blueman/releases/download/2.4.6/blueman-2.4.6.tar.gz : a88c7fd1aaf7a3225947bf823542cf51e4b9197217bd77a16e70b8a7dc394b65
+summary     : GTK Bluetooth manager
+description : |
+    GTK Bluetooth manager
+license     : GPL-3.0-or-later
+builddeps   :
+    - binary(cython)
+    - binary(msgfmt)
+    - pkgconfig(bluez)
+    - pkgconfig(pygobject-3.0)
+    - pkgconfig(python3)
+rundeps     :
+    - bluez
+    - python-cairo
+    - python-pygobject
+setup       : |
+    %meson \
+      -Druntime_deps_check=false \
+      -Dsendto-plugins=[] \
+      -Dthunar-sendto=true \
+      -Dsystemdsystemunitdir=%(libdir)/systemd/system \
+      -Dsystemduserunitdir=%(libdir)/systemd/user
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)
