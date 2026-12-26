@@ -3,7 +3,7 @@
 
 name        : elephant
 version     : "2.22.1"
-release     : 5
+release     : 6
 homepage    : https://github.com/abenz1267/elephant
 upstreams   :
     - https://github.com/abenz1267/elephant/archive/refs/tags/v2.22.1.tar.gz : 3d1d0d4c55ae531fa3f06406b96504b5165a0d7b53523d1f8351d9d93e457f44
