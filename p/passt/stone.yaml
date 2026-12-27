@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : passt
-version     : "2026_12_04.a39d958"
-release     : 6
+version     : "2026_12_23.4f22a85"
+release     : 7
 homepage    : https://passt.top/passt/about/
 upstreams   :
-    - https://passt.top/passt/snapshot/passt-2026_12_04.a39d958.tar.zst : abcac0aa4e8cfc7410ed4b3b068dafc90047592c382d30724668adb218bc18b7
+    - https://passt.top/passt/snapshot/passt-2026_12_23.4f22a85.tar.zst : c423513144d5fb4ff6ad2b7d4c52d447adf5e3695ee29d4f5123f87600fab0e8
 summary     : User-mode networking daemons for virtual machines and namespaces
 description : |
     passt implements a translation layer between a Layer-2 network interface and
