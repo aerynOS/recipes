@@ -28,7 +28,7 @@
 				"/usr/bin/fc-scan",
 				"/usr/bin/fc-validate",
 				"/usr/lib/libfontconfig.so.1",
-				"/usr/lib/libfontconfig.so.1.17.0",
+				"/usr/lib/libfontconfig.so.1.18.0",
 				"/usr/lib/tmpfiles.d/fontconfig.conf",
 				"/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf",
 				"/usr/share/fontconfig/conf.avail/09-autohint-if-no-hinting.conf",
@@ -131,11 +131,12 @@
 				"fontconfig",
 				"soname(libc.so.6(386))",
 				"soname(libfreetype.so.6(386))",
+				"soname(libgcc_s.so.1(386))",
 				"soname(libxml2.so.16(386))"
 			],
 			"files": [
 				"/usr/lib32/libfontconfig.so.1",
-				"/usr/lib32/libfontconfig.so.1.17.0"
+				"/usr/lib32/libfontconfig.so.1.18.0"
 			],
 			"name": "fontconfig-32bit",
 			"provides": [
@@ -194,6 +195,6 @@
 		}
 	},
 	"source-name": "fontconfig",
-	"source-release": "23",
-	"source-version": "2.18.4"
+	"source-release": "24",
+	"source-version": "2.19.0"
 }
