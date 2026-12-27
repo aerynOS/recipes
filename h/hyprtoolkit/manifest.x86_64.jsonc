@@ -28,7 +28,6 @@
 				"soname(libabsl_raw_hash_set.so.2608.0.0(x86_64))",
 				"soname(libaquamarine.so.15(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libcairo.so.2(x86_64))",
 				"soname(libdrm.so.2(x86_64))",
 				"soname(libgbm.so.1(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
@@ -47,12 +46,12 @@
 				"soname(libxkbcommon.so.0(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libhyprtoolkit.so.0.8.0",
-				"/usr/lib/libhyprtoolkit.so.8"
+				"/usr/lib/libhyprtoolkit.so.0.9.0",
+				"/usr/lib/libhyprtoolkit.so.9"
 			],
 			"name": "hyprtoolkit",
 			"provides": [
-				"soname(libhyprtoolkit.so.8(x86_64))"
+				"soname(libhyprtoolkit.so.9(x86_64))"
 			]
 		},
 		"hyprtoolkit-devel": {
@@ -100,6 +99,8 @@
 				"/usr/include/hyprtoolkit/core/CoreMacros.hpp",
 				"/usr/include/hyprtoolkit/core/DragAndDrop.hpp",
 				"/usr/include/hyprtoolkit/core/EmbeddedBackend.hpp",
+				"/usr/include/hyprtoolkit/core/ForeignToplevel.hpp",
+				"/usr/include/hyprtoolkit/core/Idle.hpp",
 				"/usr/include/hyprtoolkit/core/Input.hpp",
 				"/usr/include/hyprtoolkit/core/LogTypes.hpp",
 				"/usr/include/hyprtoolkit/core/Markup.hpp",
@@ -149,6 +150,6 @@
 		}
 	},
 	"source-name": "hyprtoolkit",
-	"source-release": "14",
-	"source-version": "0.8.0"
+	"source-release": "15",
+	"source-version": "0.9.0"
 }
