@@ -3,7 +3,7 @@
 
 name        : hyprlauncher
 version     : "0.1.8"
-release     : 10
+release     : 11
 upstreams   :
     - https://github.com/hyprwm/hyprlauncher/archive/refs/tags/v0.1.8.tar.gz : 45aea2304335a9233207e5cd9ce6195381b6a409a097d8e9e10b1debca5e616b
 homepage    : https://github.com/hyprwm/hyprlauncher
