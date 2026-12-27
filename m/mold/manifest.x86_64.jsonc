@@ -4,29 +4,21 @@
 	"packages": {
 		"mold": {
 			"build-depends": [
-				"mimalloc-static",
-				"pkgconfig(libblake3)",
-				"pkgconfig(libzstd)",
-				"pkgconfig(mimalloc)",
-				"pkgconfig(tbb)",
-				"pkgconfig(zlib)"
+				"pkgconfig(libzstd)"
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
-				"soname(libblake3.so.0(x86_64))",
 				"soname(libc.so.6(x86_64))",
-				"soname(libm.so.6(x86_64))",
-				"soname(libmimalloc.so.3(x86_64))",
-				"soname(libstdc++.so.6(x86_64))",
-				"soname(libtbb.so.12(x86_64))",
-				"soname(libz.so.1(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
 				"soname(libzstd.so.1(x86_64))"
 			],
 			"files": [
 				"/usr/bin/ld.mold",
+				"/usr/bin/ld64.mold",
 				"/usr/bin/mold",
+				"/usr/bin/mold-lib",
+				"/usr/bin/mold-link",
 				"/usr/lib/mold/ld",
-				"/usr/lib/mold/mold-wrapper.so",
 				"/usr/share/doc/mold/LICENSE",
 				"/usr/share/man/man1/ld.mold.1",
 				"/usr/share/man/man1/mold.1"
@@ -34,12 +26,14 @@
 			"name": "mold",
 			"provides": [
 				"binary(ld.mold)",
+				"binary(ld64.mold)",
 				"binary(mold)",
-				"soname(mold/mold-wrapper.so(x86_64))"
+				"binary(mold-lib)",
+				"binary(mold-link)"
 			]
 		}
 	},
 	"source-name": "mold",
-	"source-release": "16",
-	"source-version": "2.42.1"
+	"source-release": "17",
+	"source-version": "3.1.0"
 }
