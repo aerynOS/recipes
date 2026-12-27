@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sun, 27 Dec 2026 22:50:00 -0600
+Subject: [PATCH] ar: Don't override AR from the environment
+
+posix.generate() seeds env['AR'] from the AR environment variable when
+AERYN_SCONS_ENV_PASSTHROUGH is set, but the ar tool then unconditionally
+overwrites it with 'ar', silently dropping the toolchain AR (llvm-ar).
+Guard the assignment the same way cc/cxx/link guard their variables.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-27
+---
+ SCons/Tool/ar.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/SCons/Tool/ar.py b/SCons/Tool/ar.py
+index b071538..f8049a5 100644
+--- a/SCons/Tool/ar.py
++++ b/SCons/Tool/ar.py
+@@ -41,7 +41,8 @@ def generate(env) -> None:
+     """Add Builders and construction variables for ar to an Environment."""
+     SCons.Tool.createStaticLibBuilder(env)
+ 
+-    env['AR']          = 'ar'
++    if 'AR' not in env:
++        env['AR']      = 'ar'
+     env['ARFLAGS']     = SCons.Util.CLVar('rc')
+     env['ARCOM']       = '$AR $ARFLAGS $TARGET $SOURCES'
+     env['LIBPREFIX']   = 'lib'

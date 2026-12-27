@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : scons
-version     : "4.10.1"
-release     : 6
+version     : "4.11.1"
+release     : 7
 homepage    : https://github.com/SCons/scons
 upstreams:
-    - https://github.com/SCons/scons/archive/refs/tags/4.10.1.tar.gz: 086a9cd78847a43c17138c11e7e93234a96985d0d346563521fa8db28f5bee96
+    - https://github.com/SCons/scons/archive/refs/tags/4.11.1.tar.gz: 9087b5068572e9e4d9347c987e3fa5ab0edf3fa84935f7ac5c0508792bb7a776
 summary     : SCons - a software construction tool
 description : |
   SCons is an Open Source software construction tool which orchestrates the construction of software (and other tangible products such as
@@ -17,6 +17,7 @@ rundeps     :
 setup       : |
     %patch %(pkgdir)/0001-posix-Support-AERYN_SCONS_ENV_PASSTHROUGH-1.patch
     %patch %(pkgdir)/0001-posix-Also-force-common-toolchain-vars-for-Aeryn.patch
+    %patch %(pkgdir)/0001-tool-ar-Preserve-AR-from-environment.patch
 build       : |
     %pyproject_build
 install     : |
