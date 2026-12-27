@@ -15,9 +15,9 @@
 			],
 			"files": [
 				"/usr/lib/libplist++-2.0.so.12",
-				"/usr/lib/libplist++-2.0.so.12.1.0",
+				"/usr/lib/libplist++-2.0.so.12.1.1",
 				"/usr/lib/libplist-2.0.so.12",
-				"/usr/lib/libplist-2.0.so.12.1.0"
+				"/usr/lib/libplist-2.0.so.12.1.1"
 			],
 			"name": "libplist",
 			"provides": [
@@ -104,6 +104,6 @@
 		}
 	},
 	"source-name": "libplist",
-	"source-release": "9",
-	"source-version": "2.9.0"
+	"source-release": "10",
+	"source-version": "2.9.1"
 }

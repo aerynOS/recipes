@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libplist
-version     : "2.9.0"
-release     : 9
+version     : "2.9.1"
+release     : 10
 homepage    : https://libimobiledevice.org/docs/libplist/latest/
 upstreams   :
-    - https://github.com/libimobiledevice/libplist/releases/download/2.9.0/libplist-2.9.0.tar.bz2 : 4319a1c0941d8f6613246d107943a153b54cc0cfc55ae40ab735a1fe253b915e
+    - https://github.com/libimobiledevice/libplist/releases/download/2.9.1/libplist-2.9.1.tar.bz2 : 6ce6f44bcf2127399c3613ecdb79691f3ec71692ce8e8938f1bee9420b8bd355
 summary     : Library for handling Apple Property List format
 description : |
     Library for handling Apple Property List format
