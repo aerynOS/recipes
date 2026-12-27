@@ -70,6 +70,8 @@
 				"/usr/lib/systemd/user/umbriel-session.target",
 				"/usr/lib/systemd/user/umbriel-shutdown.target",
 				"/usr/lib/systemd/user/umbriel.service",
+				"/usr/share/bash-completion/completions/umbriel",
+				"/usr/share/fish/vendor_completions.d/umbriel.fish",
 				"/usr/share/umbriel/config.toml",
 				"/usr/share/umbriel/effects/animation/reveal/effect.toml",
 				"/usr/share/umbriel/effects/animation/reveal/shader.glsl",
@@ -91,7 +93,8 @@
 				"/usr/share/umbriel/effects/screen/vignette/shader.glsl",
 				"/usr/share/umbriel/effects/window/scanlines/effect.toml",
 				"/usr/share/umbriel/effects/window/scanlines/shader.glsl",
-				"/usr/share/wayland-sessions/umbriel.desktop"
+				"/usr/share/wayland-sessions/umbriel.desktop",
+				"/usr/share/zsh/site-functions/_umbriel"
 			],
 			"name": "umbriel",
 			"provides": [
@@ -101,6 +104,6 @@
 		}
 	},
 	"source-name": "umbriel",
-	"source-release": "6",
+	"source-release": "7",
 	"source-version": "1.1.0"
 }
