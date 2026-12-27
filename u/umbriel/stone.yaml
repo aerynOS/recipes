@@ -3,8 +3,8 @@
 
 name        : umbriel
 version     : "1.1.0"
-release     : 6
-homepage    : https://github.com/noctalia-dev/umbriel
+release     : 7
+homepage    : https://noctalia.dev/umbriel
 upstreams   :
     - https://github.com/noctalia-dev/umbriel/archive/refs/tags/v1.1.0.tar.gz : b1032404060f4c0d5e783ac0bf3acde70e0f49a2f67c85c3b998cdbad230d13c
 summary     : A Wayland compositor built on wlroots
@@ -42,6 +42,8 @@ builddeps   :
 rundeps     :
     - xdg-desktop-portal-umbriel
 setup       : |
+    %patch %(pkgdir)/stateless.patch
+    
     %csspgo_setup
 
     %meson \
@@ -50,3 +52,13 @@ build       : |
     %meson_build
 install     : |
     %meson_install
+
+    # Shell completions
+    for shell in bash fish zsh; do
+        %(installroot)%(bindir)/umbriel completions "${shell}" > "${shell}-completions"
+    done
+
+    %install_file bash-completions %(installroot)%(bashcompletionsdir)/umbriel
+    %install_file zsh-completions  %(installroot)%(zshcompletionsdir)/_umbriel
+    %install_file fish-completions %(installroot)%(fishcompletionsdir)/umbriel.fish
+
