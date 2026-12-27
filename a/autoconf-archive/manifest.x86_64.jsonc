@@ -63,6 +63,7 @@
 				"/usr/share/aclocal/ax_c99_inline.m4",
 				"/usr/share/aclocal/ax_c___attribute__.m4",
 				"/usr/share/aclocal/ax_c_arithmetic_rshift.m4",
+				"/usr/share/aclocal/ax_c_compile_stdc.m4",
 				"/usr/share/aclocal/ax_c_compile_value.m4",
 				"/usr/share/aclocal/ax_c_declare_block.m4",
 				"/usr/share/aclocal/ax_c_float_words_bigendian.m4",
@@ -597,16 +598,12 @@
 				"/usr/share/doc/autoconf-archive/COPYING",
 				"/usr/share/doc/autoconf-archive/COPYING.EXCEPTION",
 				"/usr/share/doc/autoconf-archive/README",
-				"/usr/share/info/autoconf-archive.info",
-				"/usr/share/info/autoconf-archive.info-1",
-				"/usr/share/info/autoconf-archive.info-2",
-				"/usr/share/info/autoconf-archive.info-3",
-				"/usr/share/info/autoconf-archive.info-4"
+				"/usr/share/info/autoconf-archive.info"
 			],
 			"name": "autoconf-archive"
 		}
 	},
 	"source-name": "autoconf-archive",
-	"source-release": "3",
-	"source-version": "2026.11.11"
+	"source-release": "4",
+	"source-version": "2026.12.26"
 }
