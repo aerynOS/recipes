@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ncurses
-version     : "6.6-20261219"
-release     : 40
+version     : "6.6-20261226"
+release     : 41
 homepage    : https://invisible-island.net/ncurses/ncurses.html
 upstreams   :
-    - https://invisible-island.net/archives/ncurses/current/ncurses-6.6-20261219.tgz : 8670bb022ac6db2691d1075808dc1697ebe36c01bbfeb89c5d8f47c600f409a6
+    - https://invisible-island.net/archives/ncurses/current/ncurses-6.6-20261226.tgz : 3e85354d399c67f8cb501b7c9e1c8bf0f46ab1d2803fd277b33cb1f86e55c9ab
 summary     : Console display library
 description : |
     The ncurses (new curses) library is a free software emulation of curses in System V Release 4.0 (SVr4), and more. It uses terminfo format, supports pads and color and multiple highlights and forms characters and function-key mapping, and has all the other SVr4-curses enhancements over BSD curses. SVr4 curses became the basis of X/Open Curses.
