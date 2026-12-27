@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ktextaddons
-version     : "2.3.0"
-release     : 17
+version     : "2.3.1"
+release     : 18
 upstreams   :
-    - https://download.kde.org/stable/ktextaddons/ktextaddons-2.3.0.tar.xz : dba60c5872e6b3197b4e3427ca952e9af7d0717ff6503ac52c2a7562ff62bc34
+    - https://download.kde.org/stable/ktextaddons/ktextaddons-2.3.1.tar.xz : 93d286626c75a6c4be76e8f2599a53d0bd3092efb8fa15a561e2edaa9f381e3a
 homepage    : https://invent.kde.org/libraries/ktextaddons
 summary     : Various text handling addons
 description : |
