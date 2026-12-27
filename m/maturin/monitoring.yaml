@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 42653
   rss: https://pypi.org/rss/project/maturin/releases.xml
 security:
-  # No known CPE. Checked 20250525
+  # No CPE found, last checked 2026-12-27
   cpe: ~
