@@ -15,7 +15,7 @@
 			],
 			"files": [
 				"/usr/lib/libngtcp2.so.16",
-				"/usr/lib/libngtcp2.so.16.13.0",
+				"/usr/lib/libngtcp2.so.16.13.1",
 				"/usr/lib/libngtcp2_crypto_ossl.so.0",
 				"/usr/lib/libngtcp2_crypto_ossl.so.0.3.3",
 				"/usr/share/doc/ngtcp2/README.rst"
@@ -80,6 +80,6 @@
 		}
 	},
 	"source-name": "ngtcp2",
-	"source-release": "7",
-	"source-version": "1.27.0"
+	"source-release": "8",
+	"source-version": "1.27.1"
 }

@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ngtcp2
-version     : "1.27.0"
-release     : 7
+version     : "1.27.1"
+release     : 8
 upstreams   :
-    - https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.0/ngtcp2-1.27.0.tar.gz : de9ca2a5b23715d465af6345272155a629fff0c4cd61e2cf4d60d1605dd22f77
+    - https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.1/ngtcp2-1.27.1.tar.gz : dc5dce3e5ac1085af046f0d2f1fd8ef8a1e84d697fdad785893c334aba3ed9f8
 homepage    : https://nghttp2.org/ngtcp2/
 license     : MIT
 summary     : QUIC protocol implementation
