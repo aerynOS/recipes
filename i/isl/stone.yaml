@@ -1,13 +1,13 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : isl
 # Note if you update this package and it has a soname change then you need to be build the previous soname at the same time,
 # otherwise GCC won't work and you won't be able to rebuild GCC with a non-working GCC.
-version     : "0.28"
-release     : 3
+version     : "0.28.1"
+release     : 4
 upstreams   :
-    - https://libisl.sourceforge.io/isl-0.28.tar.xz : 3dc31b8e1b18329e42d5dfbf84dd55e15c59b61569a2ab246f61497d9592f727
+    - https://libisl.sourceforge.io/isl-0.28.1.tar.xz : e8cd19c1647f98eeb331542b057507e6ed7159288ae0012781d7a481992a16ff
 license     : MIT
 homepage    : https://libisl.sourceforge.io/
 summary     : Integer Set Library
