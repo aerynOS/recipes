@@ -4,7 +4,7 @@
 	"packages": {
 		"flyline": {
 			"depends": [
-				"bash",
+				"binary(bash)",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libgcc_s.so.1(x86_64))",
@@ -18,6 +18,6 @@
 		}
 	},
 	"source-name": "flyline",
-	"source-release": "5",
-	"source-version": "1.11.0"
+	"source-release": "6",
+	"source-version": "1.12.0"
 }
