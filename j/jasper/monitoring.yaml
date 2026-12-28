@@ -5,6 +5,7 @@ releases:
   id: 1421
   rss: https://github.com/jasper-software/jasper/tags.atom
 security:
+  # Last checked 2026-12-28
   cpe:
   - vendor: jasper_project
     product: jasper

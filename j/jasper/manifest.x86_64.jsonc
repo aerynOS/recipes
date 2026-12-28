@@ -15,7 +15,7 @@
 				"soname(libOpenGL.so.0(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libglut.so.3(x86_64))",
-				"soname(libjasper.so.7(x86_64))",
+				"soname(libjasper.so.8(x86_64))",
 				"soname(libm.so.6(x86_64))"
 			],
 			"files": [
@@ -95,16 +95,16 @@
 				"soname(libm.so.6(x86_64))"
 			],
 			"files": [
-				"/usr/lib/libjasper.so.7",
-				"/usr/lib/libjasper.so.7.0.0"
+				"/usr/lib/libjasper.so.8",
+				"/usr/lib/libjasper.so.8.0.0"
 			],
 			"name": "jasper-libs",
 			"provides": [
-				"soname(libjasper.so.7(x86_64))"
+				"soname(libjasper.so.8(x86_64))"
 			]
 		}
 	},
 	"source-name": "jasper",
-	"source-release": "5",
-	"source-version": "4.2.9"
+	"source-release": "6",
+	"source-version": "4.3.0"
 }
