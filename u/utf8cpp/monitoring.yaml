@@ -5,4 +5,5 @@ releases:
   id: 20545
   rss: https://github.com/nemtrif/utfcpp/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-04-14)
+  # No CPE found, last checked 2026-12-28
+  cpe: ~
