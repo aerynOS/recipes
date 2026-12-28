@@ -3,7 +3,7 @@
 
 name        : ffmpeg
 version     : "9.1"
-release     : 47
+release     : 48
 homepage    : https://ffmpeg.org/releases
 upstreams   :
     - https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz:
@@ -212,6 +212,9 @@ setup       : |
 
     %patch %(pkgdir)/0001-Don-t-print-in-columns.patch
     %patch %(pkgdir)/chromium.patch
+
+    # TODO: remove in next update
+    %patch %(pkgdir)/ftbfs-Vulkan-Headers-1.4.370.patch
 
     ./configure \
         --prefix=%(prefix) \
