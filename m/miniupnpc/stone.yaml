@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : miniupnpc
+version     : "2.3.5"
+release     : 1
+homepage    : https://miniupnp.tuxfamily.org/
+upstreams   :
+    - https://miniupnp.tuxfamily.org/files/miniupnpc-2.3.5.tar.gz : b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256
+summary     : Lightweight UPnP IGD client library and tools
+description : |
+    MiniUPnPc is a UPnP client library that lets applications communicate with
+    an UPnP Internet Gateway Device on the local network, for example to open
+    port mappings on a router. It includes the upnpc and upnp-listdevices
+    command-line clients.
+license     : BSD-3-Clause
+setup       : |
+    %cmake \
+        -DCMAKE_SKIP_RPATH=ON \
+        -DNO_GETADDRINFO=OFF \
+        -DUPNPC_BUILD_SAMPLE=ON \
+        -DUPNPC_BUILD_SHARED=ON \
+        -DUPNPC_BUILD_STATIC=OFF \
+        -DUPNPC_BUILD_TESTS=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+
+    # Only the shared build is enabled; install the clients under their usual names
+    mv -v %(installroot)%(bindir)/upnpc-shared %(installroot)%(bindir)/upnpc
+    mv -v %(installroot)%(bindir)/upnp-listdevices-shared %(installroot)%(bindir)/upnp-listdevices
+    rm -fv %(installroot)%(bindir)/external-ip.sh
+
+    %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
+check       : |
+    %cmake_test
+packages    :
+    - "%(name)-devel":
+        paths:
+            - /usr/share/man/man3

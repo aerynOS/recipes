@@ -1,0 +1,56 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"miniupnpc": {
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/bin/upnp-listdevices",
+				"/usr/bin/upnpc",
+				"/usr/lib/libminiupnpc.so.2.3.5",
+				"/usr/lib/libminiupnpc.so.21",
+				"/usr/share/licenses/miniupnpc/LICENSE"
+			],
+			"name": "miniupnpc",
+			"provides": [
+				"binary(upnp-listdevices)",
+				"binary(upnpc)",
+				"soname(libminiupnpc.so.21(x86_64))"
+			]
+		},
+		"miniupnpc-devel": {
+			"depends": [
+				"miniupnpc"
+			],
+			"files": [
+				"/usr/include/miniupnpc/igd_desc_parse.h",
+				"/usr/include/miniupnpc/miniupnpc.h",
+				"/usr/include/miniupnpc/miniupnpc_declspec.h",
+				"/usr/include/miniupnpc/miniupnpctypes.h",
+				"/usr/include/miniupnpc/miniwget.h",
+				"/usr/include/miniupnpc/portlistingparse.h",
+				"/usr/include/miniupnpc/upnpcommands.h",
+				"/usr/include/miniupnpc/upnpdev.h",
+				"/usr/include/miniupnpc/upnperrors.h",
+				"/usr/include/miniupnpc/upnpreplyparse.h",
+				"/usr/lib/cmake/miniupnpc/libminiupnpc-shared-release.cmake",
+				"/usr/lib/cmake/miniupnpc/libminiupnpc-shared.cmake",
+				"/usr/lib/cmake/miniupnpc/miniupnpc-config.cmake",
+				"/usr/lib/libminiupnpc.so",
+				"/usr/lib/pkgconfig/miniupnpc.pc",
+				"/usr/share/man/man3/miniupnpc.3"
+			],
+			"name": "miniupnpc-devel",
+			"provides": [
+				"cmake(miniupnpc)",
+				"pkgconfig(miniupnpc)"
+			]
+		}
+	},
+	"source-name": "miniupnpc",
+	"source-release": "1",
+	"source-version": "2.3.5"
+}

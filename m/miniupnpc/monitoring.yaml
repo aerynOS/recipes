@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 1986
+  rss: https://miniupnp.tuxfamily.org/files/rss.php
+security:
+  # Last checked 2026-12-27
+  cpe:
+  - vendor: miniupnp_project
+    product: miniupnpc
