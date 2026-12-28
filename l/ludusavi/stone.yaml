@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : ludusavi
-version     : "0.32.1"
-release     : 3
+version     : "0.32.2"
+release     : 4
 upstreams   :
-    - https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.1.tar.gz : 187530a3f132c306abb7e0d039c871a30ba71590f1d7357edcc95788d36b1d4e
+    - https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.2.tar.gz : 83c71d04b43b98631bf804093228f60992f4cee9172ae00157f05e2fa31c0d61
 homepage    : https://github.com/mtkennerly/ludusavi
 license     : MIT
 summary     : Backup tool for PC game saves
