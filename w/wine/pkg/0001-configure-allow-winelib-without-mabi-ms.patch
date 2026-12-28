@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 28 Dec 2026 10:55:00 -0600
+Subject: [PATCH] configure: Keep Winelib enabled without -mabi=ms
+
+Clang on x86_64 Linux does not support -mabi=ms, so the configure probe
+fails. When PE architectures are requested, this silently cleared DLLEXT
+and disabled the whole Winelib build, leaving winegcc unable to link
+Winelib applications.
+
+Wine's headers already annotate __stdcall and __cdecl with ms_abi on
+x86_64, so keep DLLEXT enabled when the probe fails instead of dropping
+Winelib support.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-28
+---
+ configure    | 3 +--
+ configure.ac | 3 +--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/configure b/configure
+index 2e2be05..696527e 100755
+--- a/configure
++++ b/configure
+@@ -20785,8 +20785,7 @@ printf '%s\n' "$ac_cv_mabi_ms" >&6; }
+ then :
+   MSVCRTFLAGS="$MSVCRTFLAGS -mabi=ms"
+ else case e in #(
+-  e) test -n "$PE_ARCHS" || as_fn_error $? "The compiler doesn't support -mabi=ms. Use gcc instead of clang, or install mingw-w64." "$LINENO" 5
+-                 DLLEXT="" ;;
++  e) test -n "$PE_ARCHS" || as_fn_error $? "The compiler doesn't support -mabi=ms. Use gcc instead of clang, or install mingw-w64." "$LINENO" 5 ;;
+ esac
+ fi
+     fi
+diff --git a/configure.ac b/configure.ac
+index 6f05453..d385085 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -2037,8 +2037,7 @@ void a(int b, ...) { __builtin_ms_va_list list; __builtin_ms_va_start(list,b); }
+               CFLAGS=$saved_CFLAGS])
+       AS_VAR_IF([ac_cv_mabi_ms],[yes],
+                 [MSVCRTFLAGS="$MSVCRTFLAGS -mabi=ms"],
+-                [test -n "$PE_ARCHS" || AC_MSG_ERROR([The compiler doesn't support -mabi=ms. Use gcc instead of clang, or install mingw-w64.])
+-                 DLLEXT=""])
++                [test -n "$PE_ARCHS" || AC_MSG_ERROR([The compiler doesn't support -mabi=ms. Use gcc instead of clang, or install mingw-w64.])])
+     fi
+   fi
+ 

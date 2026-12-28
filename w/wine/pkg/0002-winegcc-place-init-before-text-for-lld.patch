@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 28 Dec 2026 10:56:00 -0600
+Subject: [PATCH] winegcc: Place .init before .text with lld
+
+Wine puts its 64 KiB-aligned PE header block in .init and reserves enough
+space there so that the aligned PE module base always precedes the code.
+ld.lld places .text before .init, which makes __wine_spec_exe_entry fall
+before the module base and causes Winelib executables to crash on entry.
+
+Pin .init at 0x1000 for Unix links when the linker supports
+--section-start so lld produces a working layout. ld.bfd already places
+.init there, so this is a no-op for it.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-28
+---
+ tools/winegcc/winegcc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/tools/winegcc/winegcc.c b/tools/winegcc/winegcc.c
+index f800c0f..87535f9 100644
+--- a/tools/winegcc/winegcc.c
++++ b/tools/winegcc/winegcc.c
+@@ -676,6 +676,8 @@ static struct strarray get_link_args( const char *output_name )
+         }
+         if (!try_link( link_args, "-Wl,-z,max-page-size=0x1000"))
+             strarray_add( &flags, "-Wl,-z,max-page-size=0x1000");
++        if (!try_link( link_args, "-Wl,--section-start=.init=0x1000"))
++            strarray_add( &flags, "-Wl,--section-start=.init=0x1000");
+         break;
+     }
+ 
