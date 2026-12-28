@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : obs-vkcapture
+version     : "1.5.6"
+release     : 1
+homepage    : https://github.com/nowrep/obs-vkcapture
+upstreams   :
+    - https://github.com/nowrep/obs-vkcapture/archive/refs/tags/v1.5.6.tar.gz : 4f0eecd574cf4765bf8a4c5e09b7c764d1c4a9128e6c6fea99e2c6474c494fe0
+summary     : OBS Linux Vulkan/OpenGL game capture
+description : |
+    OBS plugin for Vulkan/OpenGL game capture on Linux
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(glslangValidator)
+    - cmake(libobs)
+    - pkgconfig(opengl)
+    - pkgconfig(simde)
+    - pkgconfig(vulkan)
+    - pkgconfig(wayland-client)
+setup       : |
+    %cmake
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+paths       :
+    - /usr/lib/libVkLayer_obs_vkcapture.so
