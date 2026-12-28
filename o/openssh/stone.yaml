@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : openssh
-version     : "10.6p2"
-release     : 30
+version     : "10.7p1"
+release     : 31
 homepage    : https://www.openssh.com/
 upstreams   :
-    - https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz: 9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b
+    - https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p1.tar.gz: 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
 summary     : OpenSSH (OpenBSD Secure Shell)
 description : |
     OpenSSH is a free version of secure shell tools developed by the OpenBSD project to help facilitate secure connections and communications.
@@ -22,7 +22,6 @@ builddeps   :
     - pkgconfig(libcrypto)
     - pkgconfig(libedit)
     - pkgconfig(libfido2)
-    - pkgconfig(libldns)
     - pkgconfig(libsystemd)
     - pkgconfig(pam)
     - pkgconfig(zlib)
@@ -37,7 +36,6 @@ setup       : |
         --sysconfdir=/etc/ssh \
         --with-pid-dir=/run \
         --with-kerberos5=/usr \
-        --with-ldns \
         --with-libedit \
         --with-pam \
         --with-security-key-builtin \

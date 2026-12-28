@@ -10,7 +10,6 @@
 				"pkgconfig(libcrypto)",
 				"pkgconfig(libedit)",
 				"pkgconfig(libfido2)",
-				"pkgconfig(libldns)",
 				"pkgconfig(libsystemd)",
 				"pkgconfig(pam)",
 				"pkgconfig(zlib)"
@@ -22,7 +21,6 @@
 				"soname(libedit.so.0(x86_64))",
 				"soname(libfido2.so.1(x86_64))",
 				"soname(libgssapi_krb5.so.2(x86_64))",
-				"soname(libldns.so.3(x86_64))",
 				"soname(libz.so.1(x86_64))"
 			],
 			"files": [
@@ -76,7 +74,6 @@
 				"pkgconfig(libcrypto)",
 				"pkgconfig(libedit)",
 				"pkgconfig(libfido2)",
-				"pkgconfig(libldns)",
 				"pkgconfig(libsystemd)",
 				"pkgconfig(pam)",
 				"pkgconfig(zlib)"
@@ -123,7 +120,6 @@
 				"pkgconfig(libcrypto)",
 				"pkgconfig(libedit)",
 				"pkgconfig(libfido2)",
-				"pkgconfig(libldns)",
 				"pkgconfig(libsystemd)",
 				"pkgconfig(pam)",
 				"pkgconfig(zlib)"
@@ -135,6 +131,6 @@
 		}
 	},
 	"source-name": "openssh",
-	"source-release": "30",
-	"source-version": "10.6p2"
+	"source-release": "31",
+	"source-version": "10.7p1"
 }
