@@ -1,0 +1,29 @@
+From cb14028a38bfa0dfac0b1f7bcd6fe27bb224f366 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Mon, 28 Dec 2026 10:04:29 -0600
+Subject: [PATCH] CMake: Drop stale asin and sincos CTest entries
+
+Neither PPSSPPUnitTest case exists any more; only VFPUSinCos remains.
+Running ctest therefore fails with "Unknown test: Asin" and
+"Unknown test: SinCos". Remove both entries so the 13 valid tests run.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-28
+---
+ CMakeLists.txt | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7313343023..3eabad0f42 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1490,8 +1490,6 @@ if(UNITTEST)
+ 	add_test(arm_emitter PPSSPPUnitTest ArmEmitter)
+ 	add_test(x64_emitter PPSSPPUnitTest X64Emitter)
+ 	add_test(vertex_jit PPSSPPUnitTest VertexJit)
+-	add_test(asin PPSSPPUnitTest Asin)
+-	add_test(sincos PPSSPPUnitTest SinCos)
+ 	add_test(vfpu_sincos PPSSPPUnitTest VFPUSinCos)
+ 	add_test(math_util PPSSPPUnitTest MathUtil)
+ 	add_test(parsers PPSSPPUnitTest Parsers)

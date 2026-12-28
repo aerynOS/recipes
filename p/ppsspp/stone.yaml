@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ppsspp
+version     : "2.0.2"
+release     : 1
+homepage    : https://www.ppsspp.org/
+upstreams   :
+    - https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/ppsspp-2.0.2.tar.xz : e3d26045861453796908c3319fef7e2ffd55ebe8af269b8dfc903f1206849462
+summary     : Fast and portable PSP emulator
+description : |
+    PPSSPP is a fast and portable PSP emulator, allowing you to play your PSP games on other platforms.
+license     :
+    - BSD-3-Clause
+    - GPL-2.0-or-later
+builddeps   :
+    - pkgconfig(fontconfig)
+    - pkgconfig(fribidi)
+    - pkgconfig(gl)
+    - pkgconfig(glew)
+    - pkgconfig(libavcodec)
+    - pkgconfig(libavdevice)
+    - pkgconfig(libavfilter)
+    - pkgconfig(libavformat)
+    - pkgconfig(libavutil)
+    - pkgconfig(libcurl)
+    - pkgconfig(libpng)
+    - pkgconfig(libswresample)
+    - pkgconfig(libswscale)
+    - pkgconfig(libzip)
+    - pkgconfig(libzstd)
+    - pkgconfig(miniupnpc)
+    - pkgconfig(sdl3)
+    - pkgconfig(sdl3-ttf)
+    - pkgconfig(snappy)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-cursor)
+    - pkgconfig(wayland-egl)
+    - pkgconfig(wayland-server)
+    - pkgconfig(x11)
+    - pkgconfig(xext)
+    - pkgconfig(zlib)
+setup       : |
+    # Remove when updating to a release that drops the stale CTest entries
+    %patch %(pkgdir)/0001-CMake-Drop-stale-asin-and-sincos-CTest-entries.patch
+
+    # ATLAS_TOOL builds an uninstalled font-atlas utility
+    # ENABLE_CTEST stops glslang registering a test for binaries PPSSPP never builds
+    %cmake \
+        -DATLAS_TOOL=OFF \
+        -DENABLE_CTEST=OFF \
+        -DHEADLESS=ON \
+        -DUNITTEST=ON \
+        -DUSE_SYSTEM_FFMPEG=ON \
+        -DUSE_SYSTEM_FREETYPE=ON \
+        -DUSE_SYSTEM_LIBZIP=ON \
+        -DUSE_SYSTEM_MINIUPNPC=ON \
+        -DUSE_SYSTEM_SNAPPY=ON \
+        -DUSE_SYSTEM_ZSTD=ON \
+        -DUSE_WAYLAND_WSI=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+
+    # Upstream names everything after the build target; use the app name instead
+    mv -v %(installroot)%(bindir)/PPSSPPSDL %(installroot)%(bindir)/%(name)
+    ln -sv %(name) %(installroot)%(bindir)/PPSSPPSDL
+
+    mv -v %(installroot)%(datadir)/applications/PPSSPPSDL.desktop %(installroot)%(datadir)/applications/%(name).desktop
+    sed -i -e 's/^Name=PPSSPPSDL$/Name=PPSSPP/' \
+           -e 's/^Exec=PPSSPPSDL$/Exec=%(name)/' \
+           %(installroot)%(datadir)/applications/%(name).desktop
+
+    %install_exe %(builddir)/PPSSPPHeadless %(installroot)%(bindir)/PPSSPPHeadless
+check       : |
+    %cmake_test
+packages    :
+    - "%(name)":
+        rundeps:
+            - "%(name)-assets"
+
+    - "%(name)-assets":
+        summary: "Assets for %(name)"
+        description: |
+            Fonts, shaders, themes and localization files for %(name).
+        paths:
+            - /usr/share/ppsspp
