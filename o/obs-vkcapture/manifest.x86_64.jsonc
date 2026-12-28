@@ -1,0 +1,56 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"obs-vkcapture": {
+			"build-depends": [
+				"binary(glslangValidator)",
+				"cmake(libobs)",
+				"pkgconfig(opengl)",
+				"pkgconfig(simde)",
+				"pkgconfig(vulkan)",
+				"pkgconfig(wayland-client)"
+			],
+			"depends": [
+				"soname(libEGL.so.1(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libobs.so.30(x86_64))",
+				"soname(libwayland-client.so.0(x86_64))",
+				"soname(libxcb-xfixes.so.0(x86_64))",
+				"soname(libxcb.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/obs-gamecapture",
+				"/usr/bin/obs-glcapture",
+				"/usr/bin/obs-vkcapture",
+				"/usr/lib/libVkLayer_obs_vkcapture.so",
+				"/usr/lib/obs-plugins/linux-vkcapture.so",
+				"/usr/lib/obs_glcapture/libobs_glcapture.so",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/cs-CZ.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/de-DE.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/en-US.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/es-ES.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/fr-FR.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/it-IT.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/ja-JP.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/pl-PL.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/pt-BR.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/ru-RU.ini",
+				"/usr/share/obs/obs-plugins/linux-vkcapture/locale/uk-UA.ini",
+				"/usr/share/vulkan/implicit_layer.d/obs_vkcapture_64.json"
+			],
+			"name": "obs-vkcapture",
+			"provides": [
+				"binary(obs-gamecapture)",
+				"binary(obs-glcapture)",
+				"binary(obs-vkcapture)",
+				"soname(libVkLayer_obs_vkcapture.so(x86_64))",
+				"soname(obs-plugins/linux-vkcapture.so(x86_64))",
+				"soname(obs_glcapture/libobs_glcapture.so(x86_64))"
+			]
+		}
+	},
+	"source-name": "obs-vkcapture",
+	"source-release": "1",
+	"source-version": "1.5.6"
+}
