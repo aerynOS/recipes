@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : vim
-version     : "9.2.1563"
-release     : 43
+version     : "9.2.1622"
+release     : 44
 homepage    : https://github.com/vim/vim
 upstreams   :
-    - https://github.com/vim/vim/archive/refs/tags/v9.2.1563.tar.gz:
-        hash: 9e404c8faa78fbdce286c812ab5c39218d165ee06a744b8db7f37f776716a3d9
+    - https://github.com/vim/vim/archive/refs/tags/v9.2.1622.tar.gz:
+        hash: 0f4c87665685e98665b852715be51a31cdbe10e371f8e67ab29745297ccc0a10
         unpack: false
         rename: vim.tar.gz
 summary     : Vi IMproved, an advanced text editor

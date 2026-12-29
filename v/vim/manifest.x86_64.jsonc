@@ -994,6 +994,7 @@
 				"/usr/share/vim/vim92/ftplugin/go.vim",
 				"/usr/share/vim/vim92/ftplugin/goaccess.vim",
 				"/usr/share/vim/vim92/ftplugin/gomod.vim",
+				"/usr/share/vim/vim92/ftplugin/gowork.vim",
 				"/usr/share/vim/vim92/ftplugin/gpg.vim",
 				"/usr/share/vim/vim92/ftplugin/gprof.vim",
 				"/usr/share/vim/vim92/ftplugin/graphql.vim",
@@ -1834,7 +1835,6 @@
 				"/usr/share/vim/vim92/pack/dist/opt/editorconfig/autoload/editorconfig_core/util.vim",
 				"/usr/share/vim/vim92/pack/dist/opt/editorconfig/doc/editorconfig.txt",
 				"/usr/share/vim/vim92/pack/dist/opt/editorconfig/doc/tags",
-				"/usr/share/vim/vim92/pack/dist/opt/editorconfig/ftdetect/editorconfig.vim",
 				"/usr/share/vim/vim92/pack/dist/opt/editorconfig/plugin/editorconfig.vim",
 				"/usr/share/vim/vim92/pack/dist/opt/helpcurwin/autoload/helpcurwin.vim",
 				"/usr/share/vim/vim92/pack/dist/opt/helpcurwin/doc/helpcurwin.txt",
@@ -2887,6 +2887,6 @@
 		}
 	},
 	"source-name": "vim",
-	"source-release": "43",
-	"source-version": "9.2.1563"
+	"source-release": "44",
+	"source-version": "9.2.1622"
 }
