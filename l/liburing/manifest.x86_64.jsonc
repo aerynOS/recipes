@@ -8,9 +8,9 @@
 			],
 			"files": [
 				"/usr/lib/liburing-ffi.so.2",
-				"/usr/lib/liburing-ffi.so.2.15",
+				"/usr/lib/liburing-ffi.so.2.16",
 				"/usr/lib/liburing.so.2",
-				"/usr/lib/liburing.so.2.15"
+				"/usr/lib/liburing.so.2.16"
 			],
 			"name": "liburing",
 			"provides": [
@@ -46,6 +46,7 @@
 				"/usr/share/man/man3/io_uring_buf_ring_advance.3",
 				"/usr/share/man/man3/io_uring_buf_ring_available.3",
 				"/usr/share/man/man3/io_uring_buf_ring_cq_advance.3",
+				"/usr/share/man/man3/io_uring_buf_ring_head.3",
 				"/usr/share/man/man3/io_uring_buf_ring_init.3",
 				"/usr/share/man/man3/io_uring_buf_ring_mask.3",
 				"/usr/share/man/man3/io_uring_check_version.3",
@@ -71,6 +72,7 @@
 				"/usr/share/man/man3/io_uring_get_sqe.3",
 				"/usr/share/man/man3/io_uring_get_sqe128.3",
 				"/usr/share/man/man3/io_uring_major_version.3",
+				"/usr/share/man/man3/io_uring_memory_size.3",
 				"/usr/share/man/man3/io_uring_memory_size_params.3",
 				"/usr/share/man/man3/io_uring_minor_version.3",
 				"/usr/share/man/man3/io_uring_mlock_size.3",
@@ -89,7 +91,9 @@
 				"/usr/share/man/man3/io_uring_prep_cmd_discard.3",
 				"/usr/share/man/man3/io_uring_prep_cmd_getsockname.3",
 				"/usr/share/man/man3/io_uring_prep_cmd_sock.3",
+				"/usr/share/man/man3/io_uring_prep_cmd_zone_reset_all.3",
 				"/usr/share/man/man3/io_uring_prep_connect.3",
+				"/usr/share/man/man3/io_uring_prep_copy_file_range.3",
 				"/usr/share/man/man3/io_uring_prep_epoll_ctl.3",
 				"/usr/share/man/man3/io_uring_prep_epoll_wait.3",
 				"/usr/share/man/man3/io_uring_prep_fadvise.3",
@@ -226,6 +230,7 @@
 				"/usr/share/man/man3/io_uring_ring_dontfork.3",
 				"/usr/share/man/man3/io_uring_set_iowait.3",
 				"/usr/share/man/man3/io_uring_setup_buf_ring.3",
+				"/usr/share/man/man3/io_uring_setup_buf_ring_param.3",
 				"/usr/share/man/man3/io_uring_sq_ready.3",
 				"/usr/share/man/man3/io_uring_sq_space_left.3",
 				"/usr/share/man/man3/io_uring_sqe_set_buf_group.3",
@@ -280,6 +285,6 @@
 		}
 	},
 	"source-name": "liburing",
-	"source-release": "5",
-	"source-version": "2.15"
+	"source-release": "6",
+	"source-version": "2.16"
 }
