@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libunwind-nongnu
-version     : "1.8.3"
-release     : 5
+version     : "1.10.0"
+release     : 6
 upstreams   :
-    - https://github.com/libunwind/libunwind/releases/download/v1.8.3/libunwind-1.8.3.tar.gz : be30d910e67f58d82e753231f1357f326a1a088acf126b21ff77e60aab19b90b
+    - https://github.com/libunwind/libunwind/releases/download/v1.10.0/libunwind-1.10.0.tar.gz : ba20d855c85615a61be2a9372cac3ffd271900804ad372c38b7b34e0c2a07ee4
 homepage    : https://www.nongnu.org/libunwind
 license     : MIT
 summary     : Open-source implementation of the libunwind API
@@ -19,7 +19,7 @@ builddeps   :
     # latex2man for docs
 setup       : |
     %patch %(pkgdir)/rename-libunwind-nongnu.patch
-    %patch %(pkgdir)//malloc.patch
+    %patch %(pkgdir)/ftbfs-clang-cet.patch
 
     %reconfigure \
         --includedir=%(includedir)/%(name) \

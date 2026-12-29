@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Tue, 29 Dec 2026 12:00:00 -0600
+Subject: [PATCH] Fix CET intrinsics build with clang
+
+clang defines __CET__ with -fcf-protection and provides the shadow-stack
+intrinsics via <immintrin.h>, while <x86gprintrin.h> does not expose
+_get_ssp/_inc_ssp there. Use <immintrin.h> for clang builds.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-29
+---
+
+diff --git a/src/x86_64/unwind_i.h b/src/x86_64/unwind_i.h
+index b4a9de5..f433a98 100644
+--- a/src/x86_64/unwind_i.h
++++ b/src/x86_64/unwind_i.h
+@@ -36,7 +36,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.  */
+ #include <ucontext.h>
+ 
+ #if defined(__CET__)
+-# include <x86gprintrin.h>
++# if defined(__clang__)
++#  include <immintrin.h>
++# else
++#  include <x86gprintrin.h>
++# endif
+ #endif
+ 
+ /* DWARF column numbers for x86_64: */
