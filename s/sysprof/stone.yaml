@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : sysprof
 version     : "51.0"
-release     : 8
+release     : 9
 upstreams   :
     - https://download.gnome.org/sources/sysprof/51/sysprof-51.0.tar.xz : f2c8d9c5c8294ce3fdc8be7d9f4be56a72ed71522cb54987f1723a8cfd91637d
 homepage    : https://apps.gnome.org/Sysprof/

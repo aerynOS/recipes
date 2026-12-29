@@ -31,7 +31,7 @@
 				"soname(libpolkit-gobject-1.so.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libsystemd.so.0(x86_64))",
-				"soname(libunwind-nongnu.so.8(x86_64))"
+				"soname(libunwind-nongnu.so.11(x86_64))"
 			],
 			"files": [
 				"/usr/lib/libsysprof-6.so.6",
@@ -529,6 +529,6 @@
 		}
 	},
 	"source-name": "sysprof",
-	"source-release": "8",
+	"source-release": "9",
 	"source-version": "51.0"
 }
