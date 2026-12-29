@@ -131,6 +131,6 @@
 		}
 	},
 	"source-name": "openssh",
-	"source-release": "31",
-	"source-version": "10.7p1"
+	"source-release": "32",
+	"source-version": "10.7p2"
 }
