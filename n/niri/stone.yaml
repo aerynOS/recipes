@@ -2,25 +2,21 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : niri
-version     : "26.04"
-release     : 22
-summary     : Niri Desktop Compositor
-license     : GPL-3.0
-homepage    : https://github.com/YaLTeR/niri
+version     : "26.12"
+release     : 23
+homepage    : https://github.com/niri-wm/niri
 upstreams   :
-    - https://github.com/niri-wm/niri/archive/refs/tags/v26.04.tar.gz:
-        hash: 134c602d8e0d53413a52d6cd58f9ce7e79a07d03288ee0a51ba1abd5db1b1ad9
+    - https://github.com/niri-wm/niri/archive/refs/tags/v26.12.tar.gz:
+        hash: 5f569b775f50b1962c910d24009886977ee53cfd71b484a9cf43fe7ae59e1faf
         unpackdir: niri
 
-    - https://github.com/niri-wm/niri/releases/download/v26.04/niri-26.04-vendored-dependencies.tar.xz:
-        hash: 407c525cd78710e72455c48741756857ca47dc32910a42f82cd40992a34beed6
+    - https://github.com/niri-wm/niri/releases/download/v26.12/niri-26.12-vendored-dependencies.tar.xz:
+        hash: 6060d72b83e9e51a9258c0fb23df2815855f83ec671c9c55ad2c494dee0e3d87
         unpackdir: niri/vendor
-
-    - https://github.com/PolyMeilex/libdisplay-info-rs/archive/a2890463af474e4ec3f0037d54d53caba2b9f38b.tar.gz:
-        hash: 308c3220637cf3814abd3864d402a4d2be1b4c75230af3d4193f8b6bc0c1175d
-        unpackdir: niri/libdisplay-info-rs
+summary     : Niri Desktop Compositor
 description : |
     A scrollable-tiling Wayland compositor
+license     : GPL-3.0
 builddeps   :
     - pkgconfig(gbm)
     - pkgconfig(gdk-pixbuf-2.0)
@@ -42,15 +38,6 @@ rundeps    :
     - xdg-desktop-portal-gtk
 setup       : |
     %patch %(pkgdir)/stateless.patch
-    %patch %(pkgdir)/mutter-51-crash.patch
-    %patch %(pkgdir)/libdisplay-info-0.4.patch
-
-    # Replace vendored libdisplay-info crates with the fork supporting 0.4
-    rm -rf vendor/libdisplay-info vendor/libdisplay-info-derive vendor/libdisplay-info-sys
-    cp -a libdisplay-info-rs/libdisplay-info libdisplay-info-rs/libdisplay-info-derive libdisplay-info-rs/libdisplay-info-sys vendor/
-    for crate in libdisplay-info libdisplay-info-derive libdisplay-info-sys; do
-        echo '{"files":{},"package":null}' > "vendor/$crate/.cargo-checksum.json"
-    done
 
     mkdir .cargo
 
@@ -59,14 +46,9 @@ setup       : |
     [source.crates-io]
     replace-with = "vendored-sources"
 
-    [source."git+https://github.com/Smithay/smithay.git?rev=ff5fa7df392cecfba049ffed55cdaa4e98a8e7ef"]
+    [source."git+https://github.com/Smithay/smithay.git?rev=907cdaa774f9d7d62a2767a4de98bd4c6780df12"]
     git = "https://github.com/Smithay/smithay.git"
-    rev = "ff5fa7df392cecfba049ffed55cdaa4e98a8e7ef"
-    replace-with = "vendored-sources"
-
-    [source."git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4"]
-    git = "https://github.com/PolyMeilex/libdisplay-info-rs"
-    branch = "libdisplay-0.4"
+    rev = "907cdaa774f9d7d62a2767a4de98bd4c6780df12"
     replace-with = "vendored-sources"
 
     [source.vendored-sources]
@@ -84,6 +66,9 @@ install     : |
     %install_file resources/niri-portals.conf %(installroot)/%(datadir)/xdg-desktop-portal/niri-portals.conf
     %install_file resources/niri.service %(installroot)/%(libdir)/systemd/user/niri.service
     %install_file resources/niri-shutdown.target %(installroot)/%(libdir)/systemd/user/niri-shutdown.target
+    %install_file resources/rs.bxt.niri.desktop %(installroot)/%(datadir)/applications/rs.bxt.niri.desktop
+    %install_file resources/niri.png %(installroot)/%(datadir)/icons/hicolor/256x256/apps/niri.png
+    %install_file resources/niri.svg %(installroot)/%(datadir)/icons/hicolor/scalable/apps/niri.svg
 
     %install_dir %(installroot)%(docdir)/%(name)
     %install_file resources/default-config.kdl %(installroot)%(docdir)/%(name)/.
