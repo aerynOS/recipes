@@ -111,6 +111,7 @@
 				"/usr/share/doc/labwc/shutdown",
 				"/usr/share/doc/labwc/themerc",
 				"/usr/share/locale/ar/LC_MESSAGES/labwc.mo",
+				"/usr/share/locale/az/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/ca/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/cs/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/da/LC_MESSAGES/labwc.mo",
@@ -135,6 +136,7 @@
 				"/usr/share/locale/kk/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/ko/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/lt/LC_MESSAGES/labwc.mo",
+				"/usr/share/locale/lv/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/ms/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/nl/LC_MESSAGES/labwc.mo",
 				"/usr/share/locale/pa/LC_MESSAGES/labwc.mo",
@@ -206,6 +208,6 @@
 		}
 	},
 	"source-name": "labwc",
-	"source-release": "4",
-	"source-version": "0.20.3"
+	"source-release": "5",
+	"source-version": "0.20.4"
 }
