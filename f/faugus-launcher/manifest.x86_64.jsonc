@@ -84,6 +84,7 @@
 				"/usr/share/icons/hicolor/scalable/actions/faugus-kill-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-linux-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-play-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-queue-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-reboot-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-search-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-settings-symbolic.svg",
@@ -91,6 +92,7 @@
 				"/usr/share/icons/hicolor/scalable/actions/faugus-sort-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-steam-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-stop-symbolic.svg",
+				"/usr/share/icons/hicolor/scalable/actions/faugus-update-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/actions/faugus-windows-symbolic.svg",
 				"/usr/share/icons/hicolor/scalable/apps/faugus-launcher.svg",
 				"/usr/share/icons/hicolor/scalable/apps/faugus-mono.svg",
@@ -135,6 +137,6 @@
 		}
 	},
 	"source-name": "faugus-launcher",
-	"source-release": "34",
-	"source-version": "2.7.2"
+	"source-release": "35",
+	"source-version": "2.7.4"
 }
