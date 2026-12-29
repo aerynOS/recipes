@@ -2,48 +2,57 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name       : nextcloud-client
-version    : "4.0.11"
-release    : 12
+version    : "35.0.7"
+release    : 13
 homepage   : https://nextcloud.com/
 upstreams  :
-    - https://github.com/nextcloud/desktop/archive/refs/tags/v4.0.11.tar.gz : f2384199657f674c0af76e9bf6d7fea89dd838289b87cf8a678fb22f4b3f3d37
-summary    : Nextcloud client for nextcloud server
-description: Nextcloud client enables you to connect to your private Nextcloud Server. With it you can create directories in your home directory, and keep the contents of those directories synced with the server
+    - https://github.com/nextcloud/desktop/archive/refs/tags/v35.0.7.tar.gz : e0ca6dc99582709d35a91eceb25f360053d8a44d2cd66cc75b0088e470e4924b
+summary    : Desktop sync client for Nextcloud
+description:
+    The Nextcloud Desktop Client is an app to synchronize files from Nextcloud Server
+    with your computer available for Windows, macOS and Linux.
 license    : GPL-2.0-or-later
 builddeps  :
     - binary(rsvg-convert)
     - cmake(ECM)
+    - cmake(KDSingleApplication-qt6)
     - cmake(KF6Archive)
-    - cmake(KF6CoreAddons)
+    - cmake(KF6DBusAddons)
     - cmake(KF6GuiAddons)
     - cmake(KF6KIO)
     - cmake(Qt6Core)
     - cmake(Qt6Core5Compat)
-    - cmake(Qt6CorePrivate)
-    - cmake(Qt6Gui)
     - cmake(Qt6Keychain)
-    - cmake(Qt6QuickControls2)
+    - cmake(Qt6Qml)
     - cmake(Qt6Svg)
-    - cmake(Qt6UiTools)
-    - cmake(Qt6WebEngineCore)
     - cmake(Qt6WebSockets)
     - pkgconfig(cloudproviders)
-    - pkgconfig(cmocka)
+    - pkgconfig(dbus-1)
+    - pkgconfig(libcanberra)
     - pkgconfig(libp11)
     - pkgconfig(openssl)
     - pkgconfig(sqlite3)
+    # FISH_EXECUTABLE
+    # KF5KIO
+    # OpenVFS
+    # Qt6HttpServer
+    # Qt6QmlCompilerPlusPrivateTools
 setup      : |
-    %patch %(pkgdir)/ftbfs-openssl-4.patch
-    %patch %(pkgdir)/ftbfs-openssl-4-2.patch
-    # Qt 6.12.1: qabstractfileiconprovider.h only forward-declares QFileInfo
+    # FTBFS: Qt 6.12.1: qabstractfileiconprovider.h only forward-declares QFileInfo
     %patch %(pkgdir)/qt-6.12.1-qfileinfo.patch
 
     %cmake \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DUNIT_TESTING=false \
-        -DBUILD_SHELL_INTEGRATION_DOLPHIN=true \
-        -DBUILD_UPDATER=false
+        -DBUILD_TESTING=OFF \
+        -DBUILD_UPDATER=OFF \
+        -DMIRALL_VERSION_SUFFIX="" \
+        -DSYSCONF_INSTALL_DIR=%(vendordir)
 build      : |
     %cmake_build
 install    : |
     %cmake_install
+# check      : |
+    # binary(appstreamcli)
+    # pkgconfig(cmocka)
+    # %cmake_test
+paths      :
+    - /usr/lib/libnextclouddolphinpluginhelper.so
