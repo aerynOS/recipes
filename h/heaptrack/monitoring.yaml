@@ -1,8 +1,9 @@
-# SPDX-FileCopyrightText: 2025 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
   id: 17265
   rss: https://invent.kde.org/sdk/heaptrack/-/tags?format=atom
 security:
-  cpe: ~ # No CPE found, last checked (2025-12-29)
+  # No CPE found, last checked 2026-12-29
+  cpe: ~
