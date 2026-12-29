@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : cardwire
-version     : "0.12.3"
-release     : 6
+version     : "0.12.5"
+release     : 7
 summary     : A GPU Manager for linux that uses eBPF LSM hooks to block GPUs
 license     : GPL-3.0-only
 homepage    : https://github.com/OpenGamingCollective/cardwire
 upstreams   :
-    - https://github.com/OpenGamingCollective/cardwire/archive/refs/tags/v0.12.3.tar.gz :  3cb5d7195806d07f3466b4bf29bd874a9519199442741c9d3cd4518633657fd6
+    - https://github.com/OpenGamingCollective/cardwire/archive/refs/tags/v0.12.5.tar.gz :  7a935264d022b4d19150e4442cc850f5fca82fb245c00b3a85eb0834cb217ea2
 description : |
     A GPU Manager for linux that uses eBPF LSM hooks to block GPUs 
 builddeps   :
