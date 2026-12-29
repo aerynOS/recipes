@@ -8507,6 +8507,6 @@
 		}
 	},
 	"source-name": "glibc",
-	"source-release": "51",
-	"source-version": "2.44~git.556261a"
+	"source-release": "52",
+	"source-version": "2.44~git.5c705fa2"
 }

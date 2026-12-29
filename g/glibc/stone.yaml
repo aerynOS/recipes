@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : glibc
-version     : "2.44~git.556261a"
-release     : 51
+version     : "2.44~git.5c705fa2"
+release     : 52
 homepage    : https://www.gnu.org/software/libc
 upstreams   :
     - git|https://sourceware.org/git/glibc.git :
-        ref : 556261af84e8dcaa7706032f41bdd101a55db0f0
+        ref : 5c705fa2e5a85951a459d8524fcb7f57fd747263
 summary     : The GNU libc libraries
 description : |
     The GNU C Library provides the standard C library and the system-call
