@@ -46,10 +46,13 @@
 				"/usr/bin/niri-session",
 				"/usr/lib/systemd/user/niri-shutdown.target",
 				"/usr/lib/systemd/user/niri.service",
+				"/usr/share/applications/rs.bxt.niri.desktop",
 				"/usr/share/bash-completion/completions/niri",
 				"/usr/share/doc/niri/README.md",
 				"/usr/share/doc/niri/default-config.kdl",
 				"/usr/share/fish/vendor_completions.d/niri.fish",
+				"/usr/share/icons/hicolor/256x256/apps/niri.png",
+				"/usr/share/icons/hicolor/scalable/apps/niri.svg",
 				"/usr/share/wayland-sessions/niri.desktop",
 				"/usr/share/xdg-desktop-portal/niri-portals.conf",
 				"/usr/share/zsh/site-functions/_niri"
@@ -62,6 +65,6 @@
 		}
 	},
 	"source-name": "niri",
-	"source-release": "22",
-	"source-version": "26.04"
+	"source-release": "23",
+	"source-version": "26.12"
 }
