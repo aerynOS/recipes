@@ -5,10 +5,16 @@ Subject: [PATCH] Adapt to our amdgpu kernel argument
 
 Signed-off-by: Reilly Brogan <reilly@reillybrogan.com>
 
-diff -ruN '--exclude=*.orig' a/lact-client/src/lib.rs b/lact-client/src/lib.rs
---- a/lact-client/src/lib.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-client/src/lib.rs	2026-09-24 21:28:08.767936157 -0400
-@@ -157,8 +157,6 @@
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-29
+---
+
+diff --git a/lact-client/src/lib.rs b/lact-client/src/lib.rs
+index ff5a507..73eaf46 100644
+--- a/lact-client/src/lib.rs
++++ b/lact-client/src/lib.rs
+@@ -161,8 +161,6 @@ impl DaemonClient {
      }
  
      request_plain!(get_system_info, SystemInfo, SystemInfo);
@@ -17,10 +23,11 @@ diff -ruN '--exclude=*.orig' a/lact-client/src/lib.rs b/lact-client/src/lib.rs
      request_plain!(generate_debug_snapshot, GenerateSnapshot, String);
      request_plain!(reset_config, RestConfig, ());
      request_with_id!(get_device_api_info, DeviceApiInfo, DeviceApiInfo);
-diff -ruN '--exclude=*.orig' a/lact-daemon/src/server.rs b/lact-daemon/src/server.rs
---- a/lact-daemon/src/server.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-daemon/src/server.rs	2026-09-24 21:28:08.767976809 -0400
-@@ -262,8 +262,6 @@
+diff --git a/lact-daemon/src/server.rs b/lact-daemon/src/server.rs
+index b79f5af..be1a370 100644
+--- a/lact-daemon/src/server.rs
++++ b/lact-daemon/src/server.rs
+@@ -272,8 +272,6 @@ async fn handle_request<'a>(
              ok_response(handler.set_gpu_config(id, *config).await?)
          }
          Request::ProcessList { id } => ok_response(handler.process_list(id).await?),
@@ -29,10 +36,11 @@ diff -ruN '--exclude=*.orig' a/lact-daemon/src/server.rs b/lact-daemon/src/serve
          Request::GenerateSnapshot => ok_response(handler.generate_snapshot().await?),
          Request::ConfirmPendingConfig(command) => {
              ok_response(handler.confirm_pending_config(command)?)
-diff -ruN '--exclude=*.orig' a/lact-daemon/src/system.rs b/lact-daemon/src/system.rs
---- a/lact-daemon/src/system.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-daemon/src/system.rs	2026-09-24 21:28:08.768029346 -0400
-@@ -32,6 +32,7 @@
+diff --git a/lact-daemon/src/system.rs b/lact-daemon/src/system.rs
+index eec2360..23ab6a1 100644
+--- a/lact-daemon/src/system.rs
++++ b/lact-daemon/src/system.rs
+@@ -33,6 +33,7 @@ static OC_TOGGLED: AtomicBool = AtomicBool::new(false);
  const PP_OVERDRIVE_MASK: u64 = 0x4000;
  pub const PP_FEATURE_MASK_PATH: &str = "/sys/module/amdgpu/parameters/ppfeaturemask";
  pub const BASE_MODULE_CONF_PATH: &str = "/etc/modprobe.d/99-amdgpu-overdrive.conf";
@@ -40,7 +48,7 @@ diff -ruN '--exclude=*.orig' a/lact-daemon/src/system.rs b/lact-daemon/src/syste
  pub const DAEMON_VERSION: &str = env!("CARGO_PKG_VERSION");
  
  pub static IS_FLATBOX: LazyLock<bool> =
-@@ -53,8 +54,10 @@
+@@ -54,8 +55,10 @@ pub async fn info() -> anyhow::Result<SystemInfo> {
          |info| info.release().to_string_lossy().into_owned(),
      );
  
@@ -53,7 +61,7 @@ diff -ruN '--exclude=*.orig' a/lact-daemon/src/system.rs b/lact-daemon/src/syste
      } else {
          None
      };
-@@ -73,110 +76,14 @@
+@@ -74,110 +77,14 @@ pub async fn info() -> anyhow::Result<SystemInfo> {
      })
  }
  
@@ -104,14 +112,7 @@ diff -ruN '--exclude=*.orig' a/lact-daemon/src/system.rs b/lact-daemon/src/syste
 -
 -    // Returning a string only to maintain API compat
 -    Ok(String::new())
-+fn is_overdrive_enabled_flag() -> anyhow::Result<bool> {
-+	let overdrive_enabled = fs::read_to_string(OVERDRIVE_ENABLED_PATH)?;
-+	if overdrive_enabled.trim() != "0" {
-+		Ok(true)
-+	} else {
-+		Ok(false)
-+	}
- }
+-}
 -
 -pub async fn disable_overdrive() -> anyhow::Result<String> {
 -    ensure!(
@@ -155,7 +156,14 @@ diff -ruN '--exclude=*.orig' a/lact-daemon/src/system.rs b/lact-daemon/src/syste
 -
 -    // Returning a string only to maintain API compat
 -    Ok(String::new())
--}
++fn is_overdrive_enabled_flag() -> anyhow::Result<bool> {
++	let overdrive_enabled = fs::read_to_string(OVERDRIVE_ENABLED_PATH)?;
++	if overdrive_enabled.trim() != "0" {
++		Ok(true)
++	} else {
++		Ok(false)
++	}
+ }
 -
 -async fn regenerate_initramfs(initramfs_type: InitramfsType) -> anyhow::Result<()> {
 -    info!("detected initramfs type {initramfs_type:?}, regenerating");
@@ -171,12 +179,63 @@ diff -ruN '--exclude=*.orig' a/lact-daemon/src/system.rs b/lact-daemon/src/syste
  fn read_current_mask() -> anyhow::Result<u64> {
      let ppfeaturemask = fs::read_to_string(PP_FEATURE_MASK_PATH)?;
      let ppfeaturemask = ppfeaturemask
-diff -ruN '--exclude=*.orig' a/lact-gui/src/app/msg.rs b/lact-gui/src/app/msg.rs
---- a/lact-gui/src/app/msg.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-gui/src/app/msg.rs	2026-09-24 21:28:08.768170308 -0400
-@@ -28,11 +28,8 @@
-     DebugSnapshot,
+diff --git a/lact-gui/src/app.rs b/lact-gui/src/app.rs
+index c4620da..e613f34 100644
+--- a/lact-gui/src/app.rs
++++ b/lact-gui/src/app.rs
+@@ -257,16 +257,6 @@ impl AsyncComponent for AppModel {
+                                     pack_end = &model.page_navigation.widgets().header_stack.clone(),
+                                 },
+ 
+-                                add_top_bar = &adw::Banner {
+-                                    #[watch]
+-                                    set_revealed: model.system_info.amdgpu_overdrive_enabled == Some(false) && model.device_driver == "amdgpu",
+-                                    set_title: &fl!(I18N, "amd-oc-disabled"),
+-                                    set_use_markup: true,
+-                                    set_button_label: Some(&fl!(I18N, "enable-amd-oc")),
+-
+-                                    connect_button_clicked => AppMsg::ShowOverdriveDialog,
+-                                },
+-
+                                 add_top_bar = &adw::Banner {
+                                     set_title: &fl!(I18N, "reconnecting-to-daemon"),
+                                     add_binding: (&model.is_reconnecting, "revealed"),
+@@ -693,9 +683,6 @@ impl AppModel {
+             AppMsg::ShowAboutDialog => {
+                 self.about_dialog.emit(AboutDialogMsg::Show);
+             }
+-            AppMsg::ShowOverdriveDialog => {
+-                self.overdrive_dialog.emit(OverdriveDialogMsg::Show);
+-            }
+             AppMsg::ShowServiceSetupDialog => {
+                 let (manager_proxy, unit_proxy) = systemd::connect_unit_proxy().await?;
+ 
+@@ -857,18 +844,6 @@ impl AppModel {
+                     .await
+                     .context("Could not generate snapshot")?;
+             }
+-            AppMsg::EnableOverdrive => {
+-                self.overdrive_dialog.emit(OverdriveDialogMsg::Loading);
+-                let result = self.daemon_client.enable_overdrive().await;
+-                self.overdrive_dialog.emit(OverdriveDialogMsg::Loaded);
+-                result?;
+-            }
+-            AppMsg::DisableOverdrive => {
+-                self.overdrive_dialog.emit(OverdriveDialogMsg::Loading);
+-                let result = self.daemon_client.disable_overdrive().await;
+-                self.overdrive_dialog.emit(OverdriveDialogMsg::Loaded);
+-                result?;
+-            }
+             AppMsg::EnablePstateConfig => {
+                 root.present();
+                 self.info_dialog
+diff --git a/lact-gui/src/app/msg.rs b/lact-gui/src/app/msg.rs
+index 57373dc..e50ab89 100644
+--- a/lact-gui/src/app/msg.rs
++++ b/lact-gui/src/app/msg.rs
+@@ -30,11 +30,8 @@ pub enum AppMsg {
      ShowPreferencesDialog,
+     ExperimentalFeaturesChanged,
      ShowAboutDialog,
 -    ShowOverdriveDialog,
      ShowServiceSetupDialog,
@@ -185,11 +244,12 @@ diff -ruN '--exclude=*.orig' a/lact-gui/src/app/msg.rs b/lact-gui/src/app/msg.rs
 -    DisableOverdrive,
      ResetConfig,
      ResetConfigConfirmed,
-     FetchProcessList,
-diff -ruN '--exclude=*.orig' a/lact-gui/src/app/overdrive_dialog.rs b/lact-gui/src/app/overdrive_dialog.rs
---- a/lact-gui/src/app/overdrive_dialog.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-gui/src/app/overdrive_dialog.rs	2026-09-24 21:28:08.768190359 -0400
-@@ -111,28 +111,6 @@
+     EnablePstateConfig,
+diff --git a/lact-gui/src/app/overdrive_dialog.rs b/lact-gui/src/app/overdrive_dialog.rs
+index bcab23f..2b651df 100644
+--- a/lact-gui/src/app/overdrive_dialog.rs
++++ b/lact-gui/src/app/overdrive_dialog.rs
+@@ -111,28 +111,6 @@ impl relm4::Component for OverdriveDialog {
                      set_halign: gtk::Align::Fill,
                      set_margin_horizontal: 20,
                      set_margin_bottom: 20,
@@ -218,10 +278,11 @@ diff -ruN '--exclude=*.orig' a/lact-gui/src/app/overdrive_dialog.rs b/lact-gui/s
                  },
              },
          }
-diff -ruN '--exclude=*.orig' a/lact-gui/src/app/preferences_dialog.rs b/lact-gui/src/app/preferences_dialog.rs
---- a/lact-gui/src/app/preferences_dialog.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-gui/src/app/preferences_dialog.rs	2026-09-24 21:28:08.768213313 -0400
-@@ -168,13 +168,6 @@
+diff --git a/lact-gui/src/app/preferences_dialog.rs b/lact-gui/src/app/preferences_dialog.rs
+index 134f416..870d816 100644
+--- a/lact-gui/src/app/preferences_dialog.rs
++++ b/lact-gui/src/app/preferences_dialog.rs
+@@ -209,13 +209,6 @@ impl relm4::Component for PreferencesDialog {
                          add_suffix = &gtk::Image {
                              set_icon_name: Some("go-next-symbolic"),
                          },
@@ -235,59 +296,11 @@ diff -ruN '--exclude=*.orig' a/lact-gui/src/app/preferences_dialog.rs b/lact-gui
                      },
  
                      adw::ActionRow {
-diff -ruN '--exclude=*.orig' a/lact-gui/src/app.rs b/lact-gui/src/app.rs
---- a/lact-gui/src/app.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-gui/src/app.rs	2026-09-24 21:28:08.768103514 -0400
-@@ -269,16 +269,6 @@
-                                 },
- 
-                                 add_top_bar = &adw::Banner {
--                                    #[watch]
--                                    set_revealed: model.system_info.amdgpu_overdrive_enabled == Some(false) && model.device_driver == "amdgpu",
--                                    set_title: &fl!(I18N, "amd-oc-disabled"),
--                                    set_use_markup: true,
--                                    set_button_label: Some(&fl!(I18N, "enable-amd-oc")),
--
--                                    connect_button_clicked => AppMsg::ShowOverdriveDialog,
--                                },
--
--                                add_top_bar = &adw::Banner {
-                                     set_title: &fl!(I18N, "reconnecting-to-daemon"),
-                                     add_binding: (&model.is_reconnecting, "revealed"),
-                                 },
-@@ -662,9 +652,6 @@
-             AppMsg::ShowAboutDialog => {
-                 self.about_dialog.emit(AboutDialogMsg::Show);
-             }
--            AppMsg::ShowOverdriveDialog => {
--                self.overdrive_dialog.emit(OverdriveDialogMsg::Show);
--            }
-             AppMsg::ShowServiceSetupDialog => {
-                 let (manager_proxy, unit_proxy) = systemd::connect_unit_proxy().await?;
- 
-@@ -838,18 +825,6 @@
-                     .await
-                     .context("Could not generate snapshot")?;
-             }
--            AppMsg::EnableOverdrive => {
--                self.overdrive_dialog.emit(OverdriveDialogMsg::Loading);
--                let result = self.daemon_client.enable_overdrive().await;
--                self.overdrive_dialog.emit(OverdriveDialogMsg::Loaded);
--                result?;
--            }
--            AppMsg::DisableOverdrive => {
--                self.overdrive_dialog.emit(OverdriveDialogMsg::Loading);
--                let result = self.daemon_client.disable_overdrive().await;
--                self.overdrive_dialog.emit(OverdriveDialogMsg::Loaded);
--                result?;
--            }
-             AppMsg::ResetConfig => {
-                 self.info_dialog
-                     .emit(InfoDialogMsg::Show(Box::new(InfoDialogData {
-diff -ruN '--exclude=*.orig' a/lact-schema/src/request.rs b/lact-schema/src/request.rs
---- a/lact-schema/src/request.rs	2026-08-29 10:56:05.000000000 -0400
-+++ b/lact-schema/src/request.rs	2026-09-24 21:28:08.768244351 -0400
-@@ -124,8 +124,6 @@
+diff --git a/lact-schema/src/request.rs b/lact-schema/src/request.rs
+index fc3ca20..9636174 100644
+--- a/lact-schema/src/request.rs
++++ b/lact-schema/src/request.rs
+@@ -128,8 +128,6 @@ pub enum Request<'a> {
      ReattachGpu {
          id: &'a str,
      },

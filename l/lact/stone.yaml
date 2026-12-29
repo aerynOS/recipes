@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : lact
-version     : "0.10.1"
-release     : 5
+version     : "0.10.2"
+release     : 6
 homepage    : https://github.com/ilya-zlobintsev/LACT
 upstreams   :
-    - https://github.com/ilya-zlobintsev/LACT/archive/refs/tags/v0.10.1.tar.gz : cbbbd0336fb65ce539ea29d99fe2e38f7c82de08c07d26dfab355735a88d853c
+    - https://github.com/ilya-zlobintsev/LACT/archive/refs/tags/v0.10.2.tar.gz : 42f25c62e78d68437757c7e4df62e146abbaa5587fdfb92c8207cd9f43461f76
 summary     : Linux GPU Configuration Tool
 description : |
     Linux GPU Configuration Tool
@@ -27,7 +27,6 @@ rundeps     :
 setup       : |
     %patch %(pkgdir)/0001-Adapt-to-our-amdgpu-kernel-argument.patch
     %patch %(pkgdir)/863.patch
-    %patch %(pkgdir)/libdisplay-info-0.4.patch
 build       : |
     %make build-release
 install     : |
