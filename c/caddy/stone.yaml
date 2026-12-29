@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : caddy
+version     : "2.11.9"
+release     : 1
+homepage    : https://caddyserver.com/
+upstreams   :
+    - https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.9.tar.gz : fefbe1f72b7a7e244f348c20eba377bb1e6964f51594229d2f38c49eaa2aa9a4
+    - https://github.com/caddyserver/dist/archive/f94a1d2626835ff4157e85296fb8e4fa5500e0fb.tar.gz:
+        hash: 6eeb27d23ef74f09770a8c88f091b82e76dbe800049454f52f10872c8e9dd6ba
+        unpack: false
+        rename: caddy-dist.tar.gz
+summary     : Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
+description : |
+    Caddy is a powerful, open source web server with automatic HTTPS written in Go.
+license     : Apache-2.0
+networking  : true
+builddeps   :
+    - binary(go)
+rundeps     :
+    - ca-certificates
+setup       : |
+    %patch %(pkgdir)/0001-Add-Cloudflare-DNS-provider-module.patch
+
+    %go_mod
+build       : |
+    export CGO_CFLAGS="${CFLAGS}"
+    export CGO_CXXFLAGS="${CXXFLAGS}"
+    export CGO_LDFLAGS="${LDFLAGS}"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+
+    go build -v \
+        -ldflags "-compressdwarf=false -linkmode=external -X github.com/caddyserver/caddy/v2.CustomVersion=v%(version)" \
+        -o caddy \
+        ./cmd/caddy
+
+    mkdir completions
+    ./caddy completion bash > completions/caddy.bash
+    ./caddy completion zsh > completions/caddy.zsh
+    ./caddy completion fish > completions/caddy.fish
+
+    ./caddy manpage --directory manpages
+install     : |
+    %install_bin caddy
+
+    %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
+    %install_file completions/caddy.bash %(installroot)%(bashcompletionsdir)/caddy
+    %install_file completions/caddy.zsh %(installroot)%(zshcompletionsdir)/_caddy
+    %install_file completions/caddy.fish %(installroot)%(fishcompletionsdir)/caddy.fish
+    %install_file manpages/* -t %(installroot)%(mandir)/man8/
+
+    mkdir -p dist
+    bsdtar-static -xf %(sourcedir)/caddy-dist.tar.gz --strip-components=1 -C dist
+    %install_file dist/init/caddy.service -t %(installroot)%(libdir)/systemd/system/
+    %install_file dist/init/caddy-api.service -t %(installroot)%(libdir)/systemd/system/
+    %install_file dist/config/Caddyfile %(installroot)%(datadir)/defaults/caddy/Caddyfile
+    %install_file dist/welcome/index.html -t %(installroot)%(datadir)/caddy/
+
+    %sysusers "# Caddy web server"
+    %sysusers "g caddy - -"
+    %sysusers 'u caddy - "Caddy web server" /var/lib/caddy /sbin/nologin'
+
+    %tmpfiles "d /var/lib/caddy 0700 caddy caddy -"
+    %tmpfiles "d /etc/caddy 0755 root root -"
+    %tmpfiles "C /etc/caddy/Caddyfile 0644 root root - /usr/share/defaults/caddy/Caddyfile"
+check       : |
+    ./caddy version | grep -qx "v%(version)"
+    ./caddy list-modules | grep -qx "dns.providers.cloudflare"

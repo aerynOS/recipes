@@ -1,0 +1,71 @@
+From d8a397fa41ecf7e7d1b3bcd7b0e0027bbc1364b5 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Sat, 19 Dec 2026 00:00:00 -0600
+Subject: [PATCH] Add Cloudflare DNS provider module
+
+Bundle the caddy-dns/cloudflare provider so Caddy can solve ACME DNS-01
+challenges through Cloudflare.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-19
+---
+ cmd/caddy/main.go | 1 +
+ go.mod            | 2 ++
+ go.sum            | 4 ++++
+ 3 files changed, 7 insertions(+)
+
+diff --git a/cmd/caddy/main.go b/cmd/caddy/main.go
+index 5002605..885e23d 100644
+--- a/cmd/caddy/main.go
++++ b/cmd/caddy/main.go
+@@ -34,6 +34,7 @@ import (
+ 	caddycmd "github.com/caddyserver/caddy/v2/cmd"
+ 
+ 	// plug in Caddy modules here
++	_ "github.com/caddy-dns/cloudflare"
+ 	_ "github.com/caddyserver/caddy/v2/modules/standard"
+ )
+ 
+diff --git a/go.mod b/go.mod
+index 0673617..1699de3 100644
+--- a/go.mod
++++ b/go.mod
+@@ -10,6 +10,7 @@ require (
+ 	github.com/Masterminds/sprig/v3 v3.3.0
+ 	github.com/alecthomas/chroma/v2 v2.27.0
+ 	github.com/aryann/difflib v0.0.0-20210328193216-ff5ff6dc229b
++	github.com/caddy-dns/cloudflare v0.2.4
+ 	github.com/caddyserver/certmagic v0.25.6
+ 	github.com/caddyserver/zerossl v0.1.6
+ 	github.com/cloudflare/circl v1.6.5
+@@ -78,6 +79,7 @@ require (
+ 	github.com/jackc/pgx/v5 v5.11.0 // indirect
+ 	github.com/jackc/puddle/v2 v2.2.2 // indirect
+ 	github.com/kylelemons/godebug v1.1.0 // indirect
++	github.com/libdns/cloudflare v0.2.2 // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+ 	github.com/nlnwa/whatwg-url v0.6.2 // indirect
+ 	github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58 // indirect
+diff --git a/go.sum b/go.sum
+index 932e52b..ffbbf53 100644
+--- a/go.sum
++++ b/go.sum
+@@ -90,6 +90,8 @@ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6r
+ github.com/bits-and-blooms/bitset v1.20.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+ github.com/bits-and-blooms/bitset v1.25.0 h1:0Ro0qF4abCkM6SqWPVj29sFhAbMPAZpaDD7xhJ10beM=
+ github.com/bits-and-blooms/bitset v1.25.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
++github.com/caddy-dns/cloudflare v0.2.4 h1:h51SY6+JeevBcPtQ6xZxGRakYzbGiOXeJCFowQj/bGg=
++github.com/caddy-dns/cloudflare v0.2.4/go.mod h1:Rge8GoKEa65RIUd1GQ9DmOmnjD9FMztz5yiaKvf351E=
+ github.com/caddyserver/certmagic v0.25.6 h1:vHMtFSLKTa6kuZz6w0SnRMpQ388tSkww8ye355BgAM4=
+ github.com/caddyserver/certmagic v0.25.6/go.mod h1:xq6cRNimqW+Tv91XNc5lNHs2XYTsLhQhYiH01H4AySs=
+ github.com/caddyserver/zerossl v0.1.6 h1:1yrhTx5DWi43wOJPQ+Y4mVl++EPmSqqT/4REW//lsas=
+@@ -235,6 +237,8 @@ github.com/letsencrypt/challtestsrv v1.4.2 h1:0ON3ldMhZyWlfVNYYpFuWRTmZNnyfiL9Hh
+ github.com/letsencrypt/challtestsrv v1.4.2/go.mod h1:GhqMqcSoeGpYd5zX5TgwA6er/1MbWzx/o7yuuVya+Wk=
+ github.com/letsencrypt/pebble/v2 v2.10.1 h1:oKHx3lgN4e5Nno2LKTMrVx+b+NkDptkO9aDireiBDGE=
+ github.com/letsencrypt/pebble/v2 v2.10.1/go.mod h1:KtYhQ4YTjT5MtoCZ6RTCXlbrrz6cKyXROCuTpIUDJFY=
++github.com/libdns/cloudflare v0.2.2 h1:XWHv+C1dDcApqazlh08Q6pjytYLgR2a+Y3xrXFu0vsI=
++github.com/libdns/cloudflare v0.2.2/go.mod h1:w9uTmRCDlAoafAsTPnn2nJ0XHK/eaUMh86DUk8BWi60=
+ github.com/libdns/libdns v1.1.1 h1:wPrHrXILoSHKWJKGd0EiAVmiJbFShguILTg9leS/P/U=
+ github.com/libdns/libdns v1.1.1/go.mod h1:4Bj9+5CQiNMVGf87wjX4CY3HQJypUHRuLvlsfsZqLWQ=
+ github.com/magiconair/properties v1.8.0/go.mod h1:PppfXfuXeibc/6YijjN8zIbojt8czPbwD3XqdrwzmxQ=
