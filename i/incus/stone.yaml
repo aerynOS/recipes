@@ -3,7 +3,7 @@
 
 name        : incus
 version     : "7.8"
-release     : 1
+release     : 2
 homepage    : https://linuxcontainers.org/incus/
 upstreams   :
     - https://linuxcontainers.org/downloads/incus/incus-7.8.tar.xz : 522c22e0e8372d0a1c52cc7cdb81af552747582661f5a0cbb4375b97a35c527c
@@ -34,6 +34,7 @@ rundeps     :
     # Optional: VM support
     # - binary(qemu-system-x86_64)
     # - edk2-ovmf
+    # - swtpm
     # Optional: OCI support
     # - binary(skopeo)
     # - binary(umoci)
@@ -44,6 +45,9 @@ rundeps     :
 tuning      :
     # Vendored build; -mod=readonly would skip vendor/ and need the network.
     - golang-modflags: false
+setup       : |
+    # fix OVMF_VARS.4m.fd not find
+    %patch %(pkgdir)/0001-incusd-patch-edk2-secboot-files-name.patch
 build       : |
     mkdir -p bin man
     export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
