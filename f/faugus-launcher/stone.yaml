@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 aerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : faugus-launcher
-version     : "2.7.2"
-release     : 34
+version     : "2.7.4"
+release     : 35
 homepage    : https://github.com/Faugus/faugus-launcher
 upstreams   :
-    - https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.7.2.tar.gz : 90a52c1c8bd39937842e992e82bb0f8cec2501d65ea97d9fff0189c0865610a2
+    - https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.7.4.tar.gz : 292691408b8a1aed385e81d50f0811e16d338589ca5561e42a2a6e2c15374e4d
 summary     : A simple and lightweight app for running Windows games using UMU-Launcher
 description : |
     A simple and lightweight app for running Windows games using UMU-Launcher
