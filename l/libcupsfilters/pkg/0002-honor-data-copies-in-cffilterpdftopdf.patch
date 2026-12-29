@@ -1,0 +1,26 @@
+From: Tolga
+Subject: [PATCH] pdftopdf: honor data->copies unless the printer does the copies
+
+---
+ cupsfilters/pdftopdf.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/cupsfilters/pdftopdf.c b/cupsfilters/pdftopdf.c
+index 8945003..f5397f4 100644
+--- a/cupsfilters/pdftopdf.c
++++ b/cupsfilters/pdftopdf.c
+@@ -2777,6 +2777,14 @@ cfFilterPDFToPDF(int inputfd,
+ 
+   filter_options = cfFilterOptionsCreate(data->num_options, data->options);
+ 
++  // cups gives the copies in argv[4] and strips them from the options.
++  // pdf printers do the copies themselves, skip them or it prints n x n
++  if (data->copies > 1 && filter_options->copies <= 1 &&
++      !(data->final_content_type &&
++        (strcasestr(data->final_content_type, "/pdf") ||
++         strcasestr(data->final_content_type, "/vnd.cups-pdf"))))
++    filter_options->copies = data->copies;
++
+   char temp_filename[] = "/tmp/tempfileXXXXXX";
+   int temp_fd = mkstemp(temp_filename);
+   if (temp_fd == -1)
