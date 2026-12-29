@@ -88,6 +88,6 @@
 		}
 	},
 	"source-name": "rsync",
-	"source-release": "11",
-	"source-version": "3.5.2"
+	"source-release": "12",
+	"source-version": "3.5.3"
 }
