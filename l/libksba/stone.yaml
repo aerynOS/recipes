@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libksba
-version     : "1.9.2"
-release     : 9
+version     : "1.9.3"
+release     : 10
 homepage    : https://gnupg.org/software/libksba
 upstreams   :
-    - https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2 : c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122
+    - https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.3.tar.bz2 : 56738cd7b2cf8f614dd3e6da5d54108b94c554d902054426ed479b92986c7217
 summary     : Makes working with X.509 certificates, CMS data and related objects more easy
 description : |
     %(name) is a library to make the tasks of working with X.509 certificates, CMS data and related objects more easy. It provides a highlevel interface to the implemented protocols and presents the data in a consistent way. There is no more need to worry about all the nasty details of the protocols.
