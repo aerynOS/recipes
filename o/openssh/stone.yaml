@@ -3,7 +3,7 @@
 
 name        : openssh
 version     : "10.7p2"
-release     : 32
+release     : 33
 homepage    : https://www.openssh.com/
 upstreams   :
     - https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz: 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
