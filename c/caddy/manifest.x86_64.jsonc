@@ -3,9 +3,6 @@
 	"manifest-version": "0.2",
 	"packages": {
 		"caddy": {
-			"build-depends": [
-				"binary(go)"
-			],
 			"depends": [
 				"ca-certificates",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
@@ -58,6 +55,6 @@
 		}
 	},
 	"source-name": "caddy",
-	"source-release": "1",
+	"source-release": "2",
 	"source-version": "2.11.9"
 }
