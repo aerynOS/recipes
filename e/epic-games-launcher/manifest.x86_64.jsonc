@@ -1,0 +1,58 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"epic-games-launcher": {
+			"build-depends": [
+				"binary(bsdtar-static)",
+				"binary(tar)"
+			],
+			"depends": [
+				"interpreter(/lib64/ld-linux-x86-64.so.2(x86_64))",
+				"soname(ld-linux-x86-64.so.2(x86_64))",
+				"soname(libX11.so.6(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcairo.so.2(x86_64))",
+				"soname(libdbus-1.so.3(x86_64))",
+				"soname(libdl.so.2(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libgdk-3.so.0(x86_64))",
+				"soname(libgdk_pixbuf-2.0.so.0(x86_64))",
+				"soname(libgio-2.0.so.0(x86_64))",
+				"soname(libglib-2.0.so.0(x86_64))",
+				"soname(libgobject-2.0.so.0(x86_64))",
+				"soname(libgtk-3.so.0(x86_64))",
+				"soname(libjavascriptcoregtk-4.1.so.0(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libpthread.so.0(x86_64))",
+				"soname(librt.so.1(x86_64))",
+				"soname(libsoup-3.0.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libwebkit2gtk-4.1.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/epic-games-launcher",
+				"/usr/lib/epic_games_launcher/bin/EpicGamesLauncher",
+				"/usr/lib/epic_games_launcher/lib/epic-games-launcher/libEOSSDK-Linux-Shipping.so",
+				"/usr/lib/epic_games_launcher/lib/epic-games-launcher/resources/ThirdPartyNotices.txt",
+				"/usr/lib/epic_games_launcher/share/applications/epic-games-launcher.desktop",
+				"/usr/lib/epic_games_launcher/share/doc/epic-games-launcher/README.Debian",
+				"/usr/lib/epic_games_launcher/share/icons/hicolor/128x128/apps/EpicGamesLauncher.png",
+				"/usr/lib/epic_games_launcher/share/icons/hicolor/256x256/apps/EpicGamesLauncher.png",
+				"/usr/lib/epic_games_launcher/share/icons/hicolor/32x32/apps/EpicGamesLauncher.png",
+				"/usr/share/applications/epic-games-launcher.desktop",
+				"/usr/share/icons/hicolor/128x128/apps/epic-games-launcher.png",
+				"/usr/share/icons/hicolor/256x256/apps/epic-games-launcher.png",
+				"/usr/share/icons/hicolor/32x32/apps/epic-games-launcher.png"
+			],
+			"name": "epic-games-launcher",
+			"provides": [
+				"binary(epic-games-launcher)",
+				"soname(epic_games_launcher/lib/epic-games-launcher/libEOSSDK-Linux-Shipping.so(x86_64))"
+			]
+		}
+	},
+	"source-name": "epic-games-launcher",
+	"source-release": "1",
+	"source-version": "0.139.0"
+}

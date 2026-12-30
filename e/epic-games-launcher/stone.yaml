@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : epic-games-launcher
+version     : "0.139.0"
+release     : 1
+homepage    : https://launcher.epicgames.com/
+upstreams   :
+    - https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb :
+        hash: f69906bb4bbad3301e877dbc159e3f0b07d5d12bc5791573b4d997c7da81c973
+        rename: epic_games_launcher.deb
+summary     : UPDATE SUMMARY
+description : |
+    UPDATE DESCRIPTION
+license     : UPDATE LICENSE
+builddeps  :
+    - binary(bsdtar-static)
+    - binary(tar)
+setup       : |
+    ar xf %(sourcedir)/epic_games_launcher.deb
+    bsdtar-static xf data.tar.*
+install     : |
+    _epic_games_root=%(libdir)/epic_games_launcher
+    _epic_games_install=%(installroot)/$_epic_games_root
+
+    %install_dir $_epic_games_install
+    cp -R usr/* $_epic_games_install
+
+    %install_file %(pkgdir)/epic-games-launcher.desktop -t %(installroot)%(datadir)/applications
+
+    %install_dir %(installroot)%(bindir)
+    ln -svf $_epic_games_root/bin/EpicGamesLauncher %(installroot)%(bindir)/epic-games-launcher
+
+    for i in 32 128 256; do
+        %install_file usr/share/icons/hicolor/${i}x${i}/apps/EpicGamesLauncher.png %(installroot)%(datadir)/icons/hicolor/${i}x${i}/apps/epic-games-launcher.png
+    done
