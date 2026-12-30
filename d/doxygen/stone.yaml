@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2025 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : doxygen
-version     : "1.18.0"
-release     : 16
+version     : "1.19.0"
+release     : 17
 homepage    :  https://www.doxygen.org/
 upstreams   :
-    - https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.src.tar.gz : a1deed70a6785bbec95a2b2a9e419dc7f7b223a9d74a8644ae611c8e2dcdd354
+    - https://github.com/doxygen/doxygen/releases/download/Release_1_19_0/doxygen-1.19.0.src.tar.gz : cc251f5cb22e567494d4438d4974fed676b89233bcbd1bcedc75fd5aff2a7f21
 summary     : The de-facto standard tool for generating documentation from annotated C++ sources
 description : |
     The de-facto standard tool for generating documentation from annotated C++ sources
