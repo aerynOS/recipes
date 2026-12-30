@@ -1160,7 +1160,7 @@
 				"/usr/lib/firmware/amd/amd_sev_fam19h_model1xh.sbin.zst",
 				"/usr/lib/firmware/amd/amd_sev_fam19h_modelaxh.sbin.zst",
 				"/usr/lib/firmware/amd/amd_sev_fam1ah_model0xh.sbin.zst",
-				"/usr/lib/firmware/amd_sev_fam1ah_model1xh.sbin.zst",
+				"/usr/lib/firmware/amd/amd_sev_fam1ah_model1xh.sbin.zst",
 				"/usr/lib/firmware/amdtee/64ad1cf5-14ea-8947-b6ae89ec7a1b8b94.bin.zst",
 				"/usr/lib/firmware/amdtee/773bd96f-b83f-4d52-b12dc529b13d8543.bin.zst",
 				"/usr/lib/firmware/amdtee/amd_pmf_v3.bin.zst",
@@ -7917,6 +7917,6 @@
 		}
 	},
 	"source-name": "linux-firmware",
-	"source-release": "51",
+	"source-release": "52",
 	"source-version": "20261224"
 }
