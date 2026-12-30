@@ -49,8 +49,10 @@
 				"/usr/share/locale/eu/LC_MESSAGES/gitte.mo",
 				"/usr/share/locale/fi/LC_MESSAGES/gitte.mo",
 				"/usr/share/locale/kw/LC_MESSAGES/gitte.mo",
+				"/usr/share/locale/pt_BR/LC_MESSAGES/gitte.mo",
 				"/usr/share/locale/sl/LC_MESSAGES/gitte.mo",
 				"/usr/share/locale/sr/LC_MESSAGES/gitte.mo",
+				"/usr/share/locale/sv/LC_MESSAGES/gitte.mo",
 				"/usr/share/locale/uk/LC_MESSAGES/gitte.mo",
 				"/usr/share/locale/zh_CN/LC_MESSAGES/gitte.mo",
 				"/usr/share/metainfo/de.wwwtech.gitte.metainfo.xml"
@@ -62,6 +64,6 @@
 		}
 	},
 	"source-name": "gitte",
-	"source-release": "4",
-	"source-version": "0.11.1"
+	"source-release": "5",
+	"source-version": "0.12.0"
 }

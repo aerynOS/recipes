@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gitte
-version     : "0.11.1"
-release     : 4
+version     : "0.12.0"
+release     : 5
 homepage    : https://codeberg.org/ckruse/Gitte
 upstreams   :
-    - https://codeberg.org/ckruse/Gitte/archive/0.11.1.tar.gz : 3307fe1e432c42d7667b306e678b8145622164e0edf5c0fd4205a95e7674f4ff
+    - https://codeberg.org/ckruse/Gitte/archive/0.12.0.tar.gz : 99d83d5e76c9a2d9abbf9add39b69b486c9ed90b1b72b20c10594bbb61f5028c
 summary     : A GTK4/libadwaita Git client for the GNOME desktop, written in Rust with Relm4.
 description : |
     A GTK4/libadwaita Git client for the GNOME desktop, written in Rust. It is heavily inspired by Git Tower and Magit. The name Gitte is a play on words. It is the diminutive form of the German female first name Brigitte and is pronounced "Git-ty" in English (with a hard G like in GIF).
