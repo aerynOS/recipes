@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : dux-qt-runtime
-version     : "0.4.92"
-release     : 10
+version     : "0.4.93"
+release     : 11
 homepage    : https://github.com/duxlabs-dev/dux-qt-runtime
 upstreams   :
-    - https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v0.4.92.tar.gz : 2324a97b832ecb0343845f469f706534777d4cec9f59d7ce79b92da342acd244
+    - https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v0.4.93.tar.gz : 8547d3197587884f63937b97f9dccd2ba5293ff4f745ee110d722b17e3ba236b
 summary     : Quickshell QML runtime as a shared library with a C entry point
 description : |
     Quickshell QML runtime, built as libdux-qt-runtime.so. Exposes the quickshell
