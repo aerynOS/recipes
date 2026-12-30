@@ -32,7 +32,9 @@
 				"soname(libm.so.6(x86_64))",
 				"soname(libopenxr_loader.so.1(x86_64))",
 				"soname(libpipewire-0.3.so.0(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
 				"soname(libudev.so.1(x86_64))",
+				"soname(libvulkan.so.1(x86_64))",
 				"soname(libxkbcommon.so.0(x86_64))"
 			],
 			"files": [
