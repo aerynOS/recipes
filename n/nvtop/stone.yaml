@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : nvtop
-version     : "4.0.0"
-release     : 1
+version     : "4.1.0"
+release     : 2
 homepage    : https://github.com/Syllo/nvtop
 upstreams   :
-    - https://github.com/Syllo/nvtop/archive/refs/tags/4.0.0.tar.gz : 768d0f8f0d60c01cff8bdc78d5913f3be2e0fb0ecaa65aab7386307d8def3bff
+    - https://github.com/Syllo/nvtop/archive/refs/tags/4.1.0.tar.gz : 22e935192aefc14bac6ddd7ab618fa0a91e99bb7d87071a55983d417cf977a14
 summary     : A simple GPU status monitoring tool
 description : |
     NVTOP stands for Neat Videocard TOP, a GPU and accelerator task monitor with an
@@ -23,11 +23,10 @@ setup       : |
         -DAMDGPU_SUPPORT=ON \
         -DINTEL_SUPPORT=ON \
         -DQUALCOMM_CLOUD_AI_SUPPORT=OFF \
-        -DBUILD_TESTING=OFF
+        -DBUILD_TESTING=ON
 build       : |
     %cmake_build
 install     : |
     %cmake_install
-# check:        |
-    # Waiting for tests to be resolved. https://github.com/Syllo/nvtop/issues/603
-#     %cmake_test
+check:        |
+    %cmake_test
