@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : monado
-version     : "25.1.0~git.07c0fe1"
-release     : 7
+version     : "25.1.0~git.1e59add"
+release     : 8
 homepage    : https://monado.dev/
 upstreams   :
-    - git|https://gitlab.freedesktop.org/monado/monado.git : 07c0fe1c9091352cccd71e3f4e9301ec6ab3cc52
+    - git|https://gitlab.freedesktop.org/monado/monado.git : 1e59add5fa432dfcdb59fc06ae437e2cc11c65fc
 summary     : The open source XR runtime
 description : |
     Monado is an open source XR runtime delivering immersive experiences such as VR and AR on mobile, PC/desktop,
@@ -16,8 +16,8 @@ description : |
     "Monado" has no specific meaning and is just a name.
 license     : BSL-1.0
 builddeps   :
-    - binary(doxygen)
     - binary(glslangValidator)
+    - binary(python3)
     - pkgconfig(bluez)
     - pkgconfig(dbus-1)
     - pkgconfig(egl)
@@ -33,7 +33,6 @@ builddeps   :
     - pkgconfig(libjpeg)
     - pkgconfig(libusb-1.0)
     - pkgconfig(opencv5)
-    - pkgconfig(python3)
     - pkgconfig(sdl2)
     - pkgconfig(udev)
     - pkgconfig(vulkan)
@@ -45,19 +44,20 @@ builddeps   :
     - pkgconfig(xcb)
     - pkgconfig(xrandr)
     - pkgconfig(zlib)
+    # - Ceres # constellation tracking dependency # Enables support for Playstation VR 1 + Oculus Rift (DK2/CV1)
+    # - LeapSDK
+    # - LeapV2
+    # - ONNXRuntime # Hand tracking dependency
     # - OpenHMD
+    # - OpenVR # alternative to xrizer one day?
+    # - Percetto
+    # - depthai
+    # - libuvc # Oculus Rift (DK2/CV1)
     # - realsense2
     # - rerun_sdk
-    # - depthai
-    # - LeapV2
-    # - LeapSDK
-    # - ONNXRuntime
-    # - Ceres
-    # - Percetto
-    # - libuvc
     # - survive
-    # - OpenVR
 rundeps     :
+    # - monado-basalt # Needed for SLAM tracking
     - xr-hardware
 setup       : |
     %cmake
