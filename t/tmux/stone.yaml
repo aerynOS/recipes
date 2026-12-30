@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tmux
-version     : "3.8a"
-release     : 12
+version     : "3.8b"
+release     : 13
 homepage    : https://tmux.app/
 upstreams   :
-    - https://github.com/tmux/tmux/archive/refs/tags/3.8a.tar.gz : 89f808374732b8459d2adc03256c7020a8130c168c69d4fa22a57ce63442f8ad
+    - https://github.com/tmux/tmux/archive/refs/tags/3.8b.tar.gz : 5a9ca193a76bb48cbd37266b2d3d6b34046cd87b577a7125a4a20bb325d6aebc
 summary     : Terminal multiplexer
 description : |
     tmux enables a number of terminals to be created, accessed, and controlled from a single screen. tmux may be detached from a screen and continue running in the background, then later reattached.
