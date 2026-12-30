@@ -3,7 +3,7 @@
 
 name        : linux-firmware
 version     : "20261224"
-release     : 51
+release     : 52
 homepage    : https://kernel.org
 upstreams   :
     - git|https://gitlab.com/kernel-firmware/linux-firmware.git : 6569e83cfaab540272bc7ae4a28957a00e9f8d1a
@@ -22,10 +22,21 @@ builddeps   :
     - binary(which)
 setup       : |
     _reverts=(
+      # Revert ath11k firmware
+      # https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1485
+      d2f64dafe28f275d763e086463968ca9ee4b05c7
+    )
+    _backports=(
+      # Fix AMD SEV firmware link
+      fa4e92964104ab289a7af90bf4892b2cd6d708f6
     )
     for c in "${_reverts[@]}"; do
         echo Reverting $(git log --oneline -1 "${c}")
         git revert -n "${c}"
+    done
+    for c in "${_backports[@]}"; do
+        echo Backporting $(git log --oneline -1 "${c}")
+        git cherry-pick -n "${c}"
     done
 install     : |
     make install-zst FIRMWAREDIR=/usr/lib/firmware DESTDIR=%(installroot)
