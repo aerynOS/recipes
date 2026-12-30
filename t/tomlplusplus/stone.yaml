@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : tomlplusplus
-version     : "3.5.2"
-release     : 4
+version     : "3.5.3"
+release     : 5
 upstreams   :
-    - https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.2.tar.gz : d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17
+    - https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.3.tar.gz : 0ba539d97d351fb66484f8331ba5225706d4ec7060dfa544738efa2846675919
 homepage    : https://marzer.github.io/tomlplusplus
 license     : MIT
 summary     : TOML config file parser and serializer library
