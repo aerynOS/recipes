@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pkgconf
-version     : "3.0.11"
-release     : 19
+version     : "3.0.12"
+release     : 20
 summary     : Package compiler and linker metadata toolkit
 license     : ISC
 homepage    : https://gitea.treehouse.systems/ariadne/pkgconf
 description : |
     Package compiler and linker metadata toolkit
 upstreams   :
-    - https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.gz: a3d4173954eeab43ccc9f48f2fff1dd73ea0303972587ca6d9201f0b4fa6f4ee
+    - https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.gz: 105ce863cbd4a9ae5f7f86360e768b2df448b04e7574a4f3d4c257b73c0fad59
 setup       : |
     %meson
 build       : |
