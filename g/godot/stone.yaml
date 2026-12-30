@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : godot
-version     : "4.7.2"
-release     : 16
+version     : "4.8"
+release     : 17
 homepage    : https://godotengine.org
 upstreams   :
-    - https://github.com/godotengine/godot/archive/refs/tags/4.7.2-stable.tar.gz: e954996374cbd1cb5d72e0e3781cc537408e6ce73b010b12c6c2f308a820690a
+    - https://github.com/godotengine/godot/archive/refs/tags/4.8-stable.tar.gz: 74132e9628bb6ca0875109f10db5ac919b7e458b35d532f09e26a3194146021d
 summary     : Godot Engine – Multi-platform 2D and 3D game engine
 description : |
     Godot Engine is a feature-packed, cross-platform game engine to create 2D and 3D games from a unified interface.
