@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libjuice
-version     : "1.7.6"
-release     : 4
+version     : "1.7.7"
+release     : 5
 homepage    : https://github.com/paullouisageneau/libjuice
 upstreams   :
-    - https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.6.tar.gz : eeff67ebd5c163e219d93dc1957ec0c60bf9d9e3df5fcf4e7560fdd71d4db062
+    - https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.7.tar.gz : dd14e73b6d308d9101e56c5cea7444f8b002621a28465faa5c14d09ae0c4351a
 summary     : JUICE is a UDP Interactive Connectivity Establishment library
 description : |
     libjuice (JUICE is a UDP Interactive Connectivity Establishment library) allows to open bidirectionnal User Datagram Protocol (UDP) streams with Network Address Translator (NAT) traversal.
