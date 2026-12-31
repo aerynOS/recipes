@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : easyeffects
-version     : "8.3.3"
-release     : 38
+version     : "8.4.0"
+release     : 39
 homepage    : https://wwmm.github.io/easyeffects/
 upstreams   :
-    - https://github.com/wwmm/easyeffects/archive/refs/tags/v8.3.3.tar.gz : 51df28f150d568e6e58886ae3e222dce5f33e8f26bbba95231011747a153407c
+    - https://github.com/wwmm/easyeffects/archive/refs/tags/v8.4.0.tar.gz : 453ae4c29f324fb779dca2a78ad7e717fda264ff6aa9aa5ccfe866c28d798b11
 summary     : Audio effects for PipeWire applications
 description : |
     Limiter, compressor, convolver, equalizer and auto volume and many other plugins for PipeWire applications
