@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : pcsclite
-version     : "2.5.5"
-release     : 13
+version     : "2.5.6"
+release     : 14
 homepage    : https://pcsclite.apdu.fr
 upstreams   :
-    - https://github.com/LudovicRousseau/PCSC/archive/refs/tags/2.5.5.tar.gz : c204c6e15ec4fbf2b65068cc854956d2a40d6f0ee1fda45ed2576d3020304945
+    - https://github.com/LudovicRousseau/PCSC/archive/refs/tags/2.5.6.tar.gz : ccbe68fc345f1cc5d2565d1db9e85f1901e31f05885320c14db8bb54d254e0dc
 summary     : PC/SC implementation
 description : |
     PC/SC implementation
