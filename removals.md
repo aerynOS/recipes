@@ -338,3 +338,7 @@ NB: Each entry *must* contain all sub-packages created by the package!
 - phonon-qt6-devel
 - phonon-backend-mpv-dbginfo
 - phonon-backend-mpv-qt6
+
+### Renamed to mitsuki-launcher
+- omikuji-launcher
+- omikuji-launcher-dbginfo

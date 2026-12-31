@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : omikuji-launcher
+version     : "0.27.1"
+release     : 13
+homepage    : https://github.com/omikuji-launcher/omikuji
+summary     : Replaced by mitsuki-launcher
+description : Replaced by mitsuki-launcher
+license     : GPL-3.0-or-later
+rundeps:
+    - mitsuki-launcher
+install     : |
+    %install_dir %(installroot)%(docdir)/omikuji-launcher
+    echo "DEPRECATED" > %(installroot)%(docdir)/omikuji-launcher/README
