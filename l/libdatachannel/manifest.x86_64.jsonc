@@ -24,7 +24,7 @@
 			],
 			"files": [
 				"/usr/lib/libdatachannel.so.0.25",
-				"/usr/lib/libdatachannel.so.0.25.0"
+				"/usr/lib/libdatachannel.so.0.25.1"
 			],
 			"name": "libdatachannel",
 			"provides": [
@@ -102,6 +102,6 @@
 		}
 	},
 	"source-name": "libdatachannel",
-	"source-release": "4",
-	"source-version": "0.25.0"
+	"source-release": "5",
+	"source-version": "0.25.1"
 }

@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : libdatachannel
-version     : "0.25.0"
-release     : 4
+version     : "0.25.1"
+release     : 5
 homepage    : https://github.com/paullouisageneau/libdatachannel
 upstreams   :
-    - https://github.com/paullouisageneau/libdatachannel/archive/refs/tags/v0.25.0.tar.gz : 319a49bce81255bbac4ee28d1e3a8e12b1466030705319de4a4ed566541dc34a
+    - https://github.com/paullouisageneau/libdatachannel/archive/refs/tags/v0.25.1.tar.gz : 52098c08ed791ccc7b9420dc6af7e3c1f179b4200337a4f690434ff398780d3d
 summary     : C/C++ WebRTC network library featuring Data Channels, Media Transport, and WebSockets
 description : |
     libdatachannel is a standalone implementation of WebRTC Data Channels, WebRTC Media Transport, and WebSockets in C++ with C bindings for multiple platforms, including GNU/Linux, Android, FreeBSD, Apple macOS, iOS, and Microsoft Windows. WebRTC is a W3C and IETF standard enabling real-time peer-to-peer data and media exchange between two devices.
