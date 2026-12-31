@@ -1,0 +1,11 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=Mitsuki
+Comment=Mitsuki Session
+Exec=gamescope -- mitsuki console
+Type=Application
+DesktopNames=gamescope
+Icon=
+Path=
+Terminal=false
+StartupNotify=false
