@@ -1,0 +1,18 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"omikuji-launcher": {
+			"depends": [
+				"mitsuki-launcher"
+			],
+			"files": [
+				"/usr/share/doc/omikuji-launcher/README"
+			],
+			"name": "omikuji-launcher"
+		}
+	},
+	"source-name": "omikuji-launcher",
+	"source-release": "13",
+	"source-version": "0.27.1"
+}

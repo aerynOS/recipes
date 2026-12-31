@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: 392950
-  rss: https://github.com/omikuji-launcher/omikuji/tags.atom
+  id: ~
+  rss: ~
 security:
   cpe: ~  # No CPE found, last checked (2026-10-23)
