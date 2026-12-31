@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : hugo
-version     : "0.173.1"
-release     : 27
+version     : "0.174.0"
+release     : 28
 homepage    : https://gohugo.io/
 upstreams   :
-    - https://github.com/gohugoio/hugo/archive/refs/tags/v0.173.1.tar.gz : 24622a8315d0d328ce27656cfa542e7afadb33e9d268230e111d3a1cbf1fae59
+    - https://github.com/gohugoio/hugo/archive/refs/tags/v0.174.0.tar.gz : 9f1c0147d830f005344edffde773c983598157ab1c7864865449f4eb9f67f5d9
 summary     : Fast and flexible static site generator written in Go
 description : |
     Hugo is a fast and flexible static site generator written in Go
