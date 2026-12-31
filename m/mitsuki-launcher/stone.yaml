@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : mitsuki-launcher
+version     : "0.28.0"
+release     : 1
+homepage    : https://github.com/mitsuki-launcher/mitsuki
+upstreams   :
+    - https://github.com/mitsuki-launcher/mitsuki/archive/refs/tags/v0.28.0.tar.gz : 75061661c88a711b096967f4ac61d078ad32e6ce8bc075313e91a5f51644537c
+summary     : A Qt/QML based games and apps launcher for Linux
+description : |
+    A Qt/QML based games and apps launcher for Linux with wine/flatpak/native runners, Epic Games (Legendary), GOG (gogdl) and Gacha stores.
+license     : GPL-3.0-or-later
+networking  : true
+builddeps   :
+    - binary(protoc)
+    - cmake(Qt6GuiPrivate)
+    - cmake(Qt6Qml)
+    - cmake(Qt6ShaderTools)
+    - cmake(Qt6Svg)
+    - cmake(Qt6Tools)
+    - pkgconfig(libudev)
+    - pkgconfig(openssl)
+rundeps     :
+    - qt6-imageformats
+    - qt6-multimedia
+setup       : |
+    %cargo_fetch
+
+    # Update gilrs gamecontrollerdb.txt
+    # https://github.com/mitsuki-launcher/mitsuki/issues/147
+    # https://github.com/mdqinc/SDL_GameControllerDB/pull/1023
+    # https://github.com/mdqinc/SDL_GameControllerDB/pull/1024
+    gamecontrollerdb_file=$(find %(workdir)/../ -type f -name "gamecontrollerdb.txt")
+    cat %(pkgdir)/gamecontrollerdb_mod.txt >> $gamecontrollerdb_file
+build       : |
+    %cargo_build
+install     : |
+    %cargo_install mitsuki
+    %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)/
+
+    cd packaging
+    %install_file io.github.reakjra.mitsuki.desktop.in \
+        %(installroot)%(datadir)/applications/io.github.reakjra.mitsuki.desktop
+    %install_file io.github.reakjra.mitsuki.metainfo.xml -t %(installroot)%(datadir)/metainfo/
+    %install_file io.github.reakjra.mitsuki.png -t %(installroot)%(datadir)/icons/hicolor/512x512/apps/
+
+    %install_file %(pkgdir)/gamescope-session-mitsuki.desktop %(installroot)%(datadir)/wayland-sessions/gamescope-session-mitsuki.desktop
+packages    :
+    - 'gamescope-session-mitsuki':
+        paths:
+            - /usr/share/wayland-sessions/gamescope-session-mitsuki.desktop
+        summary     : Gamescope session for running Mitsuki
+        description : Gamescope session for running Mitsuki in a console like mode
+        rundeps:
+            - binary(mitsuki)
+            - gamescope-session
