@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-FileCopyrightText: 2027 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : mangowm
-version     : "0.19.23"
-release     : 30
+version     : "0.19.24"
+release     : 31
 homepage    : https://github.com/mangowm/mango
 upstreams   :
-        - https://github.com/mangowm/mango/archive/refs/tags/0.19.23.tar.gz : 9de70daf5bf9417eed67ec283571b3f0ace67e44f77ba9ae494bd4b9ed925a1a
+        - https://github.com/mangowm/mango/archive/refs/tags/0.19.24.tar.gz : 9c6551186aaf90f6b3bec1f9ed504cb8c7f7ee71480a99c6ed68caa25b32c0d4
 summary     : A Wayland compositor with smooth animation
 description : |
     A wayland compositor utilizing wlroots as a base and SceneFX for aesthetics
