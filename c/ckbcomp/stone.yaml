@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ckbcomp
+version     : "1.250"
+release     : 1
+homepage    : https://salsa.debian.org/installer-team/console-setup/
+upstreams   :
+    - https://salsa.debian.org/installer-team/console-setup/-/archive/1.250/console-setup-1.250.tar.gz : a4d4db3855b1eaf9887d5040570e2dd36448de6b47ef10dd017d8300567e38be
+summary     : Compile a XKB keyboard description to a keymap suitable for loadkeys or kbdcontrol
+description : |
+    Compile a XKB keyboard description to a keymap suitable for loadkeys or kbdcontrol
+checkdeps   :
+    - binary(man)
+    # dbus-1 is required to make `man` work. For more info, see https://github.com/AerynOS/os-tools/issues/828
+    - pkgconfig(dbus-1) 
+license     : 
+    - GPL-2.0-or-later
+rundeps     :
+    - binary(perl)
+install     : |
+    %install_bin Keyboard/ckbcomp
+    cd man
+    %install_file ckbcomp.1 -t %(installroot)%(mandir)/man1
+check       : |
+    man -M %(installroot)%(mandir) ckbcomp > /dev/null

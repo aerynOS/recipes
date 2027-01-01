@@ -1,0 +1,26 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"ckbcomp": {
+			"build-depends": [
+				"binary(man)",
+				"pkgconfig(dbus-1)"
+			],
+			"depends": [
+				"binary(perl)"
+			],
+			"files": [
+				"/usr/bin/ckbcomp",
+				"/usr/share/man/man1/ckbcomp.1"
+			],
+			"name": "ckbcomp",
+			"provides": [
+				"binary(ckbcomp)"
+			]
+		}
+	},
+	"source-name": "ckbcomp",
+	"source-release": "1",
+	"source-version": "1.250"
+}
