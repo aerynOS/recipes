@@ -35,6 +35,8 @@
 			],
 			"depends": [
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"qt6-imageformats",
+				"qt6-multimedia",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
 				"soname(libQt6Core.so.6(x86_64))",
 				"soname(libQt6DBus.so.6(x86_64))",
