@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2027 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : gnome-text-editor
-version     : "51.0"
-release     : 17
+version     : "51.1"
+release     : 18
 homepage    : https://apps.gnome.org/TextEditor/
 upstreams   :
-    - https://download.gnome.org/sources/gnome-text-editor/51/gnome-text-editor-51.0.tar.xz : 2b76e6da1506346c54b36ba1a3aeedcd28f4cb7d6a8793d217f209456c92dd4c
+    - https://download.gnome.org/sources/gnome-text-editor/51/gnome-text-editor-51.1.tar.xz : 16ce911c453f9eb7d881647d146f4aee0d34fe79964d36c419899b964fb337f6
 summary     : A simple text editor
 description : |
     Text Editor is a simple text editor that focuses on session management.
