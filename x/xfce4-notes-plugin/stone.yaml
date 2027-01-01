@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-notes-plugin
+version     : "1.12.0"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-notes-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-notes-plugin/1.12/xfce4-notes-plugin-1.12.0.tar.xz : cf4cc8f2e9785b7032aef6a74f316b8d7945457982295f8465a872b75da46a2a
+summary     : Sticky notes for the Xfce panel
+description : |
+    Sticky notes for the Xfce panel
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - binary(valac)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(gtksourceview-4)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

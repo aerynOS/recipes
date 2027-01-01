@@ -1,0 +1,15 @@
+From: Jared Cervantes <jared@jaredcervantes.com>
+Subject: [PATCH] Use gtklock as default lock command
+
+---
+--- a/settings/xfce4-session.xml
++++ b/settings/xfce4-session.xml
+@@ -3,7 +3,7 @@
+ <channel name="xfce4-session" version="1.0">
+   <property name="general" type="empty">
+     <property name="FailsafeSessionName" type="string" value="Failsafe"/>
+-    <property name="LockCommand" type="string" value=""/>
++    <property name="LockCommand" type="string" value="gtklock -d"/>
+   </property>
+   <property name="sessions" type="empty">
+     <property name="Failsafe" type="empty">

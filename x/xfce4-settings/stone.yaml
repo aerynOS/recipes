@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-settings
+version     : "4.21.4"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/xfce4-settings/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/xfce4-settings/4.21/xfce4-settings-4.21.4.tar.xz : d58709247663968e1ab3a30ec1b2cb1509794ac0c51653a340baf1d2f3674d4e
+summary     : Xfce's Configuration System
+description : |
+    Xfce's Configuration System
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(garcon-1)
+    - pkgconfig(libxfce4session-client-1)
+rundeps     :
+    - adwaita-icon-theme
+    - font-hack
+    - font-noto
+    - papirus-icon-theme
+setup       : |
+    %patch -p1 -i %(pkgdir)/0001-Use-aerynOS-defaults.patch
+    %meson \
+      -Dx11=disabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

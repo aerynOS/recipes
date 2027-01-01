@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : thunar-volman
+version     : "4.21.0"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/thunar-volman/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/thunar-volman/4.21/thunar-volman-4.21.0.tar.xz : e0fbce63d4d017f31a2618ed3f475b2bc69bacd74dbf3e6bfbebc543d605f5bd
+summary     : Automatic management of removable drives and media for Thunar
+description : |
+    Automatic management of removable drives and media for Thunar
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - binary(thunar)
+    - pkgconfig(default-icon-theme)
+    - pkgconfig(gudev-1.0)
+    - pkgconfig(libnotify)
+    - pkgconfig(libxfce4ui-2)
+setup       : |
+    %meson \
+        -Dnotifications=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

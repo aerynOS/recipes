@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-power-manager
+version     : "4.21.2"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/xfce4-power-manager/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/xfce4-power-manager/4.21/xfce4-power-manager-4.21.2.tar.xz : 8f8c60261507253667bb9ac05696968a5fd86f55de256c63443a42e6ea07a325
+summary     : Power Manager for Xfce
+description : |
+    Power Manager for Xfce
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libnotify)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4session-client-1)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfce4windowing-0)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(polkit-gobject-1)
+    - pkgconfig(upower-glib)
+    - pkgconfig(wayland-protocols)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dpanel-plugin=enabled \
+      -Dpolkit=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 14467 # Built from the xfwm4 tarball
+  rss: https://gitlab.xfce.org/xfce/xfwm4/-/tags?format=atom
+security:
+  cpe: ~ # No CPE found, last checked (2026-11-28)

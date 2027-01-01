@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-timer-plugin
+version     : "1.8.0"
+release     : 1
+homepage    : https://docs.xfce.org/panel-plugins/xfce4-timer-plugin/start
+upstreams   :
+    - https://archive.xfce.org/src/panel-plugins/xfce4-timer-plugin/1.8/xfce4-timer-plugin-1.8.0.tar.xz : 1d3ac3aa2c4345400c025642778e7643aab41047622baf9cdc00bbac78e89f99
+summary     : Timer and alarm plugin for the Xfce panel
+description : |
+    Timer and alarm plugin for the Xfce panel
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libxfce4panel-2.0)
+    - pkgconfig(libxfce4ui-2)
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install

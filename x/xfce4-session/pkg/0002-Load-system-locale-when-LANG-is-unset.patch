@@ -1,0 +1,25 @@
+From: Jared Cervantes <jared@jaredcervantes.com>
+Subject: [PATCH] Load system locale when LANG is unset
+
+---
+--- a/scripts/startxfce4.in
++++ b/scripts/startxfce4.in
+@@ -19,6 +19,18 @@
+ #  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ #
+ 
++# Not every display manager exports the system locale to the session
++if [ -z "${LANG}" ]; then
++  for LOCALE_CONF in /etc/locale.conf "${XDG_CONFIG_HOME:-${HOME}/.config}/locale.conf"; do
++    if [ -r "${LOCALE_CONF}" ]; then
++      set -a
++      . "${LOCALE_CONF}"
++      set +a
++    fi
++  done
++  unset LOCALE_CONF
++fi
++
+ if test "x$*" != "x"
+ then
+   OPTS=""

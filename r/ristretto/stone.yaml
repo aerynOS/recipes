@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ristretto
+version     : "0.14.0"
+release     : 1
+homepage    : https://docs.xfce.org/apps/ristretto/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/ristretto/0.14/ristretto-0.14.0.tar.xz : 502cf1577de14b38132dc89e56884c5e10f86f6a028d8dde379a8839110fda55
+summary     : Image viewer for the Xfce desktop environment
+description : |
+    Image viewer for the Xfce desktop environment
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(cairo)
+    - pkgconfig(exo-2)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libexif)
+    - pkgconfig(libmagic)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+rundeps     :
+    - tumbler
+setup       : |
+    %meson \
+      -Dlibx11=disabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfwl4
+version     : "4.21.2"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/xfwl4/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/xfwl4/4.21/xfwl4-4.21.2.tar.xz : 069a2ad3626fdc3a4c3d37504d5b041ba6a9a1c29033e9f1c0b11cd569cdc78e
+summary     : Wayland compositor for xfce4
+description : |
+    Wayland compositor for xfce4
+license     : GPL-3.0-or-later
+networking  : true
+builddeps   :
+    - binary(msgfmt)
+    - binary(rustc)
+    - pkgconfig(gbm)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libdisplay-info)
+    - pkgconfig(libdrm)
+    - pkgconfig(libinput)
+    - pkgconfig(libseat)
+    - pkgconfig(libxfce4kbd-private-3)
+rundeps     :
+    - xfwm4-themes
+setup       : |
+    %patch %(pkgdir)/libdisplay-info-0.4.patch
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    rm %(installroot)%(datadir)/wayland-sessions/xfwl4.desktop

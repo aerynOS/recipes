@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-taskmanager
+version     : "1.6.0"
+release     : 1
+homepage    : https://docs.xfce.org/apps/xfce4-taskmanager/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.0.tar.xz : 29bdc7840ab8b9025f6c0e456a83a31090d1c9fd9e26b359baa4a4010cfb0b90
+summary     : Task manager for the Xfce desktop environment
+description : |
+    Task manager for the Xfce desktop environment
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(cairo)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(xmu)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dwnck=disabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

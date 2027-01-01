@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : tumbler
+version     : "4.21.2"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/tumbler/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/tumbler/4.21/tumbler-4.21.2.tar.xz : bde729f23b80c9e021211978da8fe7628b64a04908ea461b826c234dae428705
+summary     : Thumbnail service implementing the thumbnail management D-Bus specification
+description : |
+    Thumbnail service implementing the thumbnail management D-Bus specification
+#networking  : true
+license     :
+    - GPL-2.0-or-later
+    - LGPL-2.1-only
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gdk-pixbuf-2.0)
+    - pkgconfig(libxfce4util-1.0)
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    mv %(installroot)%(sysconfdir)/xdg %(installroot)%(datadir)/xdg
+    rmdir %(installroot)%(sysconfdir)

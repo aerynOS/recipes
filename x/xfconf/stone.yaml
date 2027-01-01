@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfconf
+version     : "4.21.3"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/xfconf/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/xfconf/4.21/xfconf-4.21.3.tar.xz : 5c318b0d1057cbf686d4d921e4edd3b72c9443f5e86fd8d8f9ca9c25e50f9fcd
+summary     : D-Bus-based configuration storage system
+description : |
+    D-Bus-based configuration storage system
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(vapigen)
+    - pkgconfig(gobject-introspection-1.0)
+    - pkgconfig(libxfce4util-1.0)
+setup       : |
+    %meson \
+      -Dvala=enabled
+build       : |
+    %meson_build
+install     : |
+    %meson_install

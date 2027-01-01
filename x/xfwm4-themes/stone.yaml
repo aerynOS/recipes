@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfwm4-themes
+version     : "4.21.0"
+release     : 1
+homepage    : https://docs.xfce.org/xfce/xfwm4/start
+upstreams   :
+    - https://archive.xfce.org/src/xfce/xfwm4/4.21/xfwm4-4.21.0.tar.xz : 1624ff6b03ce67bbd60d992da7c64f3dffce439bdf0a8a61272e4a5f1abfbcd3
+summary     : Compositor themes for xfce4
+description : |
+    Compositor themes for xfce4
+license     : GPL-3.0-or-later
+install    : |
+    cd themes
+    mkdir -p %(installroot)%(datadir)/themes/{Moheli,Kokodi,Default-xhdpi,Default-hdpi,Default,Daloa}/xfwm4
+    cp -av moheli/* %(installroot)%(datadir)/themes/Moheli/xfwm4
+    cp -av kokodi/* %(installroot)%(datadir)/themes/Kokodi/xfwm4
+    cp -av default-xhdpi/* %(installroot)%(datadir)/themes/Default-xhdpi/xfwm4
+    cp -av default-hdpi/* %(installroot)%(datadir)/themes/Default-hdpi/xfwm4
+    cp -av default/* %(installroot)%(datadir)/themes/Default/xfwm4
+    cp -av daloa/* %(installroot)%(datadir)/themes/Daloa/xfwm4

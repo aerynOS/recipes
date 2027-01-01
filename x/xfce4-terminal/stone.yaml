@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xfce4-terminal
+version     : "1.2.0"
+release     : 1
+homepage    : https://docs.xfce.org/apps/xfce4-terminal/start
+upstreams   :
+    - https://archive.xfce.org/src/apps/xfce4-terminal/1.2/xfce4-terminal-1.2.0.tar.xz : 6874c7b975cc3dc3bd636d57ffec723de7458202defe65377593d3a7e0734b94
+summary     : Terminal emulator for the Xfce desktop environment
+description : |
+    Terminal emulator for the Xfce desktop environment
+license     : GPL-2.0-or-later
+builddeps   :
+    - binary(msgfmt)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(gtk-layer-shell-0)
+    - pkgconfig(libpcre2-8)
+    - pkgconfig(libxfce4ui-2)
+    - pkgconfig(libxfconf-0)
+    - pkgconfig(vte-2.91)
+setup       : |
+    %meson \
+      -Dx11=disabled \
+      -Dgtk-layer-shell=enabled \
+      -Ddoc=false
+build       : |
+    %meson_build
+install     : |
+    %meson_install
+    %install_file %(pkgdir)/xfce4-terminal.xml %(installroot)%(datadir)/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
