@@ -45,6 +45,6 @@
 		}
 	},
 	"source-name": "spirv-llvm-translator",
-	"source-release": "26",
-	"source-version": "23.1.4"
+	"source-release": "27",
+	"source-version": "23.1.5"
 }

@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-FileCopyrightText: 2027 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : spirv-llvm-translator
-version     : "23.1.4"
-release     : 26
+version     : "23.1.5"
+release     : 27
 homepage    : https://github.com/KhronosGroup/SPIRV-LLVM-Translator
 upstreams   :
-    - https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.4.tar.gz: 8fdf6e9f1991b883af31e7592bb535f7191a1f24438ad8b833099a0989725e86
+    - https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.5.tar.gz: 0cc0713460a560a8a3504a54eeb50c2816c8a75e4d267357c4411d52f9f12612
 summary     : Tool/library for translation between SPIR-V and LLVM IR
 description : |
     A tool and a library for bi-directional translation between SPIR-V and LLVM IR
