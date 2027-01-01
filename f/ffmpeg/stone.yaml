@@ -3,7 +3,7 @@
 
 name        : ffmpeg
 version     : "9.1"
-release     : 48
+release     : 49
 homepage    : https://ffmpeg.org/releases
 upstreams   :
     - https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz:
@@ -70,6 +70,7 @@ builddeps   :
     - pkgconfig(openh264)
     - pkgconfig(opus)
     - pkgconfig(rav1e)
+    - pkgconfig(rubberband)
     - pkgconfig(snappy)
     - pkgconfig(sndio)
     - pkgconfig(soxr)
@@ -79,6 +80,7 @@ builddeps   :
     - pkgconfig(theoradec)
     - pkgconfig(vapoursynth)
     - pkgconfig(vdpau)
+    - pkgconfig(vidstab)
     - pkgconfig(vorbis)
     - pkgconfig(vpl)
     - pkgconfig(vpx)
@@ -98,12 +100,10 @@ builddeps   :
 # - libmodplug
 # - libopenjpeg
 # - libopenmpt
-# - librubberband
-# - libvidstab
 # - libvmaf
 # - libxvid
 # - libzmq
-# - frei0r
+# - frei0r (build loop: frei0r-plugins -> opencv -> ffmpeg)
 # - lcevc_dec
 # - libsvtjpegxs
 # - avisynth
@@ -178,6 +178,7 @@ setup       : |
             --enable-librav1e \
             --enable-librist \
             --enable-librsvg \
+            --enable-librubberband \
             --enable-libshaderc \
             --enable-libsnappy \
             --enable-libsrt \
@@ -188,6 +189,7 @@ setup       : |
             --enable-libtesseract \
             --enable-libtheora \
             --enable-libv4l2 \
+            --enable-libvidstab \
             --enable-libvorbis \
             --enable-libvpl \
             --enable-libvpx \
@@ -253,6 +255,7 @@ setup       : |
         --enable-librav1e \
         --enable-librist \
         --enable-librsvg \
+        --enable-librubberband \
         --enable-libsnappy \
         --enable-libsoxr \
         --enable-libspeex \
@@ -262,6 +265,7 @@ setup       : |
         --enable-libtesseract \
         --enable-libtheora \
         --enable-libv4l2 \
+        --enable-libvidstab \
         --enable-libvorbis \
         --enable-libvpl \
         --enable-libvpx \
