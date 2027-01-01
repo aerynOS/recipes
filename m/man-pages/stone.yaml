@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-FileCopyrightText: 2027 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : man-pages
-version     : "6.21"
-release     : 5
+version     : "6.21.1"
+release     : 6
 homepage    : https://www.kernel.org/pub/linux/docs/man-pages
 upstreams   :
-    - https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.21.tar.xz : 074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6
+    - https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.21.1.tar.xz : 54a252f685ab8b6f76bed774810be8c2b2d6f090b5f371cfec8a73d38e276bc2
 summary     : Linux kernel and C library interfaces man-pages
 description : |
     The Linux man-pages project documents the Linux kernel and C library interfaces that are employed by user-space programs.
