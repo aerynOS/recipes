@@ -15,7 +15,8 @@
 				"pkgconfig(libpipewire-0.3)",
 				"pkgconfig(pam)",
 				"pkgconfig(polkit-agent-1)",
-				"pkgconfig(wayland-protocols)"
+				"pkgconfig(wayland-protocols)",
+				"pkgconfig(xkbcommon)"
 			],
 			"depends": [
 				"soname(libEGL.so.1(x86_64))",
@@ -42,11 +43,12 @@
 				"soname(libpolkit-agent-1.so.0(x86_64))",
 				"soname(libpolkit-gobject-1.so.0(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
-				"soname(libwayland-client.so.0(x86_64))"
+				"soname(libwayland-client.so.0(x86_64))",
+				"soname(libxkbcommon.so.0(x86_64))"
 			],
 			"files": [
 				"/usr/lib/libdux-qt-runtime.so.0",
-				"/usr/lib/libdux-qt-runtime.so.0.4.93",
+				"/usr/lib/libdux-qt-runtime.so.0.4.94",
 				"/usr/share/dux-qt-runtime/qml/.dux-qt-runtime",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Bluetooth/qmldir",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Bluetooth/quickshell-bluetooth.qmltypes",
@@ -114,6 +116,8 @@
 				"/usr/share/dux-qt-runtime/qml/Quickshell/Widgets/quickshell-widgets.qmltypes",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/WindowManager/qmldir",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/WindowManager/quickshell-windowmanager.qmltypes",
+				"/usr/share/dux-qt-runtime/qml/Quickshell/Xkb/qmldir",
+				"/usr/share/dux-qt-runtime/qml/Quickshell/Xkb/quickshell-xkb.qmltypes",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/_InternalUi/ReloadPopup.qml",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/_InternalUi/Tooltip.qml",
 				"/usr/share/dux-qt-runtime/qml/Quickshell/_InternalUi/qmldir",
@@ -141,7 +145,8 @@
 				"pkgconfig(libpipewire-0.3)",
 				"pkgconfig(pam)",
 				"pkgconfig(polkit-agent-1)",
-				"pkgconfig(wayland-protocols)"
+				"pkgconfig(wayland-protocols)",
+				"pkgconfig(xkbcommon)"
 			],
 			"depends": [
 				"dux-qt-runtime"
@@ -158,6 +163,6 @@
 		}
 	},
 	"source-name": "dux-qt-runtime",
-	"source-release": "11",
-	"source-version": "0.4.93"
+	"source-release": "12",
+	"source-version": "0.4.94"
 }
