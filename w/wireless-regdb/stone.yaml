@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-FileCopyrightText: 2027 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : wireless-regdb
-version     : "2026.09.03"
-release     : 3
+version     : "2026.12.31"
+release     : 4
 upstreams   :
-    - git|https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git : 389b9b702cf9018e9a9078ccc4fa8eaae2e054e3
+    - git|https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git : 641ae17f90766428bd24d68959bc902ec684a090
 homepage    : https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb
 license     : ISC
 summary     : Central Regulatory Domain Database
