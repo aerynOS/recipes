@@ -33,6 +33,11 @@ environment : |
     export CMAKE_GENERATOR=Ninja
 setup       : |
     %cargo_fetch
+
+    # FTBFS building with whisper support (https://github.com/wayvr-org/wayvr/issues/778)
+    rte=$(find /mason/build -name "rte.glsl")
+    sed -i '1i #ifndef RTE_GLSL\n#define RTE_GLSL' "$rte"
+    echo '#endif' >> "$rte"
 build       : |
     # Enable all features except native x11 and OpenVR support. OpenXR is
     # the standard for Monado and SteamVR, while xrizer translates legacy
@@ -42,7 +47,7 @@ build       : |
       --package wayvr \
       --package wayvrctl \
       --no-default-features \
-      --features=openxr,osc,pipewire,wayland  # Removed whisper support temporarily since it causes an FTBFS
+      --features=openxr,osc,pipewire,wayland,whisper
 install     : |
     %cargo_install wayvr
     %cargo_install wayvrctl
@@ -50,7 +55,9 @@ install     : |
     %install_file wayvr/wayvr.png %(installroot)%(datadir)/icons/hicolor/128x128/apps/wayvr.png
     %install_file wayvr/wayvr.svg %(installroot)%(datadir)/icons/hicolor/scalable/apps/wayvr.svg
 check       : |
+    # Building all tests except x11
+    # Also skip one json test that is well-known failed on v26.12.0
     %cargo_test \
       --no-default-features \
-      --features=openxr,osc,pipewire,wayland \
+      --features=openxr,osc,pipewire,wayland,whisper \
       -- --skip=test::tests::lang_json_files_contain_all_keys

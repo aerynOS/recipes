@@ -4,8 +4,8 @@
 	"packages": {
 		"monado": {
 			"build-depends": [
-				"binary(doxygen)",
 				"binary(glslangValidator)",
+				"binary(python3)",
 				"pkgconfig(bluez)",
 				"pkgconfig(dbus-1)",
 				"pkgconfig(egl)",
@@ -21,7 +21,6 @@
 				"pkgconfig(libjpeg)",
 				"pkgconfig(libusb-1.0)",
 				"pkgconfig(opencv5)",
-				"pkgconfig(python3)",
 				"pkgconfig(sdl2)",
 				"pkgconfig(udev)",
 				"pkgconfig(vulkan)",
@@ -179,6 +178,6 @@
 		}
 	},
 	"source-name": "monado",
-	"source-release": "7",
-	"source-version": "25.1.0~git.07c0fe1"
+	"source-release": "8",
+	"source-version": "25.1.0~git.1e59add"
 }
