@@ -1,7 +1,7 @@
-From 5351347c6bc9d07db411525e3a14ac5b25e124cd Mon Sep 17 00:00:00 2001
+From 07bfe23ca418d317976f89f97bde7a4812171beb Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sun, 6 Oct 2024 21:22:40 +1300
-Subject: [PATCH 012/276] [FOR-UPSTREAM] hid-asus-ally: add JS response curves
+Subject: [PATCH 012/201] [FOR-UPSTREAM] hid-asus-ally: add JS response curves
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>
 ---

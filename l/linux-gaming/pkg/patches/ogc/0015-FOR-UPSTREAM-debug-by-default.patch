@@ -1,7 +1,7 @@
-From c77029bb13fb0d07ba406b5c32a96c1e00b4aade Mon Sep 17 00:00:00 2001
+From 2e2110da42db8a121fa6179385771ec05166defc Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Wed, 6 Nov 2024 00:27:03 +0300
-Subject: [PATCH 015/276] [FOR-UPSTREAM] debug by default
+Subject: [PATCH 015/201] [FOR-UPSTREAM] debug by default
 
 ---
  drivers/hid/hid-asus-ally.c | 2 ++

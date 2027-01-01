@@ -21,8 +21,8 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/kernel/7.3.11-62.gaming/70-bcachefs-module-1.40.2.initrd",
-				"/usr/lib/modules/7.3.11-62.gaming/extra/fs/bcachefs/bcachefs.ko.zst"
+				"/usr/lib/kernel/7.4-63.gaming/70-bcachefs-module-1.40.2.initrd",
+				"/usr/lib/modules/7.4-63.gaming/extra/fs/bcachefs/bcachefs.ko.zst"
 			],
 			"name": "bcachefs-module-gaming"
 		},
@@ -87,13 +87,13 @@
 				"sysbinary(depmod)"
 			],
 			"files": [
-				"/usr/lib/kernel/7.3.11-85.stable/70-bcachefs-module-1.40.2.initrd",
-				"/usr/lib/modules/7.3.11-85.stable/extra/fs/bcachefs/bcachefs.ko.zst"
+				"/usr/lib/kernel/7.4-86.stable/70-bcachefs-module-1.40.2.initrd",
+				"/usr/lib/modules/7.4-86.stable/extra/fs/bcachefs/bcachefs.ko.zst"
 			],
 			"name": "bcachefs-module-stable"
 		}
 	},
 	"source-name": "bcachefs-module",
-	"source-release": "80",
+	"source-release": "81",
 	"source-version": "1.40.2"
 }

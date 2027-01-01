@@ -1,7 +1,7 @@
-From 8a68c4c05105495fb1978be8b3a461d3936d46e5 Mon Sep 17 00:00:00 2001
+From 94efd9f234db6497120432daf446f24163dbe3d0 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sat, 6 Sep 2025 21:02:30 -0700
-Subject: [PATCH 017/276] [FOR-UPSTREAM] hid-asus-ally: disable wakeup
+Subject: [PATCH 017/201] [FOR-UPSTREAM] hid-asus-ally: disable wakeup
  attribute on N-Key device
 
 With the current ROG Ally patchset, the MCU will send spurious events

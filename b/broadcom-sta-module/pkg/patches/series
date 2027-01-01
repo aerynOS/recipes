@@ -46,3 +46,4 @@ debian/44-wl-Do-not-flush-system-wide-queue.patch
 debian/45-broadcom-wl-fix-linux-6.5.patch
 debian/46-linux71.patch
 debian/47-linux72.patch
+debian/48-linux74.patch

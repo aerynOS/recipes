@@ -1,0 +1,102 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 27/30] power: supply: surface_battery: Align with the upstream
+ submission
+Date: Mon, 14 Dec 2026 09:13:31 +0100
+
+Use u8 for the version byte in struct spwr_dptf, as the rest of the
+driver does, and date the ABI entries of the DPTF attributes December
+2026, as in version 2 of the upstream submission. No functional change.
+
+Link: https://lore.kernel.org/r/20261214-surface-sb3-dptf-v2-0-7d845d21032c@schellhasconsulting.de
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ .../ABI/testing/sysfs-class-power-surface          | 14 +++++++-------
+ drivers/power/supply/surface_battery.c             |  2 +-
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/Documentation/ABI/testing/sysfs-class-power-surface b/Documentation/ABI/testing/sysfs-class-power-surface
+index 325059822..f76beefc5 100644
+--- a/Documentation/ABI/testing/sysfs-class-power-surface
++++ b/Documentation/ABI/testing/sysfs-class-power-surface
+@@ -15,7 +15,7 @@ Description:
+ 		of the battery
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/max_platform_power_mw
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+@@ -30,7 +30,7 @@ Description:
+ 		Access: Read
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/max_steady_state_power_mw
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+@@ -45,7 +45,7 @@ Description:
+ 		Access: Read
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/high_freq_impedance_mohm
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+@@ -60,7 +60,7 @@ Description:
+ 		Access: Read
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/no_load_voltage_mv
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+@@ -75,7 +75,7 @@ Description:
+ 		Access: Read
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/available_input_power_mw
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+@@ -93,7 +93,7 @@ Description:
+ 		Access: Read
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/rest_of_platform_power_mw
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+@@ -111,7 +111,7 @@ Description:
+ 		Access: Read
+ 
+ What:		/sys/class/power_supply/<supply_name>/dptf/adapter_rating_mw
+-Date:		November 2026
++Date:		December 2026
+ KernelVersion:	7.5
+ Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+ Description:
+diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+index 8ced09c41..3de02532b 100644
+--- a/drivers/power/supply/surface_battery.c
++++ b/drivers/power/supply/surface_battery.c
+@@ -89,7 +89,7 @@ static_assert(sizeof(struct spwr_bst) == 16);
+  * drivers/acpi/dptf/dptf_power.c.
+  */
+ struct spwr_dptf {
+-	__u8 version;
++	u8 version;
+ 	__le32 max_platform_power;	/* mW, peak power the battery can deliver (PMAX) */
+ 	__le32 max_steady_state_power;	/* mW, sustained battery power (PBSS) */
+ 	__le16 high_freq_impedance;	/* mOhm (RBHF) */
+-- 
+2.56.1
+

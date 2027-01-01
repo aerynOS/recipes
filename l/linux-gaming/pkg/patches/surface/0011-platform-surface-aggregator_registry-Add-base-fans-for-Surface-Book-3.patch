@@ -1,0 +1,61 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 11/30] platform/surface: aggregator_registry: Add base fans
+ for Surface Book 3
+Date: Sun, 15 Nov 2026 13:15:46 +0100
+
+The Surface Book 3 base has two fans on the KIP target (instances 1 and
+2), which start up under dGPU load. Add their fan speed nodes below the
+base hub, like the other base devices, so that surface_fan can bind to
+them.
+
+Tested on a Surface Book 3 (15", i7-1065G7) by registering the same
+nodes below the base hub from an out-of-tree module, together with the
+surface_fan match entries from the previous patch: two more surface_fan
+hwmon devices appear for the base fans.
+
+The analysis, the out-of-tree test module and this changelog were
+prepared with the help of an AI coding assistant (Claude, Anthropic).
+I reviewed the change and tested it on the device as described above.
+
+Link: https://github.com/linux-surface/kernel/issues/117
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ .../platform/surface/surface_aggregator_registry.c  | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 6e5439f02..d57ff7086 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -107,6 +107,17 @@ static const struct software_node ssam_node_fan_speed = {
+ 	.parent = &ssam_node_root,
+ };
+ 
++/* Fan speed functions of the Surface Book 3 base (KIP, two fans). */
++static const struct software_node ssam_node_fan_speed_sb3base_1 = {
++	.name = "ssam:01:05:02:01:01",
++	.parent = &ssam_node_hub_base,
++};
++
++static const struct software_node ssam_node_fan_speed_sb3base_2 = {
++	.name = "ssam:01:05:02:02:01",
++	.parent = &ssam_node_hub_base,
++};
++
+ /* Tablet-mode switch via KIP subsystem. */
+ static const struct software_node ssam_node_kip_tablet_switch = {
+ 	.name = "ssam:01:0e:01:00:01",
+@@ -250,6 +261,8 @@ static const struct software_node *ssam_node_group_sb3[] = {
+ 	&ssam_node_tmp_sensors,
+ 	&ssam_node_tmp_sensors_sb3base,
+ 	&ssam_node_fan_speed,
++	&ssam_node_fan_speed_sb3base_1,
++	&ssam_node_fan_speed_sb3base_2,
+ 	&ssam_node_bas_dtx,
+ 	&ssam_node_hid_base_keyboard,
+ 	&ssam_node_hid_base_touchpad,
+-- 
+2.56.1
+

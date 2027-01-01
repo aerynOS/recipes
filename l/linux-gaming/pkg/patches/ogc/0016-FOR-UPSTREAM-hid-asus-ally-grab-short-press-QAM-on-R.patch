@@ -1,7 +1,7 @@
-From d71590dff3064365e8d001cce80362537fc1b20f Mon Sep 17 00:00:00 2001
+From b072d59cabca58d0da3328b7bdf8bdbbb9c1e0b6 Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Sun, 26 Oct 2025 22:03:22 -0700
-Subject: [PATCH 016/276] [FOR-UPSTREAM] hid-asus-ally: grab short press QAM on
+Subject: [PATCH 016/201] [FOR-UPSTREAM] hid-asus-ally: grab short press QAM on
  ROG Xbox Ally X
 
 The hid report for the QAM button changed on the ASUS ROG Xbox Ally X,

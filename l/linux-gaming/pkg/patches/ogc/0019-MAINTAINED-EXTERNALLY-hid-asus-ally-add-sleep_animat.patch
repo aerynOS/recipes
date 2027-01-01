@@ -1,7 +1,7 @@
-From 159a4f839b35a4bca353e10011a6f1819ab40d0a Mon Sep 17 00:00:00 2001
+From f62789053b2d524c07f0e24ab1f4f6f69ebc4c8e Mon Sep 17 00:00:00 2001
 From: Matthew Schwartz <matthew.schwartz@linux.dev>
 Date: Thu, 11 Jun 2026 10:24:42 -0700
-Subject: [PATCH 019/276] [MAINTAINED-EXTERNALLY] hid-asus-ally: add
+Subject: [PATCH 019/201] [MAINTAINED-EXTERNALLY] hid-asus-ally: add
  sleep_animation attr for ring LEDs
 
 The MCU keeps a persistent mask of power states in which it animates

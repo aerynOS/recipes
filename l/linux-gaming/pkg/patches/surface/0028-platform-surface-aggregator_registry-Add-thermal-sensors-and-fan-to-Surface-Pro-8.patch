@@ -1,0 +1,42 @@
+From: Emfox Zhou <emfox@debian.org>
+Subject: [PATCH 28/30] platform/surface: aggregator_registry: Add thermal
+ sensors and fan to Surface Pro 8
+Date: Fri, 20 Nov 2026 22:51:16 +0800
+Content-Type: text/plain; charset=UTF-8
+
+The Surface Pro 8 device group lists the performance profile target but
+neither the sensor subfunction of that target nor the fan speed target,
+so surface_temp and surface_fan have nothing to bind to and the EC skin
+temperatures and the fan speed stay invisible to userspace.
+
+Verified on a Surface Pro 8 (i7-1185G7): all 11 sensors read back
+between 34.9 and 50.6 degrees Celsius, including the three I_VTS
+channels used for skin temperature, and the fan reports 4592 RPM.
+
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+Link: https://patch.msgid.link/20261120145116.870772-1-emfox@debian.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+(cherry picked from commit 3c2ca14d29af3ecfb7ba8df5ad5874211b2bc827)
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ drivers/platform/surface/surface_aggregator_registry.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 5c4dea68f..7b22bd285 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -453,6 +453,8 @@ static const struct software_node *ssam_node_group_sp8[] = {
+ 	&ssam_node_bat_ac_dptf,
+ 	&ssam_node_bat_main_dptf,
+ 	&ssam_node_tmp_perf_profile,
++	&ssam_node_tmp_sensors,
++	&ssam_node_fan_speed,
+ 	&ssam_node_kip_tablet_switch,
+ 	&ssam_node_hid_kip_keyboard,
+ 	&ssam_node_hid_kip_penstash,
+-- 
+2.56.1
+

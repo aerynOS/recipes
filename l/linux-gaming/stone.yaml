@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : linux-gaming
-version     : "7.3.11"
-release     : 62
+version     : "7.4"
+release     : 63
 homepage    : https://kernel.org/
 upstreams   :
-        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz : 8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e
+        - https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz : 59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6
 summary     : The Linux Kernel for handheld systems
 description : |
     The Linux Kernel for gaming systems
@@ -232,10 +232,6 @@ install     : |
     # Regenerate after zstd compression
     /usr/sbin/depmod -b %(installroot)/usr ${kernelVersion} -a
 
-    # Ensure that amdgpu HDMI 2.1 Fixed Rate Link (FRL) support in the open-source AMDGPU display driver gets enabled.
-    # AMD initially keeps FRL disabled by default, until Variable Refresh Rate (VRR) code is fully integrated.
-    %install_file %(pkgdir)/20-amdgpu-feature-mask-vrr.cmdline -t %(installroot)%(libdir)/kernel/cmdline.d/
-
 packages    :
     - "%(name)-devel":
         rundeps:
@@ -243,10 +239,3 @@ packages    :
         paths:
             - /usr/lib/modules/*/build
             - /usr/src
-    - "%(name)-enable-amdgpu-vrr":
-        summary     : Enables amdgpu HDMI 2.1 Fixed Rate Link (FRL) support
-        description : AMD initially keeps FRL disabled by default, until Variable Refresh Rate (VRR) code is fully integrated.
-        rundeps:
-            - "%(name)"
-        paths:
-            - /usr/lib/kernel/cmdline.d/20-amdgpu-feature-mask-vrr.cmdline

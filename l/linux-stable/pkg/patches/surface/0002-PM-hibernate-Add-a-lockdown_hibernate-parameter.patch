@@ -1,7 +1,6 @@
-From a7830aec8b05981d671b85b8e7804e30f25ec32a Mon Sep 17 00:00:00 2001
 From: "J. Eduardo" <j.eduardo@gmail.com>
+Subject: [PATCH 2/2] PM: hibernate: Add a lockdown_hibernate parameter
 Date: Sun, 25 Aug 2024 14:17:45 +0200
-Subject: [PATCH 02/41] PM: hibernate: Add a lockdown_hibernate parameter
 
 This allows the user to tell the kernel that they know better (namely,
 they secured their swap properly), and that it can enable hibernation.
@@ -16,10 +15,10 @@ Patchset: secureboot
  2 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index e75344f4e0cd..343dcd6163c0 100644
+index 62868c746..570f8ea46 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3590,6 +3590,11 @@ Kernel parameters
+@@ -3607,6 +3607,11 @@ Kernel parameters
  			to extract confidential information from the kernel
  			are also disabled.
  
@@ -32,7 +31,7 @@ index e75344f4e0cd..343dcd6163c0 100644
  			Set the time limit in jiffies for a lock
  			acquisition.  Acquisitions exceeding this limit
 diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
-index c13f68ab7f6e..e8e6c1495ef4 100644
+index e365e440c..7ba96d7ca 100644
 --- a/kernel/power/hibernate.c
 +++ b/kernel/power/hibernate.c
 @@ -38,6 +38,7 @@
@@ -43,16 +42,16 @@ index c13f68ab7f6e..e8e6c1495ef4 100644
  static int nocompress;
  static int noresume;
  static int nohibernate;
-@@ -109,7 +110,7 @@ bool hibernation_in_progress(void)
+@@ -114,7 +115,7 @@ __weak bool arch_hibernation_available(void)
  bool hibernation_available(void)
  {
  	return nohibernate == 0 &&
 -		!security_locked_down(LOCKDOWN_HIBERNATION) &&
 +		(lockdown_hibernate || !security_locked_down(LOCKDOWN_HIBERNATION)) &&
- 		!secretmem_active() && !cxl_mem_active();
+ 		!secretmem_active() && !cxl_mem_active() &&
+ 		arch_hibernation_available();
  }
- 
-@@ -1467,6 +1468,12 @@ static int __init nohibernate_setup(char *str)
+@@ -1473,6 +1474,12 @@ static int __init nohibernate_setup(char *str)
  	return 1;
  }
  
@@ -65,11 +64,11 @@ index c13f68ab7f6e..e8e6c1495ef4 100644
  static const char * const comp_alg_enabled[] = {
  #if IS_ENABLED(CONFIG_CRYPTO_LZO)
  	COMPRESSION_ALGO_LZO,
-@@ -1524,3 +1531,4 @@ __setup("hibernate=", hibernate_setup);
+@@ -1530,3 +1537,4 @@ __setup("hibernate=", hibernate_setup);
  __setup("resumewait", resumewait_setup);
  __setup("resumedelay=", resumedelay_setup);
  __setup("nohibernate", nohibernate_setup);
 +__setup("lockdown_hibernate", lockdown_hibernate_setup);
 -- 
-2.56.0
+2.56.1
 

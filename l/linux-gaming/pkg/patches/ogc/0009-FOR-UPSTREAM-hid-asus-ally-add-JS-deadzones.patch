@@ -1,7 +1,7 @@
-From 83cd512af04fea712d61276c4e0c64b9479c6c9b Mon Sep 17 00:00:00 2001
+From b61baa609605393a8283d6ff278f32f84df960ca Mon Sep 17 00:00:00 2001
 From: "Luke D. Jones" <luke@ljones.dev>
 Date: Sat, 5 Oct 2024 21:32:41 +1300
-Subject: [PATCH 009/276] [FOR-UPSTREAM] hid-asus-ally: add JS deadzones
+Subject: [PATCH 009/201] [FOR-UPSTREAM] hid-asus-ally: add JS deadzones
 
 Signed-off-by: Luke D. Jones <luke@ljones.dev>
 ---

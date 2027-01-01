@@ -1,0 +1,68 @@
+From: Lars Schellhas van Kisfeld
+ <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Subject: [PATCH 30/30] platform/surface: aggregator_registry: Add thermal
+ sensors for Surface Pro 7+
+Date: Tue, 8 Dec 2026 09:09:15 +0100
+
+The Surface Pro 7+ EC provides the same thermal sensor interface (TMP,
+function 2) as the newer devices that already list it, but the Surface
+Pro 7+ node group does not include it. Add the node so that surface_temp
+can bind.
+
+The group is used only for the ACPI ID MSHW0119, so no other device
+gets the node.
+
+Evidence: a Surface Pro 7+ (SKU Surface_Pro_7+_1960, i7-1165G7, ACPI ID
+MSHW0119) answered the read requests that the driver sends. They were
+sent through the SSAM debug device because the kernel had no node for
+the device:
+
+  - TMP 0x04 (available sensors), SAM target: mask 0x0fff, i.e. the
+    sensors 1 to 12. surface_temp supports up to 16.
+  - TMP 0x0e (name) for each of them: I_RTS1 to I_RTS8 and I_VTS1 to
+    I_VTS4, in the layout that surface_temp expects.
+  - TMP 0x01 (temperature) for each of them: 28.5 to 38.4 degrees C at
+    idle (kernel 7.3.6-arch1-1-surface).
+
+The fan speed node is left out on purpose. The measured model has a fan
+(3614 rpm in an earlier run), but models of the Surface Pro 7+ without
+a fan are reported to exist, and nothing tells them apart under this
+ACPI ID. On the Surface Book 3, the EC does not answer the fan speed
+request for a fan that does not exist, so each read of such a node's
+fan1_input stalls for the 3 s request timeout. Whether the Surface Pro
+7+ EC behaves the same is not known.
+
+Not tested: the temperatures were read once, at idle, without a load
+run, so it was not observed that they follow the load. No device has
+run a kernel with this patch, so the binding of surface_temp to the
+node was not observed.
+
+The analysis, the patch and this changelog were prepared with the help
+of an AI coding assistant (Claude, Anthropic). The evidence is the
+tester's reports; I did not test on a Surface Pro 7+ myself. I reviewed
+the change.
+
+Link: https://github.com/larsschellhas/linux-surface-power/issues/2
+Link: https://github.com/larsschellhas/linux-surface-power/issues/2#issuecomment-7342698573
+Assisted-by: LLM checkpatch
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Patchset: surface-sam
+---
+ drivers/platform/surface/surface_aggregator_registry.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 6743eb43b..0e9803301 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -457,6 +457,7 @@ static const struct software_node *ssam_node_group_sp7_dptf[] = {
+ 	&ssam_node_bat_ac_dptf,
+ 	&ssam_node_bat_main_dptf,
+ 	&ssam_node_tmp_perf_profile,
++	&ssam_node_tmp_sensors,
+ 	NULL,
+ };
+ 
+-- 
+2.56.1
+
