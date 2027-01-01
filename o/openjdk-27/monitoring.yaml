@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 378887
+  rss: https://github.com/openjdk/jdk25u/tags.atom
+security:
+  # Last checked 2026-11-19
+  cpe:
+  - vendor: oracle
+    product: openjdk
