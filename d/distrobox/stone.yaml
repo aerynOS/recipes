@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : distrobox
-version     : "2.0.0"
-release     : 5
+version     : "2.0.1"
+release     : 6
 homepage    : https://github.com/89luca89/distrobox
 upstreams   :
-    - https://github.com/89luca89/distrobox/archive/refs/tags/2.0.0.tar.gz : 8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a
+    - https://github.com/89luca89/distrobox/archive/refs/tags/2.0.1.tar.gz : 5ada51420b326985bc16f99a1f3c6bd887a03f20ba203d7cb12d9baca3b8dbff
 summary     : Use any linux distribution inside your terminal.
 description : |
     Use any Linux distribution inside your terminal. Enable both backward and forward compatibility with software and freedom to use whatever distribution you’re more comfortable with. Distrobox uses podman, docker or lilipod to create containers using the Linux distribution of your choice.
