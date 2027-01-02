@@ -3,7 +3,7 @@
 
 name        : greetd
 version     : "0.10.3"
-release     : 10
+release     : 11
 homepage    : https://git.sr.ht/~kennylevinsen/greetd
 upstreams   :
     - https://git.sr.ht/~kennylevinsen/greetd/archive/0.10.3.tar.gz : ee5cb70e0add4ca9c9fe57e47581ab0002d44c07743fb5492469f3b570db640b
@@ -16,11 +16,13 @@ builddeps   :
     - binary(scdoc)
     - pkgconfig(pam)
 rundeps     :
+    - binary(bash)
     - drm-awaiter
 setup       : |
     %patch %(pkgdir)/0001-Stateless.patch
     %patch %(pkgdir)/0001-Fix-username.patch
     %patch %(pkgdir)/0001-conflict-with-ksmcon.patch
+    %patch %(pkgdir)/0001-fix-profile.patch
 
     %cargo_fetch
 build       : |
