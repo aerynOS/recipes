@@ -16,7 +16,7 @@ index 71c9d10..251d6c5 100644
      let command = if source_profile {
          format!(
 -            "[ -f /etc/profile ] && . /etc/profile; [ -f $HOME/.profile ] && . $HOME/.profile; exec {}",
-+            "[ -f /etc/profile ] && . /etc/profile; [ -f /usr/share/defaults/profile ] && . /usr/share/defaults/profile; [ -f $HOME/.profile ] && . $HOME/.profile; exec {}",
++            "[ -f /usr/share/defaults/profile ] && . /usr/share/defaults/profile; [ -f /etc/profile ] && . /etc/profile; [ -f $HOME/.profile ] && . $HOME/.profile; exec {}",
              cmd.join(" ")
          )
      } else {
