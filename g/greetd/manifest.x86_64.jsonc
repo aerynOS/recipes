@@ -8,6 +8,7 @@
 				"pkgconfig(pam)"
 			],
 			"depends": [
+				"binary(bash)",
 				"drm-awaiter",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"soname(ld-linux-x86-64.so.2(x86_64))",
@@ -37,6 +38,6 @@
 		}
 	},
 	"source-name": "greetd",
-	"source-release": "10",
+	"source-release": "11",
 	"source-version": "0.10.3"
 }

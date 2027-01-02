@@ -1,0 +1,34 @@
+From 7d48c1713c3fd092a935275bb8c4ac6ef3902b1e Mon Sep 17 00:00:00 2001
+From: paring <paringchan@proton.me>
+Date: Sat, 2 Jan 2027 17:23:31 +0900
+Subject: [PATCH] fix profile
+
+---
+ greetd/src/session/worker.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/greetd/src/session/worker.rs b/greetd/src/session/worker.rs
+index 71c9d10..251d6c5 100644
+--- a/greetd/src/session/worker.rs
++++ b/greetd/src/session/worker.rs
+@@ -228,7 +228,7 @@ fn worker(sock: &UnixDatagram) -> Result<(), Error> {
+     let cusername = CString::new(user.name)?;
+     let command = if source_profile {
+         format!(
+-            "[ -f /etc/profile ] && . /etc/profile; [ -f $HOME/.profile ] && . $HOME/.profile; exec {}",
++            "[ -f /usr/share/defaults/profile ] && . /usr/share/defaults/profile; [ -f /etc/profile ] && . /etc/profile; [ -f $HOME/.profile ] && . $HOME/.profile; exec {}",
+             cmd.join(" ")
+         )
+     } else {
+@@ -264,7 +264,7 @@ fn worker(sock: &UnixDatagram) -> Result<(), Error> {
+             }
+ 
+             // Run
+-            let cpath = CString::new("/bin/sh").unwrap();
++            let cpath = CString::new("/bin/bash").unwrap();
+             execve(
+                 &cpath,
+                 &[
+-- 
+2.98.0
+
